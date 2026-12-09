@@ -88,6 +88,14 @@ ground check. Stock executable compatibility and manual vehicle handling
 remain unverified. The implementation and game-derived payloads stay
 with their respective owners.
 
+When a moved surface looks detached from the stock terrain, compare the
+geometry lighting flag, prelight and IPL model render flags before changing
+texture pixels. In a reVC DX9 fixture with classic PC data, stock static
+world lighting and matching contact-face UV scale and orientation reduced
+visible seams in dry midday and night passes. Tests compared the same
+camera and weather and kept the placement and collision payloads
+byte-identical. [RenderWare stream format](https://thegta.wiki/wiki/renderware-binary-stream-file/)
+
 ## Study a multiplayer interface
 
 Choose matching client/server versions and relevant source/documentation.
