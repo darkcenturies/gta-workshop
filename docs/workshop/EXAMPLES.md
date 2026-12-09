@@ -63,6 +63,31 @@ deterministic roundtrip and graph/format integrity, then loading and behavior
 in the game separately. Return revisions, provenance and observed limits;
 do not upload game-derived asset payloads.
 
+### Classic Vice City static world additions
+
+A December 2026 fixture used GTA Scout revision `0afb8d9` to index the classic
+PC IDE and IMG v1/DIR inputs. It indexed 4,418 models and 12,245 texture
+occurrences. The loose fonts and menu TXDs produced parser errors. The world
+dictionaries used for the test were recovered and verified. Scout's Blender
+preview preparer expects IMG v2. A small disposable IMG v2 containing the
+selected entries enabled the preview step with the original payloads
+byte-for-byte. Inspect multiple azimuths and measure collision before placing
+an asset. [GTA Scout](https://github.com/Dryxio/gta-scout/tree/0afb8d9)
+
+For static pieces loaded directly from the DAT, resolve the model IDs and
+load IDE, texture dictionary, COL and named atomic DFF before the first IPL.
+Place the scene IPL after the zone IPLs. Keep individual loose COL1 records
+within the loader's buffer. Recompute the lighting of relocated surfaces
+when the input vertices carry shadows from the source site. The fixture
+compared the native texture chunk bytes directly. [DAT format](https://www.grandtheftwiki.com/Gta.dat)
+
+The reVC DX9 fixture verified byte-exact DAT restoration on uninstall,
+rendered three sites and passed 33 ground queries covering seams,
+approaches and clear water. An uninstalled control failed the expected
+ground check. Stock executable compatibility and manual vehicle handling
+remain unverified. The implementation and game-derived payloads stay
+with their respective owners.
+
 ## Study a multiplayer interface
 
 Choose matching client/server versions and relevant source/documentation.
