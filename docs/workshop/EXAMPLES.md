@@ -65,6 +65,8 @@ do not upload game-derived asset payloads.
 
 ### Classic Vice City static world additions
 
+See the [coastline tests](../../research/gta3-native-methods-2026-10-11.md#vice-city-coastline-studies-and-the-limits-of-a-printed-map) for a reversed mall removal, junction alignment, shore joins and outstanding traffic checks.
+
 A December 2026 fixture used GTA Scout revision `0afb8d9` to index the classic
 PC IDE and IMG v1/DIR inputs. It indexed 4,418 models and 12,245 texture
 occurrences. The loose fonts and menu TXDs produced parser errors. The world

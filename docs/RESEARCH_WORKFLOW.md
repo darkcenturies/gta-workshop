@@ -5,6 +5,44 @@ Consult [Dryxio references](../research/dryxio-catalog.md), original upstreams a
 the exact-target [archive](reverse-engineering/README.md). Public research
 records evidence; implementation happens in its owner.
 
+## From a reference to a playable result
+
+Use one record per proposed change. Start with **game, edition, target day,
+reason for the day, evidence date, location or mission, owner and test**.
+Tell apart the date of the artwork, its publication and a chosen design
+cutoff. Where dates conflict, retain both sources. A reference can establish
+one thing while leaving another unknown.
+
+| Step | Lead | Evidence that advances the work |
+| --- | --- | --- |
+| Identify | Researcher | A dated still, time in a named recording or first-hand account. Mark artistic additions. |
+| Compare | Reviewer | Two aligned frames, the actual active selection and one observable difference. |
+| Prototype | Artist or designer | One changed variable and an unchanged comparison. Reject a trial if it harms another view. |
+| Integrate | Developer | Correct files selected on a fresh start. Neighbouring content and other editions remain intact. |
+| Exercise | Tester | A continuous run, a repeat after reload and the failure case. Check the actual distributed version separately. |
+| Decide | Lead | Accept, return to a named step with a reason, or defer until a specific reference appears. |
+| Return | Maintainer | Keep full proof privately. Publish repeatable findings, negative results, provenance and limits. |
+
+Choose the test that can disprove the proposed fix.
+
+- **People.** Check front, side, head joint, speech, alternate outfits and
+  the transition between gameplay and film.
+- **Vehicles.** Compare a parked view, a moving pass, a door opening,
+  wet and dry light, reflections, damage and distant appearance.
+- **Buildings.** Compare silhouette, window count, signs, ground height,
+  physical access and the switch to a distant model. Include radar and routes.
+- **Story.** Draw each shot with actor, location, prop, cue and the state
+  handed to the next shot. Test watch, skip, retry and reload. Keep each
+  documented draft separate from authored continuations.
+- **Sound and interface.** Record the selected language, listen through a
+  scene, check text against speech and test multiple screen shapes.
+- **Crashes and performance.** Preserve the trigger. Compare clean and
+  modified runs with the same settings. Recheck a proposed fix under the
+  original conditions and record unanswered questions.
+
+For worked examples, see the [GTA III and Vice City review](../research/gta3-native-methods-2026-10-11.md#gta-iii-and-vice-city-field-review-14-december-2026)
+and [cut-character evidence](../research/gta3-darkel-reconstruction-2026-10-03.md).
+
 ## Collect bounded evidence
 
 Record target/version, input SHA-256/size, architecture, image/load base and

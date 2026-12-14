@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-10-12",
+  "reviewed_on": "2026-12-14",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -568,6 +568,118 @@
         },
         {
           "url": "https://github.com/x87/gta-extended-2025/tree/f8142f1a7cefcfd6bcd778ed8802e21c93b97c91"
+        }
+      ]
+    },
+    {
+      "id": "date-anchors",
+      "title": "Date a view independently from a build",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The first press image and the booth row have distinct visible geometry.",
+      "limitations": "A publication date alone cannot identify a game revision.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "distant-windows",
+      "title": "Check distant texture resolution",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "One active dictionary omitted a surface required by a distant block. A fixed-camera change restored the windows.",
+      "limitations": "Drive both approaches and check adjoining blocks.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "model-census",
+      "title": "Separate placements from definitions",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A complete ID join still left five names in disagreement.",
+      "limitations": "Names alone cannot establish geometry or unique building counts.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "script-transition",
+      "title": "Check scene transitions in both engines",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "platform-difference",
+      "validation": "inspected",
+      "observation": "The two timer commands consume different quantities of input.",
+      "limitations": "Re-encoding does not prove a full campaign.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "portrait-lifetime",
+      "title": "Test real skip input and face attachments",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "An actual early skip skipped an intervening film. A direct finish call missed that branch.",
+      "limitations": "Check real-time sound and multiple languages.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "shoreline-control",
+      "title": "Compare map drawing and playable ground",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "An omitted mall outline was contradicted by the distant model.",
+      "limitations": "Road use and mission destinations still require separate testing.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "streaming-gap",
+      "title": "Read only consecutive archive ranges",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A replaced object changed range and grouping read the old position.",
+      "limitations": "The same fix need not explain other crashes.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "render-controls",
+      "title": "Test road, glass, sky and moving light separately",
+      "target": "Classic GTA III and Vice City PC / Windows x64, see dated field review for per-case pins",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Glass brightness recovered door notices without repainting.",
+      "limitations": "A filmed screen does not determine the original colour values.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
         }
       ]
     }
