@@ -709,3 +709,370 @@ and street-level views remain necessary for road purpose, supporting banks,
 fence continuity and pipe endpoints. Game assets, screenshots, runtime adapter
 implementation and private receipts are withheld; the shared result is the
 method and the game-free audit fixture. CLEO tooling is not applicable here.
+
+## GTA III and Vice City field review, 14 December 2026
+
+### Choose the date before changing the street
+
+A photograph dates a visible detail. A production decision can select a day
+to compare against even when the executable date is unknown. Record those
+dates separately. For classic PC GTA III and Vice City on Windows x64, the
+paired Direct3D 9 comparison family used the [Hezkore December 10 sources](https://github.com/Hezkore/hez-gta-re3/releases/tag/nightly-2026-12-10)
+at re3 `4b9007403805304b0c8eeb1f87a40b46ac99b9eb` and reVC
+`c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435`. The builds tested downstream
+have local changes. Other targets are identified separately below.
+
+The [early still listing](https://www.igrandtheftauto.com/gta3/images/3158-gtaiii-first-official-gta-iii-screenshot)
+attributes an early image to January 2, 2001. It shows a stepped roofline,
+a side street, shop fronts and a cool night palette. A straight row of blue
+awnings in [May floor footage](https://www.youtube.com/watch?v=xyGkB5D7fB8&t=147s)
+does not identify the January corner. In a separate 33-second, 240 × 180
+GTA III trailer on a locally supplied press disc, frames at 18.83, 19.30
+and 19.80 seconds show dark shop fronts with bright narrow door panels.
+There is too little detail to set a replacement sign font. Record the
+opening slate of the actual clip before quoting a timestamp. A compilation
+and the extracted recording may start on different frames.
+
+1. Pick two fixed anchors plus a third check point. Match the camera,
+   focal length, weather and clock. Compare a direct press still and
+   filmed screen separately. Keep the whole frame next to the detail.
+2. Trace curb, steps, shop bays, posts and rail supports. Separate an
+   obscured object from a confirmed removal. In an earlier comparison,
+   five signal removals in Chinatown and four in Trenton left two road
+   signs in place. Only some streets were identifiable. The footage could
+   not settle foliage species, pump layout or the entire stadium district.
+3. Switch one layer at a time. A distant Portland block asked for
+   `block_maindraga`. The assigned dictionary lacked it while `indust1`
+   contained it. A prior fixed-camera substitution restored the windows.
+   Read the effective definition for model 970, inspect both dictionaries
+   and check that other materials still resolve. Drive across both draw
+   distances before accepting it. Repainting the wall would hide the cause.
+4. Check collision at the edge, base and top. One buried box shared the
+   horizontal origin of the one above ground. A bridge remained visible at
+   distances 254 and 261, but that pair says nothing about adjacent police
+   or hospital models. Repeat for their own transitions.
+
+### Count definitions, instances and overrides separately
+
+Read the selected world list, then its object definitions and placements.
+Index model numbers within each game and edition. Keep file and line, model
+name, texture dictionary, source section and optional layer. Join placements
+by number and report mismatched names. Count distinct geometry separately
+from installed copies. A building may be split across an entire block and
+several distant substitutes. Do not equate an object row with a building.
+
+A read-only review of eight selections on December 14 found all 85,027
+listed placements resolved by number, but five names disagreed. Two were
+tree entries in an early Portland study. Two palm entries and a hotel
+entry in a Vice City study made up the rest. Inspect the active geometry
+before changing an alias. A vegetation selection removed 573 placements
+in one comparison. It also addressed faces incorporated into shared models.
+Check paths and ground textures, shadows, distant substitutes and collision
+after any such edit.
+
+For a reproducible small test, define two objects in a permitted fixture,
+place the first twice and the second once under a stale name. Add an
+unselected directory with an alternate first model. Expect two definitions,
+three placements, one name discrepancy and one separate candidate. Change
+the selection and check again after a normal exit and restart.
+
+### Test surfaces in motion
+
+- Compare road, sky, cloud edge, window, door and wall separately. In a
+  previous four-patch road trial, mean brightness error fell from 30.3
+  to 5.1. A later review counted 23 closer regions, three worse and ten
+  too close to call. Neither result certifies a whole frame. On Chinatown
+  doors, restoring the glass brightness revealed notices without changing
+  the artwork. Check the neighbouring pavement and the halo independently.
+- For contact shading compare the same frame with and without the effect.
+  A prior depth-based pass measured zero darkening on a flat door, 1.3%
+  at a seam and 15.7% on trousers. That path needed readable depth,
+  multisampling off and no competing graphics provider. A difference
+  picture exaggerates small changes. Inspect the ordinary image too.
+- Turn a car under a lamp. Preserve panel gradients, sharp seams, glass
+  transmission and visible seats. Check the handle on both opening doors,
+  the damaged part and the distant version. Compare each roof sign from
+  both sides. Test headlights through travel, fade and source removal.
+  Record alternating red and blue glows and illumination on the road
+  separately. A still cannot verify flash timing.
+- A railway trial with solid sleepers obscured the underside. A flat
+  transparent deck with raised rails retained gaps and the silhouette.
+  Inspect tips through the mesh, curved joins, crossing supports and
+  distant views. A cooler train paint trial looked too blue at dusk.
+  Test moving doors at a real stop before treating a frozen pose as a fault.
+- Compare a face in ordinary play, both outfits and its speaking head.
+  A clothing image can contain an unused face. One comparison gave a
+  stronger match for an early face than the retail one. That does not
+  date the mesh or establish who made it. Hold undated substitutes apart.
+  For crowd changes, test each group, a return to the original selection,
+  and a reload where a different override targets the same model.
+
+### Separate the booth experience from a story game
+
+A short GTA III booth capture supports a visible red timer and radar.
+It does not establish a fixed radio station. In longer clips, Trenton and
+Chinatown become readable in different shots. Record their baseline and
+width at a common scale. A 640 × 480 comparison put the Trenton label
+around 110 pixels wide. Letterform, colour and pause behaviour on a filmed
+display remain estimates. An independently chosen night start and delivery
+route are authored choices. Test start, timeout, retry, full pause,
+ordinary exit, new story, load and save isolation separately.
+
+Check radio edits on a retune and scanner speech during actual play.
+Restored dialogue belongs with its subtitle and language. Listen with the
+edit off after restart as a control. Fragments or sampler edits cannot
+establish an original playlist. Compare fonts, pager, timer, district,
+portrait and radar as separate layers. A whole replacement dictionary
+can obscure individual additions.
+
+### Diagnose missing models, broken transitions and package drift
+
+Read the effective archive position and length of each requested model.
+An earlier GTA III test expected four sectors for a replacement but read
+the first 8,192 bytes of a 10,644-byte earlier object. Loading stopped in
+its materials. Releasing the partial list and later destroying its owner
+exposed a second cleanup. Batch only consecutive ranges in the same archive
+and leave a failed load safe to clean up. A prior controlled retry read
+12 and four sectors separately and loaded all three requested objects.
+Repeat cold, revisit, cancel, quit and relaunch. A crash while freeing a
+model alone cannot identify the original corruption.
+
+A deferred first frame once let a menu transition run before its first
+update. Test a stalled first tick, normal start, minimize, pause and return.
+Compare exclusive and borderless capture with the game started first.
+A window appearing in a recording application is distinct from a saved
+movie that actually contains moving gameplay.
+
+Check every distribution independently of the working copy. Two valid
+archives with new title and credit files still lacked a newer railway.
+Compare selected files by decompressed content, record deliberate local
+exclusions, then extract cleanly and run each shortcut with permitted
+original inputs. Test the actual choices after restart. A passed archive
+integrity check cannot stand in for that run.
+
+The review consulted [Dryxio routes](dryxio-catalog.md), inspected dated
+test reports and used local read-only file and model counts. It did not
+run CLEO, GTA Flow or an editor for this section. Prior measurements above
+describe the tested scenes only. Game assets, private correspondence,
+working installations and downstream code remain with their owners.
+
+### GTA III cutscenes from first frame to returned control
+
+**Review dated 14 December 2026.** The target is classic GTA III PC data on
+Windows x64. This is a review of earlier isolated runs and current source,
+with no fresh game launch. The [extended re3 scene manager](https://github.com/x87/gta-extended-2025/blob/f8142f1a7cefcfd6bcd778ed8802e21c93b97c91/src/animation/CutsceneMgr.cpp)
+and [Hezkore re3 scene manager](https://github.com/Hezkore/hez-gta-re3/blob/4b9007403805304b0c8eeb1f87a40b46ac99b9eb/src/animation/CutsceneMgr.cpp)
+separate loading, body animation, head attachment, start, finish and cleanup.
+Track each stage. A successful load can still leave a duplicate head, a
+silent scene or an unresponsive player. These are native engine checks.
+The Dryxio catalog's CLEO resources did not run.
+
+#### Make every revision identifiable
+
+Use a permitted local game installation and an isolated save. Write down
+the script, mounted assets, actor choices, language, renderer and exact
+build before recording. Keep design excerpts, retail playback and new
+performances separate. In the [itemized early design excerpts](https://gtaforums.com/topic/991814-gta-3-design-document-itemized-from-gtaseriesvideos-video/),
+three people leaving a bank in ski masks and the rival gang named the Masks
+are different groups. The early ambush and later Catalina betrayal need
+separate scene descriptions. A later scene mentioning Catalina does not
+date the opening or establish which draft was playable.
+
+#### Check faces, motion and camera cuts
+
+- On the Hezkore Direct3D 9 target, seven player appearances were exercised
+  in two outfits. All 21 scene models loaded with their animation frames
+  and textures. Test the saved choice through both clothing changes.
+  Capture a front view, profile and speaking close-up of each affected
+  actor. A disabled replacement folder still visible to an automatic
+  asset scan produced a second head. Check the files actually mounted.
+- Keep the original mouth weights when changing hair. In one comparison,
+  matching 31 seam positions preserved the moving edge of a bun. Inspect
+  the join during speech and head turns. Another preview showed a damaged
+  eye because one triangle table assigned every face to the same material.
+  The native draw groups instead assigned 153 triangles to the face and 15
+  to the pupil. Correcting the preview reader preserved the original asset.
+- For a new performance, reopen the saved animation with authoring callbacks
+  disabled. Check feet against the floor, the hand against its prop and
+  the actor's travel over the whole shot. One speaking test compared 12
+  reopened poses with a speech envelope and confirmed closure during
+  silence. This measures jaw timing. Phoneme accuracy and game playback
+  require separate review.
+- Read position, target, roll and field of view together. The
+  [extended re3 camera reader](https://github.com/x87/gta-extended-2025/blob/f8142f1a7cefcfd6bcd778ed8802e21c93b97c91/src/core/Cam.cpp#L3638-L3705)
+  advances past intervals of 75 milliseconds or less while scanning
+  eligible keys. Scrub both sides of each cut. In *The Chaperone* an
+  isolated failure reproduced with both original and alternate actors.
+  Five projected camera points were invalid during the transition.
+  A subsequent run finished the opening after the renderer skipped the
+  invalid scan. Check the next visible frame and the next camera move.
+
+#### Follow the sound, captions and input
+
+1. Play the bank scene (`BET`) and bridge (`JB`) in full, then repeat with
+   an actual key press and release during the bank scene. One adapted
+   opening bypassed the bridge on that branch. Calling the bridge finish
+   routine directly missed it. A 2560 × 1440 test with 8× antialiasing
+   recorded four alternating replies after a skip at 516 milliseconds.
+   Its fixed 60 Hz simulation and sampled stills cannot establish real-time
+   performance. A previous edit hid about 15 seconds of silent waiting.
+   Keep the entire transition in the review copy.
+2. Count the first objective once, move the player and verify the next
+   dialogue starts. Holding all script work until a title clears also
+   delayed world setup in one trial. Deferring the conflicting message and
+   speech alone allowed the world to continue loading. Pause during speech,
+   then resume and check the last word before the next speaker.
+3. Compare the sound the game selected with the subtitle key for that
+   language. One replacement required `C1_TEX.MP3` and a single
+   `CAT2_D` text change. Decoding the five candidate streams verified the
+   files only. Listening through the complete scenes remains open.
+   Keep typing sounds on silent replies and identify music added in editing.
+4. Earlier checks covered 24 portraits and 17 phone scene names across
+   four locations. Verify that portraits have distinct names from world
+   actors. A matching name once replaced a whole pedestrian with a head.
+   Check the handset against the moving hand, headroom, line wrapping and
+   street labels in both narrow and wide views. Exercise the missing-image
+   subtitle fallback and device recreation. Direct3D 9 requires matching
+   [colour and depth sampling](https://learn.microsoft.com/en-us/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-createdepthstencilsurface)
+   and a [resolved target for readback](https://learn.microsoft.com/en-us/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-getrendertargetdata).
+
+#### Repeat the transition in the destination engine
+
+An earlier Windows x64 Direct3D 11 study using reVC revision
+`771cd998eb15381bceb09602be8ea1f0dd1489e2` replayed the GTA III opening.
+It loaded 13 vehicle recordings, sampled one moving car at five points,
+observed audio advancing and found zero retained tracks after cleanup.
+It replayed the bridge and then opened a Vice City scene in the same
+process. A missing object definition had previously caused invalid bridge
+motion even though the scene files loaded. Check scene object properties,
+travel paths and residual movement as well as assets.
+
+Repeat at normal speed, skip, save, restart and load the checkpoint.
+The prior run recovered player control at the bridge. The next mission,
+subsequent saves and other engine revisions need independent checks.
+Game files, recordings, working saves and runtime changes stay outside
+this guide because their rights and distribution scope differ from the
+public method.
+
+### Vice City coastline studies and the limits of a printed map
+
+**Question.** How much of an earlier street layout can the Sunshine Autos
+race board establish? The 14 December 2026 review covered classic PC Vice
+City and prior isolated Windows x64 reVC D3D11 map tests. The documented
+source pin for that test family is
+`771cd998eb15381bceb09602be8ea1f0dd1489e2`. The original test executable
+was unavailable for a fresh hash check. These observations do not certify
+other reVC builds.
+
+**Reproduction with a locally supplied game.**
+
+1. Compare the race board with a 1,024-pixel square retail radar. Align
+   nearby junctions that survive in both images. Reserve several junctions
+   as independent checks. Mark lines crossing folds and softened edges
+   separately. [Smallo’s map study](https://smallo.au/a/gta-vice-city-early-map)
+   and the [city change list](https://www.grandtheftwiki.com/Content_Changes_in_GTA_Vice_City#City)
+   give comparison leads.
+2. Check both the close model and the distant island model before removing
+   a landmark. Inspect the active world list and its placement files in the
+   actual edition under test. A successful image from another installation
+   does not establish that the same map is active.
+3. At a coastline change, compare ground and collision heights at unchanged
+   foundations, across the new join and along the full water route. Check
+   retaining walls, the visible water surface and the distant coastline from
+   above, from the road and at boat height. Then drive the routes, follow
+   traffic, and check mission destinations and the in-game radar separately.
+
+**Results and corrections.** The earlier alignment used 22 shared landmarks.
+Across six independent checkpoints the reported error fell from 5.9 to 5.4
+pixels. Washington Beach still differed by roughly nine pixels. A recount
+of the comparison records found 11 visible differences, two differences in
+drawing detail and five unresolved readings. For example, the print omits
+the North Point Mall outline, but the distant model shows a recognizable
+mall. A trial removal was reversed. Missing cargo ships or buildings on a
+print alone cannot establish that they were absent in play.
+
+Earlier Fort Baxter and Vice Port trials exposed poor shoreline joins and
+buried structures. The revised tests preserved the compound elevations,
+sampled 2,629 existing ground points and checked the runway across its
+width. Samples along the canal had water and no blocking terrain. Ground
+and water-level views supplemented the aerial comparison. The exact canal
+bend remains an interpretation. The radar and some mission destinations
+still described the original terrain.
+
+**Verification limits.** This review used PowerShell `Get-Content`,
+`ConvertFrom-Json` and `Group-Object` to inspect and recount the comparison
+records. It also checked the world list against the expected additional map
+registrations. They were absent in the separate playable installation.
+The prior test recorded 312 textures decoded with
+[Dryxio’s GTA Scout](https://github.com/Dryxio/gta-scout). The original
+tool revision was not recorded. Texture decoding cannot verify traffic
+or physical access. No game, editor or mission script was run in this review.
+A continuous boat trip, traffic behaviour and complete mission progression
+remain open. Game images, models, executable inputs and implementation
+files are withheld because their redistribution is outside this research note.
+
+### Verifying a Liberty City mission in a Vice City host
+
+**Question (14 December 2026).** How far does a script import take a
+two-city game? The comparison used classic PC data and Windows x64 Direct3D 9
+targets based on [Hezkore’s 10 December nightly](https://github.com/Hezkore/hez-gta-re3/releases/tag/nightly-2026-12-10).
+The upstream pins were re3 `4b9007403805304b0c8eeb1f87a40b46ac99b9eb` and
+reVC `c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435`. The two-city work is a
+downstream experiment. Both installed version labels agreed with the nightly.
+The labels alone cannot establish binary equivalence.
+
+**A command with the same name consumes different data.** In
+[re3’s timer handler](https://github.com/Hezkore/hez-gta-re3/blob/4b9007403805304b0c8eeb1f87a40b46ac99b9eb/src/control/Script2.cpp#L164-L170),
+`DISPLAY_ONSCREEN_TIMER` reads a global variable reference. In
+[reVC’s handler](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/control/Script2.cpp#L169-L177)
+it also consumes a direction argument. A nonzero value selects the
+[countdown path](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/control/OnscreenTimer.cpp#L109-L137).
+Copying only the original operands risks reading the next instruction as
+data. Rebuild branch destinations after encoding all changed operands.
+
+**Reproduce the source check.** PowerShell 7.7.0 was used to read the two
+public files in memory. This shortened command repeats the comparison.
+
+```powershell
+foreach ($rev in '4b9007403805304b0c8eeb1f87a40b46ac99b9eb','c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435') {
+    $url = "https://raw.githubusercontent.com/Hezkore/hez-gta-re3/$rev/src/control/Script2.cpp"
+    $lines = (Invoke-RestMethod $url) -split "`n"
+    $lines | Select-String 'case COMMAND_DISPLAY_ONSCREEN_TIMER:' -Context 0,10
+}
+```
+
+**Downstream observations.** A read-only source review with Git 2.51.2
+found four translated driving challenges and a story controller that
+reached the save action after the first job. The larger mission index did
+not provide a transition to the next contact. Earlier play checks had
+reached three distinct starts. That evidence stops short of an entire
+campaign. A separate local inventory found companion dialogue but no
+optional opening music cue. The scene checks for that cue before starting,
+so a successful spawn cannot establish that the film played.
+
+**Checks to run on a permitted test installation.** These are acceptance
+steps, not new gameplay results.
+
+1. Translate a timed checkpoint with one fixed coordinate and one stored
+   coordinate. Apply each axis offset once, remap the vehicle and sound
+   identifiers, and give imported variables separate storage. Confirm the
+   timer counts down, the next instruction executes, and retry resets the
+   checkpoint without changing another course’s best time.
+2. Run continuously from a cutscene through the first passenger pickup,
+   arrival, first job, save and cold reload. Record the first point that
+   fails. Inspect actor placement, facial motion, camera, chase timing,
+   subtitles and sound independently. A jump to the destination skips the
+   very handoff under test.
+3. Give each playable route a different location and objective. Switch on
+   foot between jobs, then save and restart. Verify each checkpoint and
+   ensure the paired route cannot start the solo prologue. Fly both ways,
+   skip one flight, and check landing height, control and passenger state.
+4. Compare a fresh start with and without a permitted, correctly timed
+   audio cue. Pause, resume and skip. Compare the cut to the audio playback
+   position across a frame stall, then check that loading a save does not
+   replay the introduction.
+
+No engine build or game launch was performed for this review. CLEO tools
+would not validate native engine handlers. Private adaptation code, game
+files, saves and recordings are withheld. The public source comparison
+requires none of those inputs.
