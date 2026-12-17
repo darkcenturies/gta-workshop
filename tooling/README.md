@@ -7,6 +7,9 @@ external dependencies retain their own terms and are not vendored here.
 
 ## Find and run a tool
 
+The [shared production tools](../docs/workshop/TOOLS.md) document which
+entries are CLI commands, which are libraries and how to run their tests.
+
 Python 3.11+ is used for the launcher and verified examples:
 
 ```powershell
@@ -157,7 +160,7 @@ bundled. See the [animation conversion findings](../research/dryxio-workflow.md#
 
 ## Source collections and portability
 
-This is the reviewed 84-file source set for nineteen approved tools/families. It is not
+This is the reviewed 102-file source set for nineteen approved tools/families. It is not
 a bulk export of other authoring, website or operational tooling. It includes CLI utilities, modules, host scripts, build
 adapters and tests. Historical filenames remain entry points. The original ten
 `valkyrie-*` names group them by task; nine new standalone names are runnable commands. Shared filenames can occur in different

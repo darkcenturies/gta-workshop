@@ -1,5 +1,11 @@
 # Public references, research and tooling boundary
 
+On 18 December 2026 the owner requested central maintenance of reusable
+production methods and tools. The [shared helpers](docs/workshop/TOOLS.md)
+extend existing families with 14 modules and four synthetic test modules.
+No target assets, game implementation, model weights, voice samples or
+private development records are included.
+
 GTA Workshop publishes GTA mod-making guides, upstream references, workflow maps,
 findings, approved generated research and **source for the approved Valkyrie tools**. The owner's 2026-10-01 instruction supersedes the earlier
 documentation-only restriction specifically for those original ten families and their helpers. On 2026-10-11,

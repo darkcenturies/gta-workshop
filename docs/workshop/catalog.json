@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_on": "2026-10-11",
+  "checked_on": "2026-12-18",
   "scope": "Public GTA reference library, organized by task and method; no private product inventory",
   "inventory": "../../research/dryxio-catalog.json",
   "return_policy": "Every originating task returns committed public-safe methods, results and useful failures.",
@@ -392,7 +392,10 @@
         "tooling/source/workshop/tools/model-conversion/validate_sa_animations_blender.py",
         "tooling/source/workshop/tools/model-conversion/validate_sa_skin_pose.py",
         "tooling/source/workshop/tools/model-conversion/validate_source_profiles_blender.py",
-        "tooling/source/workshop/tools/model-conversion/write_hss_txd.py"
+        "tooling/source/workshop/tools/model-conversion/write_hss_txd.py",
+        "tooling/source/workshop/production/character_mesh.py",
+        "tooling/source/workshop/production/convert_classic_rig.py",
+        "tooling/source/workshop/production/photosculpture.py"
       ]
     },
     {
@@ -473,7 +476,8 @@
         "tooling/source/workshop/deploy/col-read.py",
         "tooling/source/workshop/deploy/dedupe-collision.py",
         "tooling/source/workshop/tools/compare-cadb-models.py",
-        "tooling/source/workshop/tools/inspect-cadb-ray.py"
+        "tooling/source/workshop/tools/inspect-cadb-ray.py",
+        "tooling/source/workshop/production/collision_geometry.py"
       ]
     },
     {
@@ -493,7 +497,10 @@
         "tooling/source/workshop/deploy/ifp-motion.py",
         "tooling/source/workshop/deploy/ifp-names.py",
         "tooling/source/workshop/deploy/port-manhunt-re3.py",
-        "tooling/source/workshop/deploy/test-port-manhunt-re3.py"
+        "tooling/source/workshop/deploy/test-port-manhunt-re3.py",
+        "tooling/source/workshop/production/animation_retarget.py",
+        "tooling/source/workshop/production/test_seats.py",
+        "tooling/source/workshop/production/vehicle_pose_fit.py"
       ]
     },
     {
@@ -540,7 +547,9 @@
         "tooling/source/workshop/tools/sync-phone.py",
         "tooling/source/workshop/tools/test-package-release.py",
         "tooling/source/workshop/tools/test-sync-phone.py",
-        "tooling/source/workshop/tools/verify-combined-asi.py"
+        "tooling/source/workshop/tools/verify-combined-asi.py",
+        "tooling/source/workshop/production/review.py",
+        "tooling/source/workshop/production/review_queue.py"
       ]
     },
     {
@@ -559,7 +568,9 @@
         "tooling/source/phone/valkyrie-asi-suite/valkyrie-phone/tools/generate-phone-art.py",
         "tooling/source/phone/valkyrie-asi-suite/valkyrie-phone/tools/generate-phone-tones.py",
         "tooling/source/phone/valkyrie-asi-suite/valkyrie-phone/tools/iv-web/build-web-pack.py",
-        "tooling/source/phone/valkyrie-asi-suite/valkyrie-phone/tools/iv-web/whm.py"
+        "tooling/source/phone/valkyrie-asi-suite/valkyrie-phone/tools/iv-web/whm.py",
+        "tooling/source/workshop/production/pace.py",
+        "tooling/source/workshop/production/speech.py"
       ]
     },
     {
@@ -616,7 +627,8 @@
       "command": "valkyrie-timing",
       "documentation": "../VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-timing",
       "source_paths": [
-        "tooling/source/workshop/tools/gta3/valkyrie_timing.py"
+        "tooling/source/workshop/tools/gta3/valkyrie_timing.py",
+        "tooling/source/workshop/production/subtitles.py"
       ]
     },
     {
@@ -634,7 +646,11 @@
       "command": "valkyrie-rendering",
       "documentation": "../VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-rendering",
       "source_paths": [
-        "tooling/source/workshop/tools/gta3/valkyrie_rendering.py"
+        "tooling/source/workshop/tools/gta3/valkyrie_rendering.py",
+        "tooling/source/workshop/production/preview_materials.py",
+        "tooling/source/workshop/production/surface_properties.py",
+        "tooling/source/workshop/production/test_preview.py",
+        "tooling/source/workshop/production/test_surface.py"
       ]
     },
     {
@@ -709,7 +725,9 @@
       "command": "valkyrie-capture",
       "documentation": "../VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-capture",
       "source_paths": [
-        "tooling/source/workshop/tools/gta3/valkyrie_capture.py"
+        "tooling/source/workshop/tools/gta3/valkyrie_capture.py",
+        "tooling/source/workshop/production/measure.py",
+        "tooling/source/workshop/production/test_production.py"
       ]
     },
     {

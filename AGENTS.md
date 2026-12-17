@@ -32,6 +32,11 @@ Historical findings may retain target names without becoming project navigation.
 
 ## Mandatory return of findings
 
+Maintain reusable production methods and tools here. Start with
+[the shared tools](docs/workshop/TOOLS.md). Consumers pin a reviewed revision
+and keep their own integration, settings and licensed inputs. Update the
+registry, catalogue, tests and guide together when changing a shared helper.
+
 **Every task stemming from this repository must commit its public-safe findings
 back here, even when implementation happens in another repository.** A chat
 answer, private commit or external PR alone does not complete the workshop task.

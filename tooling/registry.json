@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-10-11",
+  "checked_on": "2026-12-18",
   "source_revisions": {
     "phone": "25a12be273e509519a7f0075cdced6a55f93f6d5",
     "workshop": "1632e2214ea99513714155e15a8a1e16c7cd6e71",
@@ -1617,6 +1617,317 @@
       "command": "valkyrie-timing",
       "purpose": "Compare equal-time traces across frame rates with declared units and tolerances.",
       "limitations": "Sparse measurements can miss events; no engine run or applied fix."
+    },
+    {
+      "id": "workshop/production/animation_retarget.py",
+      "family": "valkyrie-animation",
+      "path": "tooling/source/workshop/production/animation_retarget.py",
+      "runtime": "python",
+      "imports": [
+        "bisect",
+        "math",
+        "numpy",
+        "struct"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "484ab30f65863f7ae42417e7920ec0c65d16658545bae58226df9c35ab806f07",
+      "original_sha256": "484ab30f65863f7ae42417e7920ec0c65d16658545bae58226df9c35ab806f07"
+    },
+    {
+      "id": "workshop/production/character_mesh.py",
+      "family": "valkyrie-models",
+      "path": "tooling/source/workshop/production/character_mesh.py",
+      "runtime": "python",
+      "imports": [
+        "convert_classic_rig",
+        "numpy",
+        "struct"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "4a15bb66b0fca7193bb3c25ab589155a8016578191950e822d1398dbb4a9dee4",
+      "original_sha256": "4a15bb66b0fca7193bb3c25ab589155a8016578191950e822d1398dbb4a9dee4"
+    },
+    {
+      "id": "workshop/production/collision_geometry.py",
+      "family": "valkyrie-collision",
+      "path": "tooling/source/workshop/production/collision_geometry.py",
+      "runtime": "python",
+      "imports": [
+        "numpy",
+        "struct"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "cbb5d9531c7d7a924ba7e5688288f28ff3bf8526d32048a543c6f2718bf9be35",
+      "original_sha256": "cbb5d9531c7d7a924ba7e5688288f28ff3bf8526d32048a543c6f2718bf9be35"
+    },
+    {
+      "id": "workshop/production/convert_classic_rig.py",
+      "family": "valkyrie-models",
+      "path": "tooling/source/workshop/production/convert_classic_rig.py",
+      "runtime": "python",
+      "imports": [
+        "numpy",
+        "struct"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "eebce03849dc22f6b50a16193a2261cb6d489b73596cb68d4f1964cfcc3c6a4f",
+      "original_sha256": "eebce03849dc22f6b50a16193a2261cb6d489b73596cb68d4f1964cfcc3c6a4f"
+    },
+    {
+      "id": "workshop/production/measure.py",
+      "family": "valkyrie-capture",
+      "path": "tooling/source/workshop/production/measure.py",
+      "runtime": "python",
+      "imports": [
+        "PIL",
+        "argparse",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "wave"
+      ],
+      "effects": [],
+      "status": "CLI in docs/workshop/TOOLS.md",
+      "sha256": "45bd3fa6389b15223d059cf62a7fdb78ad02d655f227814c20da5f2f302cc85c",
+      "original_sha256": "45bd3fa6389b15223d059cf62a7fdb78ad02d655f227814c20da5f2f302cc85c"
+    },
+    {
+      "id": "workshop/production/pace.py",
+      "family": "valkyrie-content",
+      "path": "tooling/source/workshop/production/pace.py",
+      "runtime": "python",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "subprocess",
+        "wave"
+      ],
+      "effects": [
+        "runs-ffmpeg",
+        "writes-scene-audio-and-manifests"
+      ],
+      "status": "CLI in docs/workshop/TOOLS.md",
+      "sha256": "a4391b577a13fcf232dda01d2f5163952fa27865dce9cd34ca91cdd5bb3c6904",
+      "original_sha256": "a4391b577a13fcf232dda01d2f5163952fa27865dce9cd34ca91cdd5bb3c6904"
+    },
+    {
+      "id": "workshop/production/photosculpture.py",
+      "family": "valkyrie-models",
+      "path": "tooling/source/workshop/production/photosculpture.py",
+      "runtime": "python",
+      "imports": [
+        "dataclasses",
+        "math"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "227c4d3b63b09833ee686ac049dda28d83614e643c853e6c7cd8b25b08330a0e",
+      "original_sha256": "227c4d3b63b09833ee686ac049dda28d83614e643c853e6c7cd8b25b08330a0e"
+    },
+    {
+      "id": "workshop/production/preview_materials.py",
+      "family": "valkyrie-rendering",
+      "path": "tooling/source/workshop/production/preview_materials.py",
+      "runtime": "python",
+      "imports": [
+        "collections"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "227b94258ef9c98619b802505072f20d5dd329edceea7e8ea3178a321b9b35f2",
+      "original_sha256": "227b94258ef9c98619b802505072f20d5dd329edceea7e8ea3178a321b9b35f2"
+    },
+    {
+      "id": "workshop/production/review.py",
+      "family": "valkyrie-pipeline",
+      "path": "tooling/source/workshop/production/review.py",
+      "runtime": "python",
+      "imports": [
+        "argparse"
+      ],
+      "effects": [],
+      "status": "CLI in docs/workshop/TOOLS.md",
+      "sha256": "39c7fcd756a712defd3b8769318da640b210e7612254317f776ec55a38fec708",
+      "original_sha256": "39c7fcd756a712defd3b8769318da640b210e7612254317f776ec55a38fec708"
+    },
+    {
+      "id": "workshop/production/review_queue.py",
+      "family": "valkyrie-pipeline",
+      "path": "tooling/source/workshop/production/review_queue.py",
+      "runtime": "python",
+      "imports": [
+        "argparse",
+        "csv",
+        "json",
+        "pathlib",
+        "re"
+      ],
+      "effects": [
+        "writes-new-html-or-csv"
+      ],
+      "status": "CLI in docs/workshop/TOOLS.md",
+      "sha256": "0381762a20165eb1016b540d05d654ad199d0f7c622c01f31c0e61df2166862a",
+      "original_sha256": "0381762a20165eb1016b540d05d654ad199d0f7c622c01f31c0e61df2166862a"
+    },
+    {
+      "id": "workshop/production/speech.py",
+      "family": "valkyrie-content",
+      "path": "tooling/source/workshop/production/speech.py",
+      "runtime": "python",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "qwen_tts",
+        "soundfile",
+        "torch"
+      ],
+      "effects": [
+        "writes-scene-audio-and-manifests",
+        "requires-local-model-and-gpu"
+      ],
+      "status": "CLI in docs/workshop/TOOLS.md",
+      "sha256": "aca04b08d626a2697d063c81affc0eb58d3c7b9930d3c40b7459cbd6be864f99",
+      "original_sha256": "aca04b08d626a2697d063c81affc0eb58d3c7b9930d3c40b7459cbd6be864f99"
+    },
+    {
+      "id": "workshop/production/subtitles.py",
+      "family": "valkyrie-timing",
+      "path": "tooling/source/workshop/production/subtitles.py",
+      "runtime": "python",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re"
+      ],
+      "effects": [
+        "updates-scene-manifests"
+      ],
+      "status": "CLI in docs/workshop/TOOLS.md",
+      "sha256": "a1a7d1e4dd96bd2e878b3c40cc24a1c22845c6374dbc1c12367457b2e2e501f8",
+      "original_sha256": "a1a7d1e4dd96bd2e878b3c40cc24a1c22845c6374dbc1c12367457b2e2e501f8"
+    },
+    {
+      "id": "workshop/production/surface_properties.py",
+      "family": "valkyrie-rendering",
+      "path": "tooling/source/workshop/production/surface_properties.py",
+      "runtime": "python",
+      "imports": [
+        "struct"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "7d58fbf173455678ad49288e63c18219a277e30d4bb662e2e41b7ace0f5f1ff5",
+      "original_sha256": "7d58fbf173455678ad49288e63c18219a277e30d4bb662e2e41b7ace0f5f1ff5"
+    },
+    {
+      "id": "workshop/production/test_preview.py",
+      "family": "valkyrie-rendering",
+      "path": "tooling/source/workshop/production/test_preview.py",
+      "runtime": "python",
+      "imports": [
+        "collections",
+        "preview_materials",
+        "types",
+        "unittest"
+      ],
+      "effects": [
+        "temporary-fixtures"
+      ],
+      "status": "synthetic unittest module in docs/workshop/TOOLS.md",
+      "sha256": "04e3deaae74cf78bd107840184fee69c8e3267e96ea821b134d497765c8860a6",
+      "original_sha256": "04e3deaae74cf78bd107840184fee69c8e3267e96ea821b134d497765c8860a6"
+    },
+    {
+      "id": "workshop/production/test_production.py",
+      "family": "valkyrie-capture",
+      "path": "tooling/source/workshop/production/test_production.py",
+      "runtime": "python",
+      "imports": [
+        "PIL",
+        "character_mesh",
+        "collision_geometry",
+        "convert_classic_rig",
+        "hashlib",
+        "json",
+        "math",
+        "measure",
+        "pathlib",
+        "photosculpture",
+        "struct",
+        "tempfile",
+        "unittest",
+        "wave"
+      ],
+      "effects": [
+        "temporary-fixtures"
+      ],
+      "status": "synthetic unittest module in docs/workshop/TOOLS.md",
+      "sha256": "9dd966f5ea969a56fb4a737f0501a96900b2e5309c101b8399aaf36ff363b9e9",
+      "original_sha256": "9dd966f5ea969a56fb4a737f0501a96900b2e5309c101b8399aaf36ff363b9e9"
+    },
+    {
+      "id": "workshop/production/test_seats.py",
+      "family": "valkyrie-animation",
+      "path": "tooling/source/workshop/production/test_seats.py",
+      "runtime": "python",
+      "imports": [
+        "animation_retarget",
+        "numpy",
+        "struct",
+        "unittest",
+        "vehicle_pose_fit"
+      ],
+      "effects": [
+        "temporary-fixtures"
+      ],
+      "status": "synthetic unittest module in docs/workshop/TOOLS.md",
+      "sha256": "c2ac99c184d986c519bf15e862bae956dd7e4967539908ff7c828c079763e729",
+      "original_sha256": "c2ac99c184d986c519bf15e862bae956dd7e4967539908ff7c828c079763e729"
+    },
+    {
+      "id": "workshop/production/test_surface.py",
+      "family": "valkyrie-rendering",
+      "path": "tooling/source/workshop/production/test_surface.py",
+      "runtime": "python",
+      "imports": [
+        "struct",
+        "surface_properties",
+        "unittest"
+      ],
+      "effects": [
+        "temporary-fixtures"
+      ],
+      "status": "synthetic unittest module in docs/workshop/TOOLS.md",
+      "sha256": "54585bfb620d65c37e32117386d405c7fa6e73a4a4cbbf5f08c9e7f766b53fc3",
+      "original_sha256": "54585bfb620d65c37e32117386d405c7fa6e73a4a4cbbf5f08c9e7f766b53fc3"
+    },
+    {
+      "id": "workshop/production/vehicle_pose_fit.py",
+      "family": "valkyrie-animation",
+      "path": "tooling/source/workshop/production/vehicle_pose_fit.py",
+      "runtime": "python",
+      "imports": [
+        "animation_retarget",
+        "math",
+        "numpy",
+        "struct"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "6c3c2ec0f255af4efdb37f675b6ed91063454e84cadd51a93a9c027fdb3449d7",
+      "original_sha256": "6c3c2ec0f255af4efdb37f675b6ed91063454e84cadd51a93a9c027fdb3449d7"
     }
   ]
 }

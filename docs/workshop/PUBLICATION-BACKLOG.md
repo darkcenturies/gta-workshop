@@ -8,7 +8,7 @@ Use [the reference catalog](CATALOG.md), [maps](../GTA-WORKSHOP.md) and
 
 | Material | Location | Evidence limits |
 | --- | --- | --- |
-| Nineteen approved tools/families | [Method notes](../VALKYRIE-TOOLING.md) | 84 tool/helper source files; three original and nine standalone synthetic demos checked |
+| Nineteen approved tools/families | [Method notes](../VALKYRIE-TOOLING.md) | 102 tool/helper source files; three original and nine standalone synthetic demos checked |
 | Task-based reference routes | Catalog and colored maps | Applicability is a research route, not tested integration |
 | Dryxio GTA inventory and original fork parents | Research reference inventory | Recorded revisions/status; not every reference was installed or reviewed |
 | Mod-making, SDK and research methods | Documentation guides | Instructions; actual project recipes and game tests are separate |

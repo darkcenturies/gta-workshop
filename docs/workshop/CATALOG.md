@@ -55,6 +55,8 @@ remaining limits in the returned finding.
 
 ## Production and review
 
+[Shared production tools](TOOLS.md) includes runnable examples and input formats.
+
 Use the [production guide](PRODUCTION.md) to plan a comparison and the
 [review record](PRODUCTION.md#review-record) to preserve its limits.
 
@@ -125,7 +127,7 @@ remaining limits in the returned finding.
 
 ## Public Valkyrie tools
 
-Nineteen tools/families include 84 published source/helper files. Collision, content
+Nineteen tools/families include 102 published source/helper files. Collision, content
 and signal synthetic examples passed; other tools retain explicit prerequisites.
 See [the full method guide](../VALKYRIE-TOOLING.md).
 
