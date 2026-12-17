@@ -51,6 +51,9 @@ and reasoning without exporting restricted logs or implementation.
 
 ## Change a map or traffic route
 
+Start with the [map editing field guide](MAPPING.md). Pick the symptom,
+repeat a measurement on your own scene and keep one review sheet per profile.
+
 Choose authoring references for the exact game/file format. Route world indexes
 to [valkyrie-world](../VALKYRIE-TOOLING.md#valkyrie-world), navigation to
 [valkyrie-routes](../VALKYRIE-TOOLING.md#valkyrie-routes), and associated assets to

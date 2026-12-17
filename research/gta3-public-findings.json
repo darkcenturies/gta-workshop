@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-14",
+  "reviewed_on": "2026-12-18",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -680,6 +680,91 @@
       "sources": [
         {
           "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "police-headquarters",
+      "title": "Test stacked parking access at police headquarters",
+      "target": "GTA III / classic PC derivative, Windows x64, December 2026 field review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The reconstructed forecourt changed four of 145 collision records. The ramp and lower passage need separate height tests.",
+      "limitations": "Real traffic, clearance and lighting in motion remain unverified.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "liberty-campus",
+      "title": "Preserve subway access and pickup clearance on Liberty Campus",
+      "target": "GTA III / classic PC derivative, Windows x64, December 2026 field review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Cross-sections verified five open bays, both lawn regions and two wall recesses. The earlier script review found two pickups affected by ground height.",
+      "limitations": "An existing save may retain old positions. No pickup collection was exercised.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "hospital-driveway",
+      "title": "Measure a driveway on near, distant and collision surfaces",
+      "target": "GTA III / classic PC derivative, Windows x64, December 2026 field review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "At Portland View all three sets of 399 samples stayed below 0.0001 units of height change across the join.",
+      "limitations": "The test covers the sampled paths. Wheel response and live lighting remain untested.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "chinatown-street",
+      "title": "Count signals and separate foreground objects in Chinatown",
+      "target": "GTA III / classic PC derivative, Windows x64, December 2026 field review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "An earlier comparison distinguished five Chinatown signal removals from four in another district. A sign and the pole carrying it may have separate owners.",
+      "limitations": "The counts belong to the studied revision. A single occluded frame cannot establish removal.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "vice-city-bridge",
+      "title": "Check the Vice City bridge join across three lateral offsets",
+      "target": "Vice City / classic PC derivative, Windows x64, December 2026 field review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The airport approach test checked two joins at the centre and both sides. Separate route tests checked return connectivity.",
+      "limitations": "Geometry and route assertions do not establish native driving behaviour or traffic capacity.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
         }
       ]
     }

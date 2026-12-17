@@ -8,6 +8,13 @@ Exact targets/revisions, reproduction, observed results, checks actually run
 and remaining limitations. Review navigation/catalog/graph consistency and
 research checksums where applicable.
 
+For mapping, link the [review sheet](https://github.com/darkcenturies/gta-workshop/blob/main/docs/workshop/MAPPING.md#review-sheet)
+or summarize the applicable rows below. Keep restricted evidence private.
+
+| Target and profile | Measured change and control | Evidence level and missing checks |
+| --- | --- | --- |
+| | | |
+
 ## Public scope and rights
 
 Confirm no mod/tool implementation, release package, game input, private source,

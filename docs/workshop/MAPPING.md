@@ -1,0 +1,206 @@
+# Map editing field guide
+
+A screenshot can tell you where a wall ends. It rarely tells you whether a
+car can pass underneath it. Start with the problem you can reproduce.
+
+| What you see | First comparison | Worked case |
+| --- | --- | --- |
+| The building looks right, but the ramp is blocked | Cross-sections at both travel heights | [Police headquarters](#police-headquarters) |
+| The lawn looks smooth, but people or pickups float | Ground, collision and scripted heights in world space | [Liberty Campus](#liberty-campus) |
+| A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
+| A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
+| A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
+
+Use the [review sheet](#review-sheet) before the first edit. Each case below
+identifies a test, a measured example and a remaining gameplay question.
+Measurements describe individual builds. Choose tolerances for your own scene.
+
+## Start with the running version
+
+1. **Identify the target.** Record the game, executable revision, platform,
+   renderer, map date, enabled mods, priority and save state. Give every
+   affected profile its own row. Include a control with the change disabled.
+2. **Trace the winning files.** Start at the loaded DAT resource list. Follow
+   the IPL placement to the IDE definition, DFF mesh, TXD texture dictionary,
+   distant model and COL collision. Include archive members, loose files and
+   merged records. Record which source won each conflict. A file on disk
+   may never reach the renderer.
+3. **Choose the smallest owner.** Reuse a nearby road edge, storefront,
+   surface type or light where the reference supports it. A model edit
+   affects every instance using that definition. Count those instances
+   before changing one corner. A placement edit has a different scope.
+4. **Freeze a control.** Record the input hashes, coordinates and orientation,
+   camera position and target, field of view or orthographic scale, image
+   size, weather, clock, effects and a route to replay. Preserve the editable
+   source separately from the exported game files and preview scene.
+
+| Target | Check before transferring a technique |
+| --- | --- |
+| GTA III | Resolve the active island and any campaign overrides. Confirm the loader's quaternion convention against a known corner before converting coordinates. |
+| Vice City | Verify placement and path formats against this host. Trace the shore, water, street graph and map tiles independently. |
+| San Andreas | Inspect text and streamed binary placements, interior and LOD relationships, and the installed collision format. Re-establish the tests on SA before reporting compatibility. |
+
+The examples cover classic PC GTA III and Vice City derivatives. SA is a
+transfer checklist. No SA map was tested in this review.
+
+## Measure a reference
+
+Use the original pixel dimensions. Enlarge small crops with nearest-neighbour
+sampling for counting. Keep a second copy at native size for judging the result.
+Mark the visible endpoints and record which ones are obscured.
+
+- Use landmarks on the same plane. For example, a 24-pixel opening on a
+  120-pixel wall measures one fifth of that wall. If the surveyed wall is
+  15 units wide, the estimate is 3 units. An endpoint uncertainty of one
+  pixel at each end gives roughly 0.25 units of width uncertainty with the
+  wall held fixed. A nearer pole is a poor ruler.
+- Fit perspective using the road edges, roofline and at least one independent
+  landmark. Reserve another point to test the fit. Use a second angle to
+  distinguish a setback from a dark texture. Label obscured faces as inferred.
+- Compare matching crops with identical projection and illumination. Start
+  with geometry, then compare colour in shadow, midtone and highlight. Log
+  sample coordinates and patch sizes. A bright sky or passing headlight can
+  overwhelm a single pixel.
+
+## Police headquarters
+
+**Keep the lower route open.** At Torrington the upper parking deck and the
+staff access passage occupy the same plan area. Trace the street down to the
+alley, through the passage and back up the ramp. Slice across the entrance,
+under the deck and through the ramp lip. Compare the lower floor, underside
+clearance and upper landing separately. A highest-surface query selects the
+deck even when the test concerns the passage.
+
+The comparison camera used a 602 × 473 orthographic view, 42.8° horizontal
+rotation, 33° elevation and 3.54 pixels per unit. That fit constrained the
+silhouette. It could not establish the depth of the channel. The reconstruction
+changed four of 145 collision records. Compare the other 141 by name and
+content. Check the ramp again after any relighting edit. A long lit edge may
+need a vertex at the neighbouring lamp to preserve the light gradient.
+
+**Drive check.** Enter from both ends, turn under the deck and climb with a
+long vehicle. Inspect the landing at night. A preview water surface does not
+establish swimming, buoyancy or changes to the water map.
+
+## Liberty Campus
+
+**Separate a real opening from a hole.** Keep the subway visible as context
+while editing the bank. Mark its intended cutout. Weld or compare edges by
+their endpoints and heights. Group only the relevant terrain triangles,
+project them into plan and check coverage, overlaps and connected components.
+Exclude vertical walls from the plan test. Test those with vertical sections.
+
+In the campus example, the terrain had one intended subway opening. The
+entrance check found four central supports, two side piers and five open bays.
+Cuts through the near mesh and collision also verified two recessed panels.
+The distant model must preserve the main openings from the approach camera.
+Keep neighbouring subway meshes out of the campus export.
+
+**Follow the consequences.** For each mission object use
+`new Z = new ground Z + (old Z − old ground Z)`. Select the correct floor
+first. Two hall pickups kept their original clearance to within 0.01 units
+after script quantization. Share the geometry across profiles, then test the
+mission adjustment only where that mission and geometry are both active.
+Test a fresh session and a prior save separately. A save may carry old positions.
+
+## Hospital driveway
+
+**Measure all three surfaces.** At Portland View the junction supplied the
+painted stripe, slope, curb and texture scale. The driveway met the road at
+Z 13.7827. The sidewalks met at 13.9327. Flattening the full edge would erase
+the intentional 0.15-unit curb.
+
+For each sampled point along the join, take a small step across it along the
+road normal in plan. Intersect each side with the appropriate triangles and
+interpolate Z. Fail on missing intersections. Test exact corner coordinates
+too. On a slope, the two samples can differ slightly even across a smooth join.
+
+| Surface | Pairs across the join | Largest absolute height change |
+| --- | ---: | ---: |
+| Near mesh | 399 | 0.00009253 |
+| Distant mesh | 399 | 0.00007340 |
+| Collision | 399 | 0.00009248 |
+
+The samples were 0.001 units to each side. The local limit was 0.0002.
+Five additional paths followed the direction of travel. These are geometry
+measurements. Test actual wheels at low speed, diagonally and at speed.
+
+**When heights pass but a stripe remains**, compare material assignments in
+the RenderWare Bin Mesh, texture repeat and orientation, material tint and
+vertex prelighting in that order. On this host the bank carried extra vertex
+light. Adjacent ground used little or none. Check daylight and night before
+changing the texture. A global colour filter changes the control surface too.
+
+## Chinatown street
+
+**Inventory the intersection from two views.** Give each pole, light head,
+support, road sign and foreground statue its own row. Identify the foot of
+each object and its owner. A notice in front of a shop can belong to a pole.
+An occluded signal may reappear from across the street. Count retained,
+moved and removed placements independently. The [earlier street review](../../research/gta3-native-methods-2026-10-11.md)
+separated five Chinatown signals from four in another district.
+
+For a crossing, compare the opposite arm of the same junction. Copy the
+road's material scale and painted-line convention. Keep the curb arc, lane
+marking and vehicle path as separate decisions. For a storefront, inspect
+the return wall behind the awning, the glass and opaque panels, then the
+texture used by the distant definition. Check the scene with competing map
+layers disabled individually. Re-enable the intended stack for the final pass.
+
+**Walk check.** Follow the curb in both directions. Look back from across
+the street at the distance where the model changes. Check whether each sign
+still has a visible support and whether vehicles obey the visible crossing.
+
+## Vice City bridge
+
+**Join the road in three dimensions.** Use the two surveyed edges at the last
+painted section to find its centre. Derive forward direction from a second
+section. Compare both edges and the centreline immediately before and after
+the join. Sample the full approach for sudden slope changes and check the
+turn back onto the original road.
+
+In a Vice City airport approach test the centre sample was near
+(−1239.21, −1384.13). The route check sampled the centre and offsets of
+±6.65 units at two seams. The allowed separation across samples 0.02 units
+apart was under 0.15 units. Separate tests covered return paths, shorelines,
+street lighting, building clearance and the saved route projection.
+
+**Drive check.** Follow traffic off the original road and back, including
+the far turn. Check the water edge from below, radar alignment at turns and
+streaming on a second pass after reloading. A continuous road surface alone
+cannot prove a connected traffic graph.
+
+## Review sheet
+
+Copy one block per target into the change review. Use the same camera and
+route IDs on both sides of each comparison. Write **untested** for missing
+evidence and name the next test. Keep game inputs and restricted captures
+with the project that owns them.
+
+```text
+Game / edition / build / renderer / loaded profile / save
+Question and observation that would disprove the proposed fix
+Reference date, original dimensions, anchors and uncertainty
+Observed details / inferred details / intentional departures
+Winning placement, definition, near and far model, textures, collision
+Unchanged neighbours and affected missions, paths, radar or water
+Editable source and reproducible export command with tool versions
+Camera and route IDs, clock, weather and effects
+Before / after / disabled control, with evidence for each
+Geometry tests, units, sample counts, tolerances and worst result
+Installed file selection and merged record comparison
+Live movement, distance transition, night, reload and second profile
+Failures, outstanding tests and rollback result
+```
+
+## Evidence and tools
+
+The [worked findings](../../research/gta3-native-methods-2026-10-11.md#map-field-checks)
+record which results came from prior reviews and which were repeated.
+See the [authoring catalog](CATALOG.md#authoring) and
+[tool selection example](EXAMPLES.md#change-a-map-or-traffic-route).
+[Ariane](https://github.com/Dryxio/ariane/tree/794477b2110439666b65c3754c9a8a340c455bfd)
+documents world editing. [DragonFF](https://github.com/Parik27/DragonFF/tree/d17450e7b694044b3c23232f3d5300f9d5e2732a)
+documents RenderWare model and collision support. Those are documentation
+revisions. Check the actual exporter version and read its output back before
+using it on a live map.

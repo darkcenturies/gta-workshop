@@ -6,6 +6,7 @@ Choose a task or research question rather than a developer's product.
 | I want to… | Start | Next |
 | --- | --- | --- |
 | Find a tool or upstream reference | [Reference catalog](workshop/CATALOG.md) | [Dryxio inventory](../research/dryxio-catalog.md) |
+| Change a street, landmark or district | [Map editing field guide](workshop/MAPPING.md) | [Review sheet](workshop/MAPPING.md#review-sheet) |
 | Find and run Valkyrie tools | [Named tools](VALKYRIE-TOOLING.md) | [Reference routes](workshop/CATALOG.md), checks and limits |
 | Analyze GTA development evidence | [Nine standalone tools](VALKYRIE-DEVELOPMENT-TOOLS.md) | [Findings](../research/gta3-native-methods-2026-10-11.md) |
 | Make an investigative game film | [Film workflow](INVESTIGATIVE-FILM-WORKFLOW.md) | Evidence, native staging, source identity, audio and asset retention |

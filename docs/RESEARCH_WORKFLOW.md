@@ -7,6 +7,9 @@ records evidence; implementation happens in its owner.
 
 ## From a reference to a playable result
 
+For world edits use the [map editing field guide](workshop/MAPPING.md).
+Record the winning files and test an unchanged neighbour in every target.
+
 Use one record per proposed change. Start with **game, edition, target day,
 reason for the day, evidence date, location or mission, owner and test**.
 Tell apart the date of the artwork, its publication and a chosen design

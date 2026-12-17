@@ -1076,3 +1076,41 @@ No engine build or game launch was performed for this review. CLEO tools
 would not validate native engine handlers. Private adaptation code, game
 files, saves and recordings are withheld. The public source comparison
 requires none of those inputs.
+
+## Map field checks
+
+18 December 2026. The [map editing field guide](../docs/workshop/MAPPING.md)
+turns five cases into repeatable tests. These are authored reconstructions
+on Windows x64 derivatives of classic GTA III and Vice City. The tests below
+used permitted local inputs. They establish no claim of recovered design intent.
+
+| Case | What was reviewed or repeated | What remains open |
+| --- | --- | --- |
+| [Police headquarters](../docs/workshop/MAPPING.md#police-headquarters) | Earlier sector comparison found four changed records of 145. This review repeated the deck geometry and light check. | Drive beneath and above the deck, then repeat at night. |
+| [Liberty Campus](../docs/workshop/MAPPING.md#liberty-campus) | Cross-sections of installed model and collision verified supports, passages and both recessed wall panels. The two pickup offsets come from the earlier script review. | Collect both pickups on fresh and existing saves. |
+| [Hospital driveway](../docs/workshop/MAPPING.md#hospital-driveway) | Repeated 399 transverse sample pairs on each of three surfaces and five travel lines. The largest step measured 0.00009253 units. | Actual wheel movement and night lighting. |
+| [Chinatown street](../docs/workshop/MAPPING.md#chinatown-street) | Repeated island and terrace asset checks. Signal counts are from the earlier field review above. | Repeat the street walk with each map layer enabled. |
+| [Vice City bridge](../docs/workshop/MAPPING.md#vice-city-bridge) | Repeated geometry and route tests including both lateral offsets at the airport approach. | Observe live traffic on both legs after reload. |
+
+The geometry review used Python 3.11.8, NumPy 1.26.4, SciPy 1.15.3,
+Shapely 2.1.2 and a local DragonFF gtaLib installation marked 0.0.2. Its exact
+revision was unavailable. The upstream links in the guide identify documentation
+consulted separately. No editor or CLEO script was run. Gameplay and asset
+distribution remain outside this check. Original scene assets belong to
+their respective rights holders. Game files, scripts, reference frames,
+installation details and private revisions are withheld.
+
+To reproduce the catalogue check with public inputs, run this from the
+repository root. Choose an unused report filename on each run. The command
+checks evidence records and their sources.
+The field guide explains how to repeat the measurements on permitted maps.
+Python 3.11.8 validated 48 records using the registry entry
+`workshop/tools/gta3/valkyrie_restoration.py` at SHA-256
+`88bb61eba7076cf5b9767c141b6ec825c533c7e370a07bf736fdb5bd4e77811c`.
+The reviewed catalogue had SHA-256
+`7b7ffb5079f65daf9fc9e561fc38af6879987059e63b769bdaf121c54ee7b258`
+with Windows checkout line endings. Future revisions and line endings may differ.
+
+```powershell
+python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.json --root . --output work/findings-report.json
+```

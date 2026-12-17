@@ -7,6 +7,45 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def check_field_guides(topics, tracked):
+    """Keep the reading paths, catalogue and evidence records in agreement."""
+    catalog = (ROOT / "docs/workshop/CATALOG.md").read_text(encoding="utf-8")
+    findings = json.loads((ROOT / "research/gta3-public-findings.json").read_text(encoding="utf-8"))
+    records = {row["id"]: row for row in findings["records"]}
+    checked = set()
+    for topic in topics:
+        if "field_guide" not in topic and "field_cases" not in topic:
+            continue
+        guide = topic["field_guide"]
+        assert guide in tracked and guide.startswith("docs/workshop/"), guide
+        path = ROOT / guide
+        text = path.read_text(encoding="utf-8")
+        # Field guides use simple ASCII section names for stable GitHub anchors.
+        anchors = [name.lower().replace(" ", "-") for name in
+                   re.findall(r"^## ([A-Za-z0-9 ]+)$", text, re.M)]
+        for case in topic["field_cases"]:
+            assert case not in checked and anchors.count(case) == 1, case
+            assert f"]({path.name}#{case})" in catalog, f"Missing catalogue link for {case}"
+            sources = {item.get("path") for item in records[case]["sources"]}
+            assert guide in sources and any(s and s != guide and s in tracked for s in sources), case
+            checked.add(case)
+        for target in re.findall(r"\]\(([^()\s]+)\)", text):
+            if target.startswith("https://"):
+                continue
+            link, _, anchor = target.partition("#")
+            dest = (path.parent / link).resolve() if link else path
+            assert dest.relative_to(ROOT).as_posix() in tracked, target
+            if anchor:
+                page = dest.read_text(encoding="utf-8")
+                headings = re.findall(r"^#{1,6} (.+)$", page, re.M)
+                assert (f'id="{anchor}"' in page or
+                        anchor in [h.lower().replace(" ", "-") for h in headings]), target
+    assert checked, "No field cases indexed"
+    print(f"{len(checked)} field cases matched their guide, catalogue links and findings.")
+
+
 def main():
     registry = json.loads((ROOT / "tooling/registry.json").read_text())
     ids = set()
@@ -48,6 +87,7 @@ def main():
         }
     approved = json.loads((ROOT / "publication/approved-files.json").read_text())["paths"]
     tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    check_field_guides(catalog["topics"], set(tracked))
     assert set(approved) == set(tracked), "Stage new public paths before this check."
     assert not any(p.startswith(("client/", "deploy/", "third_party/")) for p in tracked)
     print(f'{len(ids)} tool/support entries: hashes, Python syntax and approved paths passed.')

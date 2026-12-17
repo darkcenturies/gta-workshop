@@ -41,6 +41,14 @@
         "gta-scout",
         "gta-flow"
       ],
+      "field_guide": "docs/workshop/MAPPING.md",
+      "field_cases": [
+        "police-headquarters",
+        "liberty-campus",
+        "hospital-driveway",
+        "chinatown-street",
+        "vice-city-bridge"
+      ],
       "validation_focus": "Check supported game/file formats, use permitted fixtures and record import/edit/export roundtrip behavior."
     },
     {
