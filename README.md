@@ -28,10 +28,13 @@ Use the original upstream documentation and applicable terms before reuse.
 
 ## Public Valkyrie tools
 
-[Nineteen named tools/families](docs/VALKYRIE-TOOLING.md) include **84 tool/helper source files**
+[Nineteen named tools/families](docs/VALKYRIE-TOOLING.md) include **102 tool/helper source files**
 for models, worlds, routes, textures, collision, animation, binary analysis,
 pipeline checks, content generation and signal experiments, plus nine
 [standalone development tools](docs/VALKYRIE-DEVELOPMENT-TOOLS.md).
+
+Use the [shared production tools](docs/workshop/TOOLS.md) for measurements,
+review plans, models, photosculpture, animation, materials and dialogue.
 
 ```powershell
 python valkyrie.py list

@@ -28,6 +28,10 @@ jobs:
         run: python tooling/check_inventory.py
       - name: Install synthetic example dependencies
         run: python -m pip install -r tooling/requirements.txt
+      - name: Exercise shared production tools without game inputs
+        run: |
+          python -m unittest tooling.source.workshop.production.test_production tooling.source.workshop.production.test_surface tooling.source.workshop.production.test_preview tooling.source.workshop.production.test_seats
+          python valkyrie.py run workshop/production/review.py -- --target Control --area photosculpture
       - name: Run synthetic examples
         run: |
           python valkyrie.py demo valkyrie-collision

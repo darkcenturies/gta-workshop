@@ -1153,3 +1153,21 @@ above. The reviewed Windows catalogue SHA-256 was
 The local checks also exercised 12 demonstrations, 49 synthetic unit tests
 and 54 research archive hashes. Three deliberate catalogue faults failed
 as expected, covering a missing guide, invalid anchor and repeated case.
+
+## Reusable authoring tools
+
+On 18 December 2026 the [production toolkit](../docs/workshop/TOOLS.md)
+collected the portable parts of the III, Vice City and San Andreas asset
+workflows. The original BSD notice stays in the animation converter.
+The library has no supplied game inputs. Keep edition decisions and the
+per-model edit that uses specific geometry indices outside these helpers.
+
+On Windows x64 with Python 3.11.8 all 13 synthetic tests in the linked
+guide passed. Running the planner for two targets with both photosculpture
+and sound produced 12 pending rows. An original two-second mono 24 kHz
+PCM16 tone paced at 0.9 with FFmpeg Rubber Band measured 2.2222 seconds.
+The updated manifest discarded its earlier cues. The sample board exported
+one job and applied two changes to a separate file. Voice generation was
+limited to argument parsing and the sentence grouping fixture. No model
+inference, native game or Blender rendering ran. A successful synthetic
+rig or collision check does not validate any particular authored asset.

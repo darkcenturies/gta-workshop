@@ -1,5 +1,7 @@
 # From reference to playback
 
+[Run the shared production tools](TOOLS.md) for each workflow below.
+
 Start with the exact game, executable, asset revision and target behavior.
 For world surfaces and placements use the [map field guide](MAPPING.md).
 Find previous observations in the [findings catalogue](../../research/gta3-public-findings.json).

@@ -96,6 +96,14 @@ def main():
     }
     assert expected <= set(production["field_cases"]), "Missing production cases"
     check_field_guides([*catalog["topics"], production], set(tracked))
+    # Inspect literal metadata without executing a newly contributed tool.
+    module = ast.parse((ROOT / "tooling/source/workshop/production/review.py").read_text(encoding="utf-8"))
+    routes = next(ast.literal_eval(n.value) for n in module.body if isinstance(n, ast.Assign)
+                  and getattr(n.targets[0], "id", None) == "ROUTES")
+    assert {guide for _, guide in routes.values()} == {
+        "MAPPING.md", *("PRODUCTION.md#" + case for case in production["field_cases"])
+    }, "Review planner and indexed methods differ"
+    assert len(routes) == len(production["field_cases"]) + 1
     assert set(approved) == set(tracked), "Stage new public paths before this check."
     assert not any(p.startswith(("client/", "deploy/", "third_party/")) for p in tracked)
     print(f'{len(ids)} tool/support entries: hashes, Python syntax and approved paths passed.')

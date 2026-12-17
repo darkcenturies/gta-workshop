@@ -1,6 +1,6 @@
 # Valkyrie tool methods
 
-Nineteen named tools/families with **84 published source/helper files**. Browse the
+Nineteen named tools/families with **102 published source/helper files**. Browse the
 [source registry](../tooling/registry.json) or use the [launcher and examples](../tooling/README.md).
 Mod implementations and game payloads stay outside the public library.
 
