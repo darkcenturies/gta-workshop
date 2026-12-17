@@ -1114,3 +1114,42 @@ with Windows checkout line endings. Future revisions and line endings may differ
 ```powershell
 python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.json --root . --output work/findings-report.json
 ```
+
+## Production field checks
+
+On 18 December 2026 a Windows x64 offline review examined classic PC
+GTA III and Vice City derivatives. See the [production guide](../docs/workshop/PRODUCTION.md)
+for independent reproduction with permitted inputs. The guide also links
+the separate San Andreas test route. Results from one rig or archive do
+not establish support for another. Dryxio's GTA Scout at revision
+`0afb8d966a17085fa4ac059875f81402d608377b` informed the asset lookup and
+Blender review steps. The revision and reader context matter. No CLEO
+script, game, voice generator or live server ran in this review.
+
+- A ten-point identity comparison on a permitted head reference returned
+  zero displacement. A synthetic offset returned three pixels, and unequal
+  dimensions suppressed the distance. The traced head study assigns lateral
+  depth explicitly. Only a separate angle can challenge that assumption.
+- III material and face regressions exercised opaque paint selection,
+  panel topology, lip adjustment with upper-face preservation, eye material
+  separation and rejection of missing materials and unexpected topology.
+  The motion crop retained rotations and non-root tracks. Native lighting,
+  speech, body contact and driving remain outside these results.
+- The Vice City intro trace covered skips around a camera cut and missing
+  resources. Its limited interpreter checked control handoff. The trace
+  cannot establish how real streaming, timing or input feels.
+- A two-channel PCM fixture with one silent side and full-scale samples on
+  the other caught channel-specific peaks. A truncated file was rejected.
+  A separate dialogue check rejected stale alignment for a different take.
+  No conclusion about naturalness or final playback follows.
+
+The private fixtures and media remain with their owners. No game input,
+implementation or derived media accompanies these observations. For the
+public portion run the catalogue command above, `python tooling/check_inventory.py`
+and the [synthetic motion checks](../docs/workshop/PRODUCTION.md#animation-contacts).
+Python 3.11.8 validated 57 records with the same restoration tool listed
+above. The reviewed Windows catalogue SHA-256 was
+`6b03f4a774f0c486627743e1c899cc644854fe09eff120063a86082bd8de0e84`.
+The local checks also exercised 12 demonstrations, 49 synthetic unit tests
+and 54 research archive hashes. Three deliberate catalogue faults failed
+as expected, covering a missing guide, invalid anchor and repeated case.

@@ -53,6 +53,21 @@ Use exact input hashes and bounded xrefs/types/assembly; distinguish observed ev
 Record exact revisions, applicable terms, tools actually used, checks and
 remaining limits in the returned finding.
 
+## Production and review
+
+Use the [production guide](PRODUCTION.md) to plan a comparison and the
+[review record](PRODUCTION.md#review-record) to preserve its limits.
+
+- [Reference alignment](PRODUCTION.md#reference-alignment) — A self-comparison checks coordinates and measurement plumbing. It cannot establish camera accuracy.
+- [Vehicle materials](PRODUCTION.md#vehicle-materials) — Optical appearance and spawned colours still require controlled native views.
+- [Character continuity](PRODUCTION.md#character-continuity) — A stationary face gives no speech or neck-motion evidence.
+- [Photosculpture](PRODUCTION.md#photosculpture) — The same-view residual is constrained by construction. Unseen depth is authored.
+- [Mission handoff](PRODUCTION.md#mission-handoff) — The trace interprets a selected command subset. Real streaming and input were outside this check.
+- [Animation contacts](PRODUCTION.md#animation-contacts) — Hand contact, foot sliding and camera continuity require moving footage.
+- [Rendering controls](PRODUCTION.md#rendering-controls) — The tests do not establish native colour, visibility, frame timing or pass order.
+- [Visual comparisons](PRODUCTION.md#visual-comparisons) — The metric assumes registration and cannot isolate a lighting cause.
+- [Sound production](PRODUCTION.md#sound-production) — Neither sample counts nor alignment checks establish delivery or perceptual mix quality.
+
 <a id="authoring"></a>
 
 ## World, model and traffic authoring

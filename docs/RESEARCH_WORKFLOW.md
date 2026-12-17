@@ -7,6 +7,10 @@ records evidence; implementation happens in its owner.
 
 ## From a reference to a playable result
 
+Start with the [production guide](workshop/PRODUCTION.md) for reference
+alignment, photosculpture, asset work, missions, animation, rendering,
+visual comparisons and audio. Return unresolved details with the evidence.
+
 For world edits use the [map editing field guide](workshop/MAPPING.md).
 Record the winning files and test an unchanged neighbour in every target.
 

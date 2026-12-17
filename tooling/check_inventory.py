@@ -14,6 +14,7 @@ def check_field_guides(topics, tracked):
     catalog = (ROOT / "docs/workshop/CATALOG.md").read_text(encoding="utf-8")
     findings = json.loads((ROOT / "research/gta3-public-findings.json").read_text(encoding="utf-8"))
     records = {row["id"]: row for row in findings["records"]}
+    assert len(records) == len(findings["records"]), "Duplicate finding ID"
     checked = set()
     for topic in topics:
         if "field_guide" not in topic and "field_cases" not in topic:
@@ -87,7 +88,14 @@ def main():
         }
     approved = json.loads((ROOT / "publication/approved-files.json").read_text())["paths"]
     tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
-    check_field_guides(catalog["topics"], set(tracked))
+    production = catalog["production"]
+    expected = {
+        "reference-alignment", "vehicle-materials", "character-continuity",
+        "photosculpture", "mission-handoff", "animation-contacts",
+        "rendering-controls", "visual-comparisons", "sound-production",
+    }
+    assert expected <= set(production["field_cases"]), "Missing production cases"
+    check_field_guides([*catalog["topics"], production], set(tracked))
     assert set(approved) == set(tracked), "Stage new public paths before this check."
     assert not any(p.startswith(("client/", "deploy/", "third_party/")) for p in tracked)
     print(f'{len(ids)} tool/support entries: hashes, Python syntax and approved paths passed.')
