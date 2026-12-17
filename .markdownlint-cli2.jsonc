@@ -8,5 +8,5 @@
     "MD032": true,
     "MD040": true
   },
-  "globs": ["README.md", "docs/README.md", "docs/STRUCTURE.md", "docs/workshop/MAPPING.md"]
+  "globs": ["README.md", "docs/README.md", "docs/STRUCTURE.md", "docs/workshop/MAPPING.md", "docs/workshop/PRODUCTION.md"]
 }

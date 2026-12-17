@@ -767,6 +767,159 @@
           "path": "docs/workshop/MAPPING.md"
         }
       ]
+    },
+    {
+      "id": "reference-alignment",
+      "title": "Reference alignment",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Ten labeled landmarks measured against the same source produced zero displacement.",
+      "limitations": "A self-comparison checks coordinates and measurement plumbing. It cannot establish camera accuracy.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "vehicle-materials",
+      "title": "Vehicle materials",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The paint regression changed opaque body materials independently of unrelated maps and checked moving door topology.",
+      "limitations": "Optical appearance and spawned colours still require controlled native views.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "character-continuity",
+      "title": "Character continuity",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A resting-mouth fixture closed a lip gap while retaining upper-face landmarks. A separate import check preserved eye material ownership.",
+      "limitations": "A stationary face gives no speech or neck-motion evidence.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "photosculpture",
+      "title": "Photosculpture",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The inspected grey head study back-projects a trace with explicit lateral depth choices and exports a separate profile view.",
+      "limitations": "The same-view residual is constrained by construction. Unseen depth is authored.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "mission-handoff",
+      "title": "Mission handoff",
+      "target": "Vice City classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The instruction trace exercised early and late skips, missing resources and return of control in an intro sequence.",
+      "limitations": "The trace interprets a selected command subset. Real streaming and input were outside this check.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "animation-contacts",
+      "title": "Animation contacts",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The motion-crop check retained non-root tracks and rotations while rebasing root time.",
+      "limitations": "Hand contact, foot sliding and camera continuity require moving footage.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "rendering-controls",
+      "title": "Rendering controls",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A preview-material regression rejected missing materials and unexpected topology.",
+      "limitations": "The tests do not establish native colour, visibility, frame timing or pass order.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "visual-comparisons",
+      "title": "Visual comparisons",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A matched-point fixture measured a three-pixel displacement. A different-size pair omitted pixel distances.",
+      "limitations": "The metric assumes registration and cannot isolate a lighting cause.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "sound-production",
+      "title": "Sound production",
+      "target": "GTA III classic PC derivative, Windows x64, December 2026 offline review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A stereo PCM fixture separated full-scale samples from a silent channel. A dialogue test rejected a cue report for another take.",
+      "limitations": "Neither sample counts nor alignment checks establish delivery or perceptual mix quality.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
     }
   ]
 }

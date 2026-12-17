@@ -4,6 +4,20 @@
   "scope": "Public GTA reference library, organized by task and method; no private product inventory",
   "inventory": "../../research/dryxio-catalog.json",
   "return_policy": "Every originating task returns committed public-safe methods, results and useful failures.",
+  "production": {
+    "field_guide": "docs/workshop/PRODUCTION.md",
+    "field_cases": [
+      "reference-alignment",
+      "vehicle-materials",
+      "character-continuity",
+      "photosculpture",
+      "mission-handoff",
+      "animation-contacts",
+      "rendering-controls",
+      "visual-comparisons",
+      "sound-production"
+    ]
+  },
   "topics": [
     {
       "id": "scripting",

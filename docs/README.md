@@ -6,6 +6,7 @@ Choose a task or research question rather than a developer's product.
 | I want to… | Start | Next |
 | --- | --- | --- |
 | Find a tool or upstream reference | [Reference catalog](workshop/CATALOG.md) | [Dryxio inventory](../research/dryxio-catalog.md) |
+| Review a production change | [Production guide](workshop/PRODUCTION.md) | [Review record](workshop/PRODUCTION.md#review-record) |
 | Change a street, landmark or district | [Map editing field guide](workshop/MAPPING.md) | [Review sheet](workshop/MAPPING.md#review-sheet) |
 | Find and run Valkyrie tools | [Named tools](VALKYRIE-TOOLING.md) | [Reference routes](workshop/CATALOG.md), checks and limits |
 | Analyze GTA development evidence | [Nine standalone tools](VALKYRIE-DEVELOPMENT-TOOLS.md) | [Findings](../research/gta3-native-methods-2026-10-11.md) |
