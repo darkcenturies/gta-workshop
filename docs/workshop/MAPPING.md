@@ -44,6 +44,19 @@ Measurements describe individual builds. Choose tolerances for your own scene.
 The examples cover classic PC GTA III and Vice City derivatives. SA is a
 transfer checklist. No SA map was tested in this review.
 
+### Check the local box before projecting it
+
+Use the [bounds reader](../../tooling/source/workshop/deploy/world3d-bounds.py)
+on the winning DFF bytes. Compare twice the reported half extents against
+the first morph target's vertex spans per axis before applying placement.
+The reader floors each half extent at 0.05 for picking. A narrow or flat
+panel can therefore be larger in the picking box. Keep that margin out of
+measurements. For the classic paired IMG and DIR format, resolve the entry
+first and call `model_shape(data)` directly. The archive scan expects VER2.
+
+Run `python tooling/source/workshop/deploy/test-world3d-index.py` to check
+the [version boundary](../../research/gta3-native-methods-2026-10-11.md#portland-chronology).
+
 ## Measure a reference
 
 Use the original pixel dimensions. Enlarge small crops with nearest-neighbour

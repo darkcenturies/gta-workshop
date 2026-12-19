@@ -409,9 +409,9 @@
       "method": "Index archives and loose overrides using a declared precedence rule; resolve placed models/textures; compute bounds and prepare map outputs from separately supplied inputs.",
       "inputs": "Permitted archive/placement fixtures, game profile, coordinate conventions and override rules.",
       "checks": "Missing references, override precedence, transformed bounds, coordinate mapping, output coverage and deterministic fixture results.",
-      "limits": "Historical extractors contain expanded-map assumptions. Stock-game compatibility and complete texture coverage must be established per target.",
+      "limits": "The bounds archive scan expects VER2. For separate IMG and DIR files pass resolved model bytes to model_shape. Check texture coverage and placement transforms per target.",
       "publication_state": "public-tool-source",
-      "evaluation": "Python source syntax and inventory checked; collision/content/signal synthetic demos executed. Host/game/project-dependent tools are not claimed runtime-tested.",
+      "evaluation": "Synthetic bounds checks cover five library IDs. Nine single-geometry model spans were compared with DragonFF. Runtime visibility remains untested.",
       "source_paths": [
         "tooling/source/workshop/deploy/test-world3d-index.py",
         "tooling/source/workshop/deploy/world3d-bounds.py",
