@@ -125,6 +125,42 @@ geometry edits. To exercise the public readers run
 `python -m unittest tooling.source.workshop.production.test_preview tooling.source.workshop.production.test_surface`.
 Game-derived inputs, screenshots and integration code stay local.
 
+### Verify the streamed view
+
+A follow-up on GTA III for Windows used a local re3 Direct3D 9 build and
+the Workshop readers above. The same wall initially appeared softer in
+game than in the preview. At a fixed pose its windows sharpened when the
+wait after loading the scene increased from 35 to 185 frames without a
+texture edit. These are sample timings. Repeat the capture until the
+target detail settles on the machine under test.
+
+1. Launch the real profile. Compare the selected model and texture bytes,
+   placement files and individual collision records with the intended
+   inputs. A simulated mount accepted a priority outside the loader's
+   range and missed a conflicting texture. A collision overlay also
+   failed when the underlying sector was absent at load time.
+2. Log the pose, projection, clock, weather and crop. Repeat the route
+   in the same order. Check camera position and capture success per view.
+   Keep gameplay movement tests separate from camera tests.
+3. Use a sliding square at every valid origin for sides 1, 2 and 5.
+   Average each RGB channel inside each square in each image first.
+   Subtract the two RGB triples, then average the three absolute
+   differences. Include a square only if every pixel passes the same
+   frozen mask. A 6 by 6 unmasked patch has 36, 25 and 4 valid origins.
+   Equal means can hide a reversed stripe, so retain the single-pixel
+   result, edges and the two images.
+4. Report both the selected feature and the surrounding scene. In one
+   run, the error around a shop awning fell from 15.73 to 14.06 levels
+   while the wider masked view worsened by 0.33. Check the reverse view
+   before accepting a change to the depth of a sign. Traffic signals,
+   changing reflections and streaming can affect the wider score.
+
+The local Python and OpenCV comparison covered 26 reference views.
+Thirteen additional inspection angles had no matching reference and
+contributed no scores. The camera harness, licensed data and captures
+remain local. These tests do not establish original camera parameters
+or collision response at every edited object.
+
 ## Police headquarters
 
 **Keep the lower route open.** At Torrington the upper parking deck and the
