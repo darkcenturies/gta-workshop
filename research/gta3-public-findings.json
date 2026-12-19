@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-18",
+  "reviewed_on": "2026-12-19",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -749,6 +749,21 @@
         {
           "path": "docs/workshop/MAPPING.md"
         }
+      ]
+    },
+    {
+      "id": "portland-chronology",
+      "title": "Distinguish a school frontage from the separate block beyond the railway",
+      "target": "GTA III classic PC map and pre-release images, Windows x64 review on 19 December 2026",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "The pale end wall, dark base and side fire escapes in the bus view distinguish the block near the 950 placement from the facing shops and school. A second view places the same block at the left of the school car park.",
+      "limitations": "Offline camera estimates and native gameplay smoke tests cannot identify the original build. Reused crops are one observation.",
+      "sources": [
+        {"path": "docs/workshop/MAPPING.md"},
+        {"path": "research/gta3-native-methods-2026-10-11.md"},
+        {"url": "https://www.rockstargames.com/newswire/article/25o241181oaa23/grand-theft-auto-iii-your-questions-answered-part-two-911-the-gh.html"},
+        {"url": "https://www.grandtheftwiki.com/File:Chinatown-GTAIII-prerelease.jpg"}
       ]
     },
     {
