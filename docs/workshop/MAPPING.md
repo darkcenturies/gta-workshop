@@ -76,6 +76,55 @@ Mark the visible endpoints and record which ones are obscured.
   sample coordinates and patch sizes. A bright sky or passing headlight can
   overwhelm a single pixel.
 
+### Check a partly hidden shop from both streets
+
+In an offline GTA III PC street study, two views of a sign constrained the
+height of its end panel and the lettering along its street face. A
+second test brightened the arcade trim. It helped one night view and made
+several other views worse. Compare each camera separately before accepting
+a shared material. Broad changes to baked lighting are particularly risky
+when the source contains passing lights.
+
+1. Keep the camera, frame size, atmosphere and time fixed across the two
+   renders. Record which settings were estimated. Render a second buffer
+   containing the model and material visible at each pixel.
+2. Trace the vehicles, characters and transient effects on the reference.
+   Keep the same exclusions in both comparisons. If excluding sky by model
+   ID, freeze the **original** mask. Otherwise deleting a building could
+   remove the very pixels that would reveal the mistake. Inspect the complete
+   image alongside the masked comparison.
+3. Measure absolute channel and luminance differences against the photograph
+   for each render. For a separate alignment check, measure distances from
+   each reference edge to the nearest render edge and repeat in reverse.
+   In this test the mean distance was capped per sample at 12 pixels and
+   the share within two pixels was also recorded. Repeated window patterns
+   can produce close edges on the wrong floor. Check sill heights by eye.
+4. Continue jambs, sills and display bays behind the obstruction using
+   repeated dimensions on that plane. Label those parts as inferred. A
+   second camera can disprove a plausible guess. Check distant views for
+   changes in unrelated openings, even when the average error falls.
+
+One 640 × 448 shop view improved from 46.63 to 30.99 mean absolute channel
+levels on an 8-bit scale. Edge proximity improved from 54.8% to 67.3%, yet
+the mean error in fine luminance detail rose from 12.91 to 13.47 levels
+after subtracting an 11 × 11 Gaussian blur (sigma 2). These measurements
+describe an estimated camera and a local OpenGL preview. Gameplay lighting,
+collision response and historical accuracy need independent checks.
+
+The local Python 3.11.8 study used NumPy 1.26.4 and OpenCV 4.13.0. At Workshop
+revision `5432e1e` it called `model_shape(raw)` in
+[`world3d-bounds.py`](../../tooling/source/workshop/deploy/world3d-bounds.py)
+and `use_native_material_groups(geometry)` in
+[`preview_materials.py`](../../tooling/source/workshop/production/preview_materials.py)
+on exported models. The
+[`native_surface_properties(raw)`](../../tooling/source/workshop/production/surface_properties.py)
+probe ran only on copies with packed version `0x0c02ffff`. It checks a
+specific layout. Preserve the source surface values when testing unrelated
+geometry edits. To exercise the public readers run
+`python tooling/source/workshop/deploy/test-world3d-index.py` and
+`python -m unittest tooling.source.workshop.production.test_preview tooling.source.workshop.production.test_surface`.
+Game-derived inputs, screenshots and integration code stay local.
+
 ## Police headquarters
 
 **Keep the lower route open.** At Torrington the upper parking deck and the
