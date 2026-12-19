@@ -1117,6 +1117,24 @@ python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.jso
 
 ## Portland chronology
 
+**Classic model bounds, 19 December 2026.** A GTA III PC map check at
+Workshop revision `c8a51d7` found a 12-byte error in the first morph
+target offset. Comparing the packed library ID directly with `0x34000`
+skipped the legacy surface coefficients for `0x0800ffff` and `0x0c02ffff`.
+A plausible box could have an inflated first axis. This was an indexing
+error. It does not establish a misplaced building in the game.
+
+The revised reader decodes the version first. With Python 3.11, run
+`python tooling/source/workshop/deploy/test-world3d-index.py` from the
+repository root. The synthetic triangle has spans (6, 6, 4) and reach
+15. The two packed legacy cases previously returned 4. All five version
+cases now return 15. For nine single-geometry map inputs, doubled half
+extents agreed with the vertex spans decoded by
+[DragonFF](https://github.com/Parik27/DragonFF) to within 0.00001 local
+units per axis. The check used resolved model bytes and did not test
+archive selection, in-game visibility or collision. Licensed inputs and
+local captures remain private.
+
 19 December 2026. A [two-camera review](../docs/workshop/MAPPING.md#portland-chronology)
 tested whether one school-area frontage could date an entire GTA III scene.
 The earlier street study distinguished the 950/968 and 961/970 pairs. The

@@ -449,6 +449,7 @@
       "imports": [
         "json",
         "pathlib",
+        "runpy",
         "struct",
         "subprocess",
         "sys",
@@ -459,7 +460,7 @@
         "project-or-game-inputs"
       ],
       "status": "source-published; inspect script prerequisites and input paths before execution",
-      "sha256": "478dfb137b4f652b4e402fbcdaeac903ccbad97aa9645346f31e5eceb3874433",
+      "sha256": "28b77234ca5650f1682583e945dd53ae5324208a6a63f493fe9acb4bfc6de11a",
       "original_sha256": "5e6b930f6ec038e976b0342d721c60eadf9ab9a88b1907d34f85904ec948a184"
     },
     {
@@ -512,7 +513,7 @@
         "project-or-game-inputs"
       ],
       "status": "source-published; inspect script prerequisites and input paths before execution",
-      "sha256": "a204ef0a798dd0a8bf5234ccb096170bee1e2cf728c412d7cc584daa599d2b45",
+      "sha256": "72840b37c69aaf3984e28a8950e16eea58a9036225b4f99158bb82629ee6a096",
       "original_sha256": "4ad261e4af26400f2b6cf3981bb24b86445e394916d2476191fdd401bac3c3f2"
     },
     {

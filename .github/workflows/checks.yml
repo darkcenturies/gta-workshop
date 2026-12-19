@@ -30,6 +30,7 @@ jobs:
         run: python -m pip install -r tooling/requirements.txt
       - name: Exercise shared production tools without game inputs
         run: |
+          python tooling/source/workshop/deploy/test-world3d-index.py
           python -m unittest tooling.source.workshop.production.test_production tooling.source.workshop.production.test_surface tooling.source.workshop.production.test_preview tooling.source.workshop.production.test_seats
           python valkyrie.py run workshop/production/review.py -- --target Control --area photosculpture
       - name: Run synthetic examples

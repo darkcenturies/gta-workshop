@@ -135,7 +135,7 @@ See [the full method guide](../VALKYRIE-TOOLING.md).
 | Named family | Task routes | Public material |
 | --- | --- | --- |
 | [valkyrie-models](../VALKYRIE-TOOLING.md#valkyrie-models) | authoring | Source links, commands, inputs, checks and limits |
-| [valkyrie-world](../VALKYRIE-TOOLING.md#valkyrie-world) | authoring, presentation | Source links, commands, inputs, checks and limits |
+| [valkyrie-world](../VALKYRIE-TOOLING.md#valkyrie-world) | authoring, presentation | [Classic DFF bounds and archive limits](MAPPING.md#check-the-local-box-before-projecting-it) |
 | [valkyrie-routes](../VALKYRIE-TOOLING.md#valkyrie-routes) | authoring, presentation | Source links, commands, inputs, checks and limits |
 | [valkyrie-textures](../VALKYRIE-TOOLING.md#valkyrie-textures) | authoring, presentation | Source links, commands, inputs, checks and limits |
 | [valkyrie-collision](../VALKYRIE-TOOLING.md#valkyrie-collision) | authoring, analysis | Source links, commands, inputs, checks and limits |

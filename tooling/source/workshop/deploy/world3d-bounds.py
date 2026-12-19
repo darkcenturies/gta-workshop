@@ -7,10 +7,8 @@ roughly tracks how big the thing is: a small object with a long draw distance
 claims far more space than it fills, and clicks land on the wrong model.
 
 Every RenderWare model already carries a real bounding sphere, written into the
-first morph target of each geometry. This reads that and nothing else - it walks
-the geometry header far enough to know where the sphere sits and seeks straight
-to it, skipping the triangle and vertex arrays entirely, which is what makes
-doing this for every model in the world reasonable.
+first morph target of each geometry. Read the sphere and first vertex array
+after skipping the prelight, UV and triangle arrays.
 
 The radius written out is measured from the model's own origin, because that is
 the point an .ipl places:
@@ -80,7 +78,13 @@ def geometry_bounds(data, body, tail):
             p += 12
 
             # Older files carry lighting values before the arrays.
-            version = struct.unpack_from("<I", data, body - 4)[0]
+            # The header stores a library ID. In packed IDs the low word
+            # is the build number, not part of the RenderWare version.
+            library = struct.unpack_from("<I", data, body - 4)[0]
+            if library >> 16:
+                version = (0x30000 + ((library >> 14) & 0x3ff00)) | ((library >> 16) & 0x3f)
+            else:
+                version = library << 8
             if version < 0x34000:
                 p += 12
 
