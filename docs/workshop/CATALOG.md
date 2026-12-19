@@ -80,6 +80,7 @@ Use the [map editing field guide](MAPPING.md) to choose a test.
 - [Liberty Campus](MAPPING.md#liberty-campus) covers intentional openings and pickup clearance.
 - [Hospital driveway](MAPPING.md#hospital-driveway) covers physical seams and material joins.
 - [Chinatown street](MAPPING.md#chinatown-street) covers foreground objects and distant substitutions.
+- [Portland chronology](MAPPING.md#portland-chronology) separates street geometry, release dates and repeated press pictures.
 - [Vice City bridge](MAPPING.md#vice-city-bridge) covers road tangents and return paths.
 
 Check supported game/file formats, use permitted fixtures and record import/edit/export roundtrip behavior.

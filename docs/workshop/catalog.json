@@ -61,6 +61,7 @@
         "liberty-campus",
         "hospital-driveway",
         "chinatown-street",
+        "portland-chronology",
         "vice-city-bridge"
       ],
       "validation_focus": "Check supported game/file formats, use permitted fixtures and record import/edit/export roundtrip behavior."

@@ -1115,6 +1115,61 @@ with Windows checkout line endings. Future revisions and line endings may differ
 python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.json --root . --output work/findings-report.json
 ```
 
+## Portland chronology
+
+19 December 2026. A [two-camera review](../docs/workshop/MAPPING.md#portland-chronology)
+tested whether one school-area frontage could date an entire GTA III scene.
+The earlier street study distinguished the 950/968 and 961/970 pairs. The
+new comparison traced rays through the car-park view to 733, 906 and 950,
+then checked 950 from the other side of the junction. The pale building
+has stronger support in the bus picture than a row of shops on its end
+wall. Its exact window grouping remains uncertain.
+
+The review used permitted local classic PC data and reconstructions on
+Windows x64. Python 3.11.8, NumPy 1.26.4 and SciPy 1.15.3 transformed
+local vertices using the placement scale and rotation before intersection.
+For the render convention used here the quaternion was (x, y, z, −w).
+Check a non-symmetric building before reusing that convention.
+
+OpenCV 4.13.0 SIFT matching followed by an affine fit proposed repeated
+views. For example, a wider frame and the left panel of Rockstar’s later
+comparison share the running figure, bus and crossing. Treat them as one
+exposure. A railway truss or repeated windows can fit independently of
+the street. Reject a match confined to one such patch.
+
+For the catalogue pass, 632 numbered plates were indexed separately from
+43 recordings and four magazine details. Among later image groups, 21
+pairs had at least eight geometric inliers against dated reference sets.
+Of those pairs, 18 reached 100 inliers. For reproduction, index the
+press and newspaper groups first, convert frames to 410 × 290 grayscale,
+retain up to 370 SIFT features, and search the pooled descriptors with
+FLANN (four trees, 28 checks). Require the nearest distance below 0.72
+times the second distance. Fit a partial affine transform within four
+pixels and inspect the distribution of inliers. These are candidate
+thresholds for this corpus. Repeated architecture and changes of crop
+can defeat them. A similar gallery date is not a second exposure.
+
+Two negative controls matter. The [E3 disc catalogue](https://hiddenpalace.org/Rockstar_E3_2001_Press_Kit)
+records files from more than one year. A February press reel on that
+disc retains its February slate. Likewise, a promotional vehicle render
+establishes an art variant but cannot date a working traffic population.
+Keep an unplaced group when a source has no useful time bound.
+
+Two installed profiles reached gameplay in native D3D9. Model vertices,
+faces, UVs and collision shapes were checked separately from gameplay.
+The sightlines were evaluated in offline renders. The tests did not
+reproduce the historic camera on PS2 or establish a development milestone.
+Original pictures, game files, local configurations and logs are withheld.
+Run `python tooling/check_inventory.py` and
+`python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.json --root . --output work/findings-report.json`
+to check the guide and catalogue structure. These checks do not date images.
+The Workshop reference was `ef7a998`. The restoration validator
+(`workshop/tools/gta3/valkyrie_restoration.py`, SHA-256
+`88bb61eba7076cf5b9767c141b6ec825c533c7e370a07bf736fdb5bd4e77811c`)
+checked the public evidence records. The inventory check covered 15 field
+cases and 102 tool and support entries. All 54 archived checksums were
+verified on Git blobs to avoid Windows text conversion.
+
 ## Production field checks
 
 On 18 December 2026 a Windows x64 offline review examined classic PC

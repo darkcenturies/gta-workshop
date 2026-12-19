@@ -9,6 +9,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 | The lawn looks smooth, but people or pickups float | Ground, collision and scripted heights in world space | [Liberty Campus](#liberty-campus) |
 | A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
+| Two previews put different buildings on one corner | Camera direction, model instances and independent source dates | [Portland chronology](#portland-chronology) |
 | A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
 
 Use the [review sheet](#review-sheet) before the first edit. Each case below
@@ -150,6 +151,44 @@ layers disabled individually. Re-enable the intended stack for the final pass.
 **Walk check.** Follow the curb in both directions. Look back from across
 the street at the distance where the model changes. Check whether each sign
 still has a visible support and whether vehicles obey the visible crossing.
+
+## Portland chronology
+
+**Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
+look past the painted box, under the railway. On the right, a pale end
+wall has a dark base. Fire escapes continue along the side. From the
+school car park looking across the block, that same building falls on
+the left. A hospital package name cannot identify a building in a shot.
+
+| Placement to check in classic PC GTA III | What distinguishes it |
+| --- | --- |
+| 733, `policeballhall`, and 784 | The school wall and its distance mesh sit beside the car park. |
+| 906 and 907, `ind_maindrag2` and `ind_maindrag1` | Check the facing shops with 966 and 771 respectively. A timed light mesh may survive a daytime replacement. |
+| 950, `ind_mainten5`, and 968 | The long block beyond the railway is centred near (1088.94, −747.69). Follow the long side and the short end separately. |
+| 961 and 970 | The next block is near (1085.85, −663.76). Similar shop textures alone cannot distinguish the blocks. |
+
+1. Reproject the intersection from two directions. One useful approximate
+   camera is (1055, −847, 16.3) looking toward (1073.5, −792, 3.8) at
+   80 degrees horizontal field of view. Check the crosshatching and the
+   visible end of the hedge before judging the windows. The camera is
+   a fit to the scene and has no provenance as a developer camera.
+2. Count occurrences. In one alternate map, `chinabuilds05` appears at
+   both (958.29, −655.50) and (1089.59, −750.69). A global substitution
+   would change a second street. Inspect the active placement and
+   distance model at each site.
+3. Keep the [red school and PETROL shot](https://www.grandtheftwiki.com/File:Chinatown-GTAIII-prerelease.jpg)
+   as a separate observation. It establishes a frontage combination.
+   The [Rockstar retrospective](https://www.rockstargames.com/newswire/article/25o241181oaa23/grand-theft-auto-iii-your-questions-answered-part-two-911-the-gh.html)
+   identifies the early bus image. Its publication date cannot date a build.
+4. Record event, publication, file and capture dates separately. Group
+   crops and exposure variants before counting sources. Compare a second
+   independent angle, then a later control. A jacket, bus or police livery
+   can persist across changes to the street.
+
+**Check the alternative.** An aligned picture can still disagree on the
+number of windows, road signals or upper floors. Record those differences.
+The [field record](../../research/gta3-native-methods-2026-10-11.md#portland-chronology)
+separates the evidence from the interpretation.
 
 ## Vice City bridge
 
