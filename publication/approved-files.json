@@ -200,6 +200,7 @@
     "tooling/source/workshop/production/character_mesh.py",
     "tooling/source/workshop/production/collision_geometry.py",
     "tooling/source/workshop/production/convert_classic_rig.py",
+    "tooling/source/workshop/production/facade.py",
     "tooling/source/workshop/production/measure.py",
     "tooling/source/workshop/production/pace.py",
     "tooling/source/workshop/production/photosculpture.py",

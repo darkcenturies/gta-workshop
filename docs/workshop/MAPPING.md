@@ -202,6 +202,65 @@ after script quantization. Share the geometry across profiles, then test the
 mission adjustment only where that mission and geometry are both active.
 Test a fresh session and a prior save separately. A save may carry old positions.
 
+### Wrap the stonework around a stepped building
+
+Look for a repeated two-floor unit. On Liberty Campus the central window
+of each three-window group appears to have heavier trim on alternate
+floors. The side facing the subway reads as pairs divided by pale masonry.
+Those are interpretations of a small reference. Compare the corner from
+both streets before choosing between a wider sash and two narrow ones.
+
+1. Locate a thin highlight that runs under several windows. Record its
+   height at both ends of each terrace. Fit each wing independently.
+   In one reconstruction two repeats measured 8.691 and 8.090 model units.
+   Applying the first spacing to the second wing misses the next terrace
+   by 0.601 units, almost ten rows in a 128-pixel repeat.
+2. Build one repeat from permitted stone, worn plaster and a short piece of
+   horizontal trim. Keep the brightest line on the lip, a narrow dark edge
+   below it and softer vertical staining under the sill. Blend the repeat
+   seam into the shadow. Leave room for a brighter, cleaner storey.
+3. For a Z-up mesh with a top-down raster, use
+   `v = (row + 0.5) / height + (upper - z) / (upper - lower)`.
+   Keep the values unwrapped until sampling. Count U along the wall,
+   carrying the previous endpoint through each return. Check duplicate
+   corner vertices for the same phase. Change spacing on a blank return
+   when adjoining sections have different floor heights.
+4. Keep glass, trim and masonry independently selectable. Reuse the
+   wall behind open areas in a cutout. On an opaque model partition the
+   wall around the insert. Two coincident surfaces can produce a diagonal
+   streak through otherwise complete glass. Check coplanar coverage in
+   wall coordinates, excluding the opposite face. Remove a triangle only
+   when its whole area is accounted for. Compare the union before and after.
+5. For each window compare its triangle UVs with its intended atlas rectangle.
+   Deriving the rectangle from the damaged UVs would accept a cropped window.
+   Check the exported float32 triangles again. A new split can collapse at
+   storage precision. Rebuild mip levels with edge padding, inspect at
+   street distance and compare the distant model at its actual switch.
+
+The [array checks](TOOLS.md#test-the-wall-before-scoring-the-view) reproduced
+the UV coverage of 258 openings per installation. Eight decorated windows
+had 16 measured contacts with the stone strip. The worst offset in the
+original model check was 0.0033 texel. These are construction checks.
+A repeating strip can still look too heavy in the game.
+
+### Match lawns and curved pavements
+
+Separate the road edge, curb, walk, verge and lawn in plan. Sample sidewalk
+width normal to the road and radially on the corner. Continue the path to
+the bottom stair. Check that the two faded edges actually meet. On grass
+use the adjacent turf scale, orientation and world origin across all pieces.
+A change of origin can leave a sharp cut with identical texture names.
+Use prelight or a shared fade material for pale strips and worn circles.
+Inspect a flat-colour plan, then a shaded oblique view to distinguish
+a missing face from an abrupt colour boundary.
+
+Repeat the coverage test on collision. Compare each intended hole by
+location and size. In a later campus layout, two straight runs sampled
+151 times each gave widths of 4.599 to 4.600 units. The lawn occupied
+eight connected patches within a 0.01-unit visual and collision tolerance.
+An old check still counted a retired grass slot after it became vertical
+trim. Resolve the current material names and face orientation first.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
@@ -249,6 +308,63 @@ layers disabled individually. Re-enable the intended stack for the final pass.
 **Walk check.** Follow the curb in both directions. Look back from across
 the street at the distance where the model changes. Check whether each sign
 still has a visible support and whether vehicles obey the visible crossing.
+
+### Separate signs, glass and masonry
+
+Identify the material behind a window by following its actual triangle
+group into the dictionary. A dark patch might be dirty glass in front
+of another building. Preserve the source alpha when fitting a new frame.
+Compare the same view with that background present and absent. Inspect
+from inside too. Check that the opaque frame still occludes the edges.
+
+For an angled overhang record the top pitch, front lip, underside and
+solid end cap separately. Reuse an existing profile only where the
+reference supports it. A flat continuation around a recessed shop can
+share its stone without inheriting the slope. For repeated chimney rings,
+count the intervals from cap to base and compare a painted strip against
+extra geometry at the intended distance.
+
+For a partly hidden construction banner find the source artwork first.
+Keep the top and bottom in one layout. Extend the panel if the tower
+silhouette would otherwise be cropped. Label reconstructed copy and
+verify the skyline, type size and line breaks in the projected sign.
+A matching crop can hide an inverted or missing lower half.
+
+### Keep the street readable at distance
+
+Start with the loaded placement, then follow its model, dictionary,
+distance partner, attached lights, signs and collision. Record all
+placements sharing those resources. One audit of a modified GTA III map
+counted 891 distant definitions across 7,707 placements. A targeted pass
+changed 137 models with a net increase of 255 triangles. These are counts
+for one build. Keep draw distances fixed during comparison.
+
+- For a row of shops preserve a continuous dark backing and the depth
+  of the setback. Keep the widths of individual displays. Carry the
+  canopy trim along short returns, shade its end face independently and
+  check that the roof cornice leaves the upper railing visible.
+- Keep open metalwork on the near model. At distance compare a dark
+  grate against the projected coverage of the original fire escape.
+  Test a slow approach and retreat. Watch the roof silhouette, glass,
+  storefront brightness, railings and any missing ground in the same frame.
+- For an opening seen past another building, draw the sight line from
+  both ends. A covered courtyard and a farther street can read as one
+  dark gap. Preserve the uncertain destination as a hypothesis. Moving
+  a tower to align its roof can put the base in a live lane. Hold the
+  straight road centreline, check both sidewalks, then inspect the path
+  graph, stop lines, lamp bases and driveable collision before moving it.
+- After resurfacing, compare the rainy road as well as the dry road.
+  A new surface can hide reflective puddles. For a pool keep the original
+  translucent water plane, lower the lining and inspect the curved
+  landing separately. For a shared canopy count supports at both ends.
+  Removing a crane or shop must also account for separate signs and lights.
+
+When a façade looks tint-shifted, compare flat textures, material tint,
+vertex colour and timecycle independently. Sample the full width under
+fixed lighting. A pale rectangle ending at the last interior vertex can
+be an unfinished lighting gradient. Carry it to the outer edge only on
+the selected wall. Preserve the recessed neighbour. A glowing night pane,
+a transparent day pane and the frame may each have a different owner.
 
 ## Portland chronology
 
@@ -306,6 +422,27 @@ street lighting, building clearance and the saved route projection.
 the far turn. Check the water edge from below, radar alignment at turns and
 streaming on a second pass after reloading. A continuous road surface alone
 cannot prove a connected traffic graph.
+
+### Extend the check past the bridge
+
+Compare block lengths, lot depths, setbacks, intersection spacing and
+building use to a nearby district at the same map scale. Distinguish a
+coastline traced from an image from an authored street plan. Verify radar
+and pause-map alignment using the bridge ends and at least one independent
+inland point. Compare the ramp, shoreline, road network and water surface
+as separate layers. A connected painted line says little about a vehicle's
+ability to cross the join.
+
+Trace a proposed walk as a polyline. Sum successive segment lengths and
+report the straight-line displacement separately. A short chord may cross
+a solid building. Test both driveways, the destination trigger and the
+return journey. Keep projected travel time distinct from a recorded run.
+
+For an elevated railway, check span and support placement separately.
+Compare open spaces between sleepers, braces, railings and dark grating
+from above and from the pavement. Inspect the vehicle path through bends.
+Replacing a flat shape with open work changes both the silhouette and
+the light reaching the street below.
 
 ## Review sheet
 

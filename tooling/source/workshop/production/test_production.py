@@ -9,9 +9,10 @@ from tempfile import TemporaryDirectory
 import unittest
 import wave
 
+import numpy as np
 from PIL import Image
 
-from . import measure, review, speech, subtitles, pace, review_queue
+from . import facade, measure, review, speech, subtitles, pace, review_queue
 from .photosculpture import Trace
 from .collision_geometry import clean_faces
 from .character_mesh import chunk_bytes
@@ -109,3 +110,41 @@ class Production(unittest.TestCase):
         self.assertIn("A01", review_queue.index_jobs(html)[0])
         with self.assertRaises(ValueError):
             review_queue.index_jobs(html + html)
+
+
+class Facade(unittest.TestCase):
+    def test_course_wraps_after_interpolation(self):
+        v = facade.course_v([12, 8, 4], 12, 4, 109, 128)
+        self.assertEqual(v[2]-v[0], 1)
+        self.assertEqual(v[1], (v[0]+v[2])/2)
+        self.assertEqual(v[0]*128, 109.5)
+        for args in [(3, 3, 1, 16), (4, 1, 16, 16), (5, 0, -1, 16)]:
+            with self.assertRaises(ValueError):
+                facade.course_v([0], *args)
+
+    def test_window_uv_coverage(self):
+        a, b, c, d = (1, 2), (4, 2), (4, 6), (1, 6)
+        rect = (1, 2, 4, 6)
+        first = [a, b, c]
+        second = [d, c, a]
+        self.assertEqual(facade.check_pane([first, second], rect), 1)
+        # Both repeated and partly overlapping triangles can sum to one rectangle.
+        for pair in [[first, first], [first, [a, b, d]], [first],
+                     [first, [a, c, (1, 7)]], [first, [d, d, a]], []]:
+            with self.assertRaises(ValueError):
+                facade.check_pane(pair, rect)
+
+    def test_block_averaging_and_mask(self):
+        a = np.zeros((6, 6, 3), dtype=np.uint8)
+        a[:, ::2] = 255
+        keep = np.ones(a.shape[:2], dtype=bool)
+        report = facade.block_errors(a, 255-a, keep)
+        self.assertEqual([x["count"] for x in report.values()], [36, 25, 4])
+        self.assertEqual([x["mae"] for x in report.values()], [255, 0, 51])
+        keep[2, 2] = False
+        report = facade.block_errors(a, 255-a, keep)
+        self.assertEqual(report[2], {"count": 21, "mae": 0.0})
+        self.assertEqual(report[5], {"count": 0, "mae": None})
+        for other, mask in [(a[:-1], keep), (a, keep.astype(int)), (a.astype(float), keep)]:
+            with self.assertRaises(ValueError):
+                facade.block_errors(a, other, mask)

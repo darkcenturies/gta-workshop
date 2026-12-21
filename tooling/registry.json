@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-21",
   "source_revisions": {
     "phone": "25a12be273e509519a7f0075cdced6a55f93f6d5",
     "workshop": "1632e2214ea99513714155e15a8a1e16c7cd6e71",
@@ -1820,6 +1820,19 @@
       "original_sha256": "a1a7d1e4dd96bd2e878b3c40cc24a1c22845c6374dbc1c12367457b2e2e501f8"
     },
     {
+      "id": "workshop/production/facade.py",
+      "family": "valkyrie-rendering",
+      "path": "tooling/source/workshop/production/facade.py",
+      "runtime": "python",
+      "imports": [
+        "numpy"
+      ],
+      "effects": [],
+      "status": "importable library in docs/workshop/TOOLS.md",
+      "sha256": "2d23b6073fceefccc1ae0e2a0eadc280dc1d3c27db41b5d67b9c79f267d1ccec",
+      "original_sha256": "2d23b6073fceefccc1ae0e2a0eadc280dc1d3c27db41b5d67b9c79f267d1ccec"
+    },
+    {
       "id": "workshop/production/surface_properties.py",
       "family": "valkyrie-rendering",
       "path": "tooling/source/workshop/production/surface_properties.py",
@@ -1860,10 +1873,12 @@
         "character_mesh",
         "collision_geometry",
         "convert_classic_rig",
+        "facade",
         "hashlib",
         "json",
         "math",
         "measure",
+        "numpy",
         "pathlib",
         "photosculpture",
         "struct",
@@ -1875,7 +1890,7 @@
         "temporary-fixtures"
       ],
       "status": "synthetic unittest module in docs/workshop/TOOLS.md",
-      "sha256": "9dd966f5ea969a56fb4a737f0501a96900b2e5309c101b8399aaf36ff363b9e9",
+      "sha256": "61a52fa3686075c92abae9aaa8a75047a5fbb9e8001d420fbf8a192b6e071284",
       "original_sha256": "9dd966f5ea969a56fb4a737f0501a96900b2e5309c101b8399aaf36ff363b9e9"
     },
     {
