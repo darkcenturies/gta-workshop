@@ -37,6 +37,22 @@ required a disposable selection. Keep the original payload, hash, texture
 dictionary, UV mapping and attribution attached to a chosen donor. Inspect
 the exported result through the actual target loader separately.
 
+### Separate design drafts from playable evidence
+
+Keep a row for each dated script, revision, caption, screenshot and
+executable. Record who appears, what the camera reveals, and what the
+script actually runs. For example, an early GTA III opening describes
+two unnamed accomplices and identifies the Masks as rivals. Carrying a
+later character name back into that draft changes the claim. An authored
+mission inspired by an outline needs its own row. Preserve disagreements
+and unknowns, including model details hidden by camera angle.
+
+For a trailer, index shots by source time and identify repeated frames
+before counting independent observations. A press repost can establish a
+publication bound. It cannot date the pictured build on its own. For a
+title treatment, compare silhouette, letter spacing, arch and legibility
+at the delivery size before choosing colour or adding motion.
+
 ## Vehicle materials
 
 Identify the car by body, doors and model slot. Paint is weak identification.
@@ -52,6 +68,28 @@ entry and exit, opening panels, lights and distance changes. For an identical
 pair, confirm the winning file, material and toggle. Measure only the car
 and include an unchanged car as a control.
 
+### Separate paint response from moving parts
+
+For each used material slot log its atomic, paint channel, alpha, ambient,
+diffuse, effect type, environment map and reflection strength. Include
+nonreflective parts. A classic GTA III PC review found mixed reflective
+and nonreflective slots on 50 of 52 car-class models. Averaging over the
+body would assign reflections to parts that never had them.
+
+Sweep one coefficient with fixed paint, sun, exposure and camera. Then
+rotate the car and repeat in shadow. Verify which renderer consumes the
+environment map before exchanging it. An alternative reflection pass may
+ignore a MatFX texture entirely. Test the traffic colour table, scripted
+spawn and damaged version separately. Compare registered chassis vertices
+and changed panels before deciding two differently painted cars are
+different designs.
+
+For a rotating water cannon, split base yaw from barrel elevation. Attach
+the moving tank to the yaw frame and the nozzle to its child. Check the
+pivot, outlet and spray direction at rest, both yaw limits and combined
+yaw and elevation. Inspect cab and rear clearance from above. Verify
+the spray in motion even when the hierarchy looks correct on reimport.
+
 ## Character continuity
 
 List playable, pedestrian, cutscene, head, wardrobe and portrait slots.
@@ -66,6 +104,24 @@ For a San Andreas skin check the actual HAnim hierarchy, palette indices,
 weights and bind transforms. A rigid-part attachment check from another
 game does not establish a valid weighted skin. Retain the native baseline
 and test a second costume through the same transition.
+
+### Sort a donor archive before fitting
+
+Inventory each release, author, version, rights, archive digest and internal
+path. Test archive integrity before opening assets. Pair model and texture
+by actual texture references as well as by name. Keep repeated names from
+different versions separate. Compare the candidate with the winning
+gameplay and cutscene slots in each target. In one GTA III pedestrian
+survey, 30 releases yielded 69 model and texture pairs. Archive counts
+give no measure of unique appearances or historical provenance.
+
+For a wardrobe hole, reopen the exact model and dictionary used by the
+menu. Supply its idle animation and compare against gameplay. In one Vice
+City review a mismatched model caused a missing sleeve while missing idle
+playback caused a rigid pose. Test these independently at 4:3 and 16:9.
+For a replacement garment isolate overlapping original panels and inspect
+the collar, shoulders and cuffs at full joint travel before removing any
+hidden faces. Preserve seam weights and the approved face and hair.
 
 ## Photosculpture
 
@@ -90,6 +146,13 @@ Keep the unmodified source and an editable camera with the traced points.
    bounds, material slots and texture names. Record whether each image is
    a reference, a study, a reimport or a native frame.
 
+For a hybrid mesh, freeze the rig and selected UVs, then blend only the
+approved region. Compare silhouettes from front and profile at the same
+scale. Undo changes to a protected region by restoring its original
+geometry, weights and texture ownership together. Inspect both halves of
+a duplicate seam during a bend. A contact sheet of neutral poses can hide
+a detached animated head or a collar cutting through the neck.
+
 ## Mission handoff
 
 Inspect an existing mission with the same interaction. Log its input binding,
@@ -102,6 +165,40 @@ Trace normal completion, premature action, failure, missing actor or audio,
 skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
+
+### Compare a skip with natural completion
+
+Distinguish a movie, an engine cutscene and a scripted sequence that owns
+the camera. Trace one normal run through the first actionable frame.
+Record the actor and vehicle handles, occupants, objective, reward,
+timers, input lock, widescreen state, camera, subtitle, audio and marker.
+Compare that state with a skip immediately after entry, mid-line, during
+a fade and just before release. Hold the button through the boundary and
+check the next scene. Test disabled and enabled states in the same profile.
+A shorter interval alone can conceal a missing handoff.
+
+List prerequisites in order, then separate time windows, unmarked triggers
+and alternate branches from mandatory steps. Observe each side of an hour
+boundary, a repeat visit and a failed attempt. Distinguish an instruction
+displayed on screen from spoken dialogue. A script can establish an outfit
+change without the camera ever showing it. For a relocated destination,
+verify the door, signage, radar icon, marker, spawn and next objective.
+Inspect the retired address for stale signs.
+
+### Stage a full vehicle
+
+Use a per-passenger sequence of approach, stair contact, threshold, aisle,
+seat, stand and exit. Reserve a unique seat per actor. Start the next
+approach as soon as the threshold clears, even while the preceding actor
+walks down the aisle. Keep the door open until the last exiting actor
+clears it. Check the driver and every rider from both sides of the glass.
+Draw the occupied interior before the transparent window during this test.
+
+In a staged GTA III bus run, eight passengers kept distinct seats when
+the interval between starts changed from 2.50 to 1.36 seconds. Record
+step alignment and the last exit separately. A different bus needs its own
+door, aisle and seat survey. Repeat with an occupied seat, interrupted
+boarding, vehicle replacement and mission retry before generalizing.
 
 ## Animation contacts
 
@@ -123,6 +220,21 @@ python -m unittest discover -s $tests -p test_runtime_pose_stream.py
 python -m unittest discover -s $tests -p test_sa_hanim_topology.py
 ```
 
+### Check continuity across a cut
+
+Evaluate a common clock on both sides of a splice. Track the head relative
+to the torso, the jaw relative to the head and the prop relative to the
+hand. Measure attachment separation and change in velocity in model space.
+A camera cut alone can cause an arbitrarily large screen displacement.
+Keep a neutral opening frame and inspect the first few frames for a pose
+carried over from the preceding clip. Review normal speed and frame steps.
+A change to a shared wrist track also needs a second actor and prop.
+
+For converted motion, compare the evaluated source and exported transforms
+in the same local axes at several interior times. Check foot and hand
+contacts after retiming and include the last real sample. A passing count
+of bones or keyframes can hide a reversed wrist or a one-frame hold.
+
 ## Rendering controls
 
 Record renderer revision, viewport, aspect, FOV, draw distance, timecycle,
@@ -136,6 +248,32 @@ Separate sky, street, buildings, props, vehicles, characters, transparent
 materials and HUD. Compare gameplay, scripted camera, cutscene and return.
 Check the real frame order if a treatment disappears at a transition.
 Keep a timing sample and repeat high-motion sequences for performance work.
+
+### Isolate a lighting or HUD fault
+
+| Symptom | Controlled comparison | Inspect next |
+| --- | --- | --- |
+| Pavement turns blue | Old hour with old filter, new hour with old filter, new hour with revised filter | Timecycle interpolation and filter order. Retest noon, sunset and midnight. |
+| Clouds have a grey rim | Compare alpha edges over both a bright sky and a dark sky with grading held fixed | Transparent border colours, blending and depth placement |
+| Entire shaded street looks dirty | Toggle direct sunlight separately from ambient and contact shadow | Attenuate the direct contribution first. Look for lost road markings and double-darkened walls. |
+| Character occlusion seems absent | Compare off, installed and exaggerated strengths at the neck, clothing folds and a windscreen pillar | Inspect depth coverage before increasing strength globally |
+| Motion smear remains at zero | Freeze the camera, pan, then stop with history blending and the dedicated blur switched independently | Log the strength actually received by each pass and the first frame after a cut |
+| Lamps trail a car | Follow a moving source through braking, fade and removal | Keep updating its position while it exists. Check for an orphaned light after removal. |
+| A whole tower glows | Compare unlit glass, masked rooms and opaque framing in a matched night view | Verify the actual UV mask and stable room selection across frames and distance changes |
+
+For a HUD comparison keep the unscaled frame and inspect a nearest-neighbour
+enlargement. Sample opaque glyph interiors separately from the top and bottom
+of the gradient, outlines and offset shadow. Check narrow digits, large
+money values, punctuation and adjacent atlas cells. A coloured line along
+a black shadow can come from filtering a neighbouring icon. Test padded
+edges and the sampler footprint before changing the shadow colour.
+
+Toggle cash digits, general lettering, icon colour, help, subtitles and
+result headings independently. Check the feature off as well as on. For
+a redirected help message substitute remapped keys, preserve the complete
+text and let an arriving regular message take priority. Suppressing a
+radio label must leave station selection and audio intact. Verify vehicle,
+district and radio overlays separately during capture.
 
 ## Visual comparisons
 
@@ -151,6 +289,37 @@ Keep a timing sample and repeat high-motion sequences for performance work.
 Always include the untouched source beside annotations. Label conditions,
 assumptions, version and capture method. Compare before, candidate and
 reference at the same scale. State what the view cannot resolve.
+
+### Capture the right surface
+
+Match the capture source to the game window after launch. A bootstrap
+window may disappear before gameplay. Verify a changing frame, the
+intended edition and a known landmark. Compare game capture with a still
+from the same scene. Test switching focus, pause and return. A clean
+photo mode frame can differ from a frame with only transient labels hidden.
+For sound confirm the recording includes the target output and compare
+one visible cue with its audible onset. A silent track in a valid container
+does not show that the engine was silent.
+
+### Review a changing set of shots
+
+Keep a stable view ID, source identity, target version, camera, crop,
+mask, load delay and selected resource hashes. Save an annotation in
+original pixel coordinates, including its frame, bounds and question.
+Link each decision to those inputs. Show the previous accepted image,
+candidate, reference and optional difference layer. Keep display-only
+brightening out of the measured images. Reopen dependent views when an
+input changes. A different note or alternate angle on the same street
+need not invalidate an unrelated approval.
+
+For a moving sequence, retain a shot list keyed by source frames and
+output presentation timestamps. Mark a point without pausing, a loop
+with in/out times, or a box on a decoded frame. Convert preview positions
+through the displayed video rectangle, excluding letterboxing. On a
+recut, remap through source identity and recheck both sides of each edit.
+Retire notes on deleted shots. Distinguish rendered inserts, gameplay
+captures and reconstructed titles. Check the final encode for repeated
+shots, missing HUD layers, truncated sound tails and a stale closing card.
 
 ## Sound production
 
@@ -170,6 +339,29 @@ silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
 
+### Replace one sound without changing its neighbours
+
+Compare a bank index and decoded payloads before and after the edit.
+Identify the trigger, loop, sample format, gain and other users of the
+same slot. Check the changed entry and hash the unaffected payloads
+individually. Offsets can move after a length change. One GTA III pager
+test replaced a single alert with two short 3.2 kHz tones and retained
+3,031 other sounds. Separate OpenAL audition from evidence of the game
+trigger. Test a rapid second message and a higher-priority interruption.
+
+For a spoken pickup keep the scene, camera and surrounding mix constant.
+Audition the previous take followed by each candidate with a lead-in and
+the next line. Mark the breath, mouth opening, stressed vowel and closure.
+A laugh and a spoken line can sound like different performers. Check both
+before approving a voice. Keep a cue list per encoded take. For impact
+variations compare the onset and tail at matched level, then listen to
+successive collisions and check for samples shared with other events.
+
+For a score edit retain the clean source identity, permitted stems and cue
+sheet. Mark action beats, the first music entry and the end-card accent.
+Check the lead-in to each cut and replay the final fade after encoding.
+A visual hit on the beat can still mask a line of dialogue.
+
 ## Review record
 
 Record question, version, rights, prior finding, evidence type, input hashes,
@@ -178,3 +370,23 @@ result, failed alternatives, remaining uncertainty and rollback. Report
 source checks, export, reimport, installation, actual playback and
 distribution separately. Return the reusable result and limits to the
 [catalogue](CATALOG.md) without the restricted inputs.
+
+### Verify selection and rollback
+
+Reconcile selected, optional and excluded entries before building a
+profile. Read a shared dependency once for a paired comparison, then
+evaluate each target's selection independently. Reject a changed identity,
+unexpected dependency or short read. For archive overlays compare the
+winning entry, each merged collision record and both profile caches.
+A warm cache can hide an invalid rebuild. Repeat cold and after one
+controlled input change.
+
+Check file identity before updating hardlinked entries. Replacing one
+directory entry can leave another profile using the previous data.
+Inspect mutable paths, locks, save location and rollback separately from
+immutable assets. Test interrupted startup and a relaunch with the same
+profile. A trainer switch checked before the profile loaded once read
+the default even when the menu showed it enabled. Verify module loading,
+the shortcut and the gameplay action independently. When switching to a
+single launcher, check the normal shortcut with the feature both ways
+before retiring a secondary entry point.

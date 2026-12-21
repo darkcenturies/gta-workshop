@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-19",
+  "reviewed_on": "2026-12-21",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -927,6 +927,171 @@
       "validation": "inspected",
       "observation": "A stereo PCM fixture separated full-scale samples from a silent channel. A dialogue test rejected a cue report for another take.",
       "limitations": "Neither sample counts nor alignment checks establish delivery or perceptual mix quality.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "repeated-stonework",
+      "title": "Keep a wall course aligned with stepped wings",
+      "target": "GTA III classic PC derivative, offline model readback",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Each of two profile models passed 258 rectangular pane checks. The two measured repeats were 8.691 and 8.090 units.",
+      "limitations": "UVs do not establish visibility, wall coverage or in-game appearance.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        },
+        {
+          "path": "tooling/source/workshop/production/facade.py"
+        },
+        {
+          "path": "tooling/source/workshop/production/test_production.py"
+        }
+      ]
+    },
+    {
+      "id": "masked-view-errors",
+      "title": "Compare every valid square without moving the mask",
+      "target": "Synthetic 6 by 6 RGB fixture",
+      "kind": "authored-reconstruction",
+      "validation": "synthetic-tested",
+      "observation": "Reversing alternating columns yielded mean absolute block errors of 255, 0 and 51 at widths 1, 2 and 5.",
+      "limitations": "A zero at one scale can conceal a complete reversal.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/TOOLS.md"
+        },
+        {
+          "path": "tooling/source/workshop/production/facade.py"
+        },
+        {
+          "path": "tooling/source/workshop/production/test_production.py"
+        }
+      ]
+    },
+    {
+      "id": "lod-placement-review",
+      "title": "Audit shared distance partners",
+      "target": "GTA III classic PC derivative, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "One review matched 891 distant definitions to 7,707 placements. Material resolution and reverse approaches were distinct checks.",
+      "limitations": "A sample of rendered transitions cannot cover every placement.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "vehicle-part-ownership",
+      "title": "Separate moving parts from vehicle materials",
+      "target": "GTA III classic PC, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A review of 52 car-class models found 50 mixing reflective and nonreflective material slots.",
+      "limitations": "The selected renderer and actual paint can change the result.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-pairing",
+      "title": "Distinguish a missing sleeve from a missing idle",
+      "target": "Vice City classic PC derivative, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A menu model and texture mismatch and missing idle playback produced separate symptoms.",
+      "limitations": "Review each wardrobe and scene transition individually.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "skip-and-seating",
+      "title": "Trace skip state and passenger movement separately",
+      "target": "GTA III classic PC derivative, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A staged run kept eight distinct seat assignments at a 1.36 second start interval. A separate skip trial compared elapsed scene time with the feature disabled.",
+      "limitations": "The timer does not show that mission cleanup and input were restored.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "hud-sampling",
+      "title": "Isolate colour bleed in a shadow",
+      "target": "GTA III classic PC derivative, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Sampling the surrounding icon atlas affected a small coloured line at a dark edge. A font comparison required separate checks of cash and result text.",
+      "limitations": "Scaling the capture can mask the edge.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "single-bank-replacement",
+      "title": "Check a pager edit by sample slot",
+      "target": "GTA III classic PC derivative, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "One alert changed and 3,031 other sounds were preserved in a paired comparison.",
+      "limitations": "Separate audition from the in-game message trigger.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "profile-read-order",
+      "title": "Check when a profile switch becomes available",
+      "target": "GTA III classic PC derivative, December 2026 review",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A startup check read the default before the profile switch was available.",
+      "limitations": "Module presence does not establish that its input binding works.",
       "sources": [
         {
           "path": "research/gta3-native-methods-2026-10-11.md"

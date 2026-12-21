@@ -72,14 +72,22 @@ Use the [production guide](PRODUCTION.md) to plan a comparison and the
 
 <a id="authoring"></a>
 
+### Worked checks from December 2026
+
+- [Check UV islands, wall courses and masked block errors](TOOLS.md#test-the-wall-before-scoring-the-view) with the importable rendering helper.
+- [Identify a vehicle material and its moving frame](PRODUCTION.md#separate-paint-response-from-moving-parts) or [compare donor archives and wardrobe slots](PRODUCTION.md#sort-a-donor-archive-before-fitting).
+- [Trace a scripted skip](PRODUCTION.md#compare-a-skip-with-natural-completion), [stage passenger movement](PRODUCTION.md#stage-a-full-vehicle) and [check a cut](PRODUCTION.md#check-continuity-across-a-cut).
+- [Isolate HUD and lighting faults](PRODUCTION.md#isolate-a-lighting-or-hud-fault), [review a changing reel](PRODUCTION.md#review-a-changing-set-of-shots) and [replace one sound](PRODUCTION.md#replace-one-sound-without-changing-its-neighbours).
+- [Verify profile selection and rollback](PRODUCTION.md#verify-selection-and-rollback). See the [field results](../../research/gta3-native-methods-2026-10-11.md#december-2026-field-results) for evidence limits.
+
 ## World, model and traffic authoring
 
 Use the [map editing field guide](MAPPING.md) to choose a test.
 
 - [Police headquarters](MAPPING.md#police-headquarters) covers stacked access and deck lighting.
-- [Liberty Campus](MAPPING.md#liberty-campus) covers intentional openings and pickup clearance.
+- [Liberty Campus](MAPPING.md#liberty-campus) covers intentional openings, pickup clearance, [continuous stone bands](MAPPING.md#wrap-the-stonework-around-a-stepped-building) and [verge seams](MAPPING.md#match-lawns-and-curved-pavements).
 - [Hospital driveway](MAPPING.md#hospital-driveway) covers physical seams and material joins.
-- [Chinatown street](MAPPING.md#chinatown-street) covers foreground objects and distant substitutions.
+- [Chinatown street](MAPPING.md#chinatown-street) covers foreground objects, [distant substitutions and surface lighting](MAPPING.md#keep-the-street-readable-at-distance).
 - [Portland chronology](MAPPING.md#portland-chronology) separates street geometry, release dates and repeated press pictures.
 - [Vice City bridge](MAPPING.md#vice-city-bridge) covers road tangents and return paths.
 

@@ -1244,3 +1244,59 @@ one job and applied two changes to a separate file. Voice generation was
 limited to argument parsing and the sentence grouping fixture. No model
 inference, native game or Blender rendering ran. A successful synthetic
 rig or collision check does not validate any particular authored asset.
+
+## December 2026 field results
+
+**Question.** Which changes can be checked without redistributing the
+game, and which require the original runtime? This 21 December follow-up
+to Workshop revision `39d559c` distinguishes a new array test and model
+readback from earlier Windows observations. The latter were reviewed as
+records. No game, motion capture or audio bank was replayed for this return.
+
+### Repeatable measurements
+
+Use [the fixture](../docs/workshop/TOOLS.md#test-the-wall-before-scoring-the-view)
+with Python 3.11.8 and NumPy 1.26.4. The importable helper is
+`workshop/production/facade.py` in the rendering family. Its revision
+digest and dependencies are in the [registry](../tooling/registry.json).
+Run `python -m unittest tooling.source.workshop.production.test_production.Facade`
+at the repository root. No other inputs are required for these cases.
+
+- A duplicated UV triangle can preserve summed area while leaving half
+  of an opening empty. The fixture rejects both full and partial overlaps.
+- For a 6 by 6 image of alternating columns and its inverse, the three
+  scales gave 36, 25 and 4 origins. A five-wide square contains three
+  columns of one colour and two of the other, so the absolute difference
+  is 255 divided by five. One excluded interior pixel left 21 valid
+  two-wide origins and no five-wide origins.
+- On permitted GTA III campus models, group triangles by connected window
+  in object space. Supply the intended rectangle for each material. The
+  offline readback passed 80 brick, 144 single, 24 paired and 10 upper
+  openings per profile. Both profiles had the same model digest. This
+  exercises two selections of one asset. Comparing independently computed
+  wall V coordinates on the front wings to the stored values gave less
+  than 0.00001 texel deviation. Comparing the decorative edges against
+  the two measured bands is a separate test, described in
+  [Liberty Campus](../docs/workshop/MAPPING.md#liberty-campus).
+- A prior script expected a donor under its original directory name. Moving
+  the installed bundle broke that import even though the exported files
+  remained readable. Keep inspection independent of the authoring input
+  tree. Check every source identity again before claiming a fresh rebuild.
+
+### Prior observations and controls
+
+| Target and question | Reported observation | Reproduction and limits |
+| --- | --- | --- |
+| GTA III, near and distant maps | An open fire escape switched to dark grating at distance. A road correction hid a separate reflective surface. | Follow [the street checks](../docs/workshop/MAPPING.md#keep-the-street-readable-at-distance) with rain and both travel directions. The audit counts describe one modified installation. |
+| GTA III, vehicle response | A survey counted 3,993 used material slots across 52 car-class models. Fifty models mixed reflective and nonreflective slots. | Inventory used slots per atomic, then hold sun and paint fixed. A separate tank rotation clip came from a preview build. |
+| GTA III and Vice City, actor selection | A pedestrian collection contained multiple pairs per archive. One wardrobe preview combined an incompatible model with a missing idle. | Reopen the [selected model and dictionary](../docs/workshop/PRODUCTION.md#sort-a-donor-archive-before-fitting) before repairing geometry. Inventory does not grant reuse rights. |
+| GTA III, mission timing | A reported scripted interval took 8.47 seconds normally and 0.09 with skip. A separate bus trial staggered eight riders. | Compare [end state and contacts](../docs/workshop/PRODUCTION.md#compare-a-skip-with-natural-completion). Neither timing is a target for another mission. |
+| GTA III, HUD and paging | Icon filtering affected a shadow. A separate pager trial kept the full text while changing its alert. | Inspect [native edges](../docs/workshop/PRODUCTION.md#isolate-a-lighting-or-hud-fault) and [bank neighbours](../docs/workshop/PRODUCTION.md#replace-one-sound-without-changing-its-neighbours). The alert was auditioned separately. |
+| Windows profile selection | A module could read its switch before the profile was ready. A launcher reaching gameplay did not prove physical mouse control or audible radio. | Compare a cold restart, selected files, the binding and the actual action. Check each selectable game or expansion through the launcher. |
+
+The examples describe authored reconstructions and earlier inspection or
+capture results. They establish neither historical authenticity nor engine
+compatibility beyond those observations. Private implementations, engine
+builds, voice and reference material, game-derived files and captured
+sessions are withheld. The public reproduction uses original synthetic
+inputs. No external authoring program is needed for the array checks.

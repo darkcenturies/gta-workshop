@@ -58,6 +58,39 @@ distances. Palette mode requires ten or more distinct opaque points. Include
 untreated areas. PCM16 WAV reports give duration, sample rate, per-channel
 peak, RMS and full-scale sample count. Listen to the result at matched level.
 
+### Test the wall before scoring the view
+
+The [façade helper](../../tooling/source/workshop/production/facade.py)
+accepts arrays. Import it at the repository root. This fixture uses two
+ledges eight units apart and alternating black and white columns.
+
+```python
+import numpy as np
+from tooling.source.workshop.production import facade
+
+v = facade.course_v([12, 8, 4], upper=12, lower=4, row=109, size=128)
+assert v[2] - v[0] == 1
+a, b, c, d = (0, 0), (1, 0), (1, 1), (0, 1)
+assert facade.check_pane([[a, b, c], [d, c, a]], (0, 0, 1, 1)) == 1
+rgb = np.zeros((6, 6, 3), dtype=np.uint8)
+rgb[:, ::2] = 255
+print(facade.block_errors(rgb, 255 - rgb, np.ones((6, 6), dtype=bool)))
+```
+
+Pass one small connected pane at a time and its independently recorded
+`(u_min, v_min, u_max, v_max)`. The helper checks area, bounds and triangle
+overlap in normalized coordinates. A duplicate triangle can hide a hole of
+the same area. Shared edges and reversed winding are legal for this UV test.
+Check culling on the mesh separately. Exclude mirrored stacks and intentional
+cutouts or split them into separate rectangular islands.
+
+The example gives errors of 255, 0 and 51 channel levels for widths 1, 2
+and 5. The middle score conceals a complete stripe reversal. A masked scale
+with no complete square returns zero samples and `None` for error. Crop
+large captures before constructing the 64-bit summed-area tables. Run
+`python -m unittest tooling.source.workshop.production.test_production.Facade`
+for bounds, overlap, winding, mask and repeat cases.
+
 ## Fit a photograph
 
 ```python

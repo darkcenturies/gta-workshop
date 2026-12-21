@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_on": "2026-12-18",
+  "checked_on": "2026-12-21",
   "scope": "Public GTA reference library, organized by task and method; no private product inventory",
   "inventory": "../../research/dryxio-catalog.json",
   "return_policy": "Every originating task returns committed public-safe methods, results and useful failures.",
@@ -638,9 +638,9 @@
       "topics": [
         "presentation"
       ],
-      "method": "Measure image differences under explicitly matched or allowed comparison conditions.",
-      "inputs": "Two images and target/renderer/scene/camera/time metadata.",
-      "checks": "Dimensions, metadata drift, pixel error and changed fraction.",
+      "method": "Check wall repeats and UV coverage before comparing registered RGB images at several scales.",
+      "inputs": "One UV island and its intended rectangle, surveyed ledges, or registered RGB frames and a fixed mask. Keep renderer, scene, camera and time metadata.",
+      "checks": "UV bounds, overlaps, course alignment, dimensions, metadata drift, block errors, sample counts and changed fraction.",
       "limits": "No visual quality, activation, occlusion or authenticity verdict.",
       "evaluation_status": "source-reviewed-and-synthetic-tested; no new gameplay validation",
       "return_requirement": "Return actual inputs, target identities, commands, observations, failures and limits using permitted evidence.",
@@ -648,6 +648,7 @@
       "documentation": "../VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-rendering",
       "source_paths": [
         "tooling/source/workshop/tools/gta3/valkyrie_rendering.py",
+        "tooling/source/workshop/production/facade.py",
         "tooling/source/workshop/production/preview_materials.py",
         "tooling/source/workshop/production/surface_properties.py",
         "tooling/source/workshop/production/test_preview.py",
