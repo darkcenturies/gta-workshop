@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-21",
+  "reviewed_on": "2026-12-22",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -1092,6 +1092,40 @@
       "validation": "inspected",
       "observation": "A startup check read the default before the profile switch was available.",
       "limitations": "Module presence does not establish that its input binding works.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
+        }
+      ]
+    },
+    {
+      "id": "bedford-point",
+      "title": "Check the camera, route and collision before relocating a covered street",
+      "target": "GTA III classic PC map and authored re3 comparison on Windows x64, December 2026",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Two photographs fit the middle block after an earlier western location was rejected. Five road pieces had unique joins at all 30 vehicle and pedestrian endpoints. The west sidewalk still formed its own loop. Visible stairs at a nearby tower already had sloped collision.",
+      "limitations": "Offline fits cannot date a map. Native camera checks in two profiles and static route and height tests did not establish walking or driving behavior.",
+      "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        },
+        {
+          "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "street-review-identity",
+      "title": "Separate repeated exposures, staged events and refreshed camera views",
+      "target": "GTA III classic PC street image review, Windows x64, December 2026",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "Grouping two duplicate pairs reduced 85 open archive entries to 83 distinct views. Only 26 had candidate pairs at that stage. Notes and drawings belonged to the exact image and display orientation.",
+      "limitations": "A staged event or an offline preview cannot establish normal game behavior. A duplicate image contributes no independent date or location evidence.",
       "sources": [
         {
           "path": "research/gta3-native-methods-2026-10-11.md"

@@ -10,6 +10,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 | A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
 | Two previews put different buildings on one corner | Camera direction, model instances and independent source dates | [Portland chronology](#portland-chronology) |
+| An arch fits the street but blocks the skyline in another view | Camera position, foreground coverage, road network and collision | [Bedford Point](#bedford-point) |
 | A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
 
 Use the [review sheet](#review-sheet) before the first edit. Each case below
@@ -403,6 +404,84 @@ the left. A hospital package name cannot identify a building in a shot.
 number of windows, road signals or upper floors. Record those differences.
 The [field record](../../research/gta3-native-methods-2026-10-11.md#portland-chronology)
 separates the evidence from the interpretation.
+
+**Challenge the location with a different feature.** A laundry and a shop
+beside a rail crossing were initially assigned the same corner. Check the
+order of the shutter bays, recessed door, produce window and double doors
+along the west frontage of classic PC model 736. The rail crossing beside
+906 is about 290 map units away. Reused signs and a replacement texture
+at the guessed site can make the wrong camera look convincing. Keep the
+rejected frame with its marks, then test the corrected view in the game.
+An offline view may omit a scripted door.
+
+## Bedford Point
+
+### Fit the camera before moving the building
+
+Two GTA III street photographs show an elevated view along an avenue and a
+low view under steelwork. An early reconstruction put the covered opening
+on the west block and added a vehicle connection to reach it. A better
+explanation emerged when both cameras were tested against the unmodified
+classic PC map.
+
+1. Freeze the map. Find the striped awnings under 1750, the recessed shop
+   corner of 1749, the arch of 1751 and the enclosed span of 1746. Fit the
+   elevated view to several depths. A point anywhere along a vertical edge
+   constrains its horizontal position. Give its unknown height zero weight.
+2. Move to street level. Look west under the arch and check the same shop
+   corner against the diagonal street beyond. Trace vehicle and pedestrian
+   paths under the span. In this map the crossing runs near Y = −1121,
+   about 51 map units north of the proposed link. The western copy of the
+   arch was a location error. A second tunnel was unnecessary.
+3. Keep the open-avenue film view separate. Test both display orientations,
+   then project roof corners and check what occludes them. In one fitted
+   view the retail middle block hid much of the avenue. Revealing an
+   existing distant tower can explain a change in skyline without moving
+   it. Hiding nearby meshes for diagnosis can also expose holes in the
+   terrain. Inspect the ground before treating that test as a map design.
+
+### Compare the road and the evidence for it
+
+Trace both inner curb lines at the same image rows. Cast rays through the
+samples onto the assumed road plane. Repeat at a second camera height.
+Several frames from a pan help trace an obscured line, but rotation about
+one viewpoint supplies no new baseline for triangulation.
+
+In the [measured comparison](../../research/gta3-native-methods-2026-10-11.md#bedford-point-camera-and-ground-checks),
+a tapered divider gave the smallest image error. A separately documented
+layout had two 20-unit carriageways and a 10-unit paved divider. Restoring
+that layout called for its original placements, lamps and sidewalks. The
+taper remained an offline experiment. State which question the comparison
+answers before choosing a variant.
+
+- Resolve the active placement file and compare the rows inside the same
+  boundary. A wider road can put old trees and signal poles in traffic.
+  Check for these even if the road mesh and collision are stock.
+- Trace each placed section to its model, collision entry and local path
+  records. Transform road ends into world space. Check each for one mate
+  on another section, then follow the connected components separately for
+  cars and pedestrians. Every endpoint in the test joined, yet the west
+  sidewalk formed a separate loop. Compare with the source layout before
+  adding a crossing.
+
+### Compare steps with the physical slope
+
+At the rounded tower the visible stairs descended four units. Collision
+already provided a continuous incline. A raised planting bed above the
+stairs also had its own collision box. Editing only the visible surface
+would leave an invisible obstruction.
+
+1. Slice the approach, upper landing, descent and lower landing. Separate
+   boxes from triangle collision. Identify the floor by its route through
+   the section before sampling heights.
+2. Sample the same plan coordinates on both meshes. Interpolate height
+   inside each covering triangle. Flag uncovered points and compare the
+   maximum absolute gap, including samples close to both ends. Check the
+   intended face orientation independently for each format.
+3. Compare the distant model, handrails and neighbouring ground. A smooth
+   visible surface can follow the existing collision plane. Its appearance
+   is an interpretation when a photograph cannot resolve individual treads.
+   Walk both ways and try the transition at speed before claiming traversal.
 
 ## Vice City bridge
 
