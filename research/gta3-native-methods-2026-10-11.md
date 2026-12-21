@@ -1300,3 +1300,107 @@ compatibility beyond those observations. Private implementations, engine
 builds, voice and reference material, game-derived files and captured
 sessions are withheld. The public reproduction uses original synthetic
 inputs. No external authoring program is needed for the array checks.
+
+## Bedford Point camera and ground checks
+
+22 December 2026. A GTA III classic PC study on Windows x64 compared
+pre-release street photographs and film with a retail map and an authored
+reconstruction. The [map guide](../docs/workshop/MAPPING.md#bedford-point)
+describes the camera correction. The [review guide](../docs/workshop/PRODUCTION.md#review-a-changing-set-of-shots)
+keeps different exposures, versions and staged events separate. Earlier
+camera matches in Portland and Staunton were rejected when additional
+street features contradicted them.
+
+### Controls from the earlier street review
+
+| Question | Check and observation | Remaining limit |
+| --- | --- | --- |
+| How many independent photographs are available? | Start with the archive, including unresolved rows. One review of 141 entries had 85 open records, 83 distinct views and 26 pairs at that stage. Check decoded pixels for exact copies before registering altered crops. | A different colour treatment, label or publication date can still refer to the same exposure. |
+| Does an imported model establish the source of a change? | Compare the model and texture dictionary separately, then the active placement and distant model. An apparently different option sometimes matched retail in both files. | Matching bytes establish identity. Authorship and the date of the scene require separate evidence. |
+| Why did a crane vanish during loading? | A replacement clump failed the streaming check. Reusing the same 204 triangles and texture coordinates inside a known working model structure yielded a visible crane in both profiles. | This isolates a useful workaround. It does not identify the failing structure field. |
+| Can the shape of a small sculpture be measured? | Register the base centre and width. For a figure about 35 × 41 pixels across, the mean bidirectional distance between outer contours fell from 3.75 to 1.21 print pixels. Varying the threshold and base width gave 1.27 to 1.48. | Sunlit windows contaminated the evening mask. A silhouette cannot identify the subject or recover hidden depth. |
+| Does a demonstrated event occur naturally? | Compare an intact car with the same car in a forced bumper damage state. Check a searchlight in a staged pass and the ordinary street separately. A direct message trigger also showed the lettering without playing the full mission. | The trials show appearance under controlled conditions. They do not measure event frequency, spawn rules or mission progression. |
+
+### What the views constrain
+
+- **Storefront location.** The elevated photograph and the low view
+  under the steel arch fit the middle block of the retail map. The earlier
+  elevated camera was about 55 horizontal map units away. The revised
+  640 × 448 fit used 25 landmarks with independent horizontal and vertical
+  weights. The median length of the weighted residual vectors was 2.31
+  pixels. These landmarks were used in fitting. The second view checked
+  the order of the openings and the onward street independently.
+- **Overhead finish.** The underside already had downward-facing triangles.
+  An offline trial added a dark backing and then crossed braces. On the
+  same 13,633 pixels the standard deviation of per-pixel mean RGB rose
+  from 6.43 to 15.41 against 20.21 in the reference. Mean absolute channel
+  error also rose, from 16.96 to 21.13. A clearer pattern can increase
+  pixel error. Neither trial recovered a historical material.
+- **Sight line.** The film comparison mirrored the display only. In a
+  separate 688 × 540 retail render at the fitted film camera, the visible
+  part of model 1750 covered 248,592 pixels. A foreground block can hide
+  pre-existing distant shapes. An open view gives little evidence about
+  buildings behind the camera or the date of their removal.
+- **Curb placement.** Sampling 63 rows along both inner edges gave the
+  following median absolute horizontal errors across both sides. The
+  camera and sample rows stayed fixed. The tapered proposal used the
+  observed edges in its design, so its score measures fit to those samples.
+
+| Divider in the comparison | Median error | Evidence |
+| --- | ---: | --- |
+| 20 units with a narrow western carriageway | 68.83 px | First offline trial |
+| 10 units between equal carriageways | 22.56 px | Independently sourced layout selected for the map |
+| Taper reaching 9 units at the near lamp | 4.92 px | Offline trial only |
+
+### What the mounted map established
+
+The two profiles used four 50-unit sections of classic model 1119 and one
+20-unit section of 1107. Both use a 30-unit cross-section with 20 units
+of asphalt and a five-unit walk at each edge. Adjacent inner walks account
+for the ten-unit paved strip. The road and lamp meshes and corresponding
+collision records matched retail in both profiles.
+
+For these road pieces, divide local path coordinates by 16 and apply
+placement scale, rotation and translation. Look for an external endpoint
+on another instance within one unit on each axis. All ten vehicle ends
+and twenty pedestrian ends had one mate each. All five vehicle nodes
+were connected. The ten pedestrian nodes split four and six between
+components of 19 and 326 nodes in the district graph. Repeating the test
+with the source placements and stock path definitions reproduced the
+west sidewalk loop. This was an undirected connectivity test.
+
+On the tower approach, removing the planting bed left about 449 square
+units of level apron. One box was removed from collision. All 306 mesh
+faces and the other 11 boxes were retained. Across the eight-unit-wide
+descent, a 19 × 89 grid inside the edges compared the new visible incline
+with the existing collision plane. All 1,691 samples had coverage. The
+largest vertical difference was 0.00895 map units. Each profile produced
+19 native camera frames with zero reported position drift. Those frames
+and the sampled heights leave live walking and driving untested.
+
+### Reproduction and limits
+
+The original review used local Python 3.11.8, NumPy 1.26.4 and SciPy
+1.15.3 with permitted map data, an offline renderer and separate native
+re3 captures. To check the distinction without game data, draw two
+disjoint squares. Every vertex has degree two but a walk from one square
+cannot reach the other. For the slope, sample a plane dropping four
+units over eight horizontal units. A second plane shifted up 0.01 units
+must give that same absolute gap everywhere they overlap. A missing
+corner should fail coverage even when all other heights agree.
+
+At Workshop revision `c4866a5`, the [restoration validator](../tooling/source/workshop/tools/gta3/valkyrie_restoration.py)
+(`workshop/tools/gta3/valkyrie_restoration.py`, SHA-256
+`88bb61eba7076cf5b9767c141b6ec825c533c7e370a07bf736fdb5bd4e77811c`)
+checked the revised public records with Python 3.11.8. Use a fresh output
+name for each run because the validator preserves existing reports. Run
+`python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.json --root . --output work/bedford-report.json`
+and `python tooling/check_inventory.py`. These validate the catalogue
+and its links. They cannot authenticate the original camera, historical
+textures or gameplay behavior. The [authoring references](../docs/workshop/CATALOG.md#authoring)
+were consulted for scope. Dryxio's [Ariane](https://github.com/Dryxio/ariane/blob/1a99d14b24b24b7cac238f2afbea3571b92518fc/README.md)
+and [GTA Scout](https://github.com/Dryxio/gta-scout/blob/499ab20f625a90ef2ef3dc67bffc17589f522d59/README.md)
+were documentation checks only. [GTA Flow](https://github.com/Dryxio/gta-flow/blob/c3d9ad40c0facfbe7351a134ba3601e49be8d6be/README.md)
+targets San Andreas and was skipped for these GTA III path checks.
+Licensed images, captured frames, game files, local integrations and
+review histories remain outside the public record.

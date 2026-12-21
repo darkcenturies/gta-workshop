@@ -312,6 +312,28 @@ brightening out of the measured images. Reopen dependent views when an
 input changes. A different note or alternate angle on the same street
 need not invalidate an unrelated approval.
 
+Count archive records, distinct exposures, candidate views and decisions
+separately. For example, 85 open records with two duplicate pairs give
+83 views. If 26 have comparisons and one has a disputed date, keep the 56
+missing matches visible. Group repeated photographs without discarding
+their source IDs. Separate an uncertain date from an uncertain location.
+
+Show one full reference and one full candidate per decision. Label an
+offline model study, an older capture and a staged event separately from
+the current game. A helicopter placed for a light test says little about
+ordinary traffic. A bumper seen after a forced impact says little about
+the intact model. Keep a control for each. A drawing without a vote is
+still a note. Export and reload the review to check that old marks remain
+on their own images when a camera is replaced.
+
+If a cropped detail comes back, locate it in the original capture before
+placing a world marker. Verify the inner pixels without borders, then add
+the crop offset. For a horizontally flipped preview of width `W`, a
+zero-based pixel centre at `x` maps to `W − 1 − x`. Undo display scaling
+and reflection in reverse order. A click at column 20 on a mirrored
+640-pixel image therefore selects column 619 in the source. Keep the
+world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
+
 For a moving sequence, retain a shot list keyed by source frames and
 output presentation timestamps. Mark a point without pausing, a loop
 with in/out times, or a box on a decoded frame. Convert preview positions

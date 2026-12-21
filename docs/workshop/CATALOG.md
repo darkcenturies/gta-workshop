@@ -89,6 +89,7 @@ Use the [map editing field guide](MAPPING.md) to choose a test.
 - [Hospital driveway](MAPPING.md#hospital-driveway) covers physical seams and material joins.
 - [Chinatown street](MAPPING.md#chinatown-street) covers foreground objects, [distant substitutions and surface lighting](MAPPING.md#keep-the-street-readable-at-distance).
 - [Portland chronology](MAPPING.md#portland-chronology) separates street geometry, release dates and repeated press pictures.
+- [Bedford Point](MAPPING.md#bedford-point) checks a disputed camera against two streets, compares curb fits with documented placements and tests collision under steps.
 - [Vice City bridge](MAPPING.md#vice-city-bridge) covers road tangents and return paths.
 
 Check supported game/file formats, use permitted fixtures and record import/edit/export roundtrip behavior.
