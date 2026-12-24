@@ -301,6 +301,15 @@ For sound confirm the recording includes the target output and compare
 one visible cue with its audible onset. A silent track in a valid container
 does not show that the engine was silent.
 
+For a windowed re3 Direct3D 9 session that must stay off the owner's
+visible desktop, keep the process on the default desktop, start it
+without activation, move the window off-screen without activating it,
+and capture with `PrintWindow` using `PW_RENDERFULLCONTENT`. Crop the
+client area from the window rectangle. Send keys with `PostMessage`.
+A secondary desktop without `SwitchDesktop` failed to open a Direct3D 9
+adapter on the tested builds. See the
+[24 December 2026 capture record](../../research/re3-d3d9-offscreen-capture-2026-12-24.md).
+
 ### Review a changing set of shots
 
 Keep a stable view ID, source identity, target version, camera, crop,

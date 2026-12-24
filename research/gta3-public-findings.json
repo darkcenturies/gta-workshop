@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-22",
+  "reviewed_on": "2026-12-24",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -1115,6 +1115,23 @@
         },
         {
           "path": "docs/workshop/MAPPING.md"
+        }
+      ]
+    },
+    {
+      "id": "re3-d3d9-offscreen-capture",
+      "title": "Capture windowed re3 Direct3D 9 without taking the desktop",
+      "target": "Windows x64 re3 Direct3D 9, windowed, December 2026",
+      "kind": "authored-reconstruction",
+      "validation": "gameplay-tested",
+      "observation": "A secondary desktop without SwitchDesktop failed to open a Direct3D 9 adapter. Starting the same windowed builds without activation, moving the window off-screen, capturing with PrintWindow PW_RENDERFULLCONTENT and sending keys with PostMessage produced gameplay frames and left the visible desktop unused.",
+      "limitations": "Exclusive fullscreen, OpenGL, other GPUs, long takes and audio capture remain untested. Game frames, profile files and the private helper are withheld.",
+      "sources": [
+        {
+          "path": "research/re3-d3d9-offscreen-capture-2026-12-24.md"
+        },
+        {
+          "path": "docs/workshop/PRODUCTION.md"
         }
       ]
     },

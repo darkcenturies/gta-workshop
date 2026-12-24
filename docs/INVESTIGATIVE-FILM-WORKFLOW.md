@@ -14,6 +14,11 @@ the event. A manual acknowledgement, matching string or regional asset
 difference cannot establish an encounter without further evidence. Label
 authored reconstructions and keep promotional imagery outside evidence footage.
 
+When the capture must stay off the owner's visible desktop, use the
+windowed re3 Direct3D 9 method in the
+[24 December 2026 capture record](../research/re3-d3d9-offscreen-capture-2026-12-24.md).
+Do not assume a hidden secondary desktop can open that renderer.
+
 Use native actor controls and verify displacement through a complete take.
 Playing a walking animation alone can leave a character walking in place.
 Bone/ground diagnostics help explain a problem but do not establish visible

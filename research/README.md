@@ -24,6 +24,7 @@ names identify the researched targets; they are not a private mod catalog.
 - [GTA III development methods and public tools](gta3-native-methods-2026-10-11.md), [searchable records](gta3-public-findings.json)
 - [Japanese Vice City SSU setup, purchase timing and capture](vice-city-ssu-2026-11-03.md): imported finale succeeded; full New Game route remains unfinished.
 - [SA native survival-mode contracts and evidence limits](sa-native-survival-mode-2026-10-19.md)
+- [Windowed re3 Direct3D 9 capture without taking the desktop](re3-d3d9-offscreen-capture-2026-12-24.md)
 - [Windows x64 re3 Mod Loader callbacks](re3-modloader-callbacks-2026-10-04.md)
 - [SA character rigs in skinned-ped re3](re3-sa-character-rigs-2026-10-04.md)
 - [Windows x64 re3 distant coronas and Mod Loader profiles](re3-distant-coronas-2026-10-04.md)
