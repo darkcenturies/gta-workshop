@@ -153,7 +153,7 @@ that never shows its window or an isolated desktop with a verified backend.
    Abort if the window becomes visible or takes focus.
 2. For isolation, create a desktop with `win32service.CreateDesktop` and retain
    its handle. Set `win32process.STARTUPINFO().lpDesktop` to the window station
-   and desktop name, for example `WinSta0\\CaptureTest`. Pass that structure to
+   and desktop name, for example `WinSta0\CaptureTest`. Pass that structure to
    `win32process.CreateProcess`. Verify the game PID belongs to a window
    enumerated on that desktop. Never switch to it. Setting an extra attribute
    on Python's `subprocess.STARTUPINFO` failed to isolate an earlier run.
