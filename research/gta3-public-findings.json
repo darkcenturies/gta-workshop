@@ -1124,7 +1124,7 @@
       "target": "Windows x64 re3 Direct3D 9, windowed, December 2026",
       "kind": "authored-reconstruction",
       "validation": "gameplay-tested",
-      "observation": "A secondary desktop without SwitchDesktop failed to open a Direct3D 9 adapter. Starting the same windowed builds without activation, moving the window off-screen, capturing with PrintWindow PW_RENDERFULLCONTENT and sending keys with PostMessage produced gameplay frames and left the visible desktop unused.",
+      "observation": "Native Direct3D 9 failed to open an adapter on an unswitched secondary desktop. The same test host produced six gameplay frames there through DXVK 3.1.1. Native camera readback worked in a hidden window on the default desktop. Starting the same windowed builds without activation, moving the window off-screen, capturing with PrintWindow PW_RENDERFULLCONTENT and sending keys with PostMessage produced gameplay frames and left the visible desktop unused.",
       "limitations": "Exclusive fullscreen, OpenGL, other GPUs, long takes and audio capture remain untested. Game frames, profile files and the private helper are withheld.",
       "sources": [
         {

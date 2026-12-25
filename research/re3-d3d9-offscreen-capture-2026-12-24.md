@@ -129,5 +129,71 @@ Skipped or untested:
 - Vice City Direct3D 8, which already has a separate hidden pipeline
 - Complete human review of a finished film
 
-This record is proposed on a documentation branch. It is not merged,
-released or deployed.
+## Hidden rendering and Vulkan follow-up, 26 December 2026
+
+A hidden window and a separate Windows desktop solve different problems.
+Choose the surface before launching. Moving an already visible window can
+flash on screen. When the visible desktop must stay untouched, use a host
+that never shows its window or an isolated desktop with a verified backend.
+
+| Windows x64 test at 1280 × 720 | Result |
+| --- | --- |
+| Native D3D9, hidden window on the default desktop | In-engine readback produced three noon and three night frames per run. |
+| Native D3D9, separate desktop without switching | The same test executable failed at renderer open, returned 1 and produced no frames. |
+| D3D9 through DXVK, separate desktop without switching | Six new frames, including individual illuminated office panes at night. The test process returned 0. |
+| Production executable through DXVK, separate desktop | Loaded the translator, Vulkan loader and lighting module. A close request to its own game window yielded exit 0. This run checked startup and shutdown only. |
+
+### Reproduce the comparison
+
+1. Use a disposable session with a permitted classic PC import. Record the
+   executable hash, window mode, camera and clock. Keep test captures separate
+   from player files. For the native hidden run the test host created a hidden
+   tool window with `WS_EX_NOACTIVATE`, suppressed foreground input and movies,
+   advanced the simulation without focus, and read the camera raster directly.
+   Abort if the window becomes visible or takes focus.
+2. For isolation, create a desktop with `win32service.CreateDesktop` and retain
+   its handle. Set `win32process.STARTUPINFO().lpDesktop` to the window station
+   and desktop name, for example `WinSta0\\CaptureTest`. Pass that structure to
+   `win32process.CreateProcess`. Verify the game PID belongs to a window
+   enumerated on that desktop. Never switch to it. Setting an extra attribute
+   on Python's `subprocess.STARTUPINFO` failed to isolate an earlier run.
+   See Microsoft's [startup structure](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfow).
+3. Test native D3D9 first. Record the loaded library and renderer error.
+   The adapter-open message covers several initialization failures. It does
+   not identify the failing API or prove the GPU is unavailable.
+4. Where the host supports [DXVK](https://github.com/doitsujin/dxvk),
+   repeat with its explicit Vulkan selection. This build selected DXVK by
+   the executable basename `re3-vulkan.exe` and loaded
+   `renderers/vulkan/d3d9.dll` relative to the session. A DLL beside the
+   normal executable would miss that selection. Other hosts may differ.
+   Verify the backend log, actual module paths, DXVK device and swap-chain
+   records, and newly written frames. A log identifying a library alone
+   cannot demonstrate rendering.
+5. For a production smoke test, enumerate windows by desktop, process ID and
+   game class. Post [WM_CLOSE](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-close)
+   once, wait for the process handle and read its exit code. Stop using the
+   window handle after closing. A timeout is a test failure. Record any
+   controller termination separately because it can generate a launcher
+   error that looks like a game crash.
+
+### Evidence and limits
+
+The comparison used Python 3.11, pywin32 311, an RTX 5070 and driver 621.47.
+[DXVK 3.1.1](https://github.com/doitsujin/dxvk/releases/tag/v3.1.1)
+was supplied locally. This is a Windows compatibility observation.
+Repeat on the target GPU before relying on it.
+
+| Input | SHA-256 |
+| --- | --- |
+| Scene test host | `ba083073970a37e62203f8637f80a4d3a2daf629748c62f46526a9bb6434c9fe` |
+| Production host | `5bc6baf366f6df61df12007b6a07647ca3f0957383888db36ed369749838a51e` |
+| DXVK x64 D3D9 library | `c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780` |
+
+The lighting check used the same view at 12:27 and 01:27. Compare each
+legacy light strip separately from the replacement panes. Otherwise a
+brighter image can hide two overlapping light sources. With native D3D9,
+the old strip averaged 49 before replacement and 11 after replacement
+on an 8-bit RGB mean scale. Disabling the replacement restored 48.
+The Vulkan night view also showed distinct panes without that strip.
+These samples establish neither whole-city coverage nor renderer parity.
+The private harness, game frames and binaries stay with their owners.
