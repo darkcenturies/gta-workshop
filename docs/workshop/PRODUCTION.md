@@ -301,14 +301,13 @@ For sound confirm the recording includes the target output and compare
 one visible cue with its audible onset. A silent track in a valid container
 does not show that the engine was silent.
 
-For a windowed re3 Direct3D 9 session that must stay off the owner's
-visible desktop, keep the process on the default desktop, start it
-without activation, move the window off-screen without activating it,
-and capture with `PrintWindow` using `PW_RENDERFULLCONTENT`. Crop the
-client area from the window rectangle. Send keys with `PostMessage`.
-A secondary desktop without `SwitchDesktop` failed to open a Direct3D 9
-adapter on the tested builds. See the
-[24 December 2026 capture record](../../research/re3-d3d9-offscreen-capture-2026-12-24.md).
+For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
+before launch. Native Direct3D 9 worked with a never-shown window and
+camera readback on the default desktop. For an existing windowed player,
+the off-screen PrintWindow method requires permission to use that desktop.
+On a separate desktop without switching, native adapter initialization
+failed while DXVK produced gameplay frames through Vulkan. Confirm the
+actual renderer, fresh output and exit status separately.
 
 ### Review a changing set of shots
 
