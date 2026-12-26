@@ -824,6 +824,23 @@ and `0df178013e9ba54b65cce1000ebc531e3cc1a79f7d94dd0342836a7c0d028207`
 respectively. These identify the measured files only. Game assets,
 private adaptations and captures remain with their owners.
 
+### Separate a rig comparison from a motion comparison
+
+A 32-node skinned test actor used 20 weighted joints and received 16
+independent rotation channels from the player. Count these separately.
+Helper transforms can inherit a parent pose without having their own
+tracks. Verify the runtime tag mapping against the frame hierarchy before
+using a numeric ID as an array index.
+
+For a rig comparison, keep the same motion and record the slot names and
+blend weights on each frame. In a 492-frame side view at 30 samples per
+second, keeping associations above 0.05 captured the idle, stride, jump
+and melee transitions. Match phases by foot contact or takeoff because
+the same input sequence can start a few frames apart. For a motion
+comparison, hold the rig fixed and also trace which replacement tracks
+actually supplied each rotation. An active slot name alone cannot identify
+its keyframes.
+
 ## Check the displayed rig after selection
 
 A replacement can succeed in the stream reader and still disappear when
