@@ -857,3 +857,35 @@ Check the horizon from inside the volume as well as from street level.
 A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
 the same cloud integral over sky and opaque depth after the strip. Include
 a close opaque depth fixture to catch background leakage onto the subject.
+
+### Checking the return from a scripted camera, 26 December 2026
+
+A letterbox can hide a change to the whole colour pipeline. Capture a
+scripted shot through the first frame with player control. Log camera
+pose, fade, widescreen and control state. Compare consecutive frames at
+the same position outside fades. Exclude bars and HUD. Separately watch
+moving edges through a pan and a hard cut. A useful control is to sample
+the previous clean scene before grading, clear history on cuts and
+repeat with blur disabled. Feeding graded output back into history can
+change both colour and apparent exposure.
+
+A Windows x64 re3 test host (SHA-256
+`b23ac43df6f1fbf75b297e4bc799bc113df5ffbd177024e386742da6a7d620ff`)
+ran at 1280 by 720 on an unswitched desktop using D3D9 through DXVK.
+Native D3D9 could not open a display adapter there. Decode the 10 fps
+captures to RGB24 with FFmpeg 9.0.1. In this example frames 156 and 157
+straddled the handover. Average absolute channel differences over a
+640 by 230 rectangle starting at (320, 220). On an 8-bit scale the
+earlier build measured 24.49, the revised one 2.97 and its blur-off
+control 3.15. Moving objects, compression and unrelated changes between
+builds limit attribution. These values are specific to this shot.
+
+For skip testing, send a single press during flyby setup and a separate
+one on the first frame of scripted control lock. A held key or repeated
+presses can mask a lost edge. Log the first eligible tick and verify
+both camera release and player control. In the revised test the flyby
+ended on tick four. The scripted sequence returned control in 245 ms
+with skip enabled and ran for 9,787 ms with it disabled. A delayed press
+also worked. These were simulated inputs. Physical devices and later
+missions need separate coverage. Only the method and measurements are
+shared here. The test implementation and game captures remain private.
