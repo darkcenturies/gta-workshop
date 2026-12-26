@@ -768,6 +768,31 @@ path taken by the hotter material higher up.
 This tests visual transport. It does not measure a fuel burn rate or
 validate a physical model of combustion.
 
+### Separate a leaking compartment from a drifting puff
+
+Use a side view and a second run from above, with the same damage clock.
+Check the first second of steam. Sampling one weighted gap at a time
+can appear plausible in a single frame and still alternate sides in
+motion. Project the live exit paths into sectors. Retain a traced point
+in each occupied sector, since averaging opposite exits can put a new
+source inside a solid panel. Keep near-field smoke with the opening and
+let released smoke travel independently.
+
+For a cabin comparison, repeat a stationary car shot with the doors
+closed and then open one partially, open it fully, open the opposite
+door and finally remove the windscreen. Record the visible mesh, actual
+door angle, relative air velocity and the accumulated cabin value. A
+cracked pane can still seal an opening. A model without rear doors
+should not acquire holes simply because it has no rear door frames.
+
+The [passenger car airflow study by Mathai and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC7775778/)
+illustrates why opening placement matters for ventilation. Its airflow
+patterns are specific to its geometry and conditions. In a separate
+gameplay comparison, a simple mixed reservoir gave a value of 0.685
+with the doors closed and 0.147 with both front doors open just before
+windscreen removal. These are unitless visual controls. They cannot be
+interpreted as measured concentrations or ventilation rates.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
