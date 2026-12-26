@@ -283,6 +283,24 @@ nonzero range alone cannot establish that the frames are aligned. Inspect
 the angled corner and a second building with visible crossbars at full
 resolution. Check mirrored geometry separately if water uses its own pass.
 
+### Test the last column and uneven rows
+
+In the tower view, inspect the top illuminated pane immediately left of the
+corner. At 1280 by 720 its bright region on scanline 184 ran from x = 806
+to 822, against a post around x = 823. Rounding each column origin from a
+12.6 texel pitch on a 128-unit tile moved the region to x = 801 through
+817. Use the same placement calculation for the room IDs and lit texture.
+Measure both margins. A rectangle can avoid the centre of each post and
+still sit visibly off-centre.
+
+For a second failure case, stream the Portland block beside Callahan Bridge
+and aim from (925, -908, 36) at (1000, -980, 34) at 23:00. Inspect the
+texture named `skyrbrown256128` on locally supplied PC data. Its eight
+columns split into groups of two, four and two. The six rows in the middle
+group do not share the outer sill heights. Check all 48 openings on the
+diffuse before enabling occupancy. A test of transparent pixels outside a
+mask will pass even if the mask itself spans two windows and a wall.
+
 ### Verify the desktop and the selected backend independently
 
 On a second Windows x64 test, querying a foreign thread desktop returned
