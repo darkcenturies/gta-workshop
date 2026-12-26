@@ -277,6 +277,12 @@ Even when the game honours the selected profile and the original texture
 hashes match, compare the active HUD switches and visible counter colours
 with the intended reference preset.
 
+A later dictionary can overwrite a named texture while its mod stays
+enabled. Override one entry in a synthetic two-texture dictionary. Test
+both loose files and streamed archive members at lower, equal and higher
+priorities. At startup and after each live rebuild, compare both entries
+with their expected sources, including the untouched texture.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
