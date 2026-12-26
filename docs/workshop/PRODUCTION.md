@@ -461,6 +461,20 @@ If a timing harness replaces the normal gameplay check, restore menu
 verification before sampling and run the movement and capture check
 afterward so that the normal shutdown can validate the result.
 
+Check the spawn ranges separately from the density sliders. In one
+GTA III test scene, 1× for both ranges gave 2 pedestrians and 21 vehicles.
+With the same density, 1.5× for pedestrians and 2.5× for vehicles gave
+23 pedestrians and 31 vehicles. The near and far clipping distances
+stayed the same. Treat those counts as a scene check, since the camera
+and traffic simulation also affect which actors are present.
+
+Check the Display page with the original text dictionary and all mods
+off. A menu theme can supply labels missing from the base game. For a
+reload check, record the values the game wrote and read them back on a
+second launch. If a test launcher recreates its settings file, supply
+the saved values to its test profile after that reset and verify the
+active ranges in gameplay.
+
 ### Comparing the same building on two maps
 
 Scout the entire camera path on both maps. In a GTA III PC x64 re3
