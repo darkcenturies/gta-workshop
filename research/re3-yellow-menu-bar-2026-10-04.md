@@ -275,6 +275,25 @@ the tab region. Clamp zoom before changing the centre to avoid drift at
 the limit. These runs did not exercise physical input or establish native
 driver parity. Local source, textures and captures remain private.
 
+### Separate texture wear from sampling artifacts
+
+Compare the same word at the same output height. Check RGB and alpha
+inside solid strokes as well as along the outline. In one PC heading
+atlas both varied inside the strokes. A private coverage mask with
+uniform RGB removed the flecks while retaining the transparent counters.
+Increasing scene multisampling alone cannot remove marks inside a glyph.
+For small labels, compare a direct sample against grayscale coverage
+averaged to display size. Inspect the result over both a road and water.
+Watch for a second shadow pass and for adjacent letters touching.
+
+A map archive can contain only terrain tiles. Check symbols, legend text
+and the radar rim independently. In a separate-desktop DXVK capture a
+256-pixel disc was bound while another HUD sprite remained 64 pixels
+wide. Record the width of the texture selected for the actual draw.
+Keep the derived font alive until the last sprite batch using it has
+finished. Include a return to gameplay after navigating a preview page
+in the test.
+
 ## Reproduction and publication boundary
 
 With permitted local game inputs, inspect only the named texture's native
