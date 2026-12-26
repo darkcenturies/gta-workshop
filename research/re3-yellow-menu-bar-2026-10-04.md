@@ -294,6 +294,14 @@ Keep the derived font alive until the last sprite batch using it has
 finished. Include a return to gameplay after navigating a preview page
 in the test.
 
+For shared symbols, check the moving radar, the pause chart and the
+legend in one session. Trace the cache lifetime through every front-end
+unload call. Some hosts visit this path every gameplay frame, so tying a
+gameplay sprite cache to menu cleanup can trigger repeated decoding. In
+a separate-desktop D3D9 test through DXVK 3.1.1 the bound player marker
+was 56 pixels wide. Its independent switch passed off/on restoration.
+That check does not establish that every mission marker appeared.
+
 ## Reproduction and publication boundary
 
 With permitted local game inputs, inspect only the named texture's native
