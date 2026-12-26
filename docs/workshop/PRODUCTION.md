@@ -490,6 +490,14 @@ second launch. If a test launcher recreates its settings file, supply
 the saved values to its test profile after that reset and verify the
 active ranges in gameplay.
 
+For profiles with different defaults, leave the settings under test
+out of the launcher's video fixture. A fixed draw distance in that file
+can hide the preset's initial value. Check a fresh launch, a saved
+override and Restore Defaults. Then change one named preset, open a
+second preset, and reopen the first using different letter casing.
+Confirm that the first keeps its edit, the second keeps its own values
+and neither changes the base profile or the location of save slots.
+
 ### Comparing the same building on two maps
 
 Scout the entire camera path on both maps. In a GTA III PC x64 re3
