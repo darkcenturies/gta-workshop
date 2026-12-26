@@ -472,6 +472,18 @@ main rhythm at −14.4 LUFS. Starting on percussion brought the opening to
 −13.2 LUFS with the same picture timings. Compare equally long windows
 and listen to the transition. These values describe one mix.
 
+If the opening rhythm feels uneven, check the logo lengths against the
+downbeats. At 122 BPM two beats last 29.51 frames at 30 fps. Cutting at
+frames 0, 30 and 59 put both logos inside one bar. In this example the
+first gameplay frame was a keyframe. The remaining 1,256 video packets
+kept their hashes and shifted earlier by exactly 13 frames. Compare
+timestamps as well as payloads across the splice, then decode through it.
+
+To check bass clarity, compare the same beats before and after mixing.
+For one dance track the 90–175 Hz band rose 5.8 dB between kicks and
+0.6 dB during the attack. The RMS windows covered 45–91% and 0–15% of
+each beat respectively. Choose windows by listening to the actual rhythm.
+
 ## Review record
 
 Record question, version, rights, prior finding, evidence type, input hashes,
