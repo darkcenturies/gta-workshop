@@ -933,3 +933,11 @@ compare the executable, manifest, and installed files independently.
 One inspected executable exposed both feature identifiers while the
 installed manifest and data contained neither. This was an offline
 inventory check, not a gameplay test.
+
+
+For a profile-based loader, check the last generated mod catalogue and
+the saved selection as well. In the same inventory, two other modules
+were present on disk and listed as disabled in the active profile.
+Both were enabled in a separate test profile. Check the shortcut target
+and arguments before comparing these records. A successful test in an
+isolated profile says nothing about a saved selection in another one.
