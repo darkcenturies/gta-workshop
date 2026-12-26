@@ -648,3 +648,47 @@ gap 14.362mm. These finite bonnet checks do not resolve the routing findings.
 Actual Scout/Blender 4.5.3 full and close motion views resolved their textures;
 the resulting 20-frame, 20-fps previews use the same new idle constants without
 extra demonstration magnification. Gameplay execution remains unverified.
+
+## GTA III windscreen debris and SA starter timing, 2026-12-26
+
+Why can a windscreen crack and disappear without any glass fragments?
+In a classic PC GTA III test, Kuruma model 111 had a visible windscreen
+and **zero** collision triangles marked as glass. The car glass routine
+needed two such triangles to construct a pane. The panel state reached
+missing even when the routine could not construct it.
+
+To reproduce, use a locally supplied stock car. Count glass surfaces in
+its active collision model. With a fixed front three-quarter camera,
+trace the same frontal ray twice and log both the world hit and panel
+status. Inspect consecutive frames beginning just before the second hit.
+In the test, the status advanced from 0 to 1 to 3. Measuring the visible
+windscreen in vehicle space before hiding it gave an immediate burst
+over the bonnet. The ordinary car highlight pass kept the shards
+translucent. Adding the cracked surface pass made them look opaque.
+Also test the near and far doors separately, an intact second car and
+a repair. A translucent material can cover several panes on custom cars.
+
+The instrumented Windows x64 build combined Hezkore re3 `4b900740`
+and x87 GTA Extended `f8142f1a`. Its SHA-256 was
+`ac6820729189c6a153d2674ea2fc4eb7fa2d0df33272c1618f275afeb3918c35`.
+An isolated D3D9 through DXVK capture at 24 fps showed two independent
+left panes, the frontal transition and repair. Rays were scripted.
+The capture does not establish manual weapon aiming or every model.
+
+For a separate starter comparison, the local settings for
+[Izzy's Lively Vehicle Physics](https://www.nexusmods.com/gtasanandreas/mods/3195)
+identified version 2.0. The x86 SA plugin SHA-256 was
+`8a3e5bdcb68a6b017df24d21a45df1b8676780cd5e5455032be990ce552bdb28`.
+Use a permitted local input with Ghidra 12.1.3, PyGhidra 3.1 and JDK 25.
+The headless import used `-analysisTimeoutPerFile 3600 -max-cpu 4` and
+`-postScript ExportDecompiled.py <local-output>` with the Workshop
+[exporter](../tooling/source/workshop/deploy/ghidra_scripts/ExportDecompiled.py)
+at SHA-256 `f47ae51a30c91880bd9e0843e76595ec68b2b96b19a587f75497fdd6f3c4478c`.
+All 1,021 function entries had assembly and pseudocode. Check floating
+point order against the instructions. The ordinary starter path appears
+to apply a fixed engagement time after limiting a randomized,
+health-dependent crank interval. An isolated III adaptation sampled
+engine-on at 867 ms at health 1,000 and 2,631 ms at health 460.
+These are individual III trials. The SA binary was only inspected
+statically. CLEO analysis did not apply to a native plugin. Game data,
+decompiler output, integration code and captures remain local.
