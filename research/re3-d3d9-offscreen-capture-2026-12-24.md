@@ -242,6 +242,65 @@ Only the method and measurements are shared. The licensed scenes and
 private test harness remain local. These checks do not establish coverage
 of other buildings, distant models or other renderers.
 
+### Check lit glass against the window frames
+
+For classic GTA III PC, aim from (312, -1260, 74) at (240, -1328, 89)
+at 21:30. Stream the scene before capturing. In a 1280 x 720 D3D9
+capture through DXVK 3.1.1 on an unswitched desktop, some bright squares
+crossed the vertical posts and horizontal rails of the dark tower.
+
+1. Inspect both the detailed and distant texture using local data. Plot
+   mean brightness by column and by row to find likely frame lines. Check
+   the peaks against the image because reflections can also produce peaks.
+2. Draw every eligible rectangle over the texture. Check the first and
+   last column and each floor separately. A uniform step can accumulate
+   enough error to cross a post. The tower in this view had ten bays
+   and unequal heights between rails. Splitting the run at the centre
+   post and measuring each row kept the new rectangles inside the glass.
+3. Check that no rectangle includes a frame coordinate. Repeat the
+   original night capture and inspect the corner at an angle. Move back
+   for another view. Matching masks alone cannot establish that the same
+   rooms stay lit through a model switch. Check that in motion.
+
+### Compare flat lighting with a lit glass texture
+
+Repeat the tower shot above with the same room selection, clock, camera,
+frame size and renderer. Save both render targets before cropping. If the
+sky changes between builds, compare the same panes and avoid attributing
+differences in sky colour to the window material.
+
+A paired capture with classic PC data and DXVK 3.1.1 showed a flat patch
+of colour hiding the dividing bars in the neighbouring building. A second
+texture derived from the diffuse in the same UV space retained those bars.
+Use a point sample for the room identifier and a filtered sample for the
+lit texture. This keeps interpolation from blending adjacent room numbers.
+Partial blinds and shading around the edges are artistic choices.
+
+For an offline check, compare the source pixels before and after generation,
+check for zero alpha outside the openings, and measure the brightness range
+inside each pane. A local pass covered 128 layouts and 753 openings. A
+nonzero range alone cannot establish that the frames are aligned. Inspect
+the angled corner and a second building with visible crossbars at full
+resolution. Check mirrored geometry separately if water uses its own pass.
+
+### Test the last column and uneven rows
+
+In the tower view, inspect the top illuminated pane immediately left of the
+corner. At 1280 by 720 its bright region on scanline 184 ran from x = 806
+to 822, against a post around x = 823. Rounding each column origin from a
+12.6 texel pitch on a 128-unit tile moved the region to x = 801 through
+817. Use the same placement calculation for the room IDs and lit texture.
+Measure both margins. A rectangle can avoid the centre of each post and
+still sit visibly off-centre.
+
+For a second failure case, stream the Portland block beside Callahan Bridge
+and aim from (925, -908, 36) at (1000, -980, 34) at 23:00. Inspect the
+texture named `skyrbrown256128` on locally supplied PC data. Its eight
+columns split into groups of two, four and two. The six rows in the middle
+group do not share the outer sill heights. Check all 48 openings on the
+diffuse before enabling occupancy. A test of transparent pixels outside a
+mask will pass even if the mask itself spans two windows and a wall.
+
 ### Verify the desktop and the selected backend independently
 
 On a second Windows x64 test, querying a foreign thread desktop returned
@@ -469,3 +528,357 @@ The audio checks in `valkyrie-capture` were unsuitable for this silent
 recording. Inspect each take visually and verify the uninstrumented player
 separately. Native D3D9 adapter behaviour remains outside this run.
 Game imagery, local binaries and implementation are withheld.
+
+## Matched flight capture
+
+For an aircraft wake comparison, follow the scheduled aircraft with a test
+camera and seek its native path clock once. Advance at the normal logical
+rate. Keep the clock, cloud cover, wind, camera offsets and warmup identical
+in both passes. Suppress the actor contribution to weather in one pass.
+Leave cloud rendering enabled in both.
+
+On a Windows x64 re3 test host using D3D9 through DXVK, four takes ran on
+separate unswitched desktops. A hidden probe confirmed desktop assignment
+before each launch. Each renderer window remained hidden and outside the
+foreground during monitoring. The capture host SHA-256 was
+`c5f8ac64cafc9d74d6c9535e19f2956ac3c24b00df3f8dd1896f68deeab49aa6`.
+
+Sample positions against simulation time before using a velocity field for
+wake strength. The scheduled prop aircraft travelled about 3.9 world units
+in 0.4 seconds. Its reported speed converted with the jet path factor was
+only about 0.01 units per second. Inspect the loaded mesh, too. Lamp
+markers alone cannot distinguish full wings from a clipped replacement.
+
+At 15 captured frames per second, each jet take contained 168 frames and
+each prop take contained 111. Aircraft and camera coordinates agreed to
+two decimal places across the paired takes at all 28 jet and 19 prop
+checkpoints. The side-by-side export decoded to 279 frames in 18.6 seconds.
+This verifies camera and path alignment at those checkpoints. It does
+not measure real circulation or certify other aircraft or renderer paths.
+No game frames, model data or private implementation are distributed.
+
+## Distinguishing emitter placement from light and airflow failures
+
+On Windows x64, hidden D3D9 captures through DXVK exposed three independent
+failure modes. Use the existing isolated capture procedure and a disposable
+test profile. Keep the simulation clock, camera and environment fixed.
+
+* For a scripted fire, log the requested size as well as the resolved
+  particle radius. The burning vehicle on the starting bridge requested
+  zero size. That selected a visible default particle but produced no light
+  when passed directly to a strength check. Compare the road and barrier
+  outside the sprite. They darkened independently of the visible fire.
+  Resolving the default for illumination restored both surfaces.
+* For a vehicle, inspect which atomic the damage system actually renders.
+  A bent panel can be raised at one corner while its hinge is shut. Check
+  the intact, smashed, rotating and detached states from opposite sides.
+  The body collision proxy can remain over an exposed engine. Compare
+  the live panel triangles and the engine surface separately. A rear-engine
+  sample also exposed an incorrect assumption that ignition belongs near
+  the front lights. Verify smoke and ignition against the same attachment.
+* For a stationary burnout, sample all four wheel states and longitudinal
+  chassis speed in the same frame. The two driven wheels reported slip
+  while the measured forward component stayed near 0.0013 in game units.
+  A wake derived only from translation misses this case. Include spin and
+  contact position, then release the pedals and check that previously
+  emitted smoke continues to drift independently.
+
+Each take ran on a separate unswitched desktop with hidden window and
+foreground checks throughout. These checks cover representative effects
+and camera angles. They cannot establish fluid accuracy or coverage of
+every replacement vehicle. No game assets or captures are included.
+
+## Comparing a latched panel with an open flow path
+
+Keep the source vehicle, engine damage time, weather and camera constant.
+Record one pass with the original panel and one with its damaged atomic.
+For each, start latched, raise the hinge through its full range, then
+detach the panel. Inspect both sides, including a view where the rising
+flame crosses the top of a wall against the sky.
+
+In an isolated Windows x64 re3 D3D9 test through DXVK, the same vehicle
+reported a zero opening angle with either mesh latched. The damaged mesh
+had both a raised crease and a shortened forward rim. An emitter chosen
+from the highest vertex put flames near the windscreen despite a visible
+front opening. In a matched rerun, comparing longitudinal cross sections
+of the intact and active rims kept the source at the open edge. Switching
+seams every few frames had left old particles hanging above an intact
+panel. A stationary source with moving gas avoided that failure.
+
+Watch the top of the flame as the background changes. In the first night
+pass it ended abruptly along the distant barrier silhouette. The repeat
+pass used a tapered strip with depth per row after the weather composite.
+The tip continued into the sky while the nearer bonnet still hid the base.
+Changing both mesh and pass order together means this comparison cannot
+attribute the improvement to either change alone.
+
+Check the cool edge of a jet during firing and after release. A coloured
+layer below accumulated additive fire lost its tint in daylight. Compositing
+the attenuating layer over the luminous edge retained it. Treat colour as
+an art choice. A colour change alone gives no evidence that the gas follows
+the opening or remains attached during motion.
+
+For related examples see the [NVIDIA fluid rendering chapter](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids),
+especially figures 30-4, 30-5 and 30-14, and [Valve's smoke examples](https://www.counter-strike.net/cs2).
+These are comparison references. The tests above do not reproduce or
+validate either game simulation.
+
+### Separate a moving outlet from a moving source
+
+In a follow-up Windows x64 re3 D3D9 test through DXVK, the latched,
+lifting, fully raised and missing states were recorded from the same
+camera. Checking only the endpoints missed a sideways shift during the
+lift. Record the ignition point in chassis coordinates on each frame,
+including the transition between damaged and missing geometry. In three
+instrumented 1280 by 720 takes, each with 152 samples, the corrected point
+was constant to five decimal places. The visible exit could still move.
+
+Compare both sides and a high view. The side view hid a line where a
+textured sheet was nearly edge-on. The high view revealed evenly spaced
+bright spots when too few flow paths were sampled. Track the underside
+of the visible panel and check the first opening along each path. A fixed
+origin alone does not establish that the full width of a flame clears a
+folded surface. These observations cover one vehicle and one scripted
+sequence.
+
+For smoke, compare one isolated puff with a sustained stream and its
+decay. A multicolour sprite drawn additively over each puff produced
+white patches and visible circles in a daylight capture. Using its colour
+as an input to smoke scattering preserved the depth and noise of the
+cloud. Check saturation separately. Strong colour can hide the surface
+being inspected. Game textures and capture instrumentation stay with the
+owner.
+
+### Test the width of the fire and the depth of the smoke
+
+In another 1280 by 720 DXVK capture, distributing source samples by
+triangle area kept the fire spread across the engine when the cover came
+off. Compare the same samples in vehicle coordinates at every opening
+angle. Trace the free edge as the panel lifts. A centreline can clear the
+edge while the textured triangles still cross the panel. Clip the complete
+triangles against the panel in local coordinates and check interior points
+in the resulting fragments. A sample test can detect penetration but cannot
+prove every point clear. Include the folded damage mesh and both side views.
+
+Keep steam, grey smoke, ignition and the first few seconds of burning in
+one continuous take. Frame the plume against both a wall and the sky.
+A hard edge that followed the distant parapet survived a change to the
+depth clear value check. Drawing nearby smoke after the weather composite
+removed the edge in the same scene. Retain the opaque depth test for the
+ray and check a foreground obstruction too. A crop that excludes the
+skyline can hide this failure.
+
+### Separate the ignition flash from sustained combustion
+
+Use the engine clock to schedule a single burst on the transition into
+burning. In a vehicle test the damage tick and fire manager both visited
+the same vehicle. Key the transition to the vehicle instance and keep the
+same clock while its bonnet changes pose. Count ember births over elapsed
+time so a missed draw catches up and a second camera does not duplicate
+them. Test repeated visits, a clock wrap, a reused instance and 30, 60,
+165 and 240 Hz. Sample smoke from the hot openings and compare its rise
+and colour during ignition, after the flash and after extinction.
+
+A white vertex colour alone did not make an amber texture look white.
+Compare a fixed crop of the same exposed engine at 1280 by 720 under
+D3D9 through DXVK. Count pixels with red above 243, green above 239
+and blue above 218 in decoded 8-bit frames. In one 30 fps comparison,
+the median over frames 76 to 111 went from 12 to 9,588 after changing
+the shape and compensating for the native palette in the core. Inspect
+the orange edges, nearby paint and smoke separately. The count cannot
+distinguish a luminous core from a blown-out background and is not a
+temperature measurement.
+
+### Verify rising distortion independently of the flame
+
+In a 1280 by 720 Windows x64 re3 scene through D3D9 and DXVK, three
+different errors produced superficially similar stripes. Clipping a flame
+to the projection of a hinged panel left straight vertical cuts even above
+the highest edge. Limiting the exclusion to the sheet let the tip curl
+back over it. In a separate pool-fire test, applying an outlet's nonzero
+texture offset to a free flame made its bottom row bright. The resulting
+straight edge moved with each particle. Starting the free flame at zero
+emission removed those edges. Check an overhead view as well. A projected
+width offset towards the eye can cancel the apparent rise and collapse the
+flame to a line.
+
+For heat shimmer, see the rising front-buffer samples in the
+[gta-reversed San Andreas post-effects reference](https://github.com/gta-reversed/gta-reversed-modern/blob/master/source/game_sa/PostEffects.cpp).
+An adaptation tested here used local regions and retained scene depth.
+Read the same render target immediately before and after refraction, ahead
+of the interface. Independent runs change the fire, traffic and exposure.
+Pair the two images by frame number and compare a straight skyline behind
+the flame with the outline of a nearer car. During a bridge test, the
+background shifted while the foreground roof remained sharply outlined.
+In the first of 65 paired frames, 73,490 pixels differed by more than
+three levels in at least one 8-bit RGB channel. This establishes that the
+pass changed the image. It cannot establish physical accuracy or exclude
+edge bleeding. The capture included a burning wreck before the intended
+test started. Gate the recording on the selected fire's ignition, not the
+first hot region visible anywhere. Keep raw captures and game data local.
+
+### Check the transition from a confined flame to a free plume
+
+In a second 1280 by 720 DXVK capture on the same bridge, triggering on
+the selected ignition yielded 96 paired frames. The small wedges across
+the closed cover were present before refraction. Fading the hidden route
+at small clearances cleaned up the seam. Applying the same width
+restriction all the way down to the engine instead produced narrow,
+parallel columns as the cover lifted. Limit that turn to the outlet and
+check the width below a half-raised panel from the side.
+
+For local buoyancy, the [GPU Gems 3 fluid simulation chapter](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids)
+describes velocity advection and pressure projection. When an existing
+cloud renderer already integrates ambient velocity, advect the thermal
+field through the combined flow and pass only the additional thermal
+motion to smoke. Otherwise crosswind can move one puff twice.
+
+A standalone C++17 check injected heat for 24 steps at 30 Hz with a
+positive horizontal background velocity. Temperature was higher at a
+downwind sample than at the corresponding upwind sample 0.7 m above
+the source. Vertical velocity was positive there. Check interpolation
+against the previous time step, remove the source and verify cooling,
+then clear the field to check for stale state after a reload. This
+checks direction and continuity. It does not validate physical scale,
+global conservation or interactions between distant local volumes.
+
+### Check whether moving air reaches the visible flame
+
+A time-varying velocity field can still produce a nearly static flame
+when each frame redraws the entire flame from the current outlet.
+In an isolated bridge capture a panel opened over a burning engine.
+The root moved correctly, but there was little indication of the
+path taken by the hotter material higher up.
+
+1. Supply steady heat in still air. After warm-up, sample horizontal
+   velocity above the source over several seconds. A change of sign
+   in a controlled turbulent test checks that the column can roll.
+   Also check continuity from the previous simulation tick.
+2. Repeat a fixed camera sequence at normal speed. Track the root,
+   the detached tips and the smoke above them separately. When the
+   outlet turns, previously released material should keep moving.
+3. Watch the highest edge of a raised panel. Many nearby paths can
+   converge there and make a bright ball even with correct depth.
+   Compare the same camera with no cover. A useful control is to
+   reduce energy only on the overlapping routes.
+4. Sample the leading edge and centre of a puff. A velocity difference
+   can widen the puff while reducing its opacity. Check that young soot
+   still connects to the flame and that background wind is applied once.
+
+This tests visual transport. It does not measure a fuel burn rate or
+validate a physical model of combustion.
+
+### Separate a leaking compartment from a drifting puff
+
+Use a side view and a second run from above, with the same damage clock.
+Check the first second of steam. Sampling one weighted gap at a time
+can appear plausible in a single frame and still alternate sides in
+motion. Project the live exit paths into sectors. Retain a traced point
+in each occupied sector, since averaging opposite exits can put a new
+source inside a solid panel. Keep near-field smoke with the opening and
+let released smoke travel independently.
+
+For a cabin comparison, repeat a stationary car shot with the doors
+closed and then open one partially, open it fully, open the opposite
+door and finally remove the windscreen. Record the visible mesh, actual
+door angle, relative air velocity and the accumulated cabin value. A
+cracked pane can still seal an opening. A model without rear doors
+should not acquire holes simply because it has no rear door frames.
+
+The [passenger car airflow study by Mathai and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC7775778/)
+illustrates why opening placement matters for ventilation. Its airflow
+patterns are specific to its geometry and conditions. In a separate
+gameplay comparison, a simple mixed reservoir gave a value of 0.685
+with the doors closed and 0.147 with both front doors open just before
+windscreen removal. These are unitless visual controls. They cannot be
+interpreted as measured concentrations or ventilation rates.
+
+## Testing a grid visible through cloud
+
+On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
+layer were visible in the raw frames even with actor wakes disabled.
+A separate fine diagonal pattern was most apparent around the moving
+wingtips. Check both the world-space texture period and the screen-space
+sample pattern before blaming the encoder or the aircraft.
+
+A useful regression is to freeze time, disable actor contributions and move
+the camera sideways by the suspected texture period. Measure the sum of
+squared differences between horizontal gradients of the two views. Divide
+by the mean of the same measure for two nearby offsets. A low ratio means
+the pattern matches unusually well at that distance. For a 128 by 128 GPU
+readback, three starting points, gradients eight pixels wide and offsets
+of 30, 39 and 48 world units, the ratio at 39 went from 0.640 to 0.961
+after changing how the scales and channels were combined and how the volume
+was sampled. This is a regression for that scene. It does not show that
+all repetition is gone at every scale.
+
+Repeat the flight with the same weather, camera and trajectory. Compare
+the jet with wakes disabled, then enabled, then a smaller prop aircraft.
+The capture host SHA-256 was
+`ce8201f902349ef1b6860f09c577c65c1743a15a648647c1b6daa5d68dbb944c`.
+All six takes ran hidden on unswitched desktops. Paired camera and aircraft
+positions agreed to two decimals at 75 checkpoints. The comparison decoded
+to 447 frames at 15 fps. A trial with fully randomised sample offsets
+replaced the fine stripes with visible grain. Small offsets for short ray
+intervals reduced that grain. Inspect the moving highlights as well as a
+still frame. The extra samples near the deck were not GPU-timed.
+
+## Distinguishing a painted wake from cloud displacement
+
+A fixed view of a turning aircraft can reveal bands that a camera following
+the aircraft obscures. Repeat the path with actor flow disabled and enabled.
+Keep the cloud seed, time, viewpoint and sampling rate fixed. A third pass
+through uniform material is a useful diagnostic. A volume-preserving
+rotation of a uniform field should leave it uniform. A bright line in that
+case suggests a source of colour or density in the wake calculation.
+
+In a Windows x64 re3 D3D9 capture through DXVK, distinct parallel bright
+bands disappeared after replacing an added rim and centre thinning with
+transport of the existing cloud field. On bends, share one boundary
+between consecutive wake sections to avoid counting the same slice twice.
+Check opposite vertical velocities inside and outside each wingtip and
+estimate the area change by tracing two nearby perpendicular offsets.
+These are local checks on a prescribed flow. They do not prove global
+conservation after interpolation, clipping or overlapping wakes.
+
+The instrumented capture host SHA-256 was
+`e359084c3c1a40ba9afba7b33546299bb3bd51174863d77cace973ee21fb1a69`.
+Hidden recordings on unswitched desktops used the native jet and prop
+routes at 960 by 540. Camera and aircraft coordinates matched to two
+decimals at 67 checkpoints across three before/after pairs and at 20
+more checkpoints for the stationary control pair. The comparison decoded
+to 399 frames at 15 fps. Movement was easiest to see against textured
+clouds after the aircraft passed. The wake remained subtle in the chase
+view. The 39-unit repetition check above gave a ratio of 1.007.
+
+For near smoke, repeat a stationary plume test at a wall with open sky
+behind it. A sharp cut exactly along the skyline can come from applying
+the full background fog distance to foreground smoke. Keep opaque depth
+for ray termination and apply atmospheric attenuation at the plume range.
+In a bridge test, drawing the plume after weather and before bloom removed
+the discontinuity where the wall ended.
+
+### Separating wind from aircraft wakes
+
+On a Windows x64 re3 test host with Direct3D 9 through DXVK (SHA-256
+`6a32c43f48abefba60d7eae3cdda756fa04202108f4137256404fd5c99489241`),
+record the native scheduled flight twice at fixed time of day. Advance
+simulation time at 30 Hz and capture every other tick after 24 warm-up
+ticks. Keep the aircraft visible in both passes. Suppress the moving actor
+feed to the weather renderer for the control. Preserve the wind, time
+step, weather, camera and flight path. Compare the logged positions,
+camera and wind before interpreting frame differences.
+
+Use a chase camera to inspect near-wing motion and a stationary camera
+to see whether a disturbance stays in the air after the aircraft passes.
+The test here used 120 frames per pass at 1280 by 720. Compare frames
+before the aircraft enters as a noise control. A small whole-scene
+difference can come from unrelated scene animation. A difference image
+amplifies motion and must be labelled separately from the original view.
+Holding time of day fixed can reveal a cloud animation incorrectly tied
+to clock time. Freeze simulation time separately to check pause behavior.
+
+Check the horizon from inside the volume as well as from street level.
+A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
+the same cloud integral over sky and opaque depth after the strip. Include
+a close opaque depth fixture to catch background leakage onto the subject.

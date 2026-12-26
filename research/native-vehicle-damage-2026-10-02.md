@@ -648,3 +648,122 @@ gap 14.362mm. These finite bonnet checks do not resolve the routing findings.
 Actual Scout/Blender 4.5.3 full and close motion views resolved their textures;
 the resulting 20-frame, 20-fps previews use the same new idle constants without
 extra demonstration magnification. Gameplay execution remains unverified.
+
+## GTA III windscreen debris and SA starter timing, 2026-12-26
+
+Why can a windscreen crack and disappear without any glass fragments?
+In a classic PC GTA III test, Kuruma model 111 had a visible windscreen
+and **zero** collision triangles marked as glass. The car glass routine
+needed two such triangles to construct a pane. The panel state reached
+missing even when the routine could not construct it.
+
+To reproduce, use a locally supplied stock car. Count glass surfaces in
+its active collision model. With a fixed front three-quarter camera,
+trace the same frontal ray twice and log both the world hit and panel
+status. Inspect consecutive frames beginning just before the second hit.
+In the test, the status advanced from 0 to 1 to 3. Measuring the visible
+windscreen in vehicle space before hiding it gave an immediate burst
+over the bonnet. The ordinary car highlight pass kept the shards
+translucent. Adding the cracked surface pass made them look opaque.
+Also test the near and far doors separately, an intact second car and
+a repair. A translucent material can cover several panes on custom cars.
+
+The instrumented Windows x64 build combined Hezkore re3 `4b900740`
+and x87 GTA Extended `f8142f1a`. Its SHA-256 was
+`ac6820729189c6a153d2674ea2fc4eb7fa2d0df33272c1618f275afeb3918c35`.
+An isolated D3D9 through DXVK capture at 24 fps showed two independent
+left panes, the frontal transition and repair. Rays were scripted.
+The capture does not establish manual weapon aiming or every model.
+
+For a separate starter comparison, the local settings for
+[Izzy's Lively Vehicle Physics](https://www.nexusmods.com/gtasanandreas/mods/3195)
+identified version 2.0. The x86 SA plugin SHA-256 was
+`8a3e5bdcb68a6b017df24d21a45df1b8676780cd5e5455032be990ce552bdb28`.
+Use a permitted local input with Ghidra 12.1.3, PyGhidra 3.1 and JDK 25.
+The headless import used `-analysisTimeoutPerFile 3600 -max-cpu 4` and
+`-postScript ExportDecompiled.py <local-output>` with the Workshop
+[exporter](../tooling/source/workshop/deploy/ghidra_scripts/ExportDecompiled.py)
+at SHA-256 `f47ae51a30c91880bd9e0843e76595ec68b2b96b19a587f75497fdd6f3c4478c`.
+All 1,021 function entries had assembly and pseudocode. Check floating
+point order against the instructions. The ordinary starter path appears
+to apply a fixed engagement time after limiting a randomized,
+health-dependent crank interval. An isolated III adaptation sampled
+engine-on at 867 ms at health 1,000 and 2,631 ms at health 460.
+These are individual III trials. The SA binary was only inspected
+statically. CLEO analysis did not apply to a native plugin. Game data,
+decompiler output, integration code and captures remain local.
+
+### Checking moving panels and regional damage in III
+
+The same upstream pair was tested on Windows x64 with D3D9 through
+DXVK on an isolated desktop. A settings comparison against the same
+SA 2.0 input found 34 non-motorcycle defaults plus a model class
+section. Matching the settings alone cannot establish gameplay parity.
+Use three separate checks with a locally supplied stock Kuruma.
+
+1. Trace identical 10-point shots through the weapon line-of-sight
+   routine. Pass the returned world contact to vehicle damage. Some
+   call sites omit this argument, leaving the default zero vector and
+   losing the hit region. The test applied 13 points at the front
+   and 7 at a rear quarter at 130% and 70% respectively. The second
+   of two higher frontal rays removed the windshield. This diagnostic
+   explicitly invoked damage after the trace. It did not test every
+   weapon's trigger path. Build SHA-256 was
+   `996afbeb9b7a5efc0f622d4c0389e699f01a45f3c916f9da1216d0e4a8bdd842`.
+2. Put a small sphere at the outer part of an open door and close the
+   door without moving the target. In the native collision routine,
+   each model's spheres are tested against the other model's bounds.
+   Initializing only the moving panel's bounding sphere yielded zero
+   contacts in both positions. With its box initialized too, the same
+   test produced four contacts open and zero closed.
+3. Log throttle, hinge angle and the rolling close animation separately.
+   A free hinge can swing shut before the timed close ever starts.
+   In the corrected trial the timer crossed one second at 1,033 ms.
+   For a blocked exit, check body placement throughout the transition.
+   A side crawl carried the driver outside the door before the climb.
+   A forward rise with a landing height sampled on the bonnet kept the
+   exit over the windscreen. The test forced both door-clearance checks
+   to fail. It does not establish detection in every parking space.
+
+Trials 2 and 3 used scripted inputs and the same instrumented build,
+SHA-256 `33371b1edbd0d665c268cda64a28eb115fcf582aa325268c5f459cfbcdcd9f4e`.
+These observations concern a III adaptation. They establish neither
+SA runtime measurements nor multiplayer behavior.
+
+### Keeping a punctured tyre in contact with the road in III
+
+Tested the same III upstream pair on Windows x64, D3D9 through DXVK
+3.1.1. In a local diagnostic, hold a side camera on a stock Kuruma
+at 24 fps. Accelerate, trigger a left front puncture at 2.81 s, brake
+at 5.45 s and repair at 7.72 s. Compare the hub against the recorded
+road contact in the car's local vertical axis. Use the same input
+sequence and check the wheel across several rotations.
+
+- Scaling the wheel vertically made the rim oval. The measured wheel
+  used a nominal radius of 0.35 world units and its mesh had 135 vertices.
+  The wheel render callback selects the distance variant again after
+  the wheel has been posed. Deform a private copy of that variant at
+  draw time. Transform the road normal into wheel space and compress
+  only the outer rubber below the axle. Start from the original vertices
+  each frame and restore the shared variant immediately after drawing.
+- Check both grip and particle ownership. In the first run two loss
+  factors multiplied and two emitters ran on the same wheel. The stock
+  emitter started before deflation and the resulting spray crossed the
+  door. With one emitter, require a loaded spring on a hard surface.
+  The contact timer alone can remain positive after a wheel lifts.
+  Project the current hub onto the contact plane, constrain launch
+  velocity after the particle profile adds its random spread, and vary
+  the burst rate with elapsed simulation time and tangential speed.
+- Median local hub height in the revised trial was 0.351 before the
+  puncture, 0.254 while flat and 0.354 after repair. Sample windows were
+  1.20–2.66, 4.25–5.00 and 8.20–9.00 seconds. The original flat trial
+  measured 0.230. Disabling sparks suppressed rim spray in the sampled
+  frames while leaving the flat wheel visible. Custom wheel radii,
+  materials and airborne transitions need separate checks.
+
+Diagnostic SHA-256 values were
+`8597f1ce613db180851aa987c5c72c317225e4d176385954cb8c843021f0ad44`
+before and
+`fc5737c6373bbd22cd7f03ba2ff3903b6b9747c3c39ed605aab11fac6d3f7650`
+after. The test invoked the native tyre event directly. Assets,
+instrumentation and captures remain local.

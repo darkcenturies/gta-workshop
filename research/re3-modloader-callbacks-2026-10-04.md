@@ -60,3 +60,65 @@ native binaries, local logs and game payloads stay outside this library under
 its [publication boundary](../PUBLICATION.md). This note neither distributes a
 loader package nor claims a general supported release. Readers need their own
 permitted source/assets and an independently reviewed engine integration.
+
+## Diagnose enhanced textures with an interface mod disabled
+
+A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
+data found an important distinction. Disabling an overlay leaves the
+next available file in effect. That file can itself be a replacement.
+
+1. Resolve the shortcut and inspect the saved selection, the generated
+   mod list and the active loader include list for that profile. Check
+   the profile directory and any shared cache for both texture dictionaries.
+2. Follow the [file selection order](../docs/workshop/PRODUCTION.md#verify-selection-and-rollback)
+   of the specific build through to the configured data directory. Compare
+   each candidate with a known original from the same PC edition using
+   PowerShell Get-FileHash. Check both dictionaries independently.
+3. Compare dimensions by texture name inside each dictionary. In this
+   case both HUD files had 38 named entries. The replacement radar icons
+   measured 64 by 64 pixels where the reference used 16 by 16. The main
+   font sheet measured 2048 by 2048 instead of 512 by 512. The alternate
+   font sheet kept its original dimensions, so checking that sheet alone
+   would have missed the difference.
+
+The profile had no enabled interface replacement and neither dictionary
+was present in its higher-priority lookup locations. Both files at the
+configured source differed from the independently verified originals.
+This check used saved state, source inspection and Python 3.11 read-only
+texture metadata. It did not trace a running renderer or establish who
+installed the files. Game data and private configuration remain local.
+
+### Validate two texture switches independently
+
+A follow-up on 26 December 2026 used a Windows x64 GTA III PC source
+build with MSVC 14.51. A local mod installation receipt identified
+both replaced files. The two installed SHA-256 values matched the
+corresponding entries in the installer payload. Two preserved pre-install
+files matched independent PC originals. Timestamps alone would not have
+identified the source. When checking installer recovery data, validate
+the contents of each file before using it. A numbered recovery slot
+can hold different data on another machine.
+
+To reproduce the selection check, use a fresh profile and two locally
+licensed texture dictionaries with distinctive dimensions. Resolve each
+dictionary independently before starting the renderer. After the first
+gameplay frame, inspect the raster width of the bound main font and
+sniper weapon icon. Compare both values on every restart.
+
+| Selection | Main font width | Weapon icon width |
+| --- | ---: | ---: |
+| Fresh profile | 512 | 64 |
+| Enhanced font only | 2048 | 64 |
+| Enhanced HUD only | 512 | 256 |
+| Both enhanced | 2048 | 256 |
+| Both disabled again | 512 | 64 |
+
+These measurements came from five starts using the
+[isolated desktop method](re3-d3d9-offscreen-capture-2026-12-24.md)
+with the D3D9 player through DXVK. The final row checks for stale
+overrides in a warm cache. Width distinguishes these particular inputs.
+It cannot distinguish two textures with different pixels at the same
+size. Use verified file identities alongside the raster measurements.
+The test exercised startup selection, not live replacement or every
+language-specific dictionary. The integration, captures, game data
+and installer records remain private.
