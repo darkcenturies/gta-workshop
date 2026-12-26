@@ -369,6 +369,24 @@ an animated caption could mask a hold. Check decoding separately with
 This offline check says nothing about current engine frame pacing.
 Game footage and source recordings stay with their owners.
 
+### Comparing the same building on two maps
+
+Scout the entire camera path on both maps. In a GTA III PC x64 re3
+capture test (D3D9 through DXVK 3.1.1), a clear view of an avenue on
+one map put the camera against a wall on the other. A second start
+position crossed a tree canopy. Starting beyond the tree kept the
+street visible through the original arch and down the open avenue.
+
+For a moving split, record the eye position and target path, field of
+view, weather selection, game clock and frame index. Run both passes at
+the same simulation step and align by capture frame after settling.
+Here, the logged camera coordinates at 0.01 world unit precision and
+the clock to the minute agreed across all 162 frames of each of four
+30 fps paths. Check the first, middle and last pictures against a fixed
+feature such as the far tower or the kerb. Equal clock readings still
+produced different lighting. Traffic and walkers varied between takes,
+so one crossing cannot establish a change in population density.
+
 ## Sound production
 
 Check existing banks, dialogue keys, transcript, trigger, locale, usage rights
