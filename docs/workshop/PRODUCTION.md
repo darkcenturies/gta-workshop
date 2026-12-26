@@ -405,6 +405,34 @@ parameter sets in the insert. Check stream configuration before joining.
 Review thumbnail lettering at small size and label illustrated artwork
 separately from gameplay evidence.
 
+### Check what the camera draws before comparing frame times
+
+Two GTA III re3 builds can return the same draw distance slider value
+while scanning different amounts of the city. In a Windows x64 check on
+26 December 2026, both used 1.8. A separate diagnostic pair held the far
+plane at 12,000 world units and changed the nearby detail multiplier from
+100 divided by the field of view to 70 divided by it. The mean sector
+count fell from 424 to 221 across three views. The extra counters affect
+timing, so use that pair to explain workload only.
+
+To repeat the check on a licensed local installation, fix the time at
+12:30 in sunny weather. Set the camera at (808.5, -940, 38.5) looking at
+(857, -940, 32), then repeat with views toward the water and back along
+the bridge. Record the camera matrix, actual clipping plane, active
+components, nearby sector count, mesh draws and active pedestrians and
+vehicles. Compare the effective detail scale even when the menus agree.
+
+For timing, remove the diagnostic counters. The test used D3D9 through
+DXVK 3.1.1 at 2560 × 1440 on an unswitched desktop with vertical sync
+and the limiter off. Take a matching screenshot before sampling. Warm up
+for 240 frames per view, then read `QueryPerformanceCounter` at the same
+point in 721 consecutive frames. Divide 720 by the elapsed seconds for
+throughput. Count individual intervals over the frame budget separately.
+Two passes yielded 4,320 intervals per build. Exclude runs with overlapping
+compilation, a competing game or an incomplete exit. This measures
+offscreen throughput. Driving and displayed frame pacing need separate
+tests. The instrumented executables and captures stay local.
+
 ### Comparing the same building on two maps
 
 Scout the entire camera path on both maps. In a GTA III PC x64 re3
