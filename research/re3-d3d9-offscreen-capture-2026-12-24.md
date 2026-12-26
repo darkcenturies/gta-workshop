@@ -53,7 +53,7 @@ apply.
 The private capture helper is withheld. The reusable method is:
 
 1. Hash-check the executable. Keep a backup of the profile INI.
-2. Temporarily set a windowed mode, for example 1440×1080, and skip
+2. Temporarily set a windowed mode, for example 1440Г—1080, and skip
    movies if the profile would otherwise play them.
 3. Start the process on the default desktop with
    `STARTUPINFO.wShowWindow = SW_SHOWNOACTIVATE`. Do not call
@@ -136,7 +136,7 @@ Choose the surface before launching. Moving an already visible window can
 flash on screen. When the visible desktop must stay untouched, use a host
 that never shows its window or an isolated desktop with a verified backend.
 
-| Windows x64 test at 1280 × 720 | Result |
+| Windows x64 test at 1280 Г— 720 | Result |
 | --- | --- |
 | Native D3D9, hidden window on the default desktop | In-engine readback produced three noon and three night frames per run. |
 | Native D3D9, separate desktop without switching | The same test executable failed at renderer open, returned 1 and produced no frames. |
@@ -201,7 +201,7 @@ The private harness, game frames and binaries stay with their owners.
 ### Check individual rooms across frames
 
 A follow-up on Windows x64, classic GTA III PC data and a windowed re3 D3D9
-test host used 1280 × 720 render-target captures. A fixed camera alone
+test host used 1280 Г— 720 render-target captures. A fixed camera alone
 initially showed the wrong neighbourhood. The player was still at the
 mission start. Requesting the scene around the camera before capture brought
 the intended building into view. Check the streamed model and camera
@@ -315,7 +315,7 @@ against the game process or a session child and never switched desktops.
 
 Native D3D9 again reported an adapter-open failure. In the isolated
 session, the same player bytes under the supported DXVK basename produced
-1280 × 720 frames and clean exits for two distinct profiles. Verify the
+1280 Г— 720 frames and clean exits for two distinct profiles. Verify the
 session-specific backend log, fresh render-target capture and process
 result together. A stale renderer error file from a prior attempt remained
 after a successful run. Check file timestamps and collect each run separately.
@@ -351,7 +351,7 @@ accelerator and brake inputs. Holding the accelerator alone drove the test
 car into the barrier. Record vehicle position, camera position, FOV, clock,
 weather and simulation time on every frame. Repeat with only the wake
 switched off. Check the log before comparing images. Here the two runs
-covered about 95 metres at 1280 × 720, with 240 frames at a fixed 30 Hz.
+covered about 95 metres at 1280 Г— 720, with 240 frames at a fixed 30 Hz.
 Positions and FOV matched at recorded precision. Elapsed times differed
 by at most one millisecond. These historical captures used hidden native
 D3D9 readback. They did not verify an isolated desktop or real-time FPS.
@@ -398,7 +398,7 @@ launcher can spawn a child, so monitor the actual rendering process.
 The same production player and graphics module ran from hard links in
 a separate test folder. With native D3D9, 1,990 external checks detected
 no visible or foreground game window. The engine reported 402 gameplay
-frames, 5.51 units of movement and a fresh 1280 × 720 capture. Polling
+frames, 5.51 units of movement and a fresh 1280 Г— 720 capture. Polling
 alone can miss brief transitions. This run checked startup and movement
 on foot. The scripted drive above used a dedicated test host.
 
@@ -1016,3 +1016,27 @@ For D3D9, place timestamp queries around the draw and read them several
 frames later without flushing. Reject disjoint samples. Report resolution,
 renderer, sample count and percentiles. This measurement excludes the
 surrounding lighting and composition passes.
+
+### Reproduce a moving seam and a missing jet
+
+Use two low road cells beside two higher pavement cells. Wet only one end
+of the upper row. Raise the water by small increments through the wetness
+threshold and the kerb height. At the intersection shared by three or four
+faces, compare the emitted position and thickness on every incident face.
+Even equal heights can leave a T-shaped hole when two faces shift the same
+vertex sideways by different amounts. Compute a single result per grid
+intersection using both rows and columns. Check the transition again as
+water drains. Save matching frame numbers and enlarge the same crop with
+nearest-neighbour sampling.
+
+Aim a continuous jet across a distant tree and place an opaque obstacle in
+front of part of the jet. Check both crossings. A gap at the tree can mean
+that fading scenery draws over spray which leaves depth unwritten. Drawing
+spray after the scenery with the original scene depth bound lets the front
+obstacle hide the jet. Test translucent foregrounds separately because they
+may leave depth unwritten too. Time surface and spray draws individually,
+and count the cost of projecting droplets separately from the grid update.
+
+Before timing a sequence of launches, check the width and height in the
+first gameplay capture against the reference. The verification camera may
+default to a smaller output even when a previous run selected a larger one.
