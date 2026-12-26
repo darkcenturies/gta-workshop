@@ -941,3 +941,22 @@ were present on disk and listed as disabled in the active profile.
 Both were enabled in a separate test profile. Check the shortcut target
 and arguments before comparing these records. A successful test in an
 isolated profile says nothing about a saved selection in another one.
+
+
+### Check referenced materials and the streamed prison body
+
+For a GTA III PC rigid model with 17 frames and 16 parts, both hand
+geometries declared seven materials. All triangles in each hand used
+slot zero. The same atlas covered the other fourteen parts. Listing
+all the material names would have suggested missing textures incorrectly.
+Compare triangle material indices and active mesh splits to the supplied
+texture dictionary, then inspect the hands in the renderer.
+
+In an isolated x64 re3 D3D9 test using DXVK 3.1.1, the character preview
+showed the street replacement while the opening still used the original
+prison head. A separate probe retained the scripted uniform and applied
+the selected rigid head on model creation. The rendered head changed
+from 267 to 668 vertices. A matched run with the replacement disabled
+provided a visual control. Check collar overlap while turning and crouching.
+This test does not establish cutscene compatibility or automatic support
+for a skinned head. No model or texture is included here.
