@@ -960,3 +960,16 @@ from 267 to 668 vertices. A matched run with the replacement disabled
 provided a visual control. Check collar overlap while turning and crouching.
 This test does not establish cutscene compatibility or automatic support
 for a skinned head. No model or texture is included here.
+
+
+### Verify a replacement after relocating a Windows profile
+
+A second install directory can still select the first installation’s
+per-user mod list. In a separate x64 re3 installation, check the resolved
+shortcut target, working directory and mode arguments after copying.
+When the launcher supports a folder-local cache, use the same local
+profile for verification and regular play. Compare the mounted DFF hash
+to the supplied file, then check the active module list and a gameplay
+capture. A D3D9 / DXVK run on an unswitched desktop confirmed the street
+model and movement controls together. That check does not exercise the
+normal native renderer or prove the scripted prison outfit changed.
