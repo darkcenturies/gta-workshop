@@ -659,3 +659,96 @@ Complete campaign playback and character rendering on Linux/macOS remain
 unverified. Models, converted textures, captures and installation records stay
 local and withheld. This return contains findings only, without mod source or
 new game artwork.
+
+## 2026-12-26. Check the first-person sight and the muzzle together
+
+**Question.** Does a centered reticle establish that a held gun points at
+the selected surface? In a Windows x64 GTA III test, a reticle stayed
+centered while the rifle's front sight sat to one side. Moving the arm
+during drawing also left the normal gameplay hand transform unchanged.
+A camera ray can select the right point even when the visible barrel or
+physical muzzle disagrees with it.
+
+The test used a source integration of [Hezkore's re3](https://github.com/Hezkore/hez-gta-re3/tree/4b9007403805304b0c8eeb1f87a40b46ac99b9eb)
+and [x87's Extended](https://github.com/x87/gta-extended-2025/tree/f8142f1a7cefcfd6bcd778ed8802e21c93b97c91).
+First person here is a fork feature. Finding an animation in an older
+archive cannot establish the behavior of an original first-person controller.
+The [native catalog](../docs/workshop/CATALOG.md#native) was consulted.
+The listed San Andreas SDKs and CLEO tools were outside this III source test.
+
+### A repeatable check with a permitted rig
+
+1. Load a fresh player and wait for the render object and head frame. In
+   this build a clump getter evaluated a type assertion on an absent object
+   even in Release. Testing the returned pointer came too late. Check
+   availability directly before asking for the typed object.
+2. Establish two landmarks on the gun, one near the rear and one near the
+   muzzle. Project both into the camera. A lateral translation can center
+   one landmark while leaving the other off axis. Check each model separately
+   and include the actual grip and support hand in the view.
+3. At a fixed resolution, capture the same stance at rest, aiming, firing
+   and reloading. Repeat on each lean side and crouched. Compare the sight
+   with the reticle, the wrist with the grip, and each arm segment with its
+   rest length. Restore the pose after drawing. Use the same posed hand
+   transform to derive the muzzle when firing.
+4. Repeat beside a low obstruction and facing open space. Record ammunition,
+   projectiles started, simultaneous active rounds, distance traveled and
+   impacts separately. A short shot can finish in its first simulation tick.
+   An empty pool after the tick alone says little about bullet travel.
+   Check the segment from the body to the muzzle as well as the flight path.
+5. Compare a timed hold with a single press. At several update rates, carry
+   the fraction of a frame past an animation loop boundary into the next
+   loop. Count the firing event once even when it coincides with loop start.
+
+### Observed limits
+
+The [isolated desktop method](re3-d3d9-offscreen-capture-2026-12-24.md#hidden-rendering-and-vulkan-follow-up-26-december-2026)
+used Python 3.11, pywin32, in-engine input and 960 by 540 render-target
+readback through DXVK. The active desktop stayed unchanged. The rifle
+view moved from 90 to 55 degrees. The adjusted front sight was about
+eight pixels below center. Both lean directions retained the alignment.
+Crouching moved the eye down about 0.65 game units. One shell generated
+five active pellets, and a rifle burst left three rounds in flight at
+once. A separate scoped shot registered a world impact at about 260
+game units. These are measurements of one implementation.
+
+Native timing probes covered 25 to 144 updates per second. Those probes
+measure animation timing in isolation. They do not measure graphics
+throughput. The captures do not establish continuous hand contact, every
+obstruction angle, physical controller behavior or audio quality. The
+private integration, test harness, licensed models, frames and local
+build records stay with their owner. This entry shares the method only.
+
+### Separate a room from its moving parts
+
+A further Windows x64 check used the classic PC editions of San Andreas
+and Vice City as local inputs for a GTA III source build. The two
+shooting galleries make useful tests for front sight alignment. The
+backdrop can look correct even when the collision geometry is reversed.
+
+- Identify models in the local IDE and inspect archive metadata in memory.
+  San Andreas splits its interior and target resources across two archives.
+  Vice City's downtown gallery and the adjacent obstacle course have
+  similar names. Trace a ray from each booth before choosing the room.
+- Resolve placement through the IPL, including the inverse rotation.
+  Keep a fixed basis for the room. Map a known floor point, a divider
+  and a target center through the same transform as the visible geometry.
+  For a multi-piece model inspect which frame each atomic references.
+  Applying a helper frame as another offset can separate a silhouette.
+- Pair each model with its own texture dictionary. Restore the previous
+  dictionary on success and failure. Switch rooms and switch back to
+  expose stale references. Avoid reserving global game model IDs for
+  transient props.
+- Reproduce the collision check with synthetic triangles by leaving a
+  gap between two plates. Test each plate, the gap, and a nearer opaque
+  panel. Use a camera ray for convergence and only count a hit when
+  the swept projectile intersects the nearest intact triangle. Discard
+  pending shots when a session ends or restarts.
+
+In the 960 by 540 isolated test above, each gallery showed three targets.
+The seven-piece and five-piece sets each lost one visible section under
+a short automatic hold. The reported counts agreed with the images.
+Changing the distance restored the sections. Leaving the booth restored
+the initial unarmed state. The test used internal input and did not verify
+physical key mapping or an entire campaign. No donor assets, private
+integration, paths or frames are included here.

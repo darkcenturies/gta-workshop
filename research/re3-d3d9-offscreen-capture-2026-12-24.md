@@ -242,6 +242,40 @@ Only the method and measurements are shared. The licensed scenes and
 private test harness remain local. These checks do not establish coverage
 of other buildings, distant models or other renderers.
 
+### Verify the desktop and the selected backend independently
+
+On a second Windows x64 test, querying a foreign thread desktop returned
+access denied. A reliable check in this environment was to launch a small
+probe first. The probe checked its own thread desktop name, created an
+invisible static window, and exited. The controller used
+`EnumDesktopWindows` on the retained desktop handle and matched the
+window PID. It also checked that the input desktop had a different name
+before and during the run. Only after that check passed did it start
+the game with the same explicit startup desktop. It matched the window
+against the game process or a session child and never switched desktops.
+
+Native D3D9 again reported an adapter-open failure. In the isolated
+session, the same player bytes under the supported DXVK basename produced
+1280 × 720 frames and clean exits for two distinct profiles. Verify the
+session-specific backend log, fresh render-target capture and process
+result together. A stale renderer error file from a prior attempt remained
+after a successful run. Check file timestamps and collect each run separately.
+
+A separate issue arose with profiles that regenerate a disposable asset
+mount. Pre-creating the renderer folder made the mount unrecognizable.
+Adding the library after preparation also failed when regeneration cleared
+it. Leave the mount inventory intact. For a test build, resolve a trusted
+renderer from a stable location outside the disposable mount. Record that
+change explicitly. Such a run cannot verify the unmodified binary's
+renderer lookup.
+
+For lighting comparisons, also check which binary actually owns each pass.
+One host embedded the reflected scene shader while a module supplied the
+direct view. Rebuilding the module alone left the previous reflection
+program in the executable. Compare both against the corresponding generated
+bytecode, then check those surfaces in a water-facing shot. Matching binary
+content alone cannot prove visual parity.
+
 ### Check a moving fog wake and a projected vehicle silhouette
 
 On 26 December 2026 a Windows x64 re3 test host rendered the GTA III
