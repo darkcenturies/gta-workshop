@@ -863,6 +863,23 @@ then check the matching texture on the face, sleeves and shoes. In a
 local test the stream supplied skin geometry, but the final selector
 restored a rigid actor. Verifying the mod list alone missed this failure.
 
+Check the preview as well as gameplay. An idle animation with rotation
+keys alone needs each joint's local bind translation before freezing
+translations. Freezing zero offsets collapsed a working skinned actor
+in the preview. For skinned actors, sample the local hierarchy keys
+between simulation steps, use the short quaternion arc and restore the
+exact logical pose before the next update. Clear that history when the
+clump is destroyed. Rigid frame interpolation alone missed the skin.
+
+Record game timestamps alongside the frames. In one local jump test
+the relative knee angle changed by less than 0.01 degrees across 23 of
+38 landing intervals before interpolation and 2 of 33 afterwards.
+These were separate runs with different render rates. Inspect the
+rendered soles too. A temporary draw correction can be absent from a
+matrix dump taken after the draw scope restores the skeleton. For a
+two-handed prop, check the supporting palm relative to the moving prop
+at several points in the stride, including the far end of each arm swing.
+
 For a stance and lateral movement check, capture standing, low stance,
 fire, ammunition after recovery, both roll directions and return to
 standing. Log the simulation clock, signed roll phase and position.
