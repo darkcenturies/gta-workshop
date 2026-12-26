@@ -262,6 +262,27 @@ crossed the vertical posts and horizontal rails of the dark tower.
    for another view. Matching masks alone cannot establish that the same
    rooms stay lit through a model switch. Check that in motion.
 
+### Compare flat lighting with a lit glass texture
+
+Repeat the tower shot above with the same room selection, clock, camera,
+frame size and renderer. Save both render targets before cropping. If the
+sky changes between builds, compare the same panes and avoid attributing
+differences in sky colour to the window material.
+
+A paired capture with classic PC data and DXVK 3.1.1 showed a flat patch
+of colour hiding the dividing bars in the neighbouring building. A second
+texture derived from the diffuse in the same UV space retained those bars.
+Use a point sample for the room identifier and a filtered sample for the
+lit texture. This keeps interpolation from blending adjacent room numbers.
+Partial blinds and shading around the edges are artistic choices.
+
+For an offline check, compare the source pixels before and after generation,
+check for zero alpha outside the openings, and measure the brightness range
+inside each pane. A local pass covered 128 layouts and 753 openings. A
+nonzero range alone cannot establish that the frames are aligned. Inspect
+the angled corner and a second building with visible crossbars at full
+resolution. Check mirrored geometry separately if water uses its own pass.
+
 ### Verify the desktop and the selected backend independently
 
 On a second Windows x64 test, querying a foreign thread desktop returned
@@ -610,6 +631,25 @@ cloud. Check saturation separately. Strong colour can hide the surface
 being inspected. Game textures and capture instrumentation stay with the
 owner.
 
+### Test the width of the fire and the depth of the smoke
+
+In another 1280 by 720 DXVK capture, distributing source samples by
+triangle area kept the fire spread across the engine when the cover came
+off. Compare the same samples in vehicle coordinates at every opening
+angle. Trace the free edge as the panel lifts. A centreline can clear the
+edge while the textured triangles still cross the panel. Clip the complete
+triangles against the panel in local coordinates and check interior points
+in the resulting fragments. A sample test can detect penetration but cannot
+prove every point clear. Include the folded damage mesh and both side views.
+
+Keep steam, grey smoke, ignition and the first few seconds of burning in
+one continuous take. Frame the plume against both a wall and the sky.
+A hard edge that followed the distant parapet survived a change to the
+depth clear value check. Drawing nearby smoke after the weather composite
+removed the edge in the same scene. Retain the opaque depth test for the
+ray and check a foreground obstruction too. A crop that excludes the
+skyline can hide this failure.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
@@ -639,3 +679,38 @@ to 447 frames at 15 fps. A trial with fully randomised sample offsets
 replaced the fine stripes with visible grain. Small offsets for short ray
 intervals reduced that grain. Inspect the moving highlights as well as a
 still frame. The extra samples near the deck were not GPU-timed.
+
+## Distinguishing a painted wake from cloud displacement
+
+A fixed view of a turning aircraft can reveal bands that a camera following
+the aircraft obscures. Repeat the path with actor flow disabled and enabled.
+Keep the cloud seed, time, viewpoint and sampling rate fixed. A third pass
+through uniform material is a useful diagnostic. A volume-preserving
+rotation of a uniform field should leave it uniform. A bright line in that
+case suggests a source of colour or density in the wake calculation.
+
+In a Windows x64 re3 D3D9 capture through DXVK, distinct parallel bright
+bands disappeared after replacing an added rim and centre thinning with
+transport of the existing cloud field. On bends, share one boundary
+between consecutive wake sections to avoid counting the same slice twice.
+Check opposite vertical velocities inside and outside each wingtip and
+estimate the area change by tracing two nearby perpendicular offsets.
+These are local checks on a prescribed flow. They do not prove global
+conservation after interpolation, clipping or overlapping wakes.
+
+The instrumented capture host SHA-256 was
+`e359084c3c1a40ba9afba7b33546299bb3bd51174863d77cace973ee21fb1a69`.
+Hidden recordings on unswitched desktops used the native jet and prop
+routes at 960 by 540. Camera and aircraft coordinates matched to two
+decimals at 67 checkpoints across three before/after pairs and at 20
+more checkpoints for the stationary control pair. The comparison decoded
+to 399 frames at 15 fps. Movement was easiest to see against textured
+clouds after the aircraft passed. The wake remained subtle in the chase
+view. The 39-unit repetition check above gave a ratio of 1.007.
+
+For near smoke, repeat a stationary plume test at a wall with open sky
+behind it. A sharp cut exactly along the skyline can come from applying
+the full background fog distance to foreground smoke. Keep opaque depth
+for ray termination and apply atmospheric attenuation at the plume range.
+In a bridge test, drawing the plume after weather and before bloom removed
+the discontinuity where the wall ended.
