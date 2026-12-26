@@ -718,3 +718,37 @@ throughput. The captures do not establish continuous hand contact, every
 obstruction angle, physical controller behavior or audio quality. The
 private integration, test harness, licensed models, frames and local
 build records stay with their owner. This entry shares the method only.
+
+### Separate a room from its moving parts
+
+A further Windows x64 check used the classic PC editions of San Andreas
+and Vice City as local inputs for a GTA III source build. The two
+shooting galleries make useful tests for front sight alignment. The
+backdrop can look correct even when the collision geometry is reversed.
+
+- Identify models in the local IDE and inspect archive metadata in memory.
+  San Andreas splits its interior and target resources across two archives.
+  Vice City's downtown gallery and the adjacent obstacle course have
+  similar names. Trace a ray from each booth before choosing the room.
+- Resolve placement through the IPL, including the inverse rotation.
+  Keep a fixed basis for the room. Map a known floor point, a divider
+  and a target center through the same transform as the visible geometry.
+  For a multi-piece model inspect which frame each atomic references.
+  Applying a helper frame as another offset can separate a silhouette.
+- Pair each model with its own texture dictionary. Restore the previous
+  dictionary on success and failure. Switch rooms and switch back to
+  expose stale references. Avoid reserving global game model IDs for
+  transient props.
+- Reproduce the collision check with synthetic triangles by leaving a
+  gap between two plates. Test each plate, the gap, and a nearer opaque
+  panel. Use a camera ray for convergence and only count a hit when
+  the swept projectile intersects the nearest intact triangle. Discard
+  pending shots when a session ends or restarts.
+
+In the 960 by 540 isolated test above, each gallery showed three targets.
+The seven-piece and five-piece sets each lost one visible section under
+a short automatic hold. The reported counts agreed with the images.
+Changing the distance restored the sections. Leaving the booth restored
+the initial unarmed state. The test used internal input and did not verify
+physical key mapping or an entire campaign. No donor assets, private
+integration, paths or frames are included here.
