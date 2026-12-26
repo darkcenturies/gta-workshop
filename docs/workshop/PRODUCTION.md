@@ -397,6 +397,15 @@ between rows 190 and 849, excluding the divider and captions. Across
 after H.264 encoding was 1.8 on an 8-bit scale. This measures agreement
 with the edit plan. Inspect labels, timing and the plan itself separately.
 
+Check short flashes against the camera original. In one GTA III PC
+street view a pedestrian appeared for just two frames at 30 fps. A
+six-frame strip of the same shop window showed the same flash in both
+the capture and the edit. The full-frame motion check had passed. Using
+an earlier section of both camera passes and moving the cut one beat
+earlier kept the walking speed unchanged. Check the same six delivery
+frames again and inspect both sides of the new cut. This fixes the
+edit only. The cause of the brief appearance in the game is unresolved.
+
 ## Sound production
 
 Check existing banks, dialogue keys, transcript, trigger, locale, usage rights
