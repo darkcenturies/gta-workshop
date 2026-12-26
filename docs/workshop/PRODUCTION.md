@@ -420,6 +420,13 @@ parameter sets in the insert. Check stream configuration before joining.
 Review thumbnail lettering at small size and label illustrated artwork
 separately from gameplay evidence.
 
+For a GTA III end-credit roll, check every name, accent and role against
+the approved list. Test the fallback font on the longest lines. For two
+columns, measure the visible lettering on each side of the gap and balance
+the outer margins. Check both edges of the widescreen frame and any
+narrower crop. Watch the export at normal speed to confirm each name
+stays readable and the last line clears the frame before the cut.
+
 For replacement audio, measure from the first frame’s timestamp through
 the end of the last frame. Multiply that span in seconds by the sample
 rate and round once for the sample count per channel. Compare decoded
