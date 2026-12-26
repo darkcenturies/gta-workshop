@@ -1353,6 +1353,24 @@ used simulated pad inputs and direct engine probes. Weapon aiming,
 smoke appearance and audio were outside its scope. Game files, private
 integration code and test binaries are excluded.
 
+### When both switches are missing
+
+Check the executable, packaged list of files and active profile separately.
+In a second GTA III x64 test the executable already contained both options.
+All 1,851 files in the package list matched their hashes. Neither option
+had a discovery manifest in the list, so checking hashes alone missed
+the omission. Compare expected feature IDs against the packaged set too.
+
+Generate the two missing descriptors with the package writer, verify
+their destination paths and hashes, then test the new list with the
+existing profile selections. The same executable (SHA-256
+`139a93c134d8465c4e75119e3ab035f2d382095c1cb4e85283e97c49d8aead9b`)
+ran on an unswitched desktop with D3D9 through DXVK. The game listed
+both choices once under Gameplay. Its process-matched report showed
+both active and 529 gameplay frames. All 1,853 entries in the installed
+list verified. This checked registration and startup separately from
+the instrumented driving test above.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
