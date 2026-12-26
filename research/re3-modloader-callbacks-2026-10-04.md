@@ -53,6 +53,31 @@ complete ABI or streaming correctness. CLEO AI and the SA-specific SDK routes
 in the [reference catalog](../docs/workshop/CATALOG.md#native) were consulted
 for applicability, not executed; this was a native re3 engine task.
 
+## Check discovery after removing an edition
+
+A separate Windows x64 GTA III source integration passed its isolated profile
+tests on a fresh setup. Repeating the checks against a cache containing a
+retired edition exposed an unexpected mod. The host searched unknown root
+folders recursively for loose assets. Once the edition left the catalog,
+its directory qualified as a single loose mod because it contained models
+from several packaged children.
+
+To reproduce the distinction in a host that uses per-mod XML manifests,
+create two sibling folders under a disposable mod library. Give the first
+a model directly. In the second, put the model and a mod.xml manifest inside
+a child folder. Leave the parent without a manifest. Use empty model files
+only for discovery tests that never decode them. Enumerate the default and
+campaign profiles and assert the exact set of loose folders. In both cases,
+only the first folder should appear. Then repeat with permitted full inputs
+and check the saved selection after closing and reopening the profile.
+
+The synthetic check and the expanded profile suite passed after discovery
+excluded unregistered groups of packaged children. The check ran with
+Python 3.11.8 and a compiled .NET Framework profile probe on an unswitched
+Windows desktop. This concerns host discovery before native callbacks.
+It establishes neither native texture ownership nor gameplay stability.
+The separate host source, game inputs and local logs remain private.
+
 ## Publication boundary
 
 This finding is the public-safe return. Runtime adapter source, build patches,
