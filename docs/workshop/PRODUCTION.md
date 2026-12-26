@@ -359,6 +359,18 @@ disappear from the silhouette. Record the camera, clip planes and cutoff
 with the selected frame. Test the final crop behind a long label and
 a scrolled list. Keep the capture pass out of the playable build.
 
+For a paletted reference, read the palette in the native raster format.
+Use its entries to colour the two regions of the new shot. Record the
+dictionary, texture and indices so a different shot can reuse the same
+colours. Keep the optional artwork in its own module. Check that a
+recursive build rule did not also link the resource into the player.
+
+Check HUD opacity over both bright and dark scenery. Preserve the source
+alpha and apply the HUD fade once. Include an empty ammunition area,
+partial meters and a highlighted prompt with a remapped key. A plain
+string can pass while formatting codes send the prompt to another font.
+Exercise the menu and HUD independently with each disabled in turn.
+
 ### Review a changing set of shots
 
 Keep a stable view ID, source identity, target version, camera, crop,
