@@ -1301,6 +1301,38 @@ builds, voice and reference material, game-derived files and captured
 sessions are withheld. The public reproduction uses original synthetic
 inputs. No external authoring program is needed for the array checks.
 
+### Does a mod folder need its own ASI?
+
+On 26 December 2026 a Windows x64 GTA III re3 package check found an
+older archive with XML-only mod folders. The newer installation carried
+native modules and embedded descriptions. This build could also generate
+XML in a cache. A search across all three locations mixed different
+releases and generated files.
+
+1. Record the archive SHA-256 and compare its entries with a fresh
+   extraction before launch. Inventory the active profile and generated
+   cache separately. Repeat with an empty test cache and after a restart.
+2. Check each declared native module against the packaged file and digest.
+   Follow any mapping from its source to the path used at runtime. A root
+   loader can still be present when a module is missing. A texture, model
+   or game table such as `handling.cfg` can be a complete mod on its own.
+   See [LINK/2012’s Mod Loader guide](https://github.com/thelink2012/modloader/blob/master/doc/readme/Readme.md#installing-modifications)
+   for folder examples.
+3. Apply a rule against loose XML only to bundles that promise embedded
+   descriptions. Stage upgrades in a fresh folder. Use the old inventory
+   to distinguish retired components from custom mods. Preserve saves,
+   companion files and settings per profile. Keep the old folder until
+   each profile reloads successfully. Limit cleanup to generated files
+   with known paths and matching hashes inside the cache. Skip links
+   and junctions. Leave changed or unknown files untouched for review.
+
+Python 3.11 synthetic upgrade tests accepted mapped modules and game
+tables. Removing a required module or supplying only XML, notes or user
+settings failed validation before installation. A custom mod with its
+own XML and texture survived migration. These checks cover files only.
+Verify module loading and the affected gameplay separately. Private
+installation records, code and game inputs remain outside the library.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
