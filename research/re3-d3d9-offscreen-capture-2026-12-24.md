@@ -426,3 +426,46 @@ images cannot supply calibrated game colours.
 This was a local diagnostic. Native Direct3D 9, photometric accuracy and
 other scenes remain unverified by this comparison. Game captures, assets,
 test binaries and private implementation are withheld.
+
+## Match hidden gameplay reports to the right session
+
+On 26 December 2026 two successive GTA III PC re3 Windows x64 Release
+launches used separate unswitched desktops and a shared disposable cache.
+The Direct3D 9 renderer ran through DXVK 3.1.1 at 1280 by 720.
+The player SHA-256 was
+`139a93c134d8465c4e75119e3ab035f2d382095c1cb4e85283e97c49d8aead9b`.
+
+Both processes exited successfully. A recursive result search with one
+second of timestamp tolerance picked up the previous profile's report too.
+Match the PID recorded in the report to the renderer child observed on
+the isolated desktop. Check freshness as well because PIDs can be reused.
+Read the graphics status beside that report. In this case the two reports
+had opposite graphics settings and the correct pairings matched both
+profiles. Repeat the check on a second launch with the same cache.
+
+For motion review, record the test binary's identity separately. A capture
+build with scripted camera and controller input had SHA-256
+`bd5f96fd7f620dfd46fcd390e3d2ec75ce6e147b6e1b653db4576b58722ef5ac`.
+Capture consecutive P6 frames from the render target before presentation
+and record the game clock. A 5.204 s test with the first 0.4 s omitted
+yielded 145 frames sampled at 30 Hz. The sample rate describes the
+recording, not a performance benchmark.
+
+With local inputs, extract zero-based frames 10 and 80 from the first
+take. Keep the revision, bridge view, clock setting and renderer fixed
+in the metadata. Specify the sample times in seconds as 10/30 and 80/30.
+Run the same rendering entry and hash as above, here at Workshop
+`3fceb6f` with Python 3.11.8. For the edited silent recording, check
+the decoded frame count with FFprobe 9.0.1.
+
+```powershell
+python -B valkyrie.py run valkyrie-rendering -- jet10.ppm jet80.ppm --reference-meta jet10.json --candidate-meta jet80.json --allow-condition time_s --pixel-threshold 10
+ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,nb_read_frames,avg_frame_rate,duration -of default=nw=1 PixelGFX-Fire.mp4
+```
+
+The two frames differed above threshold at 41.77% of pixels, including
+motion. The four trimmed takes decoded to 574 frames in 19.133 s.
+The audio checks in `valkyrie-capture` were unsuitable for this silent
+recording. Inspect each take visually and verify the uninstrumented player
+separately. Native D3D9 adapter behaviour remains outside this run.
+Game imagery, local binaries and implementation are withheld.
