@@ -122,3 +122,119 @@ size. Use verified file identities alongside the raster measurements.
 The test exercised startup selection, not live replacement or every
 language-specific dictionary. The integration, captures, game data
 and installer records remain private.
+
+## Profile roots and script discovery, 26 December 2026
+
+On Windows x64, a re3 gameplay process can run with a profile cache as
+its working directory. In that arrangement [Seemann's CLEO Redux
+1.6.0](https://github.com/cleolibrary/CLEO-Redux/releases/tag/1.6.0)
+identified re3 correctly but searched the cache for scripts. Check the
+absolute scan path in the runtime log. Seeing the ASI loaded alone does
+not establish that a script ran.
+
+For a local reproduction, follow the [upstream installation
+guide](https://re.cleo.li/docs/en/installation.html) with the portable
+x64 package and the matching build's PDB. Use a single disposable
+JavaScript file that logs a unique marker. Compare initialization with
+the profile directory current and with the executable directory current.
+Restore the gameplay working directory before starting resource readers.
+Do this during startup before concurrent relative file access. Check a
+fresh log for host recognition, the intended script path and the marker.
+The log can be replaced at each launch.
+
+The second arrangement found the same script across profiles in isolated
+D3D9 gameplay through DXVK. The runtime explicitly reported no compiled
+CLEO script support on this re3 host. It also logged unknown version
+1.1 messages during command registration. This probe establishes basic
+JavaScript execution only. TypeScript, individual game commands and
+other targets were outside the check. CLEO AI was not run. No script
+analysis was needed for the single logging call.
+
+The version shown on the host line is separate from the version tags
+in the [command definitions](https://re.cleo.li/docs/en/definitions.html).
+In [GTA III definitions 0.396](https://github.com/sannybuilder/library/blob/871aaf55ce3fe2cdaa8ed25029270bdefe5186e4/gta3/gta3.json),
+seven audio and six ImGui commands listed both 1.0 and 1.1. A controlled
+repeat with the same executable and script omitted only the 1.1 tag on
+these commands in the local re3 copy. The host version stayed unchanged,
+the marker still appeared and the 39 unknown version messages fell to
+zero. This does not verify the operation of those commands or justify
+changing the reported executable version. Recheck on library updates.
+
+For live mod checks, capture the initial selection, process ID and
+effective providers. Change each row in both directions inside that
+process. Compare the restored provider set and check for duplicate
+ownership, including when generated stream files survive a warm start.
+Use separate consumer checks for loaded meshes, placements, collisions
+and textures. A changed menu value cannot establish a changed scene.
+The integration, game assets, private symbols and logs stay local.
+
+For a rendering comparison, keep the same executable, profile, camera,
+renderer, resolution and frame cap. Warm up each pass, then alternate
+the provider on, off and on again. Log frame intervals using a monotonic
+clock and count frames above the target budget (16.67 ms at 60 Hz).
+Report the sample length and percentiles alongside the average. Compare
+matched images to catch changes in lighting, visibility or draw order.
+A short fixed-camera pass cannot establish a frame rate floor during
+streaming, heavy traffic or changes in weather.
+
+For a chase or collision, timestamp actual contact, the damage impulse
+and the pursuit state. Keep image readbacks in a separate run. Sample
+private bytes, working set and local and nonlocal GPU allocations on the
+same clock as the frame intervals. Record the adapter, sampling cadence
+and competing load. A resource pool can grow a few frames after an
+impact and then stay level. Check the timeline before attributing a
+slow frame to that growth. Repeat with the effect disabled and extend
+the observation window after the vehicle stops.
+
+### Keyboard hints on a custom menu canvas
+
+A menu that draws its own captions can bypass the input substitution
+used by gameplay messages. Reuse the loaded keyboard sprites through
+the host. Keep action selection and spacing in the menu module. Check
+that the host advertises the drawing callback before reading any field
+appended to an older interface. Validate every requested texture and
+raster before drawing a multi-key hint. If one is missing, print a
+single readable text hint for that action. Restore the texture binding,
+filter and vertex alpha after drawing.
+
+A synthetic canvas check covered four widths, an older interface, an
+absent callback and missing individual keys. The gameplay and map
+captures served a separate purpose, checking the actual art, labels
+and spacing. These checks cover keyboard hints only. Verify controller
+glyphs and live binding changes separately where supported.
+
+### Measuring startup with a mounted mod library
+
+Time the complete launch from immediately before process creation through
+the first game window. If a launcher starts a child, match the window owner
+to the process that renders the gameplay capture. Record the first menu and
+controllable frame separately. Rotate profiles on the same cache and retain
+the initial setup pass and each repeat. A single-profile loop can miss
+invalidation caused by switching mounts.
+
+In a Windows test, adding and removing hard links changed NTFS change times
+while the file ID, length and written time stayed the same. This triggered
+unnecessary archive reads on the next launch. A safe test held the verified
+file open for reading with delete sharing and no write sharing during the
+mount. Before updating the change time in the verification record, it
+checked that the path still resolved to the same locked file. Test a
+replacement and an edit with the old written time restored as negative
+controls. Keep the executable and plugin integrity checks independent.
+
+### Timing input readiness on a Windows frontend
+
+Record QueryPerformanceCounter immediately before CreateProcess and after
+the first frame that presents a successful navigation change. Send a single
+Down edge through the normal controller dispatch on the initial menu and
+restore the saved controller state. Retry only when the menu still ignores
+input. Check that the selected row changed on the same page and remained
+selected through presentation. Reject stale records, mismatched process
+IDs, different counter frequencies, and samples outside the process lifetime.
+Window creation, logo display and the first passive menu paint are separate
+events. The measurement ends at the presentation call, before monitor scanout.
+
+Compare the same resolution, renderer, movie policy, audio configuration
+and process entry point. Keep the setup pass separate and record every
+subsequent sample, including slow ones. Repeat after changing a single
+resource and after switching profiles. Record missing reference assets.
+See Microsoft?s [performance counter guidance](https://learn.microsoft.com/windows/win32/sysinfo/acquiring-high-resolution-time-stamps).

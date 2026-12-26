@@ -911,6 +911,40 @@ A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
 the same cloud integral over sky and opaque depth after the strip. Include
 a close opaque depth fixture to catch background leakage onto the subject.
 
+## Measuring shared flow and GPU work
+
+For a fixed-step wake simulation, retain velocity and displacement per actor.
+Pressure projection and advection scratch may be shared if updates run in
+sequence. Clear the unused boundary when the grid size changes. Test by
+alternating walking and driving bodies, stops, resets and gaps in time. Compare
+every cell after every step against separate workspaces, including inactive
+frames. Parallel updates require one workspace per concurrent solver.
+
+Report allocated bytes separately from peak private commit, working set and
+local graphics memory. Log the contact frame and camera cut in a driving
+sequence. Separate first-use uploads, pursuit, impact and the settled water
+view. Use the same camera, resolution and renderer and record other GPU
+workloads. A reduction in projected light bounds or depth queries alone does
+not establish a frame-rate improvement. Check light bounds against visible
+samples, including a sphere crossing the near plane and an orthographic view.
+
+## Finding a simulation-rate hitch in a rendering trace
+
+Hold weather, view distance and camera motion constant. Repeat with the effect
+provider disabled. Count process page faults and mark logical updates in the
+frame trace. Page faults include soft faults and cannot establish disk activity.
+If bursts follow simulation ticks across both runs, bracket the world pass,
+overlays and presentation separately. Count image decodes and texture uploads
+in the affected pass. A menu cleanup callback can run every closed-menu tick
+and invalidate resources shared with the minimap.
+
+To test tile lifetime, keep the same map cell visible for 300 logical ticks.
+Expect one decode per resident tile, then move one cell and check that only
+outgoing tiles are released. Exercise closing the map, removing the provider
+and shutting down. Record the number of frames exceeding the target budget
+alongside the total frames and elapsed time. Run screenshot capture separately
+to avoid counting the readback allocation as an in-game memory spike.
+
 ## Wet streets, discharge timing and a live launcher
 
 Checked with a Windows x64 re3 GTA III build using D3D9 through DXVK,
@@ -942,3 +976,88 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+## Checking a rising waterline
+
+Use a fixed camera looking along a kerb, with the player inside the same
+simulation area. Log both world positions after the mission starts. A camera
+can remain in place while the game moves the player back to the spawn point.
+A clear view of the street then tells you very little about local runoff.
+
+Record the elevation of both collision samples across the kerb, water depth
+in metres, and the water height submitted to the renderer. Repeat with
+identical camera placement before and after the level rises. Check that the
+exposed face of the kerb shrinks, and that the upper pavement stays dry
+until the water can cross it. Compare against a wet material alone. A
+reflection or a saturated wetness channel cannot establish physical depth.
+Test a camera cut and vertical relocation to catch stale geometry. Use a
+separate run without frame capture for timing.
+
+### Separate local water from weather
+
+Start a dry run with the camera fixed near a kerb. Film an intact hydrant,
+trigger the normal break event and keep recording after the spray ends.
+Repeat with a vehicle cannon. Keep the vehicle in view during the landing
+shot because some revisions advance its nozzle in the vehicle render path.
+Compare the landing site with the road under the vehicle. Only the impact
+should supply water. Log nozzle count, simulated seconds, retained volume,
+peak depth and the number of submitted faces. Replay a synthetic flat road
+at several render rates to check that each simulation step admits the same
+volume regardless of particle count.
+
+For rain, hold the camera still for several impact cycles. A ring should
+expand around one point and die away before a new impact appears elsewhere.
+Check both thin films and deeper pools. At grazing angles, look for a square
+shoreline caused by constant per-face opacity. Compare adjacent vertices on
+both sides of a cell boundary.
+
+Time the fixed update and mesh generation independently of the GPU draw.
+For D3D9, place timestamp queries around the draw and read them several
+frames later without flushing. Reject disjoint samples. Report resolution,
+renderer, sample count and percentiles. This measurement excludes the
+surrounding lighting and composition passes.
+
+### Reproduce a moving seam and a missing jet
+
+Use two low road cells beside two higher pavement cells. Wet only one end
+of the upper row. Raise the water by small increments through the wetness
+threshold and the kerb height. At the intersection shared by three or four
+faces, compare the emitted position and thickness on every incident face.
+Even equal heights can leave a T-shaped hole when two faces shift the same
+vertex sideways by different amounts. Compute a single result per grid
+intersection using both rows and columns. Check the transition again as
+water drains. Save matching frame numbers and enlarge the same crop with
+nearest-neighbour sampling.
+
+Aim a continuous jet across a distant tree and place an opaque obstacle in
+front of part of the jet. Check both crossings. A gap at the tree can mean
+that fading scenery draws over spray which leaves depth unwritten. Drawing
+spray after the scenery with the original scene depth bound lets the front
+obstacle hide the jet. Test translucent foregrounds separately because they
+may leave depth unwritten too. Time surface and spray draws individually,
+and count the cost of projecting droplets separately from the grid update.
+
+Before timing a sequence of launches, check the width and height in the
+first gameplay capture against the reference. The verification camera may
+default to a smaller output even when a previous run selected a larger one.
+
+### Check rain and tyre impact scale
+
+On a fixed street camera, distinguish the falling streak, the road ripple
+and the short upward splash. A native splash sprite can encode the width of
+an entire impact patch. Taking that width as the size of several individual
+drops produces bright clusters above the road. Compare a frame near birth,
+a frame at the top of the rebound and a frame after the droplets return.
+Keep the centre in world coordinates during camera movement and pause.
+Where a separate surface shader supplies the ring, compare its timing and
+position with the projected contact. Film a roof as well as an empty road
+because the same particle identifier can cover both.
+
+For tyres, capture both sides of the same vehicle on the same road. Include
+a stopped car, a wheel spinning in place, a locked wheel sliding on a wet
+surface and a reversing pass. The wheel's angular velocity can differ from
+the speed of the moving contact patch. A spinning wheel should throw spray
+without laying a long trail behind a stationary car. A locked tyre can
+still displace water. Verify that only the direction along the road reverses
+and that the two sides continue to spray outwards. Check whether simplified
+traffic supplies valid wheel contacts before assuming all cars do.
