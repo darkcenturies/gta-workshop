@@ -528,3 +528,38 @@ Each take ran on a separate unswitched desktop with hidden window and
 foreground checks throughout. These checks cover representative effects
 and camera angles. They cannot establish fluid accuracy or coverage of
 every replacement vehicle. No game assets or captures are included.
+
+## Comparing a latched panel with an open flow path
+
+Keep the source vehicle, engine damage time, weather and camera constant.
+Record one pass with the original panel and one with its damaged atomic.
+For each, start latched, raise the hinge through its full range, then
+detach the panel. Inspect both sides, including a view where the rising
+flame crosses the top of a wall against the sky.
+
+In an isolated Windows x64 re3 D3D9 test through DXVK, the same vehicle
+reported a zero opening angle with either mesh latched. The damaged mesh
+had both a raised crease and a shortened forward rim. An emitter chosen
+from the highest vertex put flames near the windscreen despite a visible
+front opening. In a matched rerun, comparing longitudinal cross sections
+of the intact and active rims kept the source at the open edge. Switching
+seams every few frames had left old particles hanging above an intact
+panel. A stationary source with moving gas avoided that failure.
+
+Watch the top of the flame as the background changes. In the first night
+pass it ended abruptly along the distant barrier silhouette. The repeat
+pass used a tapered strip with depth per row after the weather composite.
+The tip continued into the sky while the nearer bonnet still hid the base.
+Changing both mesh and pass order together means this comparison cannot
+attribute the improvement to either change alone.
+
+Check the cool edge of a jet during firing and after release. A coloured
+layer below accumulated additive fire lost its tint in daylight. Compositing
+the attenuating layer over the luminous edge retained it. Treat colour as
+an art choice. A colour change alone gives no evidence that the gas follows
+the opening or remains attached during motion.
+
+For related examples see the [NVIDIA fluid rendering chapter](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids),
+especially figures 30-4, 30-5 and 30-14, and [Valve's smoke examples](https://www.counter-strike.net/cs2).
+These are comparison references. The tests above do not reproduce or
+validate either game simulation.
