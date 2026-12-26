@@ -150,6 +150,16 @@ JavaScript execution only. TypeScript, individual game commands and
 other targets were outside the check. CLEO AI was not run. No script
 analysis was needed for the single logging call.
 
+The version shown on the host line is separate from the version tags
+in the [command definitions](https://re.cleo.li/docs/en/definitions.html).
+In [GTA III definitions 0.396](https://github.com/sannybuilder/library/blob/871aaf55ce3fe2cdaa8ed25029270bdefe5186e4/gta3/gta3.json),
+seven audio and six ImGui commands listed both 1.0 and 1.1. A controlled
+repeat with the same executable and script omitted only the 1.1 tag on
+these commands in the local re3 copy. The host version stayed unchanged,
+the marker still appeared and the 39 unknown version messages fell to
+zero. This does not verify the operation of those commands or justify
+changing the reported executable version. Recheck on library updates.
+
 For live mod checks, capture the initial selection, process ID and
 effective providers. Change each row in both directions inside that
 process. Compare the restored provider set and check for duplicate
