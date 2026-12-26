@@ -273,6 +273,9 @@ size but inherited an HD radar pointer and glyph sheet from a modified
 base. Crop the original frame at native resolution. Trace each texture
 through the active layers. Compare its dimensions and native bytes or
 decoded pixels against a verified original and each candidate source.
+Even when the game honours the selected profile and the original texture
+hashes match, compare the active HUD switches and visible counter colours
+with the intended reference preset.
 
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
