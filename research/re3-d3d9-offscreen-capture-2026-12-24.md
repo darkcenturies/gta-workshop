@@ -691,6 +691,21 @@ For overlapping smoke volumes, compare material coordinates at the same
 world point. Independent texture phases can make a connected stream look
 like separate puffs.
 
+### Exercise the damage path that players use
+
+Assigning health and mechanical damage together tests the renderer
+while bypassing the event that registers a plume. Run a second capture
+through the weapon impact handler on a stationary vehicle. Supply an
+actual body hit, leave the health and engine byte untouched, then log
+both values with the game clock. A hand-supplied impact exercises the
+damage path but does not check aiming, collision selection or input.
+
+In a 1280 by 720 isolated D3D9 capture through DXVK, health reached
+308.4 with the mechanical byte still at zero. The next observed stage
+was ignition at 234.3 with the byte at 225. Distinguish the brief impact
+puffs from a sustained engine plume. When testing a visual correction,
+confirm that the health sequence and ignition point remain unchanged.
+
 ### Separate the ignition flash from sustained combustion
 
 Use the engine clock to schedule a single burst on the transition into
