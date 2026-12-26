@@ -197,3 +197,47 @@ on an 8-bit RGB mean scale. Disabling the replacement restored 48.
 The Vulkan night view also showed distinct panes without that strip.
 These samples establish neither whole-city coverage nor renderer parity.
 The private harness, game frames and binaries stay with their owners.
+
+### Check individual rooms across frames
+
+A follow-up on Windows x64, classic GTA III PC data and a windowed re3 D3D9
+test host used 1280 × 720 render-target captures. A fixed camera alone
+initially showed the wrong neighbourhood. The player was still at the
+mission start. Requesting the scene around the camera before capture brought
+the intended building into view. Check the streamed model and camera
+coordinates as well as the player position. A successful exit cannot verify
+the shot.
+
+1. With locally supplied data, select a repeating facade, for example
+   model 334 in Hepburn Heights. Check a daylight and night view from the
+   same camera. Inspect both halves of a sash window. One trial gave the
+   halves different lamp colours. Assigning the whole opening one room
+   identity removed the split while retaining the glass detail.
+2. Check repeated UVs on other walls and floors. One UV selection on this
+   model also hit two adjacent faces and a higher floor. A placement and a
+   UV pair alone do not identify a unique apartment.
+3. For an animated light, record a sequence with fixed exposure settings
+   and sample a lit pane, the wall and a neighbouring room. In six frames
+   spaced four render frames apart, the blue channel at one pane varied
+   from 106 to 123. A wall sample stayed at RGB (18, 23, 27) and a nearby
+   room stayed at (208, 170, 128). These are local 8-bit observations,
+   not calibration targets. The sample can show isolation but is too short
+   to establish the frequency of the effect.
+
+The comparison used Python 3.11 and Pillow. For example, from a directory
+of locally captured PPM frames, replace the coordinates with the three
+points in the view under examination.
+
+```python
+from pathlib import Path
+from PIL import Image
+
+for frame in sorted(Path(".").glob("glass-*.ppm")):
+    with Image.open(frame) as image:
+        print(frame.name, [image.getpixel(p) for p in
+                           [(635, 335), (715, 335), (644, 629)]])
+```
+
+Only the method and measurements are shared. The licensed scenes and
+private test harness remain local. These checks do not establish coverage
+of other buildings, distant models or other renderers.
