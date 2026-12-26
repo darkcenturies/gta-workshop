@@ -610,6 +610,25 @@ cloud. Check saturation separately. Strong colour can hide the surface
 being inspected. Game textures and capture instrumentation stay with the
 owner.
 
+### Test the width of the fire and the depth of the smoke
+
+In another 1280 by 720 DXVK capture, distributing source samples by
+triangle area kept the fire spread across the engine when the cover came
+off. Compare the same samples in vehicle coordinates at every opening
+angle. Trace the free edge as the panel lifts. A centreline can clear the
+edge while the textured triangles still cross the panel. Clip the complete
+triangles against the panel in local coordinates and check interior points
+in the resulting fragments. A sample test can detect penetration but cannot
+prove every point clear. Include the folded damage mesh and both side views.
+
+Keep steam, grey smoke, ignition and the first few seconds of burning in
+one continuous take. Frame the plume against both a wall and the sky.
+A hard edge that followed the distant parapet survived a change to the
+depth clear value check. Drawing nearby smoke after the weather composite
+removed the edge in the same scene. Retain the opaque depth test for the
+ray and check a foreground obstruction too. A crop that excludes the
+skyline can hide this failure.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
