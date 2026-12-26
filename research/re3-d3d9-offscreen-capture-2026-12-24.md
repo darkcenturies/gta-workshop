@@ -275,3 +275,103 @@ direct view. Rebuilding the module alone left the previous reflection
 program in the executable. Compare both against the corresponding generated
 bytecode, then check those surfaces in a water-facing shot. Matching binary
 content alone cannot prove visual parity.
+
+### Check a moving fog wake and a projected vehicle silhouette
+
+On 26 December 2026 a Windows x64 re3 test host rendered the GTA III
+Kuruma on Callahan Bridge at 04:21 in fog. A depth test at the projected
+midpoint of a lamp ray enlarged the foreground car silhouette over the road
+ahead. In a separate Direct3D 9 depth test, adding a foreground rectangle
+changed one 8-bit channel just outside it from 92 to 86. Ending the visible
+ray at scene depth and removing the midpoint test kept that sample at 92
+in both runs. The bridge captures also lost the enlarged silhouette.
+This does not establish shadowing behind an off-camera light blocker.
+
+For a motion comparison, follow the road links with normal steering,
+accelerator and brake inputs. Holding the accelerator alone drove the test
+car into the barrier. Record vehicle position, camera position, FOV, clock,
+weather and simulation time on every frame. Repeat with only the wake
+switched off. Check the log before comparing images. Here the two runs
+covered about 95 metres at 1280 × 720, with 240 frames at a fixed 30 Hz.
+Positions and FOV matched at recorded precision. Elapsed times differed
+by at most one millisecond. These historical captures used hidden native
+D3D9 readback. They did not verify an isolated desktop or real-time FPS.
+
+The offline comparison used Python 3.11 and Workshop revision
+`4c6ed4b`, tool `valkyrie-rendering`, source SHA-256
+`2156dc9af06dd2a5ba1687325da891d4c5ce9ed5a9e8818deb1f82d44136b437`.
+Supply locally permitted frames and [matching metadata](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-rendering)
+with a Boolean `wake` field. Repeat this command with the corresponding
+paths for each pair.
+
+```powershell
+python -B valkyrie.py run valkyrie-rendering -- off/drive-090.ppm on/drive-090.ppm --reference-meta off/090.json --candidate-meta on/090.json --allow-condition wake --pixel-threshold 8 --output report090.json
+```
+
+The fraction of pixels changing by more than eight levels in any channel
+was 0.43% at rest, 13.22% after three seconds of acceleration and 0.39%
+at 7.5 seconds after the car had stopped. At three seconds the PPM input
+SHA-256 prefixes were `0161c0496761` (off) and `dd5b2e196c63` (on).
+Moving litter and background animation can also change pixels. Inspect
+normal-colour motion around both rear corners, the lane centre and the
+sky before interpreting a difference image. The metric alone cannot
+verify believable airflow. Licensed frames, test controller and private
+renderer code stay with the local implementation.
+
+### Verify a hidden session from startup through exit
+
+For a Windows x64 re3 Direct3D 9 check on 26 December 2026, a Python
+3.11 probe created a window on a new unswitched desktop. Enumeration
+on that desktop found the probe and then the renderer child PID. The
+input desktop stayed unchanged. The system D3D9 library loaded, but the
+game exited with code 1 before a gameplay frame. Do not infer the
+underlying graphics error from that exit code alone.
+
+When a hidden session on the input desktop is permitted, check the
+verification entry point before using it. In this build the test branch
+suppressed window display, focus requests, cursor changes and error dialogs.
+It created a non-activating tool window and checked visibility in the
+game loop. The external monitor started the test session suspended with
+the initial show state hidden, then resumed it and checked top-level
+windows by PID against visibility and foreground state until exit. A
+launcher can spawn a child, so monitor the actual rendering process.
+
+The same production player and graphics module ran from hard links in
+a separate test folder. With native D3D9, 1,990 external checks detected
+no visible or foreground game window. The engine reported 402 gameplay
+frames, 5.51 units of movement and a fresh 1280 × 720 capture. Polling
+alone can miss brief transitions. This run checked startup and movement
+on foot. The scripted drive above used a dedicated test host.
+
+### Check airflow above the roof and beside other actors
+
+An outdoor camera can lose fog for reasons unrelated to actor motion.
+In the tested re3 source the timecycle raises fog reduction for a running
+cutscene, a steep downward view or a sheltered player. Check the actual
+camera's shelter separately. Capture the world's ambient light before
+drawing actors and check that nested shadow views restore the same view
+and weather settings. Compare the same camera with the driver on foot,
+in a car and outside the shot. Preserve intentional scripted weather.
+
+To distinguish a moving solid from a pair of trails, put a second moving
+vehicle in the adjacent lane and a second runner on foot. Record a roadside
+view of the windshield and roof as well as a chase view. Hold simulation
+time, weather and camera transforms fixed across replays. Disable only
+actor input to the airflow calculation. Record AI positions too. Small
+path differences, litter and streaming can change unrelated pixels.
+
+In a native D3D9 test, the car's collision spheres supplied the moving
+boundary of a local 3D pressure solve. Sample vertical velocity above
+the highest roof sphere and horizontal velocity beside the doors at rest
+and at several speeds. With a 1/3 metre cell and a 30 Hz update, a probe
+about 20 cm above the roof measured zero upward speed at rest and about
+1.5 m/s at 15 m/s forward speed. These are outputs of one simplified
+solver. The collision boundary omits fine mirror and window geometry.
+The [DrivAer wind tunnel study](https://www.mdpi.com/1996-1073/13/2/320)
+offers qualitative checks for roof, pillar, side and rear flows. It does
+not validate these game velocities or the chosen visibility of the mist.
+
+Treat high clouds separately. Check the maximum third coordinate in
+each flight path against the renderer's cloud base in both clear and
+overcast conditions. A local mist test cannot demonstrate displacement
+of a distant cloud layer.
