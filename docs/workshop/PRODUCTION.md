@@ -405,6 +405,16 @@ parameter sets in the insert. Check stream configuration before joining.
 Review thumbnail lettering at small size and label illustrated artwork
 separately from gameplay evidence.
 
+For replacement audio, measure from the first frame’s timestamp through
+the end of the last frame. Multiply that span in seconds by the sample
+rate and round once for the sample count per channel. Compare decoded
+pictures before and after with `ffmpeg -v error -i edit.mp4 -map 0:v:0
+-fps_mode passthrough -f streamhash -hash sha256 -`. In a 15-frame test
+at 30 fps, a silent replacement yielded 24,000 zero samples at 48 kHz
+and the picture hashes matched. Check that the export contains only
+the intended mix. Listen for bleed from the original track at a known
+cue and through the last cut, closing card and fade.
+
 ### Check what the camera draws before comparing frame times
 
 Two GTA III re3 builds can return the same draw distance slider value
