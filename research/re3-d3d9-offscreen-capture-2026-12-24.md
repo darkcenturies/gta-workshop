@@ -242,6 +242,26 @@ Only the method and measurements are shared. The licensed scenes and
 private test harness remain local. These checks do not establish coverage
 of other buildings, distant models or other renderers.
 
+### Check lit glass against the window frames
+
+For classic GTA III PC, aim from (312, -1260, 74) at (240, -1328, 89)
+at 21:30. Stream the scene before capturing. In a 1280 x 720 D3D9
+capture through DXVK 3.1.1 on an unswitched desktop, some bright squares
+crossed the vertical posts and horizontal rails of the dark tower.
+
+1. Inspect both the detailed and distant texture using local data. Plot
+   mean brightness by column and by row to find likely frame lines. Check
+   the peaks against the image because reflections can also produce peaks.
+2. Draw every eligible rectangle over the texture. Check the first and
+   last column and each floor separately. A uniform step can accumulate
+   enough error to cross a post. The tower in this view had ten bays
+   and unequal heights between rails. Splitting the run at the centre
+   post and measuring each row kept the new rectangles inside the glass.
+3. Check that no rectangle includes a frame coordinate. Repeat the
+   original night capture and inspect the corner at an angle. Move back
+   for another view. Matching masks alone cannot establish that the same
+   rooms stay lit through a model switch. Check that in motion.
+
 ### Verify the desktop and the selected backend independently
 
 On a second Windows x64 test, querying a foreign thread desktop returned
