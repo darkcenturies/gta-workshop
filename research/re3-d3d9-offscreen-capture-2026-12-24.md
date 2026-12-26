@@ -717,6 +717,31 @@ edge bleeding. The capture included a burning wreck before the intended
 test started. Gate the recording on the selected fire's ignition, not the
 first hot region visible anywhere. Keep raw captures and game data local.
 
+### Check the transition from a confined flame to a free plume
+
+In a second 1280 by 720 DXVK capture on the same bridge, triggering on
+the selected ignition yielded 96 paired frames. The small wedges across
+the closed cover were present before refraction. Fading the hidden route
+at small clearances cleaned up the seam. Applying the same width
+restriction all the way down to the engine instead produced narrow,
+parallel columns as the cover lifted. Limit that turn to the outlet and
+check the width below a half-raised panel from the side.
+
+For local buoyancy, the [GPU Gems 3 fluid simulation chapter](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids)
+describes velocity advection and pressure projection. When an existing
+cloud renderer already integrates ambient velocity, advect the thermal
+field through the combined flow and pass only the additional thermal
+motion to smoke. Otherwise crosswind can move one puff twice.
+
+A standalone C++17 check injected heat for 24 steps at 30 Hz with a
+positive horizontal background velocity. Temperature was higher at a
+downwind sample than at the corresponding upwind sample 0.7 m above
+the source. Vertical velocity was positive there. Check interpolation
+against the previous time step, remove the source and verify cooling,
+then clear the field to check for stale state after a reload. This
+checks direction and continuity. It does not validate physical scale,
+global conservation or interactions between distant local volumes.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
