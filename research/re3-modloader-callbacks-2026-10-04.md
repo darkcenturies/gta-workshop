@@ -53,6 +53,28 @@ complete ABI or streaming correctness. CLEO AI and the SA-specific SDK routes
 in the [reference catalog](../docs/workshop/CATALOG.md#native) were consulted
 for applicability, not executed; this was a native re3 engine task.
 
+## Checking mod lists and shared saves, 26 December 2026
+
+When a GTA III launcher offers named lists, test the selected mods and the
+save location separately. A list can change the files the loader sees while
+every list still opens the same eight slots. Tell players which launches
+share slots, how to return to the usual list and how to keep a mission mod
+from overwriting their existing progress.
+
+A Windows x64 re3 launcher test used a temporary data folder, one loose
+timecycle file and a synthetic slot. In separate processes, add a named
+list enabling the folder at priority 70, remove the entry, then remove the
+list. The harness observed the enabled mod, an empty selection and a rejected
+name in order. A direct launch still selected the original priority of 61.
+
+With the slot present, a map placement file and a mission script prompted
+for confirmation in separate tests. A timecycle alone did not. With no
+slot, the map test continued without a prompt. Choosing No in a Windows
+dialog on an isolated desktop left the sample slot byte-for-byte intact.
+This tests the warning and selection logic. It cannot establish that a
+specific save will load or that removing a mod is safe. The host revision,
+fixture code and local captures remain with the implementation owner.
+
 ## Publication boundary
 
 This finding is the public-safe return. Runtime adapter source, build patches,
