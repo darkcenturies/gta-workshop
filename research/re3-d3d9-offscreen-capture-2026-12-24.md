@@ -689,6 +689,34 @@ the orange edges, nearby paint and smoke separately. The count cannot
 distinguish a luminous core from a blown-out background and is not a
 temperature measurement.
 
+### Verify rising distortion independently of the flame
+
+In a 1280 by 720 Windows x64 re3 scene through D3D9 and DXVK, three
+different errors produced superficially similar stripes. Clipping a flame
+to the projection of a hinged panel left straight vertical cuts even above
+the highest edge. Limiting the exclusion to the sheet let the tip curl
+back over it. In a separate pool-fire test, applying an outlet's nonzero
+texture offset to a free flame made its bottom row bright. The resulting
+straight edge moved with each particle. Starting the free flame at zero
+emission removed those edges. Check an overhead view as well. A projected
+width offset towards the eye can cancel the apparent rise and collapse the
+flame to a line.
+
+For heat shimmer, see the rising front-buffer samples in the
+[gta-reversed San Andreas post-effects reference](https://github.com/gta-reversed/gta-reversed-modern/blob/master/source/game_sa/PostEffects.cpp).
+An adaptation tested here used local regions and retained scene depth.
+Read the same render target immediately before and after refraction, ahead
+of the interface. Independent runs change the fire, traffic and exposure.
+Pair the two images by frame number and compare a straight skyline behind
+the flame with the outline of a nearer car. During a bridge test, the
+background shifted while the foreground roof remained sharply outlined.
+In the first of 65 paired frames, 73,490 pixels differed by more than
+three levels in at least one 8-bit RGB channel. This establishes that the
+pass changed the image. It cannot establish physical accuracy or exclude
+edge bleeding. The capture included a burning wreck before the intended
+test started. Gate the recording on the selected fire's ignition, not the
+first hot region visible anywhere. Keep raw captures and game data local.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
