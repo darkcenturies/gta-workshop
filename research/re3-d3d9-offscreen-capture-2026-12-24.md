@@ -927,3 +927,20 @@ view. Use the same camera, resolution and renderer and record other GPU
 workloads. A reduction in projected light bounds or depth queries alone does
 not establish a frame-rate improvement. Check light bounds against visible
 samples, including a sphere crossing the near plane and an orthographic view.
+
+## Finding a simulation-rate hitch in a rendering trace
+
+Hold weather, view distance and camera motion constant. Repeat with the effect
+provider disabled. Count process page faults and mark logical updates in the
+frame trace. Page faults include soft faults and cannot establish disk activity.
+If bursts follow simulation ticks across both runs, bracket the world pass,
+overlays and presentation separately. Count image decodes and texture uploads
+in the affected pass. A menu cleanup callback can run every closed-menu tick
+and invalidate resources shared with the minimap.
+
+To test tile lifetime, keep the same map cell visible for 300 logical ticks.
+Expect one decode per resident tile, then move one cell and check that only
+outgoing tiles are released. Exercise closing the map, removing the provider
+and shutting down. Record the number of frames exceeding the target budget
+alongside the total frames and elapsed time. Run screenshot capture separately
+to avoid counting the readback allocation as an in-game memory spike.
