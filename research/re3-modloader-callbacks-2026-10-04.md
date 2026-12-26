@@ -122,3 +122,48 @@ size. Use verified file identities alongside the raster measurements.
 The test exercised startup selection, not live replacement or every
 language-specific dictionary. The integration, captures, game data
 and installer records remain private.
+
+## Profile roots and script discovery, 26 December 2026
+
+On Windows x64, a re3 gameplay process can run with a profile cache as
+its working directory. In that arrangement [Seemann's CLEO Redux
+1.6.0](https://github.com/cleolibrary/CLEO-Redux/releases/tag/1.6.0)
+identified re3 correctly but searched the cache for scripts. Check the
+absolute scan path in the runtime log. Seeing the ASI loaded alone does
+not establish that a script ran.
+
+For a local reproduction, follow the [upstream installation
+guide](https://re.cleo.li/docs/en/installation.html) with the portable
+x64 package and the matching build's PDB. Use a single disposable
+JavaScript file that logs a unique marker. Compare initialization with
+the profile directory current and with the executable directory current.
+Restore the gameplay working directory before starting resource readers.
+Do this during startup before concurrent relative file access. Check a
+fresh log for host recognition, the intended script path and the marker.
+The log can be replaced at each launch.
+
+The second arrangement found the same script across profiles in isolated
+D3D9 gameplay through DXVK. The runtime explicitly reported no compiled
+CLEO script support on this re3 host. It also logged unknown version
+1.1 messages during command registration. This probe establishes basic
+JavaScript execution only. TypeScript, individual game commands and
+other targets were outside the check. CLEO AI was not run. No script
+analysis was needed for the single logging call.
+
+The version shown on the host line is separate from the version tags
+in the [command definitions](https://re.cleo.li/docs/en/definitions.html).
+In [GTA III definitions 0.396](https://github.com/sannybuilder/library/blob/871aaf55ce3fe2cdaa8ed25029270bdefe5186e4/gta3/gta3.json),
+seven audio and six ImGui commands listed both 1.0 and 1.1. A controlled
+repeat with the same executable and script omitted only the 1.1 tag on
+these commands in the local re3 copy. The host version stayed unchanged,
+the marker still appeared and the 39 unknown version messages fell to
+zero. This does not verify the operation of those commands or justify
+changing the reported executable version. Recheck on library updates.
+
+For live mod checks, capture the initial selection, process ID and
+effective providers. Change each row in both directions inside that
+process. Compare the restored provider set and check for duplicate
+ownership, including when generated stream files survive a warm start.
+Use separate consumer checks for loaded meshes, placements, collisions
+and textures. A changed menu value cannot establish a changed scene.
+The integration, game assets, private symbols and logs stay local.
