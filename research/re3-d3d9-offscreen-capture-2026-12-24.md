@@ -262,6 +262,27 @@ crossed the vertical posts and horizontal rails of the dark tower.
    for another view. Matching masks alone cannot establish that the same
    rooms stay lit through a model switch. Check that in motion.
 
+### Compare flat lighting with a lit glass texture
+
+Repeat the tower shot above with the same room selection, clock, camera,
+frame size and renderer. Save both render targets before cropping. If the
+sky changes between builds, compare the same panes and avoid attributing
+differences in sky colour to the window material.
+
+A paired capture with classic PC data and DXVK 3.1.1 showed a flat patch
+of colour hiding the dividing bars in the neighbouring building. A second
+texture derived from the diffuse in the same UV space retained those bars.
+Use a point sample for the room identifier and a filtered sample for the
+lit texture. This keeps interpolation from blending adjacent room numbers.
+Partial blinds and shading around the edges are artistic choices.
+
+For an offline check, compare the source pixels before and after generation,
+check for zero alpha outside the openings, and measure the brightness range
+inside each pane. A local pass covered 128 layouts and 753 openings. A
+nonzero range alone cannot establish that the frames are aligned. Inspect
+the angled corner and a second building with visible crossbars at full
+resolution. Check mirrored geometry separately if water uses its own pass.
+
 ### Verify the desktop and the selected backend independently
 
 On a second Windows x64 test, querying a foreign thread desktop returned
