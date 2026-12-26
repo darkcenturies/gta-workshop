@@ -729,3 +729,41 @@ Trials 2 and 3 used scripted inputs and the same instrumented build,
 SHA-256 `33371b1edbd0d665c268cda64a28eb115fcf582aa325268c5f459cfbcdcd9f4e`.
 These observations concern a III adaptation. They establish neither
 SA runtime measurements nor multiplayer behavior.
+
+### Keeping a punctured tyre in contact with the road in III
+
+Tested the same III upstream pair on Windows x64, D3D9 through DXVK
+3.1.1. In a local diagnostic, hold a side camera on a stock Kuruma
+at 24 fps. Accelerate, trigger a left front puncture at 2.81 s, brake
+at 5.45 s and repair at 7.72 s. Compare the hub against the recorded
+road contact in the car's local vertical axis. Use the same input
+sequence and check the wheel across several rotations.
+
+- Scaling the wheel vertically made the rim oval. The measured wheel
+  used a nominal radius of 0.35 world units and its mesh had 135 vertices.
+  The wheel render callback selects the distance variant again after
+  the wheel has been posed. Deform a private copy of that variant at
+  draw time. Transform the road normal into wheel space and compress
+  only the outer rubber below the axle. Start from the original vertices
+  each frame and restore the shared variant immediately after drawing.
+- Check both grip and particle ownership. In the first run two loss
+  factors multiplied and two emitters ran on the same wheel. The stock
+  emitter started before deflation and the resulting spray crossed the
+  door. With one emitter, require a loaded spring on a hard surface.
+  The contact timer alone can remain positive after a wheel lifts.
+  Project the current hub onto the contact plane, constrain launch
+  velocity after the particle profile adds its random spread, and vary
+  the burst rate with elapsed simulation time and tangential speed.
+- Median local hub height in the revised trial was 0.351 before the
+  puncture, 0.254 while flat and 0.354 after repair. Sample windows were
+  1.20–2.66, 4.25–5.00 and 8.20–9.00 seconds. The original flat trial
+  measured 0.230. Disabling sparks suppressed rim spray in the sampled
+  frames while leaving the flat wheel visible. Custom wheel radii,
+  materials and airborne transitions need separate checks.
+
+Diagnostic SHA-256 values were
+`8597f1ce613db180851aa987c5c72c317225e4d176385954cb8c843021f0ad44`
+before and
+`fc5737c6373bbd22cd7f03ba2ff3903b6b9747c3c39ed605aab11fac6d3f7650`
+after. The test invoked the native tyre event directly. Assets,
+instrumentation and captures remain local.
