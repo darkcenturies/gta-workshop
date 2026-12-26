@@ -893,3 +893,22 @@ actor and with the controller disabled. These measurements apply only
 to the fitted rig on that stretch. They do not prove contact on stairs
 or with other weapons. Game assets, recordings and integration sources
 stay private.
+
+
+### Measure horizontal boot slip through recoil
+
+A constant ankle height can hide both translation and rotation. Sample
+each shoe matrix after the leg solve and before the render pose is
+restored. Transform one local heel point and one toe point into world
+space. Measure their horizontal displacement from the first planted
+frame and log the actor position separately. Start a new interval after
+each deliberate step or roll.
+
+On the same fixed bridge test with D3D9 through DXVK 3.1.1, the actor
+stayed still but a hip-relative target let one toe travel 0.262 world
+units through crouch entry and 0.089 in the firing window. Caching
+both ankle positions and shoe headings in world space and solving the
+knees to those targets reduced peak horizontal drift below 0.001 in
+both windows. Side and rear captures agreed. These are boot probes,
+not mesh collision tests. Release the targets for movement and large
+turns. A stationary test cannot establish traction on slopes.
