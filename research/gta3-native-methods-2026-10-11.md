@@ -1301,6 +1301,76 @@ builds, voice and reference material, game-derived files and captured
 sessions are withheld. The public reproduction uses original synthetic
 inputs. No external authoring program is needed for the array checks.
 
+## Standing burnouts and punctures in GTA III engine variants
+
+Can a stationary car spin its driven wheels with both pedals held?
+The [GTA III re3 input path](https://github.com/novawish/re3/blob/9a7fa478578beaba947ea867c15a25e411d641d8/src/vehicles/Automobile.cpp#L2265-L2271)
+subtracts footbrake from throttle. Equal inputs cancel at rest. The
+[wheel solver](https://github.com/novawish/re3/blob/9a7fa478578beaba947ea867c15a25e411d641d8/src/vehicles/Vehicle.cpp#L480-L564)
+can still produce wheelspin under power when the tyre loses grip.
+Smoke on a hard launch alone cannot establish two-pedal support.
+
+[Rockstar's Vice City tips](https://support.rockstargames.com/articles/1whGN71DLs4cASqQOHQzE4/game-tips-for-gta-vice-city)
+describe holding both pedals in a stopped sports car. The
+[reVC reconstruction](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/vehicles/Automobile.cpp#L3171-L3176)
+and [San Andreas reconstruction](https://github.com/gta-reversed/gta-reversed/blob/7beed6d04dc4a113dcce06e096c1d432882896de/source/game_sa/Entity/Vehicle/Automobile.cpp#L2003-L2013)
+check each pedal above 150 of 255 at an absolute forward speed below
+0.01 engine units. Trace brake force and grip at the rear axle as well
+as the inputs. A braked wheel can still lose all drive thrust.
+
+[Vice City punctures](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/vehicles/Automobile.cpp#L4932-L4959)
+change one intact wheel to a burst state immediately. The
+[GTA Extended branch](https://github.com/x87/gta-extended-2025/tree/f8142f1a7cefcfd6bcd778ed8802e21c93b97c91)
+already identifies its tyre feature as derived from reVC. Check direct
+wheel intersections and the separate nearest-wheel chance on body hits.
+When disabling the feature, leaving the collision query active can
+intercept a shot even if the damage routine returns early.
+
+For a source comparison, search each permitted revision with
+`rg -n 'GetAccelerate|ProcessWheel|BurstTyre|bIncludeCarTyres' src`.
+For a driving test compare the same rear-driven car at rest with one
+pedal, both pedals and the handbrake. Repeat with front drive. Separately
+shoot one wheel twice, check for one damage transition, then repair it.
+
+On 26 December 2026 a synthetic profile test covered all four selections
+and reloads. A separate GTA III x64 development player with both options
+used [hidden D3D9 through DXVK](re3-d3d9-offscreen-capture-2026-12-24.md)
+on an unswitched desktop. Its SHA-256 was
+`f52240a809c4b14ce5795023fdc708645e06be33220d643cfa7bd8532993ecbd`.
+The first attempt applied the pedals while the spawned Banshee was still
+landing. Wait for 25 consecutive updates with four wheels grounded, speed
+below 0.001 and absolute vertical-axis angular speed below 0.0001.
+
+With that precondition, both rear wheels spun on all 27 straight
+two-pedal samples with burnouts enabled and zero with them disabled.
+Steering produced yaw and releasing the controls ended the spin. The
+puncture setting made no difference to those observations. With tyre
+damage enabled, four individual collision rays identified the correct
+wheels. Calling the damage routine twice per wheel counted each once.
+Repair reset the state. With damage disabled, the same rays reported no
+wheel hits and direct damage calls left all tyres intact. This exercise
+used simulated pad inputs and direct engine probes. Weapon aiming,
+smoke appearance and audio were outside its scope. Game files, private
+integration code and test binaries are excluded.
+
+### When both switches are missing
+
+Check the executable, packaged list of files and active profile separately.
+In a second GTA III x64 test the executable already contained both options.
+All 1,851 files in the package list matched their hashes. Neither option
+had a discovery manifest in the list, so checking hashes alone missed
+the omission. Compare expected feature IDs against the packaged set too.
+
+Generate the two missing descriptors with the package writer, verify
+their destination paths and hashes, then test the new list with the
+existing profile selections. The same executable (SHA-256
+`139a93c134d8465c4e75119e3ab035f2d382095c1cb4e85283e97c49d8aead9b`)
+ran on an unswitched desktop with D3D9 through DXVK. The game listed
+both choices once under Gameplay. Its process-matched report showed
+both active and 529 gameplay frames. All 1,853 entries in the installed
+list verified. This checked registration and startup separately from
+the instrumented driving test above.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
