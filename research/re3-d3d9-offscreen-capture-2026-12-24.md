@@ -470,6 +470,104 @@ recording. Inspect each take visually and verify the uninstrumented player
 separately. Native D3D9 adapter behaviour remains outside this run.
 Game imagery, local binaries and implementation are withheld.
 
+## Verify cold loads separately from startup and write errors
+
+On 26 December 2026 a Windows x64 Release re3 test for classic GTA III PC
+used hidden windows on unswitched desktops and Direct3D 9 through DXVK
+3.1.1 at 1280 by 720. The unmodified player identified in the preceding
+section reached gameplay in four profiles. The save exercise needed a
+separate diagnostic player with SHA-256
+`692fabbc3681d6d7f4db2df23d2fe12562b5ed742f20432b7217e0e3bc4678b3`.
+A movement report alone cannot verify persistence. In particular, a
+reload flag in this report described weapon handling.
+
+For a reproducible check on a permitted build, use disposable profile
+directories and the same slot number in each. Record each renderer PID.
+Attempt a save while a thread is executing streamed mission code. Check
+that the request fails before it opens the slot. Allow the mission to
+finish, give the player a distinct cash amount and call the native save
+routine. Exit and truncate a copy in a second slot by 16 bytes. Start
+a new process, inspect both menu entries, load the first one, verify the
+amount, change it and overwrite. Exit and load again in a third process.
+Compare the other profiles' slot hashes after every process.
+
+Two campaign profiles and a one-job script passed this sequence. The test
+advanced each script to its completion logic and used the native loading
+screen. It did not play through either job or operate the save menu by
+hand. All three damaged copies were marked corrupt while the good slots
+loaded. The campaign files measured 201,820 bytes each and the one-job
+file measured 201,824 bytes. Each aligned payload totalled 201,728 bytes.
+The shorter script needed one more length-prefixed padding record. A fixed whole-file size check
+would reject one of these valid slots.
+
+With Workshop `89942b0` and Python 3.11, read the outer little-endian
+lengths, check the cumulative payload and checksum, then supply a local
+[block contract](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-saves).
+For zero-based records 1, 2, 7, 8 and 11, use the inner data after both
+length words. Independent expected lengths were 1,566, 5,484, 9,492,
+2,608 and 10,100 bytes. All five matched for each file.
+
+```powershell
+python -B valkyrie.py run valkyrie-saves -- slot.b --contract blocks.json --profile campaign
+```
+
+A separate Windows test used the generated PC slot code, synthetic
+world records and shortened writes at the file boundary. The writer
+reported errors at all 45 tested write positions. When the first
+four-byte write returned three bytes, a previously valid 201,820-byte
+slot measured just three bytes after close. A direct overwrite had
+already truncated it. Test the previous contents as well as the return
+code. Use disposable files only. This experiment does not identify the
+cause of any particular player's damaged save.
+
+For a separate switch test, match rows by catalog ID and count each
+once. Two 53-row runs on the unmodified player each logged 16 distinct
+settings that were saved, marked pending and restored before restart.
+The overall result was a failure. Restoring a preference before restart
+leaves its effect on the next launch unobserved. Test that launch with
+the setting changed, then restore and start again.
+
+Private scripts, local adapters, player files and game data are withheld.
+The instrumented checks cannot certify a distribution archive, native
+Direct3D 9 or a complete campaign.
+
+### Verify the previous slot and measure startup independently
+
+A follow-up Windows x64 test on the same GTA III PC save format kept
+the old slot in place until the replacement had serialized and closed
+successfully. Inject short writes into the serializer at each file
+write, compare the previous bytes after each reported failure and
+repeat with a failing close and a locked destination. Force a test
+process to exit after three bytes, then inspect the slot from a second
+process. All 45 shortened writes and the separate interruption test
+preserved the previous slot. A temporary file survived interruption.
+Power loss and a separate progress sidecar were outside this test.
+
+Time an empty generated-data directory with the source folder already
+chosen. Measure setup alone separately from a fresh run through the
+first game window. Retain the same cache for consecutive opens. Start
+a monotonic clock before creating the parent process and record the
+child PID, first game window on the isolated desktop and first new menu
+capture. Reject stale captures. Record the renderer and capture frame
+number. A scripted capture on menu frame 30 includes rendering time.
+An empty application cache does not imply a cold operating-system cache.
+
+On Windows x64 with Python 3.11, Direct3D 9 through DXVK 3.1.1 at
+1280 by 720, a fresh extraction passed the follow-up switch test.
+The two shortcuts each exercised 37 in-session checks and 16 pending
+preferences. Capture the initial component set, disable the pending
+group and start both profiles again. Each lost the same 92 members
+and retained the expected 40. Restore the original selection, start
+both again and check set equality. Both recovered all 132. This tests
+membership as a group. Individual visual effects still need inspection.
+
+A separate instrumented player repeated all nine processes in the
+three-profile cold-load test with the revised overwrite path. All
+loaded the new cash values after replacement. The checksum, aligned
+record totals and five block contracts passed again with the command
+above. The private controller, launcher adapters and input files are
+withheld. These checks cover one Windows machine and scripted saves.
+
 ## Matched flight capture
 
 For an aircraft wake comparison, follow the scheduled aircraft with a test
