@@ -220,3 +220,21 @@ mount. Before updating the change time in the verification record, it
 checked that the path still resolved to the same locked file. Test a
 replacement and an edit with the old written time restored as negative
 controls. Keep the executable and plugin integrity checks independent.
+
+### Timing input readiness on a Windows frontend
+
+Record QueryPerformanceCounter immediately before CreateProcess and after
+the first frame that presents a successful navigation change. Send a single
+Down edge through the normal controller dispatch on the initial menu and
+restore the saved controller state. Retry only when the menu still ignores
+input. Check that the selected row changed on the same page and remained
+selected through presentation. Reject stale records, mismatched process
+IDs, different counter frequencies, and samples outside the process lifetime.
+Window creation, logo display and the first passive menu paint are separate
+events. The measurement ends at the presentation call, before monitor scanout.
+
+Compare the same resolution, renderer, movie policy, audio configuration
+and process entry point. Keep the setup pass separate and record every
+subsequent sample, including slow ones. Repeat after changing a single
+resource and after switching profiles. Record missing reference assets.
+See Microsoft?s [performance counter guidance](https://learn.microsoft.com/windows/win32/sysinfo/acquiring-high-resolution-time-stamps).
