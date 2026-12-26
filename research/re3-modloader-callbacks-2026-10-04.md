@@ -53,6 +53,47 @@ complete ABI or streaming correctness. CLEO AI and the SA-specific SDK routes
 in the [reference catalog](../docs/workshop/CATALOG.md#native) were consulted
 for applicability, not executed; this was a native re3 engine task.
 
+## Checking mod lists and shared saves, 26 December 2026
+
+When a GTA III launcher offers named lists, test the selected mods and the
+save location separately. A list can change the files the loader sees while
+every list still opens the same eight slots. Tell players which launches
+share slots, how to return to the usual list and how to keep a mission mod
+from overwriting their existing progress.
+
+A Windows x64 re3 launcher test used a temporary data folder, one loose
+timecycle file and a synthetic slot. In separate processes, add a named
+list enabling the folder at priority 70, remove the entry, then remove the
+list. The harness observed the enabled mod, an empty selection and a rejected
+name in order. A direct launch still selected the original priority of 61.
+
+With the slot present, a map placement file and a mission script prompted
+for confirmation in separate tests. A timecycle alone did not. With no
+slot, the map test continued without a prompt. Choosing No in a Windows
+dialog on an isolated desktop left the sample slot byte-for-byte intact.
+This tests the warning and selection logic. It cannot establish that a
+specific save will load or that removing a mod is safe. The host revision,
+fixture code and local captures remain with the implementation owner.
+
+An unchanged list name can hide a change to the mission script or map.
+Describe the risk in terms of existing saves and the files now enabled.
+For folder examples, link directly to the upstream [installation
+examples](https://github.com/thelink2012/modloader/blob/master/doc/readme/Readme.md#installing-modifications).
+Check the host's own configuration and reload rules separately. In the
+same integration, source review found 16 switches deferred to restart,
+including vehicle models and radar artwork. A mission switch could instead
+wait for a new game. To distinguish these cases, compare the selected and
+applied states before a change, after it, and on the next launch. Seeing a
+saved choice alone does not establish that the running game applied it.
+
+Check downstream patches after renaming a shortcut. Two optional source
+overlays failed `git apply --check` after a launcher label changed. One
+also depended on the old guide heading and warning caption. Refreshing
+those lines left an unrelated rendering hunk byte-identical. Both overlays
+then applied to clean exports of the same revision. The generated source
+tests exercised shortcut targets after moving the folder. Run this check
+for each overlay separately, even if the common launcher tests pass.
+
 ## Publication boundary
 
 This finding is the public-safe return. Runtime adapter source, build patches,
