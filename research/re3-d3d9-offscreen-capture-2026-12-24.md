@@ -668,6 +668,27 @@ removed the edge in the same scene. Retain the opaque depth test for the
 ray and check a foreground obstruction too. A crop that excludes the
 skyline can hide this failure.
 
+### Separate the ignition flash from sustained combustion
+
+Use the engine clock to schedule a single burst on the transition into
+burning. In a vehicle test the damage tick and fire manager both visited
+the same vehicle. Key the transition to the vehicle instance and keep the
+same clock while its bonnet changes pose. Count ember births over elapsed
+time so a missed draw catches up and a second camera does not duplicate
+them. Test repeated visits, a clock wrap, a reused instance and 30, 60,
+165 and 240 Hz. Sample smoke from the hot openings and compare its rise
+and colour during ignition, after the flash and after extinction.
+
+A white vertex colour alone did not make an amber texture look white.
+Compare a fixed crop of the same exposed engine at 1280 by 720 under
+D3D9 through DXVK. Count pixels with red above 243, green above 239
+and blue above 218 in decoded 8-bit frames. In one 30 fps comparison,
+the median over frames 76 to 111 went from 12 to 9,588 after changing
+the shape and compensating for the native palette in the core. Inspect
+the orange edges, nearby paint and smoke separately. The count cannot
+distinguish a luminous core from a blown-out background and is not a
+temperature measurement.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
