@@ -806,3 +806,28 @@ the full background fog distance to foreground smoke. Keep opaque depth
 for ray termination and apply atmospheric attenuation at the plume range.
 In a bridge test, drawing the plume after weather and before bloom removed
 the discontinuity where the wall ended.
+
+### Separating wind from aircraft wakes
+
+On a Windows x64 re3 test host with Direct3D 9 through DXVK (SHA-256
+`6a32c43f48abefba60d7eae3cdda756fa04202108f4137256404fd5c99489241`),
+record the native scheduled flight twice at fixed time of day. Advance
+simulation time at 30 Hz and capture every other tick after 24 warm-up
+ticks. Keep the aircraft visible in both passes. Suppress the moving actor
+feed to the weather renderer for the control. Preserve the wind, time
+step, weather, camera and flight path. Compare the logged positions,
+camera and wind before interpreting frame differences.
+
+Use a chase camera to inspect near-wing motion and a stationary camera
+to see whether a disturbance stays in the air after the aircraft passes.
+The test here used 120 frames per pass at 1280 by 720. Compare frames
+before the aircraft enters as a noise control. A small whole-scene
+difference can come from unrelated scene animation. A difference image
+amplifies motion and must be labelled separately from the original view.
+Holding time of day fixed can reveal a cloud animation incorrectly tied
+to clock time. Freeze simulation time separately to check pause behavior.
+
+Check the horizon from inside the volume as well as from street level.
+A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
+the same cloud integral over sky and opaque depth after the strip. Include
+a close opaque depth fixture to catch background leakage onto the subject.
