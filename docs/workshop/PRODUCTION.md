@@ -324,6 +324,29 @@ On a separate desktop without switching, native adapter initialization
 failed while DXVK produced gameplay frames through Vulkan. Confirm the
 actual renderer, fresh output and exit status separately.
 
+If PrintWindow reports success but returns all-black pixels, inspect the
+presentation surface. In a windowed x64 OpenLCS test (executable SHA-256
+prefix `0ff55d41`, D3D9 through DXVK 3.1.1 at 1280 × 720), the
+[LunarG screenshot layer](https://vulkan.lunarg.com/doc/view/latest/windows/screenshot_layer.html)
+from Vulkan SDK 1.4.370.0 captured menus, gameplay and the pause map on
+the same unswitched desktop. Set these **only in the test child** with
+the matching signed layer and manifest, and an empty output directory.
+
+```text
+VK_LAYER_PATH=<layer directory>
+VK_INSTANCE_LAYERS=VK_LAYER_LUNARG_screenshot
+VK_LUNARG_SCREENSHOT_FRAMES=200,420,600
+VK_LUNARG_SCREENSHOT_DIR=<output directory>/
+```
+
+Record frame numbers and timestamps. Menus and gameplay advanced at
+different present rates here. Sample both sides of each transition and
+check stable frames after the fade. Compare equal pixel crops at the same
+resolution. In this test the menu slider colours agreed with source
+constants, while visible HUD colours differed. Check the texture and
+blending before drawing conclusions from constants. Exclude capture
+runs from timing comparisons. No game files or captures are included.
+
 ### Capture a two-tone backdrop
 
 For a silhouette, save the full scene and the depth test from the same
