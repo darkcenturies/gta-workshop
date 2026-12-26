@@ -185,3 +185,20 @@ and competing load. A resource pool can grow a few frames after an
 impact and then stay level. Check the timeline before attributing a
 slow frame to that growth. Repeat with the effect disabled and extend
 the observation window after the vehicle stops.
+
+### Keyboard hints on a custom menu canvas
+
+A menu that draws its own captions can bypass the input substitution
+used by gameplay messages. Reuse the loaded keyboard sprites through
+the host. Keep action selection and spacing in the menu module. Check
+that the host advertises the drawing callback before reading any field
+appended to an older interface. Validate every requested texture and
+raster before drawing a multi-key hint. If one is missing, print a
+single readable text hint for that action. Restore the texture binding,
+filter and vertex alpha after drawing.
+
+A synthetic canvas check covered four widths, an older interface, an
+absent callback and missing individual keys. The gameplay and map
+captures served a separate purpose, checking the actual art, labels
+and spacing. These checks cover keyboard hints only. Verify controller
+glyphs and live binding changes separately where supported.
