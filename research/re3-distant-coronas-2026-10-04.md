@@ -57,6 +57,26 @@ geometry draw distance. The expected limitation is that geometry beyond the
 host clip cannot occlude these clamped-depth sprites; nighttime visual behavior
 and performance still require gameplay verification.
 
+## Checking nearby lamps independently
+
+A visible halo does not establish that the fixture has streamed in or that
+the lens emits light. For a separate GTA III Windows x64 D3D9 check through
+DXVK 3.1.1, the [host change](https://github.com/darkcenturies/race-n-chase/commit/ed8a3d6)
+was evaluated with matching fixed views around 04:32 in Chinatown. Moving
+only the camera from the bridge left low-detail facades and missing poles in
+the view. Move the player to the test block too, allow streaming to settle
+and check the area label before comparing frames.
+
+With both views on the same street, the nearest amber halo surrounded a dull
+lens. Inspecting the two detail meshes of the local lamppost1 model found
+the lens on white64 and the pole on a separate material. Selecting the lens
+by model and texture produced a bright center while preserving the ambient
+light on the pole, also in a foggy view. Matching a shared white texture
+globally would affect unrelated materials. This check covers the local
+fixture and the tested views only. Check different map replacements, damage,
+daylight and distant occlusion separately. Game meshes, textures, private
+renderer inputs and frames are omitted.
+
 ## ABI and actual validation
 
 The private implementation compiled with MSVC 19.51.36257, Visual Studio 2026,
