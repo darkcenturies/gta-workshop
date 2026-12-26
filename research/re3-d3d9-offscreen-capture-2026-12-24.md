@@ -53,7 +53,7 @@ apply.
 The private capture helper is withheld. The reusable method is:
 
 1. Hash-check the executable. Keep a backup of the profile INI.
-2. Temporarily set a windowed mode, for example 1440×1080, and skip
+2. Temporarily set a windowed mode, for example 1440Г—1080, and skip
    movies if the profile would otherwise play them.
 3. Start the process on the default desktop with
    `STARTUPINFO.wShowWindow = SW_SHOWNOACTIVATE`. Do not call
@@ -136,7 +136,7 @@ Choose the surface before launching. Moving an already visible window can
 flash on screen. When the visible desktop must stay untouched, use a host
 that never shows its window or an isolated desktop with a verified backend.
 
-| Windows x64 test at 1280 × 720 | Result |
+| Windows x64 test at 1280 Г— 720 | Result |
 | --- | --- |
 | Native D3D9, hidden window on the default desktop | In-engine readback produced three noon and three night frames per run. |
 | Native D3D9, separate desktop without switching | The same test executable failed at renderer open, returned 1 and produced no frames. |
@@ -201,7 +201,7 @@ The private harness, game frames and binaries stay with their owners.
 ### Check individual rooms across frames
 
 A follow-up on Windows x64, classic GTA III PC data and a windowed re3 D3D9
-test host used 1280 × 720 render-target captures. A fixed camera alone
+test host used 1280 Г— 720 render-target captures. A fixed camera alone
 initially showed the wrong neighbourhood. The player was still at the
 mission start. Requesting the scene around the camera before capture brought
 the intended building into view. Check the streamed model and camera
@@ -256,7 +256,7 @@ against the game process or a session child and never switched desktops.
 
 Native D3D9 again reported an adapter-open failure. In the isolated
 session, the same player bytes under the supported DXVK basename produced
-1280 × 720 frames and clean exits for two distinct profiles. Verify the
+1280 Г— 720 frames and clean exits for two distinct profiles. Verify the
 session-specific backend log, fresh render-target capture and process
 result together. A stale renderer error file from a prior attempt remained
 after a successful run. Check file timestamps and collect each run separately.
@@ -292,7 +292,7 @@ accelerator and brake inputs. Holding the accelerator alone drove the test
 car into the barrier. Record vehicle position, camera position, FOV, clock,
 weather and simulation time on every frame. Repeat with only the wake
 switched off. Check the log before comparing images. Here the two runs
-covered about 95 metres at 1280 × 720, with 240 frames at a fixed 30 Hz.
+covered about 95 metres at 1280 Г— 720, with 240 frames at a fixed 30 Hz.
 Positions and FOV matched at recorded precision. Elapsed times differed
 by at most one millisecond. These historical captures used hidden native
 D3D9 readback. They did not verify an isolated desktop or real-time FPS.
@@ -339,7 +339,7 @@ launcher can spawn a child, so monitor the actual rendering process.
 The same production player and graphics module ran from hard links in
 a separate test folder. With native D3D9, 1,990 external checks detected
 no visible or foreground game window. The engine reported 402 gameplay
-frames, 5.51 units of movement and a fresh 1280 × 720 capture. Polling
+frames, 5.51 units of movement and a fresh 1280 Г— 720 capture. Polling
 alone can miss brief transitions. This run checked startup and movement
 on foot. The scripted drive above used a dedicated test host.
 
@@ -469,3 +469,64 @@ The audio checks in `valkyrie-capture` were unsuitable for this silent
 recording. Inspect each take visually and verify the uninstrumented player
 separately. Native D3D9 adapter behaviour remains outside this run.
 Game imagery, local binaries and implementation are withheld.
+
+## Verify cold loads separately from startup and write errors
+
+On 26 December 2026 a Windows x64 Release re3 test for classic GTA III PC
+used hidden windows on unswitched desktops and Direct3D 9 through DXVK
+3.1.1 at 1280 by 720. The unmodified player identified in the preceding
+section reached gameplay in four profiles. The save exercise needed a
+separate diagnostic player with SHA-256
+`692fabbc3681d6d7f4db2df23d2fe12562b5ed742f20432b7217e0e3bc4678b3`.
+A movement report alone cannot verify persistence. In particular, a
+reload flag in this report described weapon handling.
+
+For a reproducible check on a permitted build, use disposable profile
+directories and the same slot number in each. Record each renderer PID.
+Attempt a save while a thread is executing streamed mission code. Check
+that the request fails before it opens the slot. Allow the mission to
+finish, give the player a distinct cash amount and call the native save
+routine. Exit and truncate a copy in a second slot by 16 bytes. Start
+a new process, inspect both menu entries, load the first one, verify the
+amount, change it and overwrite. Exit and load again in a third process.
+Compare the other profiles' slot hashes after every process.
+
+Two campaign profiles and a one-job script passed this sequence. The test
+advanced each script to its completion logic and used the native loading
+screen. It did not play through either job or operate the save menu by
+hand. All three damaged copies were marked corrupt while the good slots
+loaded. The campaign files measured 201,820 bytes each and the one-job
+file measured 201,824 bytes. Each aligned payload totalled 201,728 bytes. The shorter script needed
+one more length-prefixed padding record. A fixed whole-file size check
+would reject one of these valid slots.
+
+With Workshop `89942b0` and Python 3.11, read the outer little-endian
+lengths, check the cumulative payload and checksum, then supply a local
+[block contract](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-saves).
+For zero-based records 1, 2, 7, 8 and 11, use the inner data after both
+length words. Independent expected lengths were 1,566, 5,484, 9,492,
+2,608 and 10,100 bytes. All five matched for each file.
+
+```powershell
+python -B valkyrie.py run valkyrie-saves -- slot.b --contract blocks.json --profile campaign
+```
+
+A separate Windows test used the generated PC slot code, synthetic
+world records and shortened writes at the file boundary. The writer
+reported errors at all 45 tested write positions. When the first
+four-byte write returned three bytes, a previously valid 201,820-byte
+slot measured just three bytes after close. A direct overwrite had
+already truncated it. Test the previous contents as well as the return
+code. Use disposable files only. This experiment does not identify the
+cause of any particular player's damaged save.
+
+For a separate switch test, match rows by catalog ID and count each
+once. Two 53-row runs on the unmodified player each logged 16 distinct
+settings that were saved, marked pending and restored before restart.
+The overall result was a failure. Restoring a preference before restart
+leaves its effect on the next launch unobserved. Test that launch with
+the setting changed, then restore and start again.
+
+Private scripts, local adapters, player files and game data are withheld.
+The instrumented checks cannot certify a distribution archive, native
+Direct3D 9 or a complete campaign.
