@@ -438,6 +438,16 @@ sheet. Mark action beats, the first music entry and the end-card accent.
 Check the lead-in to each cut and replay the final fade after encoding.
 A visual hit on the beat can still mask a line of dialogue.
 
+For a fixed tempo, round each cut from the same music entry frame using
+`entry + round(beat × fps × 60 / bpm)`. Rounding a single beat at 122 BPM
+to 15 frames and repeating it 76 times at 30 fps puts the final cue
+19 frames late. For moving comparisons, mark when the wipe finishes.
+Slip the source in point to put passing traffic on a cue at normal speed.
+In a GTA III PC edit, 16 checks against the absolute grid were within
+11 ms. Cross-correlating the edited score with the decoded 48 kHz AAC
+mix around those cues found no sample offset. This checks audio alignment
+separately from video frame rounding. Listen again at every score splice.
+
 ## Review record
 
 Record question, version, rights, prior finding, evidence type, input hashes,
