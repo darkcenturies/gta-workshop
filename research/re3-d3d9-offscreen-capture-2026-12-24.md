@@ -668,6 +668,29 @@ removed the edge in the same scene. Retain the opaque depth test for the
 ray and check a foreground obstruction too. A crop that excludes the
 skyline can hide this failure.
 
+### Measure the flow separately from the visible flame
+
+Compare a closed panel, a gradual lift and a fully raised panel with a
+fixed vehicle and camera. Sample the engine clock every 50 ms. Log the
+opening angle, damage stage, local position and outgoing mass fraction
+before drawing. Review the same instant from above and from the side.
+
+In a 1280 by 720 D3D9 test through DXVK, the closed panel had 68 boundary
+samples. Their rounded fractions summed to 0.999997. Each long outer
+side carried about 15 percent of the simulated flow, even though the
+oblique view showed two dominant bright regions at the ends. Pixel
+brightness alone cannot establish that an outlet is missing. Compare
+sample locations with the depth buffer and the footprint of the flame
+texture before changing the source strength. These measurements describe
+the test mesh and solver only.
+
+Test the solver separately with a clear deck, a tilted cover, an internal
+opening and a disconnected piece of metal. Check total mass, zero flow
+through covered neighbours and no output from disconnected unfed cells.
+For overlapping smoke volumes, compare material coordinates at the same
+world point. Independent texture phases can make a connected stream look
+like separate puffs.
+
 ### Separate the ignition flash from sustained combustion
 
 Use the engine clock to schedule a single burst on the transition into
