@@ -841,6 +841,18 @@ comparison, hold the rig fixed and also trace which replacement tracks
 actually supplied each rotation. An active slot name alone cannot identify
 its keyframes.
 
+For stationary loops, log the world positions of each boot at the heel
+and toe after posing and before restoring the hierarchy. Compare horizontal
+excursion over the same settled interval and record vertical error separately.
+In one fitted-jacket test the measured horizontal drift fell from about
+85 mm to below 1 mm during idle. This test says nothing about stride slip.
+For walking, measure only the planted phase against world displacement.
+
+During loading, the player object can outlive its render object. Check that
+the incoming clump is the current non-null render object before inspecting
+its type or hierarchy. Recheck after a wardrobe swap. Include repeated
+starts in the test since a single clean load can miss this transition.
+
 ## Check the displayed rig after selection
 
 A replacement can succeed in the stream reader and still disappear when
