@@ -563,3 +563,29 @@ For related examples see the [NVIDIA fluid rendering chapter](https://developer.
 especially figures 30-4, 30-5 and 30-14, and [Valve's smoke examples](https://www.counter-strike.net/cs2).
 These are comparison references. The tests above do not reproduce or
 validate either game simulation.
+
+### Separate a moving outlet from a moving source
+
+In a follow-up Windows x64 re3 D3D9 test through DXVK, the latched,
+lifting, fully raised and missing states were recorded from the same
+camera. Checking only the endpoints missed a sideways shift during the
+lift. Record the ignition point in chassis coordinates on each frame,
+including the transition between damaged and missing geometry. In three
+instrumented 1280 by 720 takes, each with 152 samples, the corrected point
+was constant to five decimal places. The visible exit could still move.
+
+Compare both sides and a high view. The side view hid a line where a
+textured sheet was nearly edge-on. The high view revealed evenly spaced
+bright spots when too few flow paths were sampled. Track the underside
+of the visible panel and check the first opening along each path. A fixed
+origin alone does not establish that the full width of a flame clears a
+folded surface. These observations cover one vehicle and one scripted
+sequence.
+
+For smoke, compare one isolated puff with a sustained stream and its
+decay. A multicolour sprite drawn additively over each puff produced
+white patches and visible circles in a daylight capture. Using its colour
+as an input to smoke scattering preserved the depth and noise of the
+cloud. Check saturation separately. Strong colour can hide the surface
+being inspected. Game textures and capture instrumentation stay with the
+owner.
