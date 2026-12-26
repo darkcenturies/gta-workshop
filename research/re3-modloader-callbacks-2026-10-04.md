@@ -202,3 +202,21 @@ absent callback and missing individual keys. The gameplay and map
 captures served a separate purpose, checking the actual art, labels
 and spacing. These checks cover keyboard hints only. Verify controller
 glyphs and live binding changes separately where supported.
+
+### Measuring startup with a mounted mod library
+
+Time the complete launch from immediately before process creation through
+the first game window. If a launcher starts a child, match the window owner
+to the process that renders the gameplay capture. Record the first menu and
+controllable frame separately. Rotate profiles on the same cache and retain
+the initial setup pass and each repeat. A single-profile loop can miss
+invalidation caused by switching mounts.
+
+In a Windows test, adding and removing hard links changed NTFS change times
+while the file ID, length and written time stayed the same. This triggered
+unnecessary archive reads on the next launch. A safe test held the verified
+file open for reading with delete sharing and no write sharing during the
+mount. Before updating the change time in the verification record, it
+checked that the path still resolved to the same locked file. Test a
+replacement and an edit with the old written time restored as negative
+controls. Keep the executable and plugin integrity checks independent.
