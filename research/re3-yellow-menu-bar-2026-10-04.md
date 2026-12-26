@@ -184,6 +184,76 @@ This library receives the method and evidence only;
 the retouched asset and implementation stay in their separately approved
 standalone destination.
 
+## Distinguishing a page from the menu frame
+
+A pause root and a character browser can share a background without sharing
+an input handler. Check the same page in each build before inferring which
+part changed. For the Windows x64 GTA III source workflow, compare three
+separate views.
+
+1. Pause at [0:13 in Sergiu's skins demonstration](https://www.youtube.com/watch?v=AZaHHR5vpCM&t=13s).
+   The pointer is over one row while the current label names another. The
+   model, column headings, current label and page number sit above two rows
+   of categories. Record hover, current selection and active category
+   separately. This frame does not establish the startup screen.
+2. At [0:31 in the same clip](https://www.youtube.com/watch?v=AZaHHR5vpCM&t=31s),
+   the cash line spans the clock and weapon columns. Compare with the
+   [night drive at 1:56](https://www.youtube.com/watch?v=1nbPO3HZH_E&t=116s).
+   Use the game viewport as the coordinate system. Exclude player controls
+   and letterboxing. Compare the radar and weapon art independently of the
+   status text, since they can remain unchanged when the counters change.
+3. In an independent build, check the root page, the character page with
+   pointer and selection separated, and play after closing the menu. Record
+   the active profile and whether the replacement was actually loaded.
+   Compare a fresh profile with an existing explicit choice before blaming
+   missing files on packaging.
+
+Check the numerals separately from their positions. In a GTA III re3
+Windows x64 Release capture at 1280 by 720 (D3D9 through DXVK 3.1.1),
+the cash line spanned both columns but the currency mark looked like a
+five and adjacent zeros crowded together. Source inspection showed that
+the counters used geometric strokes independent of the text atlas. Trace
+the clock, cash and ammunition draw calls before changing font settings.
+Compare the dollar sign, the gap between zeros and the openings inside
+each digit at native size. These checks identify a legibility problem
+without establishing which typeface the reference footage uses.
+
+For a follow-up check, hold the clock at 12:30 and cash at 1516 in an
+isolated test. Compare the gameplay frame with the clip above at 0:31.
+[reLCS](https://github.com/revcs/relcs/blob/90f42b7fddacae3f91f14b187b957bf976b00db1/src/renderer/Hud.cpp#L1580)
+and [reVCS](https://github.com/Polarrrris/reVCS/blob/877b0b34d4341cbb6a1a9fcf8ece70003bd33400/src/renderer/Hud.cpp#L867)
+both draw clock and cash from a numeral sprite sheet and give the colon
+less room. A separate Windows x64 Release test on DXVK 3.1.1 at 1280 by
+720 used the loaded heading face with fixed advances. The zeros separated
+and the colon sat between the digit tops and bottoms. The local glyphs
+retained texture wear, and the weapon tile remained different. The test
+establishes a spacing method, not the identity of the original artwork.
+
+For a split installation, a populated skin list and a visible background
+are insufficient proof of a working preview. Check that the animation reader
+and bitmap loader can both resolve the installed game data when the working
+directory contains empty folders with the same names. In a Windows x64
+1280 x 720 isolated DXVK check, the list populated without a model until
+these reads used the game-data search path. A repeat capture showed the
+full figure. A separate native D3D9 attempt could not open a display
+adapter on the isolated desktop. That result says nothing about the
+renderer on the interactive desktop.
+
+Capture Pause after gameplay begins, too. Selecting the page number on a
+cold start can exercise a different set of actions. Check map texture
+availability separately from the minimap, confirm that the initial view
+contains the player and inspect the text for unresolved localization keys.
+Record the first playable frame at a fixed clock time for the HUD comparison.
+A successful return from Pause tests resumption, not a complete playthrough.
+
+The [LCS frontend](https://github.com/revcs/relcs/blob/lcs/src/core/Frontend.cpp)
+and [Miami frontend](https://github.com/revcs/relcs/blob/miami/src/core/Frontend.cpp)
+both enumerate skins and format dates in the player setup routine. Visible
+date columns alone cannot identify a donor. The comparison above used
+public frames and a source review. It does not establish asset identity,
+a code port or new gameplay verification. Private captures, code and
+profiles are withheld.
+
 ## Reproduction and publication boundary
 
 With permitted local game inputs, inspect only the named texture's native
