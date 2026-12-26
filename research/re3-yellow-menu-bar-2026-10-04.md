@@ -184,6 +184,38 @@ This library receives the method and evidence only;
 the retouched asset and implementation stay in their separately approved
 standalone destination.
 
+## Distinguishing a page from the menu frame
+
+A pause root and a character browser can share a background without sharing
+an input handler. Check the same page in each build before inferring which
+part changed. For the Windows x64 GTA III source workflow, compare three
+separate views.
+
+1. Pause at [0:13 in Sergiu's skins demonstration](https://www.youtube.com/watch?v=AZaHHR5vpCM&t=13s).
+   The pointer is over one row while the current label names another. The
+   model, column headings, current label and page number sit above two rows
+   of categories. Record hover, current selection and active category
+   separately. This frame does not establish the startup screen.
+2. At [0:31 in the same clip](https://www.youtube.com/watch?v=AZaHHR5vpCM&t=31s),
+   the cash line spans the clock and weapon columns. Compare with the
+   [night drive at 1:56](https://www.youtube.com/watch?v=1nbPO3HZH_E&t=116s).
+   Use the game viewport as the coordinate system. Exclude player controls
+   and letterboxing. Compare the radar and weapon art independently of the
+   status text, since they can remain unchanged when the counters change.
+3. In an independent build, check the root page, the character page with
+   pointer and selection separated, and play after closing the menu. Record
+   the active profile and whether the replacement was actually loaded.
+   Compare a fresh profile with an existing explicit choice before blaming
+   missing files on packaging.
+
+The [LCS frontend](https://github.com/revcs/relcs/blob/lcs/src/core/Frontend.cpp)
+and [Miami frontend](https://github.com/revcs/relcs/blob/miami/src/core/Frontend.cpp)
+both enumerate skins and format dates in the player setup routine. Visible
+date columns alone cannot identify a donor. The comparison above used
+public frames and a source review. It does not establish asset identity,
+a code port or new gameplay verification. Private captures, code and
+profiles are withheld.
+
 ## Reproduction and publication boundary
 
 With permitted local game inputs, inspect only the named texture's native
