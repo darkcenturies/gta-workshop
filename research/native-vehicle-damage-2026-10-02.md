@@ -692,3 +692,40 @@ engine-on at 867 ms at health 1,000 and 2,631 ms at health 460.
 These are individual III trials. The SA binary was only inspected
 statically. CLEO analysis did not apply to a native plugin. Game data,
 decompiler output, integration code and captures remain local.
+
+### Checking moving panels and regional damage in III
+
+The same upstream pair was tested on Windows x64 with D3D9 through
+DXVK on an isolated desktop. A settings comparison against the same
+SA 2.0 input found 34 non-motorcycle defaults plus a model class
+section. Matching the settings alone cannot establish gameplay parity.
+Use three separate checks with a locally supplied stock Kuruma.
+
+1. Trace identical 10-point shots through the weapon line-of-sight
+   routine. Pass the returned world contact to vehicle damage. Some
+   call sites omit this argument, leaving the default zero vector and
+   losing the hit region. The test applied 13 points at the front
+   and 7 at a rear quarter at 130% and 70% respectively. The second
+   of two higher frontal rays removed the windshield. This diagnostic
+   explicitly invoked damage after the trace. It did not test every
+   weapon's trigger path. Build SHA-256 was
+   `996afbeb9b7a5efc0f622d4c0389e699f01a45f3c916f9da1216d0e4a8bdd842`.
+2. Put a small sphere at the outer part of an open door and close the
+   door without moving the target. In the native collision routine,
+   each model's spheres are tested against the other model's bounds.
+   Initializing only the moving panel's bounding sphere yielded zero
+   contacts in both positions. With its box initialized too, the same
+   test produced four contacts open and zero closed.
+3. Log throttle, hinge angle and the rolling close animation separately.
+   A free hinge can swing shut before the timed close ever starts.
+   In the corrected trial the timer crossed one second at 1,033 ms.
+   For a blocked exit, check body placement throughout the transition.
+   A side crawl carried the driver outside the door before the climb.
+   A forward rise with a landing height sampled on the bonnet kept the
+   exit over the windscreen. The test forced both door-clearance checks
+   to fail. It does not establish detection in every parking space.
+
+Trials 2 and 3 used scripted inputs and the same instrumented build,
+SHA-256 `33371b1edbd0d665c268cda64a28eb115fcf582aa325268c5f459cfbcdcd9f4e`.
+These observations concern a III adaptation. They establish neither
+SA runtime measurements nor multiplayer behavior.
