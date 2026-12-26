@@ -567,3 +567,62 @@ loaded the new cash values after replacement. The checksum, aligned
 record totals and five block contracts passed again with the command
 above. The private controller, launcher adapters and input files are
 withheld. These checks cover one Windows machine and scripted saves.
+
+## Matched flight capture
+
+For an aircraft wake comparison, follow the scheduled aircraft with a test
+camera and seek its native path clock once. Advance at the normal logical
+rate. Keep the clock, cloud cover, wind, camera offsets and warmup identical
+in both passes. Suppress the actor contribution to weather in one pass.
+Leave cloud rendering enabled in both.
+
+On a Windows x64 re3 test host using D3D9 through DXVK, four takes ran on
+separate unswitched desktops. A hidden probe confirmed desktop assignment
+before each launch. Each renderer window remained hidden and outside the
+foreground during monitoring. The capture host SHA-256 was
+`c5f8ac64cafc9d74d6c9535e19f2956ac3c24b00df3f8dd1896f68deeab49aa6`.
+
+Sample positions against simulation time before using a velocity field for
+wake strength. The scheduled prop aircraft travelled about 3.9 world units
+in 0.4 seconds. Its reported speed converted with the jet path factor was
+only about 0.01 units per second. Inspect the loaded mesh, too. Lamp
+markers alone cannot distinguish full wings from a clipped replacement.
+
+At 15 captured frames per second, each jet take contained 168 frames and
+each prop take contained 111. Aircraft and camera coordinates agreed to
+two decimal places across the paired takes at all 28 jet and 19 prop
+checkpoints. The side-by-side export decoded to 279 frames in 18.6 seconds.
+This verifies camera and path alignment at those checkpoints. It does
+not measure real circulation or certify other aircraft or renderer paths.
+No game frames, model data or private implementation are distributed.
+
+## Distinguishing emitter placement from light and airflow failures
+
+On Windows x64, hidden D3D9 captures through DXVK exposed three independent
+failure modes. Use the existing isolated capture procedure and a disposable
+test profile. Keep the simulation clock, camera and environment fixed.
+
+* For a scripted fire, log the requested size as well as the resolved
+  particle radius. The burning vehicle on the starting bridge requested
+  zero size. That selected a visible default particle but produced no light
+  when passed directly to a strength check. Compare the road and barrier
+  outside the sprite. They darkened independently of the visible fire.
+  Resolving the default for illumination restored both surfaces.
+* For a vehicle, inspect which atomic the damage system actually renders.
+  A bent panel can be raised at one corner while its hinge is shut. Check
+  the intact, smashed, rotating and detached states from opposite sides.
+  The body collision proxy can remain over an exposed engine. Compare
+  the live panel triangles and the engine surface separately. A rear-engine
+  sample also exposed an incorrect assumption that ignition belongs near
+  the front lights. Verify smoke and ignition against the same attachment.
+* For a stationary burnout, sample all four wheel states and longitudinal
+  chassis speed in the same frame. The two driven wheels reported slip
+  while the measured forward component stayed near 0.0013 in game units.
+  A wake derived only from translation misses this case. Include spin and
+  contact position, then release the pedals and check that previously
+  emitted smoke continues to drift independently.
+
+Each take ran on a separate unswitched desktop with hidden window and
+foreground checks throughout. These checks cover representative effects
+and camera angles. They cannot establish fluid accuracy or coverage of
+every replacement vehicle. No game assets or captures are included.
