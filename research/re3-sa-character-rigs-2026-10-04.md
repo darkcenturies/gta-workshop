@@ -912,3 +912,24 @@ knees to those targets reduced peak horizontal drift below 0.001 in
 both windows. Side and rear captures agreed. These are boot probes,
 not mesh collision tests. Release the targets for movement and large
 turns. A stationary test cannot establish traction on slopes.
+
+
+### Audit the outfit slots separately from the visible costume
+
+In a read-only GTA III PC / re3 inventory, seven skinned gameplay
+variants each had a named prison model and texture dictionary. Within
+every variant, SHA-256 matched the street model to the prison model
+and the street dictionary to the prison dictionary. Those slots alone
+could not supply a different uniform. Check the bitmap override and
+scripted cutscene slots separately. Conversely, different hashes only
+establish different bytes. Verify the clothes and the face visually.
+
+On a rigid character a separate head can be fitted to the scripted
+uniform. A one-piece skinned character has no equivalent detachable
+head. Check for an authored pair before proposing the same swap.
+Also inspect whether an outfit preference redirects the prison slot
+to street wear before any replacement is resolved. For a missing mod,
+compare the executable, manifest, and installed files independently.
+One inspected executable exposed both feature identifiers while the
+installed manifest and data contained neither. This was an offline
+inventory check, not a gameplay test.
