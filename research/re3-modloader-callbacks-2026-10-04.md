@@ -176,3 +176,12 @@ Report the sample length and percentiles alongside the average. Compare
 matched images to catch changes in lighting, visibility or draw order.
 A short fixed-camera pass cannot establish a frame rate floor during
 streaming, heavy traffic or changes in weather.
+
+For a chase or collision, timestamp actual contact, the damage impulse
+and the pursuit state. Keep image readbacks in a separate run. Sample
+private bytes, working set and local and nonlocal GPU allocations on the
+same clock as the frame intervals. Record the adapter, sampling cadence
+and competing load. A resource pool can grow a few frames after an
+impact and then stay level. Check the timeline before attributing a
+slow frame to that growth. Repeat with the effect disabled and extend
+the observation window after the vehicle stops.
