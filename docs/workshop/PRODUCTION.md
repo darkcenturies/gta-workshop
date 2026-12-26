@@ -369,6 +369,42 @@ an animated caption could mask a hold. Check decoding separately with
 This offline check says nothing about current engine frame pacing.
 Game footage and source recordings stay with their owners.
 
+### Capture the shipped player with its default settings
+
+Match the executable hash to the installed build. Start from the packaged
+preset in a fresh test directory. Compare that preset with the active
+components reported during gameplay. A saved selection can differ from
+the defaults. A glow around a streetlight alone tells you very little
+about reflections. Check the game clock, weather and road surface as well.
+In one take the lamps came on at 19:00, two game minutes after the edit
+cut away. Check the unused end of the shot before changing any settings.
+
+On Windows x64, a GTA III re3 player using D3D9 through DXVK 3.1.1 on an
+unswitched desktop produced a timed sample roughly every 100 ms. To record
+motion at 1920 × 1080, the test used [LunarG's screenshot layer](https://vulkan.lunarg.com/doc/view/latest/windows/screenshot_layer.html)
+from SDK 1.4.370.0 for that process only. Set `VK_LAYER_PATH` to the layer
+directory, `VK_INSTANCE_LAYERS=VK_LAYER_LUNARG_screenshot`,
+`VK_SCREENSHOT_FRAMES=0-700` and `VK_SCREENSHOT_DIR` to a new directory.
+Budget about 6.2 MB per uncompressed frame. The short run produced 401
+presented frames, matching the player count.
+
+Match the RGB pixels of each timed sample to the presented frames. Parse
+the PPM headers first because equivalent headers can use different
+whitespace. Discard ambiguous matches such as repeated black frames.
+Interpolate the frame index between unique matches at each 30 fps output
+time and select the nearest real frame. Reject a take if the selected
+indices repeat or move backwards. Two walks yielded 95 distinct frame
+indices each. A further take failed that check. The walks used automated
+controller input and give no evidence about manual driving. The player,
+recordings and per-run logs remain private.
+
+Keep the approved master digest with the edit list. For a partial recut,
+compare the untouched video and audio packets and decode the entire file.
+Matching packet hashes outside an insert cannot detect incompatible H.264
+parameter sets in the insert. Check stream configuration before joining.
+Review thumbnail lettering at small size and label illustrated artwork
+separately from gameplay evidence.
+
 ### Comparing the same building on two maps
 
 Scout the entire camera path on both maps. In a GTA III PC x64 re3
