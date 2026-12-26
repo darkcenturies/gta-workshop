@@ -944,3 +944,51 @@ outgoing tiles are released. Exercise closing the map, removing the provider
 and shutting down. Record the number of frames exceeding the target budget
 alongside the total frames and elapsed time. Run screenshot capture separately
 to avoid counting the readback allocation as an in-game memory spike.
+
+## Wet streets, discharge timing and a live launcher
+
+Checked with a Windows x64 re3 GTA III build using D3D9 through DXVK,
+an unswitched desktop, the hidden verification controller and Shader
+Model 3 material passes. Keep the weather camera, timing, audio tap and
+synthetic basin harness out of the player.
+
+* Resolve both the shortcut target and the loaded module in the running
+  child. Match the cache against the active package manifest. Two folders
+  may have the same shortcuts and different players. A settings lookup
+  relative to the executable can miss a per-profile configuration.
+* Compare dry and rainy views with the same camera. Inspect material
+  capture order as well as roughness. Cars submitted after the opaque
+  pass can completely miss the wet response. Check cloth independently
+  of paint. See [wet material references](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/)
+  and [dynamic rain](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/).
+* Test water transport with two basins separated by a known sill. Supply
+  only the upper basin and disable evaporation at closed boundaries.
+  Compare ground elevation plus depth, limit total outgoing flux to the
+  available volume, then apply transfers together. Check the first lower
+  basin inflow against sill height, conservation under wheel displacement,
+  and zero motion at paused time. A local height field cannot represent
+  both the road deck and the water below a bridge in one cell.
+* Log one world position and a stable channel seed for a flash and its
+  return stroke. Verify the bolt against opaque depth and record the
+  simulation timestamps of the flash and the audio source starting.
+  For example, 588 m at 343 m/s gives about 1.71 s. Allow one simulation
+  tick. Check that the sound still arrives if rain ends during that delay.
+  A muted test mixer can report a playing source at zero gain. Check
+  source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
+  and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+## Checking a rising waterline
+
+Use a fixed camera looking along a kerb, with the player inside the same
+simulation area. Log both world positions after the mission starts. A camera
+can remain in place while the game moves the player back to the spawn point.
+A clear view of the street then tells you very little about local runoff.
+
+Record the elevation of both collision samples across the kerb, water depth
+in metres, and the water height submitted to the renderer. Repeat with
+identical camera placement before and after the level rises. Check that the
+exposed face of the kerb shrinks, and that the upper pavement stays dry
+until the water can cross it. Compare against a wet material alone. A
+reflection or a saturated wetness channel cannot establish physical depth.
+Test a camera cut and vertical relocation to catch stale geometry. Use a
+separate run without frame capture for timing.
