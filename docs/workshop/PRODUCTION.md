@@ -433,6 +433,24 @@ compilation, a competing game or an incomplete exit. This measures
 offscreen throughput. Driving and displayed frame pacing need separate
 tests. The instrumented executables and captures stay local.
 
+Count unique sector addresses across the normal and priority passes.
+In a follow-up check every priority sector was also visited by the
+normal pass. Adding the two totals would overstate the area covered.
+At frame 960 in each view, record occupied world pool slots, loaded
+streaming IDs and the renderer's main visible list separately. Include
+the number of queued requests. The same model can occur in many places,
+and a placed building can be outside the camera view.
+
+With the same nearby scale and population range, changing only the
+distance limit for low-detail buildings reduced the west-facing
+bridge view from 562 visible entities to 393. Both runs visited
+214 sectors and tested 900 large building entries in that view.
+The camera far plane remained at 12,000. These are individual snapshots,
+not draw-call counts. The renderer also has separate transparency queues.
+If a timing harness replaces the normal gameplay check, restore menu
+verification before sampling and run the movement and capture check
+afterward so that the normal shutdown can validate the result.
+
 ### Comparing the same building on two maps
 
 Scout the entire camera path on both maps. In a GTA III PC x64 re3
