@@ -469,3 +469,31 @@ The audio checks in `valkyrie-capture` were unsuitable for this silent
 recording. Inspect each take visually and verify the uninstrumented player
 separately. Native D3D9 adapter behaviour remains outside this run.
 Game imagery, local binaries and implementation are withheld.
+
+## Matched flight capture
+
+For an aircraft wake comparison, follow the scheduled aircraft with a test
+camera and seek its native path clock once. Advance at the normal logical
+rate. Keep the clock, cloud cover, wind, camera offsets and warmup identical
+in both passes. Suppress the actor contribution to weather in one pass.
+Leave cloud rendering enabled in both.
+
+On a Windows x64 re3 test host using D3D9 through DXVK, four takes ran on
+separate unswitched desktops. A hidden probe confirmed desktop assignment
+before each launch. Each renderer window remained hidden and outside the
+foreground during monitoring. The capture host SHA-256 was
+`c5f8ac64cafc9d74d6c9535e19f2956ac3c24b00df3f8dd1896f68deeab49aa6`.
+
+Sample positions against simulation time before using a velocity field for
+wake strength. The scheduled prop aircraft travelled about 3.9 world units
+in 0.4 seconds. Its reported speed converted with the jet path factor was
+only about 0.01 units per second. Inspect the loaded mesh, too. Lamp
+markers alone cannot distinguish full wings from a clipped replacement.
+
+At 15 captured frames per second, each jet take contained 168 frames and
+each prop take contained 111. Aircraft and camera coordinates agreed to
+two decimal places across the paired takes at all 28 jet and 19 prop
+checkpoints. The side-by-side export decoded to 279 frames in 18.6 seconds.
+This verifies camera and path alignment at those checkpoints. It does
+not measure real circulation or certify other aircraft or renderer paths.
+No game frames, model data or private implementation are distributed.
