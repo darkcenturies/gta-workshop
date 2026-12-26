@@ -1326,12 +1326,20 @@ releases and generated files.
    with known paths and matching hashes inside the cache. Skip links
    and junctions. Leave changed or unknown files untouched for review.
 
-Python 3.11 synthetic upgrade tests accepted mapped modules and game
-tables. Removing a required module or supplying only XML, notes or user
-settings failed validation before installation. A custom mod with its
-own XML and texture survived migration. These checks cover files only.
-Verify module loading and the affected gameplay separately. Private
-installation records, code and game inputs remain outside the library.
+To repeat the comparison with your own installer, use disposable folders
+and synthetic files. Declare a mapped module and a game table in a test
+archive. Remove the module in a second copy, keeping its declaration.
+Generate fresh file inventories and checksums for both fixtures so the
+installer reaches its module check. In the previous test installation,
+add a custom folder containing XML and a texture. Compare both files by
+hash after the successful upgrade.
+
+Local Python 3.11 tests accepted the mapped module and game table and
+preserved the custom pair. The missing module and separate packs with
+only XML, notes or settings failed validation before installation. The
+test harness and fixtures depend on private installer code and are
+withheld, so these exact results cannot be reproduced from this library.
+Module loading and gameplay remain untested by these file checks.
 
 ## Bedford Point camera and ground checks
 
