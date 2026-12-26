@@ -254,6 +254,27 @@ public frames and a source review. It does not establish asset identity,
 a code port or new gameplay verification. Private captures, code and
 profiles are withheld.
 
+### Test the first visible page before forcing a destination
+
+A selected tab and a loaded page can disagree. In a GTA III Windows x64
+source build, a fresh launch highlighted a category while leaving the body
+empty. A test that assigned the target page before capture missed this.
+The same problem can occur on pause. Capture the normal start, request a
+real pause from gameplay and assert the resulting page before any forced
+navigation. Compare the artwork at an unobstructed point before and after
+a page change to detect stacked full-screen tint passes.
+
+The repeat used D3D9 through DXVK 3.1.1 at 1280 by 720 on an unswitched
+desktop. The first page showed game actions. A synthetic keyboard cycle
+to settings and a pointer click back selected the intended pages. Pause
+opened a map with its legend and tab bar. Separate gameplay readback
+caught an inverted north badge and a player marker covered by another
+blip. Check asymmetric symbols in both orientations and draw the player
+last. For map dragging, reject a delta when either pointer sample lies in
+the tab region. Clamp zoom before changing the centre to avoid drift at
+the limit. These runs did not exercise physical input or establish native
+driver parity. Local source, textures and captures remain private.
+
 ## Reproduction and publication boundary
 
 With permitted local game inputs, inspect only the named texture's native
