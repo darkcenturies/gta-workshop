@@ -798,3 +798,28 @@ the top of the rear and front sights exposed a solid mesh at an apparent
 aperture. Check triangles as well as textures before relying on an opening.
 These checks do not prove continuous visual contact during play. Licensed
 inputs, private runtime code and gameplay captures remain with the owner.
+
+### Compare animation labels and channel coverage separately
+
+The [three-way movement comparison at 0:42](https://www.youtube.com/watch?v=LQNVDc383tE&t=42s)
+labels separate animation sets. Check the same limb and phase of a stride
+before deciding which motion a reference depicts. Treat bike contact and
+weapon carry as separate checks.
+
+In a local read-only comparison, the III PC and OpenLCS pedestrian files
+both had ANPK headers. The [Workshop animation reader](../tooling/source/workshop/production/animation_retarget.py)
+at revision 89942b0 (SHA-256
+`484ab30f65863f7ae42417e7920ec0c65d16658545bae58226df9c35ab806f07`)
+read 236 and 226 clips respectively. For each file, use read_anpk on the
+bytes, lowercase each clip name and compare the sets of lowercased track
+names with at least one key. Keep leading whitespace and singular/plural
+differences for this first diagnostic. The two sets shared 160 clip
+names, but none of those 160 had an identical set of active track names.
+This includes NPCs. Raw labels alone do not measure semantic compatibility,
+joint axes or bind-pose agreement. No animation was converted or distributed.
+
+The local inputs had SHA-256
+`579b86445956dee767827aa1ec662365a7fa36a98bda2837b11b157013679f91`
+and `0df178013e9ba54b65cce1000ebc531e3cc1a79f7d94dd0342836a7c0d028207`
+respectively. These identify the measured files only. Game assets,
+private adaptations and captures remain with their owners.

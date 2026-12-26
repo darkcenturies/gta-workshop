@@ -218,6 +218,17 @@ Compare the dollar sign, the gap between zeros and the openings inside
 each digit at native size. These checks identify a legibility problem
 without establishing which typeface the reference footage uses.
 
+For a follow-up check, hold the clock at 12:30 and cash at 1516 in an
+isolated test. Compare the gameplay frame with the clip above at 0:31.
+[reLCS](https://github.com/revcs/relcs/blob/90f42b7fddacae3f91f14b187b957bf976b00db1/src/renderer/Hud.cpp#L1580)
+and [reVCS](https://github.com/Polarrrris/reVCS/blob/877b0b34d4341cbb6a1a9fcf8ece70003bd33400/src/renderer/Hud.cpp#L867)
+both draw clock and cash from a numeral sprite sheet and give the colon
+less room. A separate Windows x64 Release test on DXVK 3.1.1 at 1280 by
+720 used the loaded heading face with fixed advances. The zeros separated
+and the colon sat between the digit tops and bottoms. The local glyphs
+retained texture wear, and the weapon tile remained different. The test
+establishes a spacing method, not the identity of the original artwork.
+
 For a split installation, a populated skin list and a visible background
 are insufficient proof of a working preview. Check that the animation reader
 and bitmap loader can both resolve the installed game data when the working
