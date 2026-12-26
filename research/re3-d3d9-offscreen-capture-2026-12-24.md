@@ -997,3 +997,22 @@ moving clouds with a moving camera under a frozen cloud field. In the
 latter test the same ground point must keep the same cloud shadow. Time
 alternating builds on a matched path without frame dumps. A frame limiter
 can hide differences in GPU cost, so report the cap and frame times.
+
+### Verifying reuse and moving air
+
+Check the raster at draw time. A loaded dictionary alone cannot prove
+that a shader sampled its contents. Record the native texture name,
+dimensions, platform tag and active sampler during the shot. On a D3D9
+device a compatible raster can still carry its original D3D8 tag. Check
+the backend extension before borrowing a handle. A particle stored as
+light on a black field may have opaque alpha throughout. Inspect RGB
+and alpha separately, then test the missing-texture path and a reload.
+
+For a wind comparison, lock the simulation interval, camera and weather
+phase. Run the same pass with only the moving body's contribution muted.
+Compare velocity at a stationary world point and rendered displacement
+along the same ray. A camera inside the disturbed air can make a change
+look uniform across the frame. Include a second view outside that area.
+The zero-strength run must retain ambient wind. Sample overlapping
+contributions at the same position before combining them, and check
+that one object is not registered twice under different motion classes.
