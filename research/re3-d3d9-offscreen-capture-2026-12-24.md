@@ -742,6 +742,32 @@ then clear the field to check for stale state after a reload. This
 checks direction and continuity. It does not validate physical scale,
 global conservation or interactions between distant local volumes.
 
+### Check whether moving air reaches the visible flame
+
+A time-varying velocity field can still produce a nearly static flame
+when each frame redraws the entire flame from the current outlet.
+In an isolated bridge capture a panel opened over a burning engine.
+The root moved correctly, but there was little indication of the
+path taken by the hotter material higher up.
+
+1. Supply steady heat in still air. After warm-up, sample horizontal
+   velocity above the source over several seconds. A change of sign
+   in a controlled turbulent test checks that the column can roll.
+   Also check continuity from the previous simulation tick.
+2. Repeat a fixed camera sequence at normal speed. Track the root,
+   the detached tips and the smoke above them separately. When the
+   outlet turns, previously released material should keep moving.
+3. Watch the highest edge of a raised panel. Many nearby paths can
+   converge there and make a bright ball even with correct depth.
+   Compare the same camera with no cover. A useful control is to
+   reduce energy only on the overlapping routes.
+4. Sample the leading edge and centre of a puff. A velocity difference
+   can widen the puff while reducing its opacity. Check that young soot
+   still connects to the flame and that background wind is applied once.
+
+This tests visual transport. It does not measure a fuel burn rate or
+validate a physical model of combustion.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
