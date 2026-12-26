@@ -584,3 +584,9 @@ settings and user mods outside the replacement set. Verify file hashes
 and test each supported pairing in gameplay before switching versions.
 Interrupt an update on a test copy, roll back to the previous pairing
 and confirm that the same profile still loads with its data intact.
+
+Keep routine update checks read-only. Show one status and one next action.
+If the selected channel is empty, say “No releases yet”. Show “Up to date”
+only when the installed version matches the latest compatible release.
+If migration would overwrite a local change, name the affected file and
+ask which version to keep before writing anything.
