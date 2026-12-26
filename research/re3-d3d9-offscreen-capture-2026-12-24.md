@@ -980,3 +980,20 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+
+## Detached cameras and moving light
+
+For a fixed runoff shot, log the eye, player, impact and simulated grid
+bounds together. A scripted intro can move the player back between ticks.
+Spray can be visible even when the impact lies outside the field. Check a
+dry opening, filling, and a hold after shutoff. Repeat after returning to
+the player. Keep one shared water level at each grid corner.
+
+For a close-up test prop, verify the opaque draw and material replay use
+the same geometry, transform and near plane. Check contact shadows for
+rectangular edges and repeat at night. Compare a fixed receiver under
+moving clouds with a moving camera under a frozen cloud field. In the
+latter test the same ground point must keep the same cloud shadow. Time
+alternating builds on a matched path without frame dumps. A frame limiter
+can hide differences in GPU cost, so report the cap and frame times.
