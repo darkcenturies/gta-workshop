@@ -375,3 +375,54 @@ Treat high clouds separately. Check the maximum third coordinate in
 each flight path against the renderer's cloud base in both clear and
 overcast conditions. A local mist test cannot demonstrate displacement
 of a distant cloud layer.
+
+## Separate fire illumination from sprite glow
+
+On 26 December 2026 a local GTA III PC re3 Windows x64 Release test
+used Direct3D 9 through DXVK 3.1.1 on an unswitched desktop. The test
+executable had SHA-256
+`4cb4bebac64ff254e8e9c8447f7b3517c4def2c3a68f783b30dec4d3f7d1980b`.
+The question was whether a fire lights nearby surfaces and whether the
+light disappears after removal.
+
+With a fixed camera on Callahan Bridge at 01:20, capture the same 1280 by
+720 view before ignition, during a scripted fire and after extinction.
+Keep the samples clear of the projected flame and smoke. Use a distant
+patch as a control. The following are rounded mean red channel values
+in 12 by 12 pixel squares, with coordinates measured from the top left.
+
+| Sample centre | Before | Burning | After |
+| --- | ---: | ---: | ---: |
+| Road (490, 466) | 101 | 147 | 101 |
+| Wall (804, 220) | 74 | 116 | 73 |
+| Pedestrian torso (354, 223) | 90 | 124 | 91 |
+| Distant control (110, 179) | 25 | 26 | 26 |
+
+The nearby road and wall brightened and returned within one level of
+baseline. Treat the moving torso as a secondary check. An additional
+run with the lighting effect disabled kept the wall near 33. Compare
+within each run because changing the renderer settings also changes the
+baseline.
+
+The comparison used Python 3.11.8 and Workshop revision `29de5ac`,
+entry `workshop/tools/gta3/valkyrie_rendering.py`, SHA-256
+`2156dc9af06dd2a5ba1687325da891d4c5ce9ed5a9e8818deb1f82d44136b437`.
+Run with locally captured PPM frames and matching metadata. The two
+game times were 11.978 and 12.887 seconds.
+
+```powershell
+python -B valkyrie.py run valkyrie-rendering -- street-50.ppm street-200.ppm --reference-meta 50.json --candidate-meta 200.json --allow-condition time_s --pixel-threshold 10
+```
+
+The whole-frame result of 62.12% changed pixels included motion and other
+effects. It cannot establish the extent of the light. Check the patches
+and inspect the images separately. For silhouette comparisons, the
+[US Marine Corps demonstration photograph](https://www.mcrdpi.marines.mil/Photos/igphoto/2000807182/)
+shows a narrow pale jet opening into uneven orange lobes, while the
+[pool fire side views in figure 3](https://www.researchgate.net/figure/Side-view-of-the-pool-fire-at-different-times-a-initial-fuel-layer-thickness-15-cm_fig3_362783758)
+show changing height over a broad base. Exposure and fuel differ, so these
+images cannot supply calibrated game colours.
+
+This was a local diagnostic. Native Direct3D 9, photometric accuracy and
+other scenes remain unverified by this comparison. Game captures, assets,
+test binaries and private implementation are withheld.
