@@ -548,3 +548,11 @@ the default even when the menu showed it enabled. Verify module loading,
 the shortcut and the gameplay action independently. When switching to a
 single launcher, check the normal shortcut with the feature both ways
 before retiring a secondary entry point.
+
+Use plain startup labels such as “Checking files” and “Loading mods”.
+Advance the bar as each file or step finishes. Stage engine and mod pack
+updates separately, alongside the working installation. Keep saves,
+settings and user mods outside the replacement set. Verify file hashes
+and test each supported pairing in gameplay before switching versions.
+Interrupt an update on a test copy, roll back to the previous pairing
+and confirm that the same profile still loads with its data intact.
