@@ -530,3 +530,40 @@ the setting changed, then restore and start again.
 Private scripts, local adapters, player files and game data are withheld.
 The instrumented checks cannot certify a distribution archive, native
 Direct3D 9 or a complete campaign.
+
+### Verify the previous slot and measure startup independently
+
+A follow-up Windows x64 test on the same GTA III PC save format kept
+the old slot in place until the replacement had serialized and closed
+successfully. Inject short writes into the serializer at each file
+write, compare the previous bytes after each reported failure and
+repeat with a failing close and a locked destination. Force a test
+process to exit after three bytes, then inspect the slot from a second
+process. All 45 shortened writes and the separate interruption test
+preserved the previous slot. A temporary file survived interruption.
+Power loss and a separate progress sidecar were outside this test.
+
+Time an empty generated-data directory with the source folder already
+chosen. Measure setup alone separately from a fresh run through the
+first game window. Retain the same cache for consecutive opens. Start
+a monotonic clock before creating the parent process and record the
+child PID, first game window on the isolated desktop and first new menu
+capture. Reject stale captures. Record the renderer and capture frame
+number. A scripted capture on menu frame 30 includes rendering time.
+An empty application cache does not imply a cold operating-system cache.
+
+On Windows x64 with Python 3.11, Direct3D 9 through DXVK 3.1.1 at
+1280 by 720, a fresh extraction passed the follow-up switch test.
+The two shortcuts each exercised 37 in-session checks and 16 pending
+preferences. Capture the initial component set, disable the pending
+group and start both profiles again. Each lost the same 92 members
+and retained the expected 40. Restore the original selection, start
+both again and check set equality. Both recovered all 132. This tests
+membership as a group. Individual visual effects still need inspection.
+
+A separate instrumented player repeated all nine processes in the
+three-profile cold-load test with the revised overwrite path. All
+loaded the new cash values after replacement. The checksum, aligned
+record totals and five block contracts passed again with the command
+above. The private controller, launcher adapters and input files are
+withheld. These checks cover one Windows machine and scripted saves.
