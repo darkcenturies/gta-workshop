@@ -497,3 +497,34 @@ checkpoints. The side-by-side export decoded to 279 frames in 18.6 seconds.
 This verifies camera and path alignment at those checkpoints. It does
 not measure real circulation or certify other aircraft or renderer paths.
 No game frames, model data or private implementation are distributed.
+
+## Distinguishing emitter placement from light and airflow failures
+
+On Windows x64, hidden D3D9 captures through DXVK exposed three independent
+failure modes. Use the existing isolated capture procedure and a disposable
+test profile. Keep the simulation clock, camera and environment fixed.
+
+* For a scripted fire, log the requested size as well as the resolved
+  particle radius. The burning vehicle on the starting bridge requested
+  zero size. That selected a visible default particle but produced no light
+  when passed directly to a strength check. Compare the road and barrier
+  outside the sprite. They darkened independently of the visible fire.
+  Resolving the default for illumination restored both surfaces.
+* For a vehicle, inspect which atomic the damage system actually renders.
+  A bent panel can be raised at one corner while its hinge is shut. Check
+  the intact, smashed, rotating and detached states from opposite sides.
+  The body collision proxy can remain over an exposed engine. Compare
+  the live panel triangles and the engine surface separately. A rear-engine
+  sample also exposed an incorrect assumption that ignition belongs near
+  the front lights. Verify smoke and ignition against the same attachment.
+* For a stationary burnout, sample all four wheel states and longitudinal
+  chassis speed in the same frame. The two driven wheels reported slip
+  while the measured forward component stayed near 0.0013 in game units.
+  A wake derived only from translation misses this case. Include spin and
+  contact position, then release the pedals and check that previously
+  emitted smoke continues to drift independently.
+
+Each take ran on a separate unswitched desktop with hidden window and
+foreground checks throughout. These checks cover representative effects
+and camera angles. They cannot establish fluid accuracy or coverage of
+every replacement vehicle. No game assets or captures are included.
