@@ -87,3 +87,38 @@ configured source differed from the independently verified originals.
 This check used saved state, source inspection and Python 3.11 read-only
 texture metadata. It did not trace a running renderer or establish who
 installed the files. Game data and private configuration remain local.
+
+### Validate two texture switches independently
+
+A follow-up on 26 December 2026 used a Windows x64 GTA III PC source
+build with MSVC 14.51. A local mod installation receipt identified
+both replaced files. The two installed SHA-256 values matched the
+corresponding entries in the installer payload. Two preserved pre-install
+files matched independent PC originals. Timestamps alone would not have
+identified the source. When checking installer recovery data, validate
+the contents of each file before using it. A numbered recovery slot
+can hold different data on another machine.
+
+To reproduce the selection check, use a fresh profile and two locally
+licensed texture dictionaries with distinctive dimensions. Resolve each
+dictionary independently before starting the renderer. After the first
+gameplay frame, inspect the raster width of the bound main font and
+sniper weapon icon. Compare both values on every restart.
+
+| Selection | Main font width | Weapon icon width |
+| --- | ---: | ---: |
+| Fresh profile | 512 | 64 |
+| Enhanced font only | 2048 | 64 |
+| Enhanced HUD only | 512 | 256 |
+| Both enhanced | 2048 | 256 |
+| Both disabled again | 512 | 64 |
+
+These measurements came from five starts using the
+[isolated desktop method](re3-d3d9-offscreen-capture-2026-12-24.md)
+with the D3D9 player through DXVK. The final row checks for stale
+overrides in a warm cache. Width distinguishes these particular inputs.
+It cannot distinguish two textures with different pixels at the same
+size. Use verified file identities alongside the raster measurements.
+The test exercised startup selection, not live replacement or every
+language-specific dictionary. The integration, captures, game data
+and installer records remain private.
