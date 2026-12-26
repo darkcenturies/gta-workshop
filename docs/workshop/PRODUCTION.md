@@ -351,6 +351,24 @@ Retire notes on deleted shots. Distinguish rendered inserts, gameplay
 captures and reconstructed titles. Check the final encode for repeated
 shots, missing HUD layers, truncated sound tails and a stale closing card.
 
+Check motion inside short cuts as well as across their boundaries. In a
+30 fps GTA III PC driving montage, the first, middle and last pictures of
+one half-second insert matched the intended source. Yet 13 of the 14
+adjacent pairs showed almost no change. Reviewing the source revealed a
+stationary driver. A second take showed passing traffic through the same
+car's windscreen. Inspect the shot before deciding whether a hold is
+intentional or a capture fault.
+
+To repeat the check on permitted material, decode the delivery file with
+OpenCV (tested with 4.13.0), downsample to 480 × 270 with `INTER_AREA` and
+compare consecutive 8-bit frames using `cv2.absdiff(a, b).mean()`. The
+threshold here was 0.03 on a 0–255 scale. Treat it as a review cue for
+this encode. Exclude titles and fades, and isolate the moving panel if
+an animated caption could mask a hold. Check decoding separately with
+`ffmpeg -v error -xerror -i edit.mp4 -f null -` (tested with 9.0.1).
+This offline check says nothing about current engine frame pacing.
+Game footage and source recordings stay with their owners.
+
 ## Sound production
 
 Check existing banks, dialogue keys, transcript, trigger, locale, usage rights
