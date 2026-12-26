@@ -842,3 +842,25 @@ contact visually even when the final displacement is correct. Disable
 temporal blur in the capture harness only and label that choice.
 A matched rear view still needs the same leading leg and stride phase
 before measuring elbow swing or heel height.
+
+### Check hands through a whole stride
+
+A valid wrist transform can still produce a flat hand. In a 32-node
+test rig, two extra finger joints per side stayed at rest relative to the
+palm throughout a run. Compare the parent-relative basis of each joint
+with the bind basis over several strides. Check the skin weights as well.
+A helper can exist without influencing the visible fingertips. Inspect
+the palm side and the back of each hand before choosing the bend axis.
+Mirrored limbs need separate checks.
+
+Record the same continuous stride from behind and from the side. Include
+the wrist at maximum backswing and when passing the sleeve. A tight bend
+can hide the fingers in the cuff. A render-only correction must carry
+child joints with their parent and restore the original pose after the
+draw. Log both the posed matrices and the restored matrices if measuring
+the correction numerically. A post-draw trace alone will miss it.
+
+Test the camera for the entire path too. A bridge parapet hid a crouch
+and part of a roll from a side camera even though the actor finished
+at the expected location. Move the verification lens to the road side
+and repeat the continuous capture before judging the contact.
