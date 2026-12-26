@@ -563,6 +563,11 @@ In a GTA III PC edit, 16 checks against the absolute grid were within
 mix around those cues found no sample offset. This checks audio alignment
 separately from video frame rounding. Listen again at every score splice.
 
+For a pickup between frames, anchor the grid to its exact time and round
+each cue once with `round(fps × (pickup_seconds + beat × 60 / bpm))`.
+Trim both ends of a continuous take around the action so it lands on that
+frame at the original playback speed.
+
 When replacing sound alone, map the intended stereo mix explicitly and
 copy the video stream. Run `ffmpeg -v error -i edit.mp4 -map 0:v:0 -c copy
 -f framehash -hash sha256 -` on both files. Matching packet timestamps
