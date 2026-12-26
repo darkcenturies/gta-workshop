@@ -86,6 +86,14 @@ wait for a new game. To distinguish these cases, compare the selected and
 applied states before a change, after it, and on the next launch. Seeing a
 saved choice alone does not establish that the running game applied it.
 
+Check downstream patches after renaming a shortcut. Two optional source
+overlays failed `git apply --check` after a launcher label changed. One
+also depended on the old guide heading and warning caption. Refreshing
+those lines left an unrelated rendering hunk byte-identical. Both overlays
+then applied to clean exports of the same revision. The generated source
+tests exercised shortcut targets after moving the folder. Run this check
+for each overlay separately, even if the common launcher tests pass.
+
 ## Publication boundary
 
 This finding is the public-safe return. Runtime adapter source, build patches,
