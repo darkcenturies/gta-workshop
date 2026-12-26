@@ -864,3 +864,32 @@ Test the camera for the entire path too. A bridge parapet hid a crouch
 and part of a roll from a side camera even though the actor finished
 at the expected location. Move the verification lens to the road side
 and repeat the continuous capture before judging the contact.
+
+### Separate stance from the firing track
+
+On a GTA III re3 D3D9 test with a 32-node skinned player, a shot
+decremented the ammunition count while both arms swung down and one
+sole lifted. A full-body duck association with its arm tracks masked
+still changed the pelvis under the weapon animation. A lower-body
+solve using measured thigh and shin lengths retained the incoming
+pelvis transform. For the two-handed pose the chest also needed to
+turn far enough for the support wrist to reach without extending the
+forearm past its rest length.
+
+Check the weapon origin at simulation time and the attachment during
+the draw. A temporary draw pose can change one without the other.
+Measure the wrist separation, shoulder-to-wrist forward projection and
+both ankle heights before restoring the draw matrices. Check these at
+rest, extension and recovery. Use the boot surface to calibrate the
+ankle offset. Treating the toe helper itself as another contact sphere
+added about 0.034 world units of clearance on this test rig.
+
+The isolated Windows run used D3D9 through DXVK 3.1.1 at 1280 × 720.
+A fixed rear view showed the foot contact and a side view showed the
+pistol, muzzle flash and return. With the correction, the ankle-height
+difference rounded to zero at those three samples and the wrist gap
+stayed near 0.086 world units. Repeated the movement probe on a rigid
+actor and with the controller disabled. These measurements apply only
+to the fitted rig on that stretch. They do not prove contact on stairs
+or with other weapons. Game assets, recordings and integration sources
+stay private.
