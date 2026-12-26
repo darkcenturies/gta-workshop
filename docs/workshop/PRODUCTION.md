@@ -387,6 +387,16 @@ feature such as the far tower or the kerb. Equal clock readings still
 produced different lighting. Traffic and walkers varied between takes,
 so one crossing cannot establish a change in population density.
 
+When a reference may appear only beside its counterpart, start on the
+split and wipe toward the new view. Check the first frame of every cut.
+For a 1920 × 1080 GTA III PC edit, the reference occupied the leftmost
+0–960 columns. Rebuild the expected picture from both source frames
+and the divider position. In OpenCV, sample every fourth row and column
+between rows 190 and 849, excluding the divider and captions. Across
+1,155 gameplay frames the largest per-frame mean absolute difference
+after H.264 encoding was 1.8 on an 8-bit scale. This measures agreement
+with the edit plan. Inspect labels, timing and the plan itself separately.
+
 ## Sound production
 
 Check existing banks, dialogue keys, transcript, trigger, locale, usage rights
