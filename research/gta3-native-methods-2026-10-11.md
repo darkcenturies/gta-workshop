@@ -1301,6 +1301,41 @@ builds, voice and reference material, game-derived files and captured
 sessions are withheld. The public reproduction uses original synthetic
 inputs. No external authoring program is needed for the array checks.
 
+## Standing burnouts and punctures in GTA III engine variants
+
+Can a stationary car spin its driven wheels with both pedals held?
+The [GTA III re3 input path](https://github.com/novawish/re3/blob/9a7fa478578beaba947ea867c15a25e411d641d8/src/vehicles/Automobile.cpp#L2265-L2271)
+subtracts footbrake from throttle. Equal inputs cancel at rest. The
+[wheel solver](https://github.com/novawish/re3/blob/9a7fa478578beaba947ea867c15a25e411d641d8/src/vehicles/Vehicle.cpp#L480-L564)
+can still produce wheelspin under power when the tyre loses grip.
+Smoke on a hard launch alone cannot establish two-pedal support.
+
+[Rockstar's Vice City tips](https://support.rockstargames.com/articles/1whGN71DLs4cASqQOHQzE4/game-tips-for-gta-vice-city)
+describe holding both pedals in a stopped sports car. The
+[reVC reconstruction](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/vehicles/Automobile.cpp#L3171-L3176)
+and [San Andreas reconstruction](https://github.com/gta-reversed/gta-reversed/blob/7beed6d04dc4a113dcce06e096c1d432882896de/source/game_sa/Entity/Vehicle/Automobile.cpp#L2003-L2013)
+check each pedal above 150 of 255 at an absolute forward speed below
+0.01 engine units. Trace brake force and grip at the rear axle as well
+as the inputs. A braked wheel can still lose all drive thrust.
+
+[Vice City punctures](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/vehicles/Automobile.cpp#L4932-L4959)
+change one intact wheel to a burst state immediately. The
+[GTA Extended branch](https://github.com/x87/gta-extended-2025/tree/f8142f1a7cefcfd6bcd778ed8802e21c93b97c91)
+already identifies its tyre feature as derived from reVC. Check direct
+wheel intersections and the separate nearest-wheel chance on body hits.
+When disabling the feature, leaving the collision query active can
+intercept a shot even if the damage routine returns early.
+
+For a source comparison, search each permitted revision with
+`rg -n 'GetAccelerate|ProcessWheel|BurstTyre|bIncludeCarTyres' src`.
+For a driving test compare the same rear-driven car at rest with one
+pedal, both pedals and the handbrake. Repeat with front drive. Separately
+shoot one wheel twice, check for one damage transition, then repair it.
+On 26 December 2026 source inspection and a synthetic profile test covered
+independent selection and reload of all four switch combinations. Road
+behavior, smoke and sound still need gameplay observation. No game files,
+private integration code or binaries are included.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
