@@ -793,6 +793,34 @@ with the doors closed and 0.147 with both front doors open just before
 windscreen removal. These are unitless visual controls. They cannot be
 interpreted as measured concentrations or ventilation rates.
 
+### Check the full volume against a roof and follow a continuous outlet
+
+In a GTA III PC re3 test at 1280 by 720 with DXVK, hiding the centre
+of a smoke volume under the roof did not contain it. A radius of 0.53 m
+with 0.26 m of clearance left up to 0.27 m of support beyond the height
+limit. Depth testing cannot remove the part already between the roof
+and the viewer. Check a sealed car from above and from window height.
+Sample opaque overhead triangles in vehicle space and fit the radius
+as well as the centre below the lowest nearby ceiling. A finite set of
+samples is only an approximation near curved glass or unusual trim.
+
+Repeat at steady engine damage. One test released successive groups
+every 208 ms. The resulting gaps were much clearer in motion than in
+stills. Continuous sampling at fixed travel times kept the root occupied
+while optical density, colour and velocity travelled away. In a separate
+30, 60 and 120 Hz regression, a constant input filled all stations and
+a shutoff cleared the root before it cleared the last station. Use the
+same source material for the enclosed haze and escaping smoke. Change
+the concentration with ventilation and compare through the open door
+as well as through tinted glass.
+
+For the exhaust check, keep the same camera and record idle, a throttle
+step and shutdown. Observe the actual pipe mouth rather than the centre
+of the rear bumper. Group native calls by vehicle and outlet so paired
+pipes remain separate and throttle-dependent batches cannot pulse the
+whole plume. The [IEA AMF Task 61 report](https://iea-amf.com/app/webroot/files/file/Annex%20Reports/AMF_Task_61_Final%20Report.pdf#page=75)
+discusses dilution in the near wake. The game uses visually tuned values.
+
 ## Testing a grid visible through cloud
 
 On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
