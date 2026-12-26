@@ -241,3 +241,45 @@ for frame in sorted(Path(".").glob("glass-*.ppm")):
 Only the method and measurements are shared. The licensed scenes and
 private test harness remain local. These checks do not establish coverage
 of other buildings, distant models or other renderers.
+
+### Check a moving fog wake and a projected vehicle silhouette
+
+On 26 December 2026 a Windows x64 re3 test host rendered the GTA III
+Kuruma on Callahan Bridge at 04:21 in fog. A depth test at the projected
+midpoint of a lamp ray enlarged the foreground car silhouette over the road
+ahead. In a separate Direct3D 9 depth test, adding a foreground rectangle
+changed one 8-bit channel just outside it from 92 to 86. Ending the visible
+ray at scene depth and removing the midpoint test kept that sample at 92
+in both runs. The bridge captures also lost the enlarged silhouette.
+This does not establish shadowing behind an off-camera light blocker.
+
+For a motion comparison, follow the road links with normal steering,
+accelerator and brake inputs. Holding the accelerator alone drove the test
+car into the barrier. Record vehicle position, camera position, FOV, clock,
+weather and simulation time on every frame. Repeat with only the wake
+switched off. Check the log before comparing images. Here the two runs
+covered about 95 metres at 1280 × 720, with 240 frames at a fixed 30 Hz.
+Positions and FOV matched at recorded precision. Elapsed times differed
+by at most one millisecond. These historical captures used hidden native
+D3D9 readback. They did not verify an isolated desktop or real-time FPS.
+
+The offline comparison used Python 3.11 and Workshop revision
+`4c6ed4b`, tool `valkyrie-rendering`, source SHA-256
+`2156dc9af06dd2a5ba1687325da891d4c5ce9ed5a9e8818deb1f82d44136b437`.
+Supply locally permitted frames and [matching metadata](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-rendering)
+with a Boolean `wake` field. Repeat this command with the corresponding
+paths for each pair.
+
+```powershell
+python -B valkyrie.py run valkyrie-rendering -- off/drive-090.ppm on/drive-090.ppm --reference-meta off/090.json --candidate-meta on/090.json --allow-condition wake --pixel-threshold 8 --output report090.json
+```
+
+The fraction of pixels changing by more than eight levels in any channel
+was 0.43% at rest, 13.22% after three seconds of acceleration and 0.39%
+at 7.5 seconds after the car had stopped. At three seconds the PPM input
+SHA-256 prefixes were `0161c0496761` (off) and `dd5b2e196c63` (on).
+Moving litter and background animation can also change pixels. Inspect
+normal-colour motion around both rear corners, the lane centre and the
+sky before interpreting a difference image. The metric alone cannot
+verify believable airflow. Licensed frames, test controller and private
+renderer code stay with the local implementation.
