@@ -53,6 +53,35 @@ complete ABI or streaming correctness. CLEO AI and the SA-specific SDK routes
 in the [reference catalog](../docs/workshop/CATALOG.md#native) were consulted
 for applicability, not executed; this was a native re3 engine task.
 
+## Test one player profile with optional mod presets
+
+A later Windows x64 GTA III integration tested whether a command-line
+preset can modify a mod list without replacing the player's usual
+choices. This was a separate .NET Framework 4 host on Windows with a
+native Mod Loader menu. The behavior belongs to the host integration.
+The upstream loader alone does not establish these results.
+
+Use a disposable folder with spaces in its name. Give a loose data
+folder priority 61 in the base list and 72 in a preset whose name
+contains a space. Create another preset with the same mod disabled.
+Run the host directly, then select the named preset through its normal
+parent and child process handoff. Save an off state and priority 83
+through the menu commit path. Open that preset in a fresh process, then
+the disabled preset, then launch directly again. The test read back
+enabled at 61, enabled at 72, disabled at 83, disabled at zero and
+enabled at 61. Comments and a reference to an absent mod survived.
+A missing preset, a duplicate section and an out-of-range priority all
+failed without silently switching the player to a different list.
+
+Test save warnings independently of serialization. Place an inert file
+in slot eight, then check a loose world placement file, a mission script
+and a timecycle replacement. The first two requested confirmation.
+The timecycle replacement did not. Declining left the fixture intact.
+The check examines enabled files and existing slot names. It cannot
+determine which script created a save or whether that save will load.
+The dialog test used a separate desktop and a stub mod, without player
+saves. The private adapters and game inputs are withheld.
+
 ## Publication boundary
 
 This finding is the public-safe return. Runtime adapter source, build patches,
