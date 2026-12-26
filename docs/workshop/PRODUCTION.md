@@ -324,6 +324,18 @@ On a separate desktop without switching, native adapter initialization
 failed while DXVK produced gameplay frames through Vulkan. Confirm the
 actual renderer, fresh output and exit status separately.
 
+### Capture a two-tone backdrop
+
+For a silhouette, save the full scene and the depth test from the same
+camera before drawing the HUD. In a capture build, preserve scene depth,
+clear only the colour target and draw a lighter full-screen quad with
+depth testing on and depth writes off. Pick the threshold for that camera
+projection. Check thin cables, transparent surfaces and distant roofs
+against the full frame. A visible object that never wrote depth can
+disappear from the silhouette. Record the camera, clip planes and cutoff
+with the selected frame. Test the final crop behind a long label and
+a scrolled list. Keep the capture pass out of the playable build.
+
 ### Review a changing set of shots
 
 Keep a stable view ID, source identity, target version, camera, crop,
