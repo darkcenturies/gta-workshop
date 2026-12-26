@@ -88,6 +88,52 @@ This check used saved state, source inspection and Python 3.11 read-only
 texture metadata. It did not trace a running renderer or establish who
 installed the files. Game data and private configuration remain local.
 
+### Does the HUD draw the selected digits?
+
+In December 2026 four matched GTA III PC gameplay runs used one Windows
+build at 2560 × 1440 with D3D9 through DXVK 3.1.1.
+Only the digit switch and HUD colour varied. The module reported the
+requested switch state in every run.
+
+| Change | Held fixed | Changed pixels |
+| --- | --- | ---: |
+| Digits off to on | Stock HUD | 0 |
+| Digits off to on | Coloured HUD | 0 |
+| Stock to coloured HUD | Digits off | 85,975 |
+| Stock to coloured HUD | Digits on | 85,975 |
+
+For each run crop 736 × 336 pixels at (1772, 42) from the top left of
+the unscaled frame. Keep the displayed values and background identical.
+Compare RGB24 bytes and count each pixel once if any channel differs.
+The SHA-256 hashes of the two crops matched within each HUD style.
+The colour control confirms that this comparison detected a visible
+change in the region. It cannot identify which font drew a digit.
+
+Source inspection identified an older font bank that the native HUD
+skipped. Trace a displayed number to its draw call and inspect the font,
+texture and glyph coordinates there. Limit changes to that draw and
+restore shared font state afterwards. Repeat the four checks and compare
+the same menu page separately to catch unintended changes.
+
+Four matched runs after the correction showed that switching the digit
+font changed 23,298 pixels on the stock HUD and 24,210 on the coloured
+HUD. Both comparisons had zero changed pixels outside the cash rectangle
+within the crop. Measure `35 ≤ x < 501` and `96 ≤ y < 168` from the top
+left of the 736 × 336 crop. One earlier capture ended 0.2 game units
+short and was repeated to match the other endpoints. This check covers
+only the HUD crop. Menu appearance needs a separate comparison.
+
+The [rendering comparison tool](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-rendering)
+can compare opaque crops at zero threshold. Its synthetic comparison
+and camera check passed separately using Python 3.11 and Pillow 13.
+
+```powershell
+python -B -m unittest tooling.source.workshop.tools.gta3.tests.test_tools.PublicTools.test_rendering_measurement_and_camera_guard
+```
+
+The private build, captures and source are withheld, so these exact
+counts cannot be reproduced from the library.
+
 ### Validate two texture switches independently
 
 A follow-up on 26 December 2026 used a Windows x64 GTA III PC source
