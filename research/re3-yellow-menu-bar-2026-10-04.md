@@ -208,6 +208,16 @@ separate views.
    Compare a fresh profile with an existing explicit choice before blaming
    missing files on packaging.
 
+Check the numerals separately from their positions. In a GTA III re3
+Windows x64 Release capture at 1280 by 720 (D3D9 through DXVK 3.1.1),
+the cash line spanned both columns but the currency mark looked like a
+five and adjacent zeros crowded together. Source inspection showed that
+the counters used geometric strokes independent of the text atlas. Trace
+the clock, cash and ammunition draw calls before changing font settings.
+Compare the dollar sign, the gap between zeros and the openings inside
+each digit at native size. These checks identify a legibility problem
+without establishing which typeface the reference footage uses.
+
 For a split installation, a populated skin list and a visible background
 are insufficient proof of a working preview. Check that the animation reader
 and bitmap loader can both resolve the installed game data when the working
