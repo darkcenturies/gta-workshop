@@ -505,6 +505,20 @@ second preset, and reopen the first using different letter casing.
 Confirm that the first keeps its edit, the second keeps its own values
 and neither changes the base profile or the location of save slots.
 
+### Check the first and last control bindings
+
+Reserve space for the title, help line and navigation bar before counting
+visible rows. Keep action IDs independent of scrolling. Subtract the first
+visible index when drawing both columns and the selection highlight. Add
+it back when converting a pointer position to a row.
+
+Test with enough actions to overflow the list. Scroll one step in each
+direction, press End, open the last binding and cancel it. Capture the
+selected row with its help visible. Check that the binding and help do
+not overlap, then switch to a shorter list and check the thumb position.
+A startup test that presses Down to measure responsiveness has already
+moved the selection. Record the initial row before sending that input.
+
 ### Comparing the same building on two maps
 
 Scout the entire camera path on both maps. In a GTA III PC x64 re3
