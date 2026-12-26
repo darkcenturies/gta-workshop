@@ -910,3 +910,20 @@ Check the horizon from inside the volume as well as from street level.
 A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
 the same cloud integral over sky and opaque depth after the strip. Include
 a close opaque depth fixture to catch background leakage onto the subject.
+
+## Measuring shared flow and GPU work
+
+For a fixed-step wake simulation, retain velocity and displacement per actor.
+Pressure projection and advection scratch may be shared if updates run in
+sequence. Clear the unused boundary when the grid size changes. Test by
+alternating walking and driving bodies, stops, resets and gaps in time. Compare
+every cell after every step against separate workspaces, including inactive
+frames. Parallel updates require one workspace per concurrent solver.
+
+Report allocated bytes separately from peak private commit, working set and
+local graphics memory. Log the contact frame and camera cut in a driving
+sequence. Separate first-use uploads, pursuit, impact and the settled water
+view. Use the same camera, resolution and renderer and record other GPU
+workloads. A reduction in projected light bounds or depth queries alone does
+not establish a frame-rate improvement. Check light bounds against visible
+samples, including a sphere crossing the near plane and an orthographic view.
