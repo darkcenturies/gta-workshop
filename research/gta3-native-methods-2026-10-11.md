@@ -1331,10 +1331,27 @@ For a source comparison, search each permitted revision with
 For a driving test compare the same rear-driven car at rest with one
 pedal, both pedals and the handbrake. Repeat with front drive. Separately
 shoot one wheel twice, check for one damage transition, then repair it.
-On 26 December 2026 source inspection and a synthetic profile test covered
-independent selection and reload of all four switch combinations. Road
-behavior, smoke and sound still need gameplay observation. No game files,
-private integration code or binaries are included.
+
+On 26 December 2026 a synthetic profile test covered all four selections
+and reloads. A separate GTA III x64 development player with both options
+used [hidden D3D9 through DXVK](re3-d3d9-offscreen-capture-2026-12-24.md)
+on an unswitched desktop. Its SHA-256 was
+`f52240a809c4b14ce5795023fdc708645e06be33220d643cfa7bd8532993ecbd`.
+The first attempt applied the pedals while the spawned Banshee was still
+landing. Wait for 25 consecutive updates with four wheels grounded, speed
+below 0.001 and absolute vertical-axis angular speed below 0.0001.
+
+With that precondition, both rear wheels spun on all 27 straight
+two-pedal samples with burnouts enabled and zero with them disabled.
+Steering produced yaw and releasing the controls ended the spin. The
+puncture setting made no difference to those observations. With tyre
+damage enabled, four individual collision rays identified the correct
+wheels. Calling the damage routine twice per wheel counted each once.
+Repair reset the state. With damage disabled, the same rays reported no
+wheel hits and direct damage calls left all tyres intact. This exercise
+used simulated pad inputs and direct engine probes. Weapon aiming,
+smoke appearance and audio were outside its scope. Game files, private
+integration code and test binaries are excluded.
 
 ## Bedford Point camera and ground checks
 
