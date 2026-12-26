@@ -465,6 +465,13 @@ Check the decoded audio independently. At 48 kHz and 30 fps, inspect the
 first 1,600 samples per channel for an unintended silent lead. Listen
 through the last title as effects may already be in the source recording.
 
+An audible first frame can still sound like a long fade. In the same
+edit a 115 ms fade led into a sparse passage. FFmpeg's `ebur128` filter
+measured the first four seconds at −18.3 LUFS and four seconds of the
+main rhythm at −14.4 LUFS. Starting on percussion brought the opening to
+−13.2 LUFS with the same picture timings. Compare equally long windows
+and listen to the transition. These values describe one mix.
+
 ## Review record
 
 Record question, version, rights, prior finding, evidence type, input hashes,
