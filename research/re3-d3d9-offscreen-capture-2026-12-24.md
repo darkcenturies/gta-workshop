@@ -992,3 +992,27 @@ until the water can cross it. Compare against a wet material alone. A
 reflection or a saturated wetness channel cannot establish physical depth.
 Test a camera cut and vertical relocation to catch stale geometry. Use a
 separate run without frame capture for timing.
+
+### Separate local water from weather
+
+Start a dry run with the camera fixed near a kerb. Film an intact hydrant,
+trigger the normal break event and keep recording after the spray ends.
+Repeat with a vehicle cannon. Keep the vehicle in view during the landing
+shot because some revisions advance its nozzle in the vehicle render path.
+Compare the landing site with the road under the vehicle. Only the impact
+should supply water. Log nozzle count, simulated seconds, retained volume,
+peak depth and the number of submitted faces. Replay a synthetic flat road
+at several render rates to check that each simulation step admits the same
+volume regardless of particle count.
+
+For rain, hold the camera still for several impact cycles. A ring should
+expand around one point and die away before a new impact appears elsewhere.
+Check both thin films and deeper pools. At grazing angles, look for a square
+shoreline caused by constant per-face opacity. Compare adjacent vertices on
+both sides of a cell boundary.
+
+Time the fixed update and mesh generation independently of the GPU draw.
+For D3D9, place timestamp queries around the draw and read them several
+frames later without flushing. Reject disjoint samples. Report resolution,
+renderer, sample count and percentiles. This measurement excludes the
+surrounding lighting and composition passes.
