@@ -60,3 +60,30 @@ native binaries, local logs and game payloads stay outside this library under
 its [publication boundary](../PUBLICATION.md). This note neither distributes a
 loader package nor claims a general supported release. Readers need their own
 permitted source/assets and an independently reviewed engine integration.
+
+## Diagnose enhanced textures with an interface mod disabled
+
+A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
+data found an important distinction. Disabling an overlay leaves the
+next available file in effect. That file can itself be a replacement.
+
+1. Resolve the shortcut and inspect the saved selection, the generated
+   mod list and the active loader include list for that profile. Check
+   the profile directory and any shared cache for both texture dictionaries.
+2. Follow the [file selection order](../docs/workshop/PRODUCTION.md#verify-selection-and-rollback)
+   of the specific build through to the configured data directory. Compare
+   each candidate with a known original from the same PC edition using
+   PowerShell Get-FileHash. Check both dictionaries independently.
+3. Compare dimensions by texture name inside each dictionary. In this
+   case both HUD files had 38 named entries. The replacement radar icons
+   measured 64 by 64 pixels where the reference used 16 by 16. The main
+   font sheet measured 2048 by 2048 instead of 512 by 512. The alternate
+   font sheet kept its original dimensions, so checking that sheet alone
+   would have missed the difference.
+
+The profile had no enabled interface replacement and neither dictionary
+was present in its higher-priority lookup locations. Both files at the
+configured source differed from the independently verified originals.
+This check used saved state, source inspection and Python 3.11 read-only
+texture metadata. It did not trace a running renderer or establish who
+installed the files. Game data and private configuration remain local.

@@ -283,6 +283,24 @@ nonzero range alone cannot establish that the frames are aligned. Inspect
 the angled corner and a second building with visible crossbars at full
 resolution. Check mirrored geometry separately if water uses its own pass.
 
+### Test the last column and uneven rows
+
+In the tower view, inspect the top illuminated pane immediately left of the
+corner. At 1280 by 720 its bright region on scanline 184 ran from x = 806
+to 822, against a post around x = 823. Rounding each column origin from a
+12.6 texel pitch on a 128-unit tile moved the region to x = 801 through
+817. Use the same placement calculation for the room IDs and lit texture.
+Measure both margins. A rectangle can avoid the centre of each post and
+still sit visibly off-centre.
+
+For a second failure case, stream the Portland block beside Callahan Bridge
+and aim from (925, -908, 36) at (1000, -980, 34) at 23:00. Inspect the
+texture named `skyrbrown256128` on locally supplied PC data. Its eight
+columns split into groups of two, four and two. The six rows in the middle
+group do not share the outer sill heights. Check all 48 openings on the
+diffuse before enabling occupancy. A test of transparent pixels outside a
+mask will pass even if the mask itself spans two windows and a wall.
+
 ### Verify the desktop and the selected backend independently
 
 On a second Windows x64 test, querying a foreign thread desktop returned
@@ -649,6 +667,27 @@ depth clear value check. Drawing nearby smoke after the weather composite
 removed the edge in the same scene. Retain the opaque depth test for the
 ray and check a foreground obstruction too. A crop that excludes the
 skyline can hide this failure.
+
+### Separate the ignition flash from sustained combustion
+
+Use the engine clock to schedule a single burst on the transition into
+burning. In a vehicle test the damage tick and fire manager both visited
+the same vehicle. Key the transition to the vehicle instance and keep the
+same clock while its bonnet changes pose. Count ember births over elapsed
+time so a missed draw catches up and a second camera does not duplicate
+them. Test repeated visits, a clock wrap, a reused instance and 30, 60,
+165 and 240 Hz. Sample smoke from the hot openings and compare its rise
+and colour during ignition, after the flash and after extinction.
+
+A white vertex colour alone did not make an amber texture look white.
+Compare a fixed crop of the same exposed engine at 1280 by 720 under
+D3D9 through DXVK. Count pixels with red above 243, green above 239
+and blue above 218 in decoded 8-bit frames. In one 30 fps comparison,
+the median over frames 76 to 111 went from 12 to 9,588 after changing
+the shape and compensating for the native palette in the core. Inspect
+the orange edges, nearby paint and smoke separately. The count cannot
+distinguish a luminous core from a blown-out background and is not a
+temperature measurement.
 
 ## Testing a grid visible through cloud
 
