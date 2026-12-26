@@ -75,6 +75,17 @@ This tests the warning and selection logic. It cannot establish that a
 specific save will load or that removing a mod is safe. The host revision,
 fixture code and local captures remain with the implementation owner.
 
+An unchanged list name can hide a change to the mission script or map.
+Describe the risk in terms of existing saves and the files now enabled.
+For folder examples, link directly to the upstream [installation
+examples](https://github.com/thelink2012/modloader/blob/master/doc/readme/Readme.md#installing-modifications).
+Check the host's own configuration and reload rules separately. In the
+same integration, source review found 16 switches deferred to restart,
+including vehicle models and radar artwork. A mission switch could instead
+wait for a new game. To distinguish these cases, compare the selected and
+applied states before a change, after it, and on the next launch. Seeing a
+saved choice alone does not establish that the running game applied it.
+
 ## Publication boundary
 
 This finding is the public-safe return. Runtime adapter source, build patches,
