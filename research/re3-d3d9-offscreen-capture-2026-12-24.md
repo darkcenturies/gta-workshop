@@ -658,3 +658,38 @@ to 447 frames at 15 fps. A trial with fully randomised sample offsets
 replaced the fine stripes with visible grain. Small offsets for short ray
 intervals reduced that grain. Inspect the moving highlights as well as a
 still frame. The extra samples near the deck were not GPU-timed.
+
+## Distinguishing a painted wake from cloud displacement
+
+A fixed view of a turning aircraft can reveal bands that a camera following
+the aircraft obscures. Repeat the path with actor flow disabled and enabled.
+Keep the cloud seed, time, viewpoint and sampling rate fixed. A third pass
+through uniform material is a useful diagnostic. A volume-preserving
+rotation of a uniform field should leave it uniform. A bright line in that
+case suggests a source of colour or density in the wake calculation.
+
+In a Windows x64 re3 D3D9 capture through DXVK, distinct parallel bright
+bands disappeared after replacing an added rim and centre thinning with
+transport of the existing cloud field. On bends, share one boundary
+between consecutive wake sections to avoid counting the same slice twice.
+Check opposite vertical velocities inside and outside each wingtip and
+estimate the area change by tracing two nearby perpendicular offsets.
+These are local checks on a prescribed flow. They do not prove global
+conservation after interpolation, clipping or overlapping wakes.
+
+The instrumented capture host SHA-256 was
+`e359084c3c1a40ba9afba7b33546299bb3bd51174863d77cace973ee21fb1a69`.
+Hidden recordings on unswitched desktops used the native jet and prop
+routes at 960 by 540. Camera and aircraft coordinates matched to two
+decimals at 67 checkpoints across three before/after pairs and at 20
+more checkpoints for the stationary control pair. The comparison decoded
+to 399 frames at 15 fps. Movement was easiest to see against textured
+clouds after the aircraft passed. The wake remained subtle in the chase
+view. The 39-unit repetition check above gave a ratio of 1.007.
+
+For near smoke, repeat a stationary plume test at a wall with open sky
+behind it. A sharp cut exactly along the skyline can come from applying
+the full background fog distance to foreground smoke. Keep opaque depth
+for ray termination and apply atmospheric attenuation at the plume range.
+In a bridge test, drawing the plume after weather and before bloom removed
+the discontinuity where the wall ended.
