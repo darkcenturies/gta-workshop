@@ -589,3 +589,33 @@ as an input to smoke scattering preserved the depth and noise of the
 cloud. Check saturation separately. Strong colour can hide the surface
 being inspected. Game textures and capture instrumentation stay with the
 owner.
+
+## Testing a grid visible through cloud
+
+On Windows x64 re3 through Vulkan (DXVK), crossing lines in a low cloud
+layer were visible in the raw frames even with actor wakes disabled.
+A separate fine diagonal pattern was most apparent around the moving
+wingtips. Check both the world-space texture period and the screen-space
+sample pattern before blaming the encoder or the aircraft.
+
+A useful regression is to freeze time, disable actor contributions and move
+the camera sideways by the suspected texture period. Measure the sum of
+squared differences between horizontal gradients of the two views. Divide
+by the mean of the same measure for two nearby offsets. A low ratio means
+the pattern matches unusually well at that distance. For a 128 by 128 GPU
+readback, three starting points, gradients eight pixels wide and offsets
+of 30, 39 and 48 world units, the ratio at 39 went from 0.640 to 0.961
+after changing how the scales and channels were combined and how the volume
+was sampled. This is a regression for that scene. It does not show that
+all repetition is gone at every scale.
+
+Repeat the flight with the same weather, camera and trajectory. Compare
+the jet with wakes disabled, then enabled, then a smaller prop aircraft.
+The capture host SHA-256 was
+`ce8201f902349ef1b6860f09c577c65c1743a15a648647c1b6daa5d68dbb944c`.
+All six takes ran hidden on unswitched desktops. Paired camera and aircraft
+positions agreed to two decimals at 75 checkpoints. The comparison decoded
+to 447 frames at 15 fps. A trial with fully randomised sample offsets
+replaced the fine stripes with visible grain. Small offsets for short ray
+intervals reduced that grain. Inspect the moving highlights as well as a
+still frame. The extra samples near the deck were not GPU-timed.
