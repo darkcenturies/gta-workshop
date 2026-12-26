@@ -910,3 +910,35 @@ Check the horizon from inside the volume as well as from street level.
 A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
 the same cloud integral over sky and opaque depth after the strip. Include
 a close opaque depth fixture to catch background leakage onto the subject.
+
+## Wet streets, discharge timing and a live launcher
+
+Checked with a Windows x64 re3 GTA III build using D3D9 through DXVK,
+an unswitched desktop, the hidden verification controller and Shader
+Model 3 material passes. Keep the weather camera, timing, audio tap and
+synthetic basin harness out of the player.
+
+* Resolve both the shortcut target and the loaded module in the running
+  child. Match the cache against the active package manifest. Two folders
+  may have the same shortcuts and different players. A settings lookup
+  relative to the executable can miss a per-profile configuration.
+* Compare dry and rainy views with the same camera. Inspect material
+  capture order as well as roughness. Cars submitted after the opaque
+  pass can completely miss the wet response. Check cloth independently
+  of paint. See [wet material references](https://seblagarde.wordpress.com/2012/12/10/observe-rainy-world/)
+  and [dynamic rain](https://seblagarde.wordpress.com/2013/01/03/water-drop-2b-dynamic-rain-and-its-effects/).
+* Test water transport with two basins separated by a known sill. Supply
+  only the upper basin and disable evaporation at closed boundaries.
+  Compare ground elevation plus depth, limit total outgoing flux to the
+  available volume, then apply transfers together. Check the first lower
+  basin inflow against sill height, conservation under wheel displacement,
+  and zero motion at paused time. A local height field cannot represent
+  both the road deck and the water below a bridge in one cell.
+* Log one world position and a stable channel seed for a flash and its
+  return stroke. Verify the bolt against opaque depth and record the
+  simulation timestamps of the flash and the audio source starting.
+  For example, 588 m at 343 m/s gives about 1.71 s. Allow one simulation
+  tick. Check that the sound still arrives if rain ends during that delay.
+  A muted test mixer can report a playing source at zero gain. Check
+  source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
+  and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
