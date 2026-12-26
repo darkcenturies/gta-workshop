@@ -457,6 +457,14 @@ In a GTA III PC edit, 16 checks against the absolute grid were within
 mix around those cues found no sample offset. This checks audio alignment
 separately from video frame rounding. Listen again at every score splice.
 
+When replacing sound alone, map the intended stereo mix explicitly and
+copy the video stream. Run `ffmpeg -v error -i edit.mp4 -map 0:v:0 -c copy
+-f framehash -hash sha256 -` on both files. Matching packet timestamps
+and hashes preserved the 1,328-frame picture edit in one GTA III PC test.
+Check the decoded audio independently. At 48 kHz and 30 fps, inspect the
+first 1,600 samples per channel for an unintended silent lead. Listen
+through the last title as effects may already be in the source recording.
+
 ## Review record
 
 Record question, version, rights, prior finding, evidence type, input hashes,
