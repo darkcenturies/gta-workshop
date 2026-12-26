@@ -823,3 +823,22 @@ The local inputs had SHA-256
 and `0df178013e9ba54b65cce1000ebc531e3cc1a79f7d94dd0342836a7c0d028207`
 respectively. These identify the measured files only. Game assets,
 private adaptations and captures remain with their owners.
+
+## Check the displayed rig after selection
+
+A replacement can succeed in the stream reader and still disappear when
+the appearance selector constructs the playable instance. Compare the
+model immediately after loading with the clump actually rendered after
+a scripted outfit change. Record skin presence and hierarchy node count,
+then check the matching texture on the face, sleeves and shoes. In a
+local test the stream supplied skin geometry, but the final selector
+restored a rigid actor. Verifying the mod list alone missed this failure.
+
+For a stance and lateral movement check, capture standing, low stance,
+fire, ammunition after recovery, both roll directions and return to
+standing. Log the simulation clock, signed roll phase and position.
+Repeat with the component disabled and with a rigid actor. Compare floor
+contact visually even when the final displacement is correct. Disable
+temporal blur in the capture harness only and label that choice.
+A matched rear view still needs the same leading leg and stride phase
+before measuring elbow swing or heel height.
