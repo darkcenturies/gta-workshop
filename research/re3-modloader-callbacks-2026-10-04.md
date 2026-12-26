@@ -167,3 +167,12 @@ ownership, including when generated stream files survive a warm start.
 Use separate consumer checks for loaded meshes, placements, collisions
 and textures. A changed menu value cannot establish a changed scene.
 The integration, game assets, private symbols and logs stay local.
+
+For a rendering comparison, keep the same executable, profile, camera,
+renderer, resolution and frame cap. Warm up each pass, then alternate
+the provider on, off and on again. Log frame intervals using a monotonic
+clock and count frames above the target budget (16.67 ms at 60 Hz).
+Report the sample length and percentiles alongside the average. Compare
+matched images to catch changes in lighting, visibility or draw order.
+A short fixed-camera pass cannot establish a frame rate floor during
+streaming, heavy traffic or changes in weather.
