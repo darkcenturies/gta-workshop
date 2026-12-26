@@ -431,6 +431,23 @@ an animated caption could mask a hold. Check decoding separately with
 This offline check says nothing about current engine frame pacing.
 Game footage and source recordings stay with their owners.
 
+For a moving camera that starts far from the player, inspect the first
+frame for missing spans of track, bridge supports and shoreline props.
+Record the camera position, field of view, model cutoff, sector scan
+radius and first frame with the detailed model present. A longer far
+clip can leave the sector scan unchanged. Compare a cold pass with the
+same path after loading the camera sector. Repeat with the scan radius
+matched to the camera's detail multiplier. Changing both at once tests
+the combined remedy but cannot identify which one fixed a particular
+object. Check frame cost at high multipliers because the area scanned
+can grow faster than the radius.
+
+When inspecting striped clouds, compare the same flight with and without
+local airflow. Check whether sample positions repeat along each camera
+ray. Varying the phase between integration steps can reduce parallel
+bands. Inspect moving footage for grain and check that the disturbance
+remains visible against the undisturbed cloud.
+
 ### Capture the shipped player with its default settings
 
 Match the executable hash to the installed build. Start from the packaged
