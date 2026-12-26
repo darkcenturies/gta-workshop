@@ -115,6 +115,14 @@ texture and glyph coordinates there. Limit changes to that draw and
 restore shared font state afterwards. Repeat the four checks and compare
 the same menu page separately to catch unintended changes.
 
+Four matched runs after the correction showed that switching the digit
+font changed 23,298 pixels on the stock HUD and 24,210 on the coloured
+HUD. Both comparisons had zero changed pixels outside the cash rectangle
+within the crop. Measure `35 ≤ x < 501` and `96 ≤ y < 168` from the top
+left of the 736 × 336 crop. One earlier capture ended 0.2 game units
+short and was repeated to match the other endpoints. This check covers
+only the HUD crop. Menu appearance needs a separate comparison.
+
 The [rendering comparison tool](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-rendering)
 can compare opaque crops at zero threshold. Its synthetic comparison
 and camera check passed separately using Python 3.11 and Pillow 13.
@@ -124,8 +132,7 @@ python -B -m unittest tooling.source.workshop.tools.gta3.tests.test_tools.Public
 ```
 
 The private build, captures and source are withheld, so these exact
-counts cannot be reproduced from the library. The four gameplay runs
-measured the fault before any correction.
+counts cannot be reproduced from the library.
 
 ### Validate two texture switches independently
 
