@@ -529,6 +529,35 @@ recording. Inspect each take visually and verify the uninstrumented player
 separately. Native D3D9 adapter behaviour remains outside this run.
 Game imagery, local binaries and implementation are withheld.
 
+## Verify the pre-menu movie decision separately from gameplay
+
+On GTA III PC re3 for Windows x64, the startup logo and title movies
+run before the frontend. The cutscene manager and scripted cameras used
+by a new game run later. A game that reaches the bridge in a hidden test
+may still play both startup movies in a normal launch.
+
+In the setup examined here, a test-only shortcut bypassed movie startup
+before the normal decision ran. Remove that shortcut for this check.
+Keep the hidden window, isolated desktop and silent audio. Run the same
+movie decision as a normal launch. Record the renderer PID, the selected
+option, the destination state and each entry into logo or title playback.
+Log a direct-to-game path separately if it bypasses this decision.
+Match the record to the observed child and a fresh menu frame. A missing
+movie file or a decoder failure can look like a skip in a stopwatch test.
+
+The local Release player had SHA-256
+`2b542f563b68ec25f96a685105cbe1a4fa96f6095aba6a2354f4da75ea3c81d9`.
+Four profiles with no saved value for the new option used Direct3D 9
+through DXVK 3.1.1 at 1280 by 720 on unswitched desktops. All four
+reported the enabled default and passed directly to initialization
+without entering either playback state. Each subsequently reached
+gameplay and moved over five game units using the test controller.
+The controller can skip later scenes, so this check does not measure
+their duration. In a control launch with the option off and the older
+NoMovies setting at zero, the same player entered logo playback and
+then title playback. The state log cannot establish whether every frame
+decoded. Local game data, captures and host implementation stay private.
+
 ## Matched flight capture
 
 For an aircraft wake comparison, follow the scheduled aircraft with a test
