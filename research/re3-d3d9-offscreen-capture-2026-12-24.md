@@ -283,3 +283,28 @@ normal-colour motion around both rear corners, the lane centre and the
 sky before interpreting a difference image. The metric alone cannot
 verify believable airflow. Licensed frames, test controller and private
 renderer code stay with the local implementation.
+
+### Verify a hidden session from startup through exit
+
+For a Windows x64 re3 Direct3D 9 check on 26 December 2026, a Python
+3.11 probe created a window on a new unswitched desktop. Enumeration
+on that desktop found the probe and then the renderer child PID. The
+input desktop stayed unchanged. The system D3D9 library loaded, but the
+game exited with code 1 before a gameplay frame. Do not infer the
+underlying graphics error from that exit code alone.
+
+When a hidden session on the input desktop is permitted, check the
+verification entry point before using it. In this build the test branch
+suppressed window display, focus requests, cursor changes and error dialogs.
+It created a non-activating tool window and checked visibility in the
+game loop. The external monitor started the test session suspended with
+the initial show state hidden, then resumed it and checked top-level
+windows by PID against visibility and foreground state until exit. A
+launcher can spawn a child, so monitor the actual rendering process.
+
+The same production player and graphics module ran from hard links in
+a separate test folder. With native D3D9, 1,990 external checks detected
+no visible or foreground game window. The engine reported 402 gameplay
+frames, 5.51 units of movement and a fresh 1280 × 720 capture. Polling
+alone can miss brief transitions. This run checked startup and movement
+on foot. The scripted drive above used a dedicated test host.
