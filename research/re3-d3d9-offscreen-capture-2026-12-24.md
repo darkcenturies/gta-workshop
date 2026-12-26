@@ -911,6 +911,29 @@ A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
 the same cloud integral over sky and opaque depth after the strip. Include
 a close opaque depth fixture to catch background leakage onto the subject.
 
+## Verify the extracted player and the update path separately
+
+On GTA III PC with a 64-bit re3 player and D3D9 through DXVK 3.1.1,
+the archive passed CRC and per-file SHA-256 checks. The updater still
+rejected an optional engine feature because its folder contained only
+instructions for supplying personal data. We reproduced the rejection
+with the updater's local inspection step before writing an installation.
+
+* Keep rejecting ordinary mods that ship only notes. For an engine feature,
+  verify its exact embedded registration and mapped instructions. Test that
+  the package cannot supply the personal library and that an update into
+  a separate folder preserves a fixture library byte for byte.
+* Run the actual updater against a disposable install. Compare the output
+  with the manifest, then inspect differences in settings as text. Here
+  only line endings changed. Resolve each extracted Windows shortcut with
+  IShellLink::Resolve and check its executable and arguments after relocation.
+* Check the first captured frame dimensions against the reference before
+  timing every profile. A 960 by 540 run verified movement and menu input
+  but could not establish a timing result against a 2560 by 1440 reference.
+
+The local update and preservation tests passed. Online delivery was outside
+this test. Private build inputs, logs and game data remain with the owner.
+
 ## Wet streets, discharge timing and a live launcher
 
 Checked with a Windows x64 re3 GTA III build using D3D9 through DXVK,
