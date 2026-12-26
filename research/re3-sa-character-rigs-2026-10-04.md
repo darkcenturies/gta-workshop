@@ -752,3 +752,49 @@ Changing the distance restored the sections. Leaving the booth restored
 the initial unarmed state. The test used internal input and did not verify
 physical key mapping or an entire campaign. No donor assets, private
 integration, paths or frames are included here.
+
+### Check suspended traffic, camera stability and hand contact
+
+A 26 December 2026 follow-up used a GTA III PC source build on Windows
+x64 with MSVC 14.51. The isolated desktop ran DXVK 3.1.1 on an RTX 5070.
+The [camera motion guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117)
+suggests testing whether a player can avoid incidental camera movement.
+
+1. Record the eye position and unit forward vector before holding aim.
+   Measure the maximum length of each change until the first shot.
+   Anchor the eye to the physical player position and apply intentional
+   crouch and lean separately. A stationary rifle test recorded 0.000000
+   for both maxima while the lens narrowed. This measures camera motion
+   during that interval. It does not measure comfort.
+2. When testing a room on a suspended world, track three times separately.
+   Record the city tick on entry, local elapsed time in the room and
+   the first resumed city tick. Include the previous tick, unclipped
+   time and absolute actor deadlines in the check. A traffic curve
+   evaluated with a much later clock can extrapolate past its endpoint.
+   A sector bounds assertion alone cannot identify the offending entity.
+3. Exercise a synthetic 180-second clock jump and separately wait three
+   real minutes with the normal update loop running. In each trial walk
+   back behind a divider, move sideways one stall, return to the line,
+   exit, re-enter and try moving directly through the divider. In the
+   longer trial lateral travel was 1.49 game units in the aisle and
+   stopped at 0.40 inside the booth. Both exits restored the original
+   position within half a unit, weapon and round count. Traffic resumed
+   without a bounds assertion during the observation window.
+
+For an independent first-person rig, consult Valve's
+[Studio layout definitions](https://github.com/ValveSoftware/halflife/blob/master/engine/studio.h).
+Use locally licensed, embedded, single-blend version 10 inputs. Check
+the run boundary by interpolating between the final repeated sample and
+the next run's first literal. Compare whole and half frames, parent
+transforms, unit axes and the muzzle attachment. Mirror the whole rig
+including its attachment once. For weapon variants, check the selected
+attachment against the visible tip. Some also have a case ejection
+point or a second tip.
+
+A separate CPU probe sampled 55 sequences across six local inputs,
+including fractional frames and endpoint clamps. The largest observed
+basis error was below 0.000001 over 4,764 samples. A center ray through
+the top of the rear and front sights exposed a solid mesh at an apparent
+aperture. Check triangles as well as textures before relying on an opening.
+These checks do not prove continuous visual contact during play. Licensed
+inputs, private runtime code and gameplay captures remain with the owner.
