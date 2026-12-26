@@ -1040,3 +1040,24 @@ and count the cost of projecting droplets separately from the grid update.
 Before timing a sequence of launches, check the width and height in the
 first gameplay capture against the reference. The verification camera may
 default to a smaller output even when a previous run selected a larger one.
+
+### Check rain and tyre impact scale
+
+On a fixed street camera, distinguish the falling streak, the road ripple
+and the short upward splash. A native splash sprite can encode the width of
+an entire impact patch. Taking that width as the size of several individual
+drops produces bright clusters above the road. Compare a frame near birth,
+a frame at the top of the rebound and a frame after the droplets return.
+Keep the centre in world coordinates during camera movement and pause.
+Where a separate surface shader supplies the ring, compare its timing and
+position with the projected contact. Film a roof as well as an empty road
+because the same particle identifier can cover both.
+
+For tyres, capture both sides of the same vehicle on the same road. Include
+a stopped car, a wheel spinning in place, a locked wheel sliding on a wet
+surface and a reversing pass. The wheel's angular velocity can differ from
+the speed of the moving contact patch. A spinning wheel should throw spray
+without laying a long trail behind a stationary car. A locked tyre can
+still displace water. Verify that only the direction along the road reverses
+and that the two sides continue to spray outwards. Check whether simplified
+traffic supplies valid wheel contacts before assuming all cars do.
