@@ -308,3 +308,36 @@ no visible or foreground game window. The engine reported 402 gameplay
 frames, 5.51 units of movement and a fresh 1280 × 720 capture. Polling
 alone can miss brief transitions. This run checked startup and movement
 on foot. The scripted drive above used a dedicated test host.
+
+### Check airflow above the roof and beside other actors
+
+An outdoor camera can lose fog for reasons unrelated to actor motion.
+In the tested re3 source the timecycle raises fog reduction for a running
+cutscene, a steep downward view or a sheltered player. Check the actual
+camera's shelter separately. Capture the world's ambient light before
+drawing actors and check that nested shadow views restore the same view
+and weather settings. Compare the same camera with the driver on foot,
+in a car and outside the shot. Preserve intentional scripted weather.
+
+To distinguish a moving solid from a pair of trails, put a second moving
+vehicle in the adjacent lane and a second runner on foot. Record a roadside
+view of the windshield and roof as well as a chase view. Hold simulation
+time, weather and camera transforms fixed across replays. Disable only
+actor input to the airflow calculation. Record AI positions too. Small
+path differences, litter and streaming can change unrelated pixels.
+
+In a native D3D9 test, the car's collision spheres supplied the moving
+boundary of a local 3D pressure solve. Sample vertical velocity above
+the highest roof sphere and horizontal velocity beside the doors at rest
+and at several speeds. With a 1/3 metre cell and a 30 Hz update, a probe
+about 20 cm above the roof measured zero upward speed at rest and about
+1.5 m/s at 15 m/s forward speed. These are outputs of one simplified
+solver. The collision boundary omits fine mirror and window geometry.
+The [DrivAer wind tunnel study](https://www.mdpi.com/1996-1073/13/2/320)
+offers qualitative checks for roof, pillar, side and rear flows. It does
+not validate these game velocities or the chosen visibility of the mist.
+
+Treat high clouds separately. Check the maximum third coordinate in
+each flight path against the renderer's cloud base in both clear and
+overcast conditions. A local mist test cannot demonstrate displacement
+of a distant cloud layer.
