@@ -139,7 +139,7 @@ In the [Open Beta R3 release](https://github.com/darkcenturies/race-n-chase/rele
 all seven entries in the R2 patch matched entries in the ten-entry 1.0 patch.
 Using the larger patch, every one of the 1,825 target files matched from
 both bases. The 1.0 inventory retired nine paths and R2 retired three.
-This tests payload coverage. The released updater still selects separate
+This tests payload coverage. The R3 updater selected separate
 archives by source inventory. A cumulative format needs compatible updater
 metadata, a full-download fallback and installation tests from every base.
 
@@ -151,13 +151,27 @@ removal list for the installed revision. The updater derives the same removals
 from the two inventories. Keep edited settings for retired mods outside the
 loader's search path, since an INI alone can register a mod.
 
-In an offline Windows test, the same 956,615-byte candidate ZIP upgraded
+The 956,647-byte [R4 update](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.0-R4) upgraded
 1.0, R2 and R3 to R4 through both paths. Each result had 1,823 exact matches
 and one intentionally edited settings file among 1,824 target paths. The
 test checked separate saves for Classic, Demo and Story. The automatic path
-used a local release feed and isolated cache. This verified file updates
-only. Gameplay and live delivery require separate checks.
+used a local release feed and isolated cache for the first pass.
+
+Repeat the test against the published feed. The [R4 updater code](https://github.com/darkcenturies/race-n-chase/commit/c72f8cb95e31aee4e5b5031e6350951a536cf7a7)
+upgraded 1.0 and R2 in a test harness. The Windows app upgraded R3 and
+confirmed R4 on relaunch. All three downloaded the same update ZIP and
+verified its digest. The first check immediately after publication still
+reported R3. A normal retry returned R4. Verify the advertised version
+before interpreting an “up to date” result.
 
 Version the updater independently of the pack. An older client without
 self-update support needs a one-time replacement. Test the handoff to a
 newer client separately, including rollback if the new process fails to start.
+The test client 1.0.4.0 replaced itself with the published 1.0.4.1 and
+reopened. The new executable matched the release digest.
+
+On an unswitched Windows desktop, a cross-desktop PrintWindow call produced
+a blank capture. Starting the capture helper on the same desktop through
+`STARTUPINFO.lpDesktop` and using `PW_CLIENTONLY` captured the updater.
+Check the desktop of each replacement process and monitor the input desktop
+throughout the handoff.
