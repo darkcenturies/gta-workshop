@@ -127,6 +127,23 @@ retained the bytes of all 99 XML registrations. The native engine and
 Open Beta binaries compiled for Windows x64 Direct3D 9. These were offline
 checks.
 
+### Which upstream changes reach the player?
+
+Match the game branch first. The [GTA Extended branch guide](https://github.com/x87/gta-extended-2025/tree/771cd998eb15381bceb09602be8ea1f0dd1489e2)
+identifies `master` as GTA III and `miami` as Vice City. Compare each
+[pinned input](https://github.com/darkcenturies/race-n-chase/blob/3c2023484d224c5a2d5770d1720dac7105f2ec74/dependencies/dependencies.json)
+with its intended branch. A repository's default branch may target another game.
+
+For a reproducible GTA III example, take the file list from
+[Hezkore's nine changes](https://github.com/Hezkore/hez-gta-re3/compare/4b9007403805304b0c8eeb1f87a40b46ac99b9eb...5f84f8d3f1ee1c7a81f82dd0b325726a69c96aaf).
+Of eight changed paths, only `startoptions.cpp`, `startoptions.h` and
+`skeleton.cpp` came directly from that input in this build. The
+[gameplay file map](https://github.com/darkcenturies/race-n-chase/blob/3c2023484d224c5a2d5770d1720dac7105f2ec74/src/gameplay/sources.txt)
+selects GTA Extended's `Automobile.cpp` and `Replay.cpp`. Updating only
+Hezkore's archive would miss the vehicle implementation in the door timing
+change. Review related files together and check local patches before testing
+door movement at different frame rates. This was a source comparison only.
+
 ## Can one update serve multiple revisions?
 
 Compare patch members by relative path and content digest. For each supported
