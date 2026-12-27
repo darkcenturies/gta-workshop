@@ -1012,6 +1012,27 @@ the archive contained 1,931 entries. Reading and hashing every member
 confirmed that only the root player guide changed. Regenerate the file
 manifest and archive checksum even when every executable is unchanged.
 
+### Verify a change to the installed asset layout
+
+Separate the archive inventory, the loose files created by setup and the
+loader's private cache. A loader can keep its native plugin paths in the
+cache while the package has a dedicated engine directory. Compare every
+reconstructed file with the old output digest after importing from the same
+clean game. Repeat setup, check that existing output timestamps stay put
+and remove one generated texture from the disposable copy to test repair.
+When unpacking adjacent sound edits, use each sample's own offset, length
+and rate from the bank index. Verify the whole bank after reassembly.
+
+In a Windows x64 GTA III check, a new archive had no loose patch files.
+The compiled import module produced 136 matching asset digests, including
+95 loose mod files. Two sound banks matched after importing 34 WAVs.
+Offline profile preparation and migration from the earlier folder layout
+passed with synthetic personal files. The updater needed to recognize the
+old layout when reading the previous installation and validate the new
+layout on the incoming side. These checks did not run the D3D9 renderer,
+establish gameplay or authorize distribution. Assets and private build
+records remain with their owner.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
