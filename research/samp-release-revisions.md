@@ -101,3 +101,18 @@ session lock during cache changes. Check the original digest before
 retiring a generated copy and retain edited files. Reopen the menu and
 inspect the active catalog under Direct3D 9 via DXVK 3.1.1. The updated
 test installation no longer listed the retired provider.
+
+## Checking a source cleanup between releases
+
+Keep the published tag and download checksums intact when reorganizing
+the repository. Compare each compiler destination and its input file
+contents before and after the move. Check upstream archive pins and
+local patch files separately. Run tests against the sources staged by
+the current build system. A test that still runs a retired generator
+can pass while exercising code that no longer ships.
+
+In the [Race'n'Chase source migration](https://github.com/darkcenturies/race-n-chase/commit/30023265feac8efbec0a217a6f62d86da5394ebe),
+all 484 local input mappings retained their Git file contents across
+1,318 total mappings. The native Windows x64 Direct3D 9 build and the
+separate launcher module compiled. All 174 offline tests passed.
+This check did not run a game session or certify a new player release.
