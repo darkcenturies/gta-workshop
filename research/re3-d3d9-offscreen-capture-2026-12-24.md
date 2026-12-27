@@ -934,6 +934,34 @@ with the updater's local inspection step before writing an installation.
 The local update and preservation tests passed. Online delivery was outside
 this test. Private build inputs, logs and game data remain with the owner.
 
+### Prove that a Story save survives process exit
+
+A slot file can survive an update and still fail to load. On GTA III PC
+with a 64-bit re3 verification player and D3D9 through DXVK 3.1.1, test
+each checkpoint twice on an isolated desktop. Use an empty disposable
+profile. Keep saves, personal paths and game scripts outside the repository.
+
+1. Start a new Story. Confirm the save routine refuses to write during a
+   streamed mission. A script running in the mission buffer cannot safely
+   resume from the main script alone.
+2. Advance to a known success handler in the matching mission script. Wait
+   for cleanup and check that the mission flag is clear. Use the normal PC
+   slot writer. Record the mission key, completed count, cash, slot size,
+   SHA-256 and process identity. Exit completely.
+3. Relaunch the same player and choose the saved slot through the frontend
+   load state. Require a different process and fresh controllable gameplay.
+   Compare the restored values and the file digest. With auxiliary progress
+   files, check their identity separately. Never infer that side missions
+   resume correctly from a matching file hash alone.
+
+The local verification build restored three separate early Story slots
+with matching mission keys, counters, cash and slot hashes. This exercised
+the actual save and load routines. Accelerating the objectives means this
+test cannot establish normal mission completion, campaign balance or late
+game compatibility. The private test controller and assets stay with the
+owner. In build automation, retain the result report separately from any
+local save data and require fresh evidence for each packaged player.
+
 ## Wet streets, discharge timing and a live launcher
 
 Checked with a Windows x64 re3 GTA III build using D3D9 through DXVK,
