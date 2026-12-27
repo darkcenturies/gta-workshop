@@ -1,4 +1,4 @@
-# GTA III development methods and public findings вЂ” 2026-10-11
+# GTA III development methods and public findings — 2026-10-11
 
 ## Question, target and evidence boundary
 
@@ -251,8 +251,8 @@ fallback cannot silently restore older artwork. Check which source the game
 actually draws before editing an external texture dictionary.
 
 Windows x64 D3D9 checks for source target 0.2.136 passed seventeen HUD stages
-at each of 1280Г—720 and 640Г—480, including nine stations, radio off, wanted
-levels 0вЂ“6 and HUD restart. Actual captured off-state pixels, centering and
+at each of 1280×720 and 640×480, including nine stations, radio off, wanted
+levels 0–6 and HUD restart. Actual captured off-state pixels, centering and
 clearance passed; manual review compared the wordmark with all nine rendered
 station logos. This establishes the sampled HUD presentation, not every
 language, UI scaling mode, renderer or subjective style preference.
@@ -279,16 +279,16 @@ off; the difference came from the artwork rather than a special off-state
 sampling mode. Applying extra filtering only to the new icon would introduce
 another difference instead of addressing the source artwork.
 
-Candidate 0.2.142 passed seventeen native HUD stages at each of 1280Г—720 and
-640Г—480: all nine stations, off, wanted levels 0вЂ“6, clearance and HUD restart.
+Candidate 0.2.142 passed seventeen native HUD stages at each of 1280×720 and
+640×480: all nine stations, off, wanted levels 0–6, clearance and HUD restart.
 Captured letter interiors matched the authored texture with mean RGB channel
-error below 0.01 on the 0вЂ“255 scale. Manual review compared actual-size icon
+error below 0.01 on the 0–255 scale. Manual review compared actual-size icon
 strips at both resolutions. This establishes the sampled presentation and
 common sampling, not universal aesthetic agreement or historical authenticity.
 
 `valkyrie-rendering` (source SHA-256
 `2156dc9af06dd2a5ba1687325da891d4c5ce9ed5a9e8818deb1f82d44136b437`)
-was executed on the two original authored 32Г—32 transparent images with
+was executed on the two original authored 32×32 transparent images with
 identical offline renderer, canvas and static-time metadata, allowing only
 the declared target revision to differ. Reproduce with independently authored
 inputs using `python valkyrie.py run valkyrie-rendering -- before.png after.png
@@ -305,7 +305,7 @@ A visible label does not establish a unique Dear ImGui widget ID. A quick
 wanted slider and registered section shared an ID, producing the native conflict
 warning. Give independent control groups explicit scopes and retain diagnostics.
 Removing duplicate controls also makes the interaction clearer; an immediate
-Clear/1вЂ“6 choice avoids a separate, easily missed Apply action.
+Clear/1–6 choice avoids a separate, easily missed Apply action.
 
 Observe gameplay events without clearing the engine's keyboard, mouse or pad
 state each overlay frame. Forward both press and release events, including raw
@@ -334,12 +334,12 @@ Use `valkyrie-rendering` for controlled capture comparisons and
 GUI input tests. Private runtime implementation, native test instrumentation,
 game-derived captures, personal configuration and logs remain withheld.
 
-The 640Г—480 native test exposed a feedback-layout failure: inserting a two-line
+The 640×480 native test exposed a feedback-layout failure: inserting a two-line
 confirmation pushed the star buttons partly outside the content clipping area.
 Reserve stable feedback space and remove unnecessary blank rows, then click the
 real controls again. Knowing a widget's ID and nominal bounds does not establish
 that its visible area accepts a click. The corrected candidate passed at both
-1280Г—720 and 640Г—480, with 289 and 276 hover-ID checks across eight pages and
+1280×720 and 640×480, with 289 and 276 hover-ID checks across eight pages and
 scrolled controls, health/wanted search checks and 60 frames each of movement
 and mouse-camera updates while open. A near-vertical camera view can make yaw
 rotation appear tiny when comparing forward vectors; initialize an ordinary
@@ -726,7 +726,7 @@ The [early still listing](https://www.igrandtheftauto.com/gta3/images/3158-gtaii
 attributes an early image to January 2, 2001. It shows a stepped roofline,
 a side street, shop fronts and a cool night palette. A straight row of blue
 awnings in [May floor footage](https://www.youtube.com/watch?v=xyGkB5D7fB8&t=147s)
-does not identify the January corner. In a separate 33-second, 240 Г— 180
+does not identify the January corner. In a separate 33-second, 240 × 180
 GTA III trailer on a locally supplied press disc, frames at 18.83, 19.30
 and 19.80 seconds show dark shop fronts with bright narrow door panels.
 There is too little detail to set a replacement sign font. Record the
@@ -812,7 +812,7 @@ the selection and check again after a normal exit and restart.
 A short GTA III booth capture supports a visible red timer and radar.
 It does not establish a fixed radio station. In longer clips, Trenton and
 Chinatown become readable in different shots. Record their baseline and
-width at a common scale. A 640 Г— 480 comparison put the Trenton label
+width at a common scale. A 640 × 480 comparison put the Trenton label
 around 110 pixels wide. Letterform, colour and pause behaviour on a filmed
 display remain estimates. An independently chosen night start and delivery
 route are authored choices. Test start, timeout, retry, full pause,
@@ -912,7 +912,7 @@ date the opening or establish which draft was playable.
 1. Play the bank scene (`BET`) and bridge (`JB`) in full, then repeat with
    an actual key press and release during the bank scene. One adapted
    opening bypassed the bridge on that branch. Calling the bridge finish
-   routine directly missed it. A 2560 Г— 1440 test with 8Г— antialiasing
+   routine directly missed it. A 2560 × 1440 test with 8× antialiasing
    recorded four alternating replies after a skip at 516 milliseconds.
    Its fixed 60 Hz simulation and sampled stills cannot establish real-time
    performance. A previous edit hid about 15 seconds of silent waiting.
@@ -969,7 +969,7 @@ other reVC builds.
 1. Compare the race board with a 1,024-pixel square retail radar. Align
    nearby junctions that survive in both images. Reserve several junctions
    as independent checks. Mark lines crossing folds and softened edges
-   separately. [SmalloвЂ™s map study](https://smallo.au/a/gta-vice-city-early-map)
+   separately. [Smallo’s map study](https://smallo.au/a/gta-vice-city-early-map)
    and the [city change list](https://www.grandtheftwiki.com/Content_Changes_in_GTA_Vice_City#City)
    give comparison leads.
 2. Check both the close model and the distant island model before removing
@@ -1004,7 +1004,7 @@ still described the original terrain.
 records. It also checked the world list against the expected additional map
 registrations. They were absent in the separate playable installation.
 The prior test recorded 312 textures decoded with
-[DryxioвЂ™s GTA Scout](https://github.com/Dryxio/gta-scout). The original
+[Dryxio’s GTA Scout](https://github.com/Dryxio/gta-scout). The original
 tool revision was not recorded. Texture decoding cannot verify traffic
 or physical access. No game, editor or mission script was run in this review.
 A continuous boat trip, traffic behaviour and complete mission progression
@@ -1015,16 +1015,16 @@ files are withheld because their redistribution is outside this research note.
 
 **Question (14 December 2026).** How far does a script import take a
 two-city game? The comparison used classic PC data and Windows x64 Direct3D 9
-targets based on [HezkoreвЂ™s 10 December nightly](https://github.com/Hezkore/hez-gta-re3/releases/tag/nightly-2026-12-10).
+targets based on [Hezkore’s 10 December nightly](https://github.com/Hezkore/hez-gta-re3/releases/tag/nightly-2026-12-10).
 The upstream pins were re3 `4b9007403805304b0c8eeb1f87a40b46ac99b9eb` and
 reVC `c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435`. The two-city work is a
 downstream experiment. Both installed version labels agreed with the nightly.
 The labels alone cannot establish binary equivalence.
 
 **A command with the same name consumes different data.** In
-[re3вЂ™s timer handler](https://github.com/Hezkore/hez-gta-re3/blob/4b9007403805304b0c8eeb1f87a40b46ac99b9eb/src/control/Script2.cpp#L164-L170),
+[re3’s timer handler](https://github.com/Hezkore/hez-gta-re3/blob/4b9007403805304b0c8eeb1f87a40b46ac99b9eb/src/control/Script2.cpp#L164-L170),
 `DISPLAY_ONSCREEN_TIMER` reads a global variable reference. In
-[reVCвЂ™s handler](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/control/Script2.cpp#L169-L177)
+[reVC’s handler](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/control/Script2.cpp#L169-L177)
 it also consumes a direction argument. A nonzero value selects the
 [countdown path](https://github.com/Hezkore/hez-gta-re3/blob/c94a1d65f8cd0afc35fa4c535c2a8f42ca96f435/src/control/OnscreenTimer.cpp#L109-L137).
 Copying only the original operands risks reading the next instruction as
@@ -1057,7 +1057,7 @@ steps, not new gameplay results.
    coordinate. Apply each axis offset once, remap the vehicle and sound
    identifiers, and give imported variables separate storage. Confirm the
    timer counts down, the next instruction executes, and retry resets the
-   checkpoint without changing another courseвЂ™s best time.
+   checkpoint without changing another course’s best time.
 2. Run continuously from a cutscene through the first passenger pickup,
    arrival, first job, save and cold reload. Record the first point that
    fails. Inspect actor placement, facial motion, camera, chase timing,
@@ -1146,11 +1146,11 @@ wall. Its exact window grouping remains uncertain.
 The review used permitted local classic PC data and reconstructions on
 Windows x64. Python 3.11.8, NumPy 1.26.4 and SciPy 1.15.3 transformed
 local vertices using the placement scale and rotation before intersection.
-For the render convention used here the quaternion was (x, y, z, в€’w).
+For the render convention used here the quaternion was (x, y, z, −w).
 Check a non-symmetric building before reusing that convention.
 
 OpenCV 4.13.0 SIFT matching followed by an affine fit proposed repeated
-views. For example, a wider frame and the left panel of RockstarвЂ™s later
+views. For example, a wider frame and the left panel of Rockstar’s later
 comparison share the running figure, bus and crossing. Treat them as one
 exposure. A railway truss or repeated windows can fit independently of
 the street. Reject a match confined to one such patch.
@@ -1159,7 +1159,7 @@ For the catalogue pass, 632 numbered plates were indexed separately from
 43 recordings and four magazine details. Among later image groups, 21
 pairs had at least eight geometric inliers against dated reference sets.
 Of those pairs, 18 reached 100 inliers. For reproduction, index the
-press and newspaper groups first, convert frames to 410 Г— 290 grayscale,
+press and newspaper groups first, convert frames to 410 × 290 grayscale,
 retain up to 370 SIFT features, and search the pooled descriptors with
 FLANN (four trees, 28 checks). Require the nearest distance below 0.72
 times the second distance. Fit a partial affine transform within four
@@ -1318,7 +1318,7 @@ street features contradicted them.
 | How many independent photographs are available? | Start with the archive, including unresolved rows. One review of 141 entries had 85 open records, 83 distinct views and 26 pairs at that stage. Check decoded pixels for exact copies before registering altered crops. | A different colour treatment, label or publication date can still refer to the same exposure. |
 | Does an imported model establish the source of a change? | Compare the model and texture dictionary separately, then the active placement and distant model. An apparently different option sometimes matched retail in both files. | Matching bytes establish identity. Authorship and the date of the scene require separate evidence. |
 | Why did a crane vanish during loading? | A replacement clump failed the streaming check. Reusing the same 204 triangles and texture coordinates inside a known working model structure yielded a visible crane in both profiles. | This isolates a useful workaround. It does not identify the failing structure field. |
-| Can the shape of a small sculpture be measured? | Register the base centre and width. For a figure about 35 Г— 41 pixels across, the mean bidirectional distance between outer contours fell from 3.75 to 1.21 print pixels. Varying the threshold and base width gave 1.27 to 1.48. | Sunlit windows contaminated the evening mask. A silhouette cannot identify the subject or recover hidden depth. |
+| Can the shape of a small sculpture be measured? | Register the base centre and width. For a figure about 35 × 41 pixels across, the mean bidirectional distance between outer contours fell from 3.75 to 1.21 print pixels. Varying the threshold and base width gave 1.27 to 1.48. | Sunlit windows contaminated the evening mask. A silhouette cannot identify the subject or recover hidden depth. |
 | Does a demonstrated event occur naturally? | Compare an intact car with the same car in a forced bumper damage state. Check a searchlight in a staged pass and the ordinary street separately. A direct message trigger also showed the lettering without playing the full mission. | The trials show appearance under controlled conditions. They do not measure event frequency, spawn rules or mission progression. |
 
 ### What the views constrain
@@ -1326,7 +1326,7 @@ street features contradicted them.
 - **Storefront location.** The elevated photograph and the low view
   under the steel arch fit the middle block of the retail map. The earlier
   elevated camera was about 55 horizontal map units away. The revised
-  640 Г— 448 fit used 25 landmarks with independent horizontal and vertical
+  640 × 448 fit used 25 landmarks with independent horizontal and vertical
   weights. The median length of the weighted residual vectors was 2.31
   pixels. These landmarks were used in fitting. The second view checked
   the order of the openings and the onward street independently.
@@ -1337,7 +1337,7 @@ street features contradicted them.
   error also rose, from 16.96 to 21.13. A clearer pattern can increase
   pixel error. Neither trial recovered a historical material.
 - **Sight line.** The film comparison mirrored the display only. In a
-  separate 688 Г— 540 retail render at the fitted film camera, the visible
+  separate 688 × 540 retail render at the fitted film camera, the visible
   part of model 1750 covered 248,592 pixels. A foreground block can hide
   pre-existing distant shapes. An open view gives little evidence about
   buildings behind the camera or the date of their removal.
@@ -1372,7 +1372,7 @@ west sidewalk loop. This was an undirected connectivity test.
 On the tower approach, removing the planting bed left about 449 square
 units of level apron. One box was removed from collision. All 306 mesh
 faces and the other 11 boxes were retained. Across the eight-unit-wide
-descent, a 19 Г— 89 grid inside the edges compared the new visible incline
+descent, a 19 × 89 grid inside the edges compared the new visible incline
 with the existing collision plane. All 1,691 samples had coverage. The
 largest vertical difference was 0.00895 map units. Each profile produced
 19 native camera frames with zero reported position drift. Those frames
