@@ -44,23 +44,36 @@ gh api 'repos/Struptos/sa-mp-archive/contents/README.md?ref=ebdc9a94467a51fce69f
     Select-String '0.3.8-RC|0.3.7-|0.3.DL'
 ```
 
-The [public updater tests](https://github.com/darkcenturies/race-n-chase/commit/193ff76b74182c6236f9d963d00b48986dcf97ba)
+The [public updater tests](https://github.com/darkcenturies/race-n-chase/commit/5911a6bc9cfac6648ab9e2b5dc3e7c60fec93dd6)
 exercised a synthetic two-patch route from the unsuffixed base through R2
 to R3, missing links, tampering and revision ordering. Those tests passed.
 This example supports numeric bases and a single optional revision suffix.
 Historical candidate labels and trailing package numbers are outside that
 parser's scope. No SA-MP executables were downloaded, tested or redistributed.
 
-## Checking a data-only revision
+## Checking a patch before publication
 
-The [GTA III Windows x64 patch procedure](https://github.com/darkcenturies/race-n-chase/blob/193ff76b74182c6236f9d963d00b48986dcf97ba/docs/PATCHES.md)
+The [GTA III Windows x64 patch procedure](https://github.com/darkcenturies/race-n-chase/blob/5911a6bc9cfac6648ab9e2b5dc3e7c60fec93dd6/docs/PATCHES.md)
 provides a second test with a real installation. The public 1.0 ZIP was
 verified against its release digest and extracted twice. One copy supplied
 the target inventory. The other received test saves, settings and a custom
-mod. The updater read a local release feed and applied the 416,755-byte
+mod. The updater read a local release feed and applied a preliminary 416,755-byte
 `1.0` to `1.0-R2` patch in isolation. Four shipped files changed, six were
 retired and all 66 game binaries and symbol files retained their hashes.
 The separate updater executable changed.
+
+A second test combined the same map correction with an input fix in one
+optional module. The patch grew to 918,109 bytes. Five files changed,
+six were retired and 65 game binaries and symbol files stayed identical.
+Both tests targeted the same revision because the preliminary package
+was never released. Discard its inventory digest from the update feed.
+The final patch must point from the published base to the combined target.
+
+Test unloading a module as well as loading it. In this example the
+menu recorded the correct switch state, but subsequent keys stopped
+reaching the game and closing the window left the process alive. Exercise
+several off/on cycles with the renderer active, check the following menu
+action, then verify that the process exits normally.
 
 Compare every installed path with the target inventory, substituting only
 the recorded personal files. All 1,833 expected paths and hashes matched,
