@@ -122,3 +122,37 @@ size. Use verified file identities alongside the raster measurements.
 The test exercised startup selection, not live replacement or every
 language-specific dictionary. The integration, captures, game data
 and installer records remain private.
+
+### Keep the original story when changing the world
+
+A 27 December 2026 Windows x64 re3 source check used classic GTA III PC
+Steam inputs. The world resolver and the virtual machine could open the
+mission script under two different paths. Removing the custom mission
+selection alone left a second issue. A native opening handler identified
+a mission by its name and instruction range. The original script was
+also a valid candidate for a main section size check.
+
+For a local reproduction with permitted inputs, use separate profile
+directories and run these checks before starting the renderer.
+
+1. Enumerate the final override paths after remounting. Compare the script,
+   both cutscene archive files, language dictionaries and mission audio
+   against a verified original installation. Resolve both script paths to
+   the same original file. Repeat with a warm profile.
+2. Run the managed selection code with an optional world, an unrelated
+   demo and a shared switch. Save the switch off and reopen the profile.
+   Check the enabled IDs as well as file ownership. A shared file can have
+   different defaults between profiles.
+3. Exercise native mission observers with identical mission name, offset
+   and time in separate processes with and without the retail story flag.
+   Check passenger bindings, handoff and weather events. A script size
+   match cannot establish that its local variables have the same meaning.
+
+Python 3.11 resolved 509 world inputs and checked 206 files against the
+local original catalog. The two sets had no overlapping runtime paths.
+A .NET Framework fixture verified script aliasing, independent cache
+selection and persistence of a disabled switch. An MSVC 19.51 x64 fixture
+suppressed the opening callbacks in retail mode while retaining their
+positive controls. These were offline tests. Mission completion, streaming
+and visual compatibility remain untested. The private implementation,
+input manifests, game assets and local paths are withheld.
