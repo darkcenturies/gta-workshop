@@ -990,6 +990,21 @@ interface modules had their own resource inputs, while the radar strip
 entered the archive separately. Verify all three against the final archive.
 The engine digest alone cannot identify which interface a player received.
 
+### Check what players see in a combined build
+
+Compare the shortcuts and player notes in the final ZIP with the base
+build’s launch list. In a Windows x64 GTA III package, an optional pack
+added a shortcut absent from that list. Keep the shared introduction in
+one place and describe optional shortcuts alongside their packs. A source
+patch that matches the introduction can break packaging after a prose edit.
+
+Check file roles before telling players what they can remove. In the same
+archive, all 112 files ending in `.patch` matched paths and SHA-256 values
+in the asset recipes. The menu texture recipe combined ranges from the
+original game with bytes from a packaged file. These files supply data at
+launch. Source patches used during a build have a different role. This was
+an archive inspection without a renderer or gameplay test.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
