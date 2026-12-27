@@ -219,3 +219,29 @@ a blank capture. Starting the capture helper on the same desktop through
 `STARTUPINFO.lpDesktop` and using `PW_CLIENTONLY` captured the updater.
 Check the desktop of each replacement process and monitor the input desktop
 throughout the handoff.
+
+### When a revision replaces the executable
+
+A revision number alone does not determine the download format. The
+[Open Beta updater](https://github.com/darkcenturies/race-n-chase/blob/15372046501cfb9077086f439a9a9549ed07ff15/updater/GitHubReleases.cs)
+rejects executable entries in manual update archives. For an engine change,
+ship the full ZIP and the updater. Omit patch declarations. Keep the
+updater's own version if the client bytes are unchanged. Publish the
+SHA-256 of the uncompressed `engine/manifest.json` in the release description.
+GitHub supplies a separate digest for the whole download.
+
+In [Open Beta 1.0-R5](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.0-R5),
+1,819 of the 1,823 files listed in the inventory matched R4. Only the player,
+its matching symbols, the layout and the player guide changed. Check both ZIPs
+by hashing each decompressed member. Verify the two layout hashes against
+the new executable and symbols, then check the embedded inventory separately
+since it cannot include its own digest.
+
+Classic, Demo, Story and a prior Story save reached gameplay in the extracted
+Windows x64 release on separate unswitched desktops using DXVK 3.1.1.
+After publication, compare `gh release view open-beta-win64-1.0-R5 --json assets`
+with SHA-256 hashes of both unauthenticated downloads. Both matched.
+The shipped 1.0.4.1 updater's read-only `GitHubReleases.Find(false)` returned
+the stable R5 ZIP, its expected size and both release digests. These checks
+cover discovery and download integrity. No earlier installation was upgraded
+in this test. Original game files, personal saves and local logs stay private.
