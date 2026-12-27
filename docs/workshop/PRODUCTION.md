@@ -434,3 +434,11 @@ measurable gameplay effect. Repeat with optional external resources absent.
 In an isolated test the menu transaction and temporary inventory restore
 could be checked independently. A test controller can prove those paths
 while ordinary player startup and physical input still need separate checks.
+
+Check whether an existing mission interpreter can supply the requested
+behaviour without a player update. Match the released command schema,
+variable space and mission offsets. Decode all branch targets and test
+the script reader separately from the launcher. In a one-mission check,
+a fresh package picked up a loose script and restored the original bytes
+on both disable passes. A branch trace covered scoring, expiry and reset.
+These checks left camera behaviour, input and rendering unverified.
