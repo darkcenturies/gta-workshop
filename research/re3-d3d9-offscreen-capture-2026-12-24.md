@@ -934,6 +934,31 @@ with the updater's local inspection step before writing an installation.
 The local update and preservation tests passed. Online delivery was outside
 this test. Private build inputs, logs and game data remain with the owner.
 
+### Preserve evidence before an extracted player starts
+
+On Windows x64, a GTA III re3 verification run passed its initial file
+checks and failed later when real-time protection quarantined the player.
+The temporary extraction and its manifest were removed together. The
+surviving job log identified the build and archive, but could not establish
+which other files differed from a previous candidate.
+
+* Before starting the player, keep the source revisions, tool inputs,
+  compiled hashes, archive digest and per-file manifest in a local record
+  outside the temporary directory. Label it with the run and attempt.
+  Keep the private record separate from the downloadable package.
+* Correlate timestamps in one time zone. Microsoft documents
+  [Defender events](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)
+  for detection (1116) and action (1117). Check the resource and action
+  result. Neither a nearby cloud update nor the last successful profile
+  establishes the cause of the alert.
+* Stop testing on detection and retain quarantine for security review.
+  Before export, scan the final package and compare all expected digests
+  with the pre-launch record. Local fixture checks rejected changes to
+  the player, archive, installer companion, manifest and checksums.
+
+The original alert remains unresolved. No game files, local paths or
+security logs are included here.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
