@@ -142,3 +142,22 @@ both bases. The 1.0 inventory retired nine paths and R2 retired three.
 This tests payload coverage. The released updater still selects separate
 archives by source inventory. A cumulative format needs compatible updater
 metadata, a full-download fallback and installation tests from every base.
+
+### Testing a cumulative update
+
+The [Open Beta updater implementation](https://github.com/darkcenturies/race-n-chase/commit/63b3a57671132dc3c20067a005849394504e1d4a)
+separates replaceable files from optional defaults. A manual update uses a
+removal list for the installed revision. The updater derives the same removals
+from the two inventories. Keep edited settings for retired mods outside the
+loader's search path, since an INI alone can register a mod.
+
+In an offline Windows test, the same 956,615-byte candidate ZIP upgraded
+1.0, R2 and R3 to R4 through both paths. Each result had 1,823 exact matches
+and one intentionally edited settings file among 1,824 target paths. The
+test checked separate saves for Classic, Demo and Story. The automatic path
+used a local release feed and isolated cache. This verified file updates
+only. Gameplay and live delivery require separate checks.
+
+Version the updater independently of the pack. An older client without
+self-update support needs a one-time replacement. Test the handoff to a
+newer client separately, including rollback if the new process fails to start.
