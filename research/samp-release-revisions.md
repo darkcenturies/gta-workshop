@@ -116,3 +116,29 @@ all 484 local input mappings retained their Git file contents across
 1,318 total mappings. The native Windows x64 Direct3D 9 build and the
 separate launcher module compiled. All 174 offline tests passed.
 This check did not run a game session or certify a new player release.
+
+When flattening a mod catalog, keep historical archive paths in the importer.
+Check for duplicate names before moving registrations. Compare every moved
+file with its original digest and check that all presets still resolve the
+same identifiers. Configure the player without automation and verify that
+the test controller is absent from the compiler inputs. The
+[Open Beta cleanup](https://github.com/darkcenturies/race-n-chase/commit/97472bbe13fd7b71bfc94d63715e1dfb9d0fbec9)
+retained the bytes of all 99 XML registrations. The native engine and
+Open Beta binaries compiled for Windows x64 Direct3D 9. These were offline
+checks.
+
+## Can one update serve multiple revisions?
+
+Compare patch members by relative path and content digest. For each supported
+starting inventory, take every file in the target inventory from the update
+when present, otherwise from the starting build. Check the resulting digest
+against the target. Derive removals separately for each verified starting
+inventory. Never infer permission to delete a file from its absence in a ZIP.
+
+In the [Open Beta R3 release](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.0-R3),
+all seven entries in the R2 patch matched entries in the ten-entry 1.0 patch.
+Using the larger patch, every one of the 1,825 target files matched from
+both bases. The 1.0 inventory retired nine paths and R2 retired three.
+This tests payload coverage. The released updater still selects separate
+archives by source inventory. A cumulative format needs compatible updater
+metadata, a full-download fallback and installation tests from every base.
