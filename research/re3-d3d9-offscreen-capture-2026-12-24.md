@@ -1005,6 +1005,13 @@ original game with bytes from a packaged file. These files supply data at
 launch. Source patches used during a build have a different role. This was
 an archive inspection without a renderer or gameplay test.
 
+For a player guide correction, identify the text file copied into the ZIP
+and check whether optional packs modify it during assembly. Compare the
+result with the actual shortcuts. In a documentation-only packaging check,
+the archive contained 1,931 entries. Reading and hashing every member
+confirmed that only the root player guide changed. Regenerate the file
+manifest and archive checksum even when every executable is unchanged.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
