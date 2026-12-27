@@ -50,3 +50,22 @@ to R3, missing links, tampering and revision ordering. Those tests passed.
 This example supports numeric bases and a single optional revision suffix.
 Historical candidate labels and trailing package numbers are outside that
 parser's scope. No SA-MP executables were downloaded, tested or redistributed.
+
+## Checking a data-only revision
+
+The [GTA III Windows x64 patch procedure](https://github.com/darkcenturies/race-n-chase/blob/193ff76b74182c6236f9d963d00b48986dcf97ba/docs/PATCHES.md)
+provides a second test with a real installation. The public 1.0 ZIP was
+verified against its release digest and extracted twice. One copy supplied
+the target inventory. The other received test saves, settings and a custom
+mod. The updater read a local release feed and applied the 416,755-byte
+`1.0` to `1.0-R2` patch in isolation. Four shipped files changed, six were
+retired and all 66 game binaries and symbol files retained their hashes.
+The separate updater executable changed.
+
+Compare every installed path with the target inventory, substituting only
+the recorded personal files. All 1,833 expected paths and hashes matched,
+including six test files. Resolve both shortcuts after the move. For a map
+correction, also compare the active full-detail model, distant model and
+collision records in each mode with the intended game source. Both modes
+matched the classic Chinatown corner under Direct3D 9 via DXVK 3.1.1.
+These checks do not establish full campaign compatibility.
