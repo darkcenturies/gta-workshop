@@ -268,6 +268,22 @@ money values, punctuation and adjacent atlas cells. A coloured line along
 a black shadow can come from filtering a neighbouring icon. Test padded
 edges and the sampler footprint before changing the shadow colour.
 
+A model viewer can show the correct mesh even when an inventory conversion
+changes the equipped weapon. Record the requested type, the type read back
+after selection and the sprite key. Exercise each slot with ammunition
+visible and compare the selected type before accepting a capture. Repeat
+with the replacement HUD disabled. For optional weapons, check for the
+dedicated raster before using the shared fallback slot. Also try an older
+dictionary which lacks the new raster.
+
+In a December 2026 Windows x64 re3 GTA III test, an equipment check
+stopped at the sixth armed slot because the inventory redirected a rifle
+to a different weapon. After correcting that profile rule, all twelve
+armed selections matched their requested types in a 2560 by 1440 D3D9
+run through DXVK on an unswitched desktop. Native D3D9 could not open
+an adapter there. A separate sprite check covered optional artwork only.
+Game files, builds and captures remain private.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
