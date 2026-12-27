@@ -297,6 +297,15 @@ that a higher resolution source exists. Label any reconstruction separately.
 Check thin barrels, gaps, trigger guards and shared frames at the target
 resolution. Verify that unrelated rasters remain identical.
 
+For PNG replacements, inspect the alpha channel separately. Hidden RGB
+can look like guide lines or a white box in a viewer that ignores alpha.
+Composite the sheet on light and dark backgrounds before choosing between
+variants. Compare each decoded RGBA pixel with the packaged raster after
+accounting for channel order. Check the visible footprint within each
+cell as well as the sheet dimensions. A narrow colon can touch a digit
+even when every cell starts at the correct coordinate. Capture the clock,
+wanted stars and partial meters at gameplay scale.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
