@@ -968,6 +968,20 @@ which other files differed from a previous candidate.
 The original alert remains unresolved. No game files, local paths or
 security logs are included here.
 
+### Separate the verification controller from the player
+
+An optimized build can still include automatic input, mission shortcuts and
+frame capture. Make automation an explicit build target. Keep its temporary
+installation separate from the player and bind each report to the executable
+hash that produced it. Require the source record, compiler record and package
+layout to agree on the target. Reject a renamed test package during update.
+Check runtime consumers before excluding symbol data or other dependencies.
+
+In a source-only check, the ordinary engine tree omitted the controller and
+slot driver. The test tree contained both. Verify gameplay again using the
+actual distribution package after clearance. A separate test process cannot
+prove that the player starts or loads a save.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
