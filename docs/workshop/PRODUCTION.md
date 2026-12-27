@@ -529,6 +529,19 @@ compilation, a competing game or an incomplete exit. This measures
 offscreen throughput. Driving and displayed frame pacing need separate
 tests. The instrumented executables and captures stay local.
 
+For a material simulation, record a normal traversal and a controlled
+stress scene separately. In the stress scene fix the inlet rates, ignition
+time, camera, door state and actor path. Use the same time step for both
+builds. Verify the actor's world position after interpolation and sample
+the field origin alongside it. A detached camera can show the right street
+while the active volume is still at the original spawn point.
+
+Capture diagnostic colours first. Disable frame readback, file writes and
+diagnostic drawing during timing. Keep interval samples in memory until
+the last frame. Warm both builds and alternate the order of paired runs.
+Compare each scene only with itself. A clock advancing at a fixed rate
+sets the simulated duration and says nothing about rendering throughput.
+
 Count unique sector addresses across the normal and priority passes.
 In a follow-up check every priority sector was also visited by the
 normal pass. Adding the two totals would overstate the area covered.
