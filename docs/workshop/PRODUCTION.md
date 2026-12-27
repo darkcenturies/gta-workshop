@@ -314,6 +314,12 @@ by subtracting half a physical pixel from each vertex coordinate. Apply
 the offset once. Compare thin diagonals at the same camera and resolution
 before replacing the art. Retest at other resolutions if the UI scales.
 
+For a rotating marker stored in a smaller atlas cell, check the importer
+before changing the sampler. Skipping rows and columns can leave steps
+that rotate with the marker. For a white silhouette, integrate source
+alpha over each destination pixel and verify the decoded coverage. Check
+the border separately, since it can use a different texture dictionary.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
@@ -478,6 +484,13 @@ local airflow. Check whether sample positions repeat along each camera
 ray. Varying the phase between integration steps can reduce parallel
 bands. Inspect moving footage for grain and check that the disturbance
 remains visible against the undisturbed cloud.
+
+For a solar shaft test, keep the depth buffer clear and put a dense cloud
+between the camera and the sun. Clouds blended over the sky can leave
+scene depth unchanged. Compare the projected solar disc with a second
+sample outside the forward scattering lobe. Test a gap, a covered disc
+and a sun outside the frame. If two passes estimate extinction through
+the same droplets, check that they do not count that water twice.
 
 ### Capture the shipped player with its default settings
 
