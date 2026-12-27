@@ -107,6 +107,8 @@ remaining limits in the returned finding.
 
 ## Multiplayer and server research
 
+[SA-MP revision numbers and patch naming](../../research/samp-release-revisions.md)
+
 Match exact client/server revisions; separate byte-matching claims, functional behavior and documentation; use synthetic data.
 
 | Reference | Recorded description | Evaluation | Original upstream |

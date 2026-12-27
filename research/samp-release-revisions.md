@@ -1,0 +1,52 @@
+# Reading SA-MP release numbers
+
+When identifying a GTA San Andreas multiplayer client, record its full revision.
+Two downloads described as `0.3.7` can contain different clients.
+
+## What the archive shows
+
+The [archived SA-MP client index](https://github.com/Struptos/sa-mp-archive/blob/ebdc9a94467a51fce69fdd285cf26af9b858b457/README.md)
+preserves these examples from Kalcor's SA-MP releases.
+
+| Label | How to read it |
+| --- | --- |
+| `0.3.7` | Initial public installer in this line. Its filename omits a revision. |
+| `0.3.7-R2` | Second revision in the same line. |
+| `0.3.7-R3-0`, `0.3.7-R3-1` | Two distinct packages under R3. Keep the trailing number when identifying a file. |
+| `0.3.8-RC1` | A release candidate. Keep candidates separate from published revisions. |
+| `0.3.DL-R1` | Another line explicitly uses R1. The first suffix varies across lines. |
+
+This describes observed naming practice. No formal numbering specification
+by Kalcor was located. The filenames alone do not establish which revisions
+can connect to a given server or what changed between builds.
+
+## Applying the pattern to a mod
+
+For a project with an existing `1.0` release, count that package as revision
+one. Publish its first compatible correction as `1.0-R2` and the next as
+`1.0-R3`. A new release line can start at `1.1`. Rebuilding privately,
+rearranging source directories or updating documentation alone need not
+advance the public revision.
+
+For a patch named `Patch-Example-1.0-R2-1.0-R3.zip`, parse two complete version
+labels. Splitting on every hyphen breaks the suffixes. Compare revision
+numbers as integers so R10 follows R9. Verify the installed and target file
+inventories by digest before applying a patch. Never select one solely from
+the filename.
+
+## Evidence and limits
+
+The archive README at revision `ebdc9a94467a51fce69fdd285cf26af9b858b457`
+was checked with GitHub CLI. Reproduce the lookup in PowerShell.
+
+```powershell
+gh api 'repos/Struptos/sa-mp-archive/contents/README.md?ref=ebdc9a94467a51fce69fdd285cf26af9b858b457' -H 'Accept: application/vnd.github.raw+json' |
+    Select-String '0.3.8-RC|0.3.7-|0.3.DL'
+```
+
+The [public updater tests](https://github.com/darkcenturies/race-n-chase/commit/193ff76b74182c6236f9d963d00b48986dcf97ba)
+exercised a synthetic two-patch route from the unsuffixed base through R2
+to R3, missing links, tampering and revision ordering. Those tests passed.
+This example supports numeric bases and a single optional revision suffix.
+Historical candidate labels and trailing package numbers are outside that
+parser's scope. No SA-MP executables were downloaded, tested or redistributed.
