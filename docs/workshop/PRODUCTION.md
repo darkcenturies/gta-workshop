@@ -306,6 +306,14 @@ cell as well as the sheet dimensions. A narrow colon can touch a digit
 even when every cell starts at the correct coordinate. Capture the clock,
 wanted stars and partial meters at gameplay scale.
 
+For a sharp source that looks jagged in play, check the destination
+rectangle in physical pixels. Test a square sheet on a square quad at
+its native size. On a pre-transformed D3D9 path with no prior correction,
+[align texel centres to pixel centres](https://learn.microsoft.com/en-us/windows/win32/direct3d9/directly-mapping-texels-to-pixels)
+by subtracting half a physical pixel from each vertex coordinate. Apply
+the offset once. Compare thin diagonals at the same camera and resolution
+before replacing the art. Retest at other resolutions if the UI scales.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
