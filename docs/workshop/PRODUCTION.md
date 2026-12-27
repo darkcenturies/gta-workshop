@@ -420,3 +420,25 @@ the default even when the menu showed it enabled. Verify module loading,
 the shortcut and the gameplay action independently. When switching to a
 single launcher, check the normal shortcut with the feature both ways
 before retiring a secondary entry point.
+
+For a native add-on, identify the exact recipient archive before testing.
+Check three paths separately. Can the launcher discover the folder, can
+the executable dispatch the module, and does the running game call it?
+One loader accepted loose assets but dispatched only names compiled into
+the host. Copying an extra library could never enable its gameplay hooks.
+Describe any required host update separately from the removable module.
+
+Start with a fresh extraction. Exercise both switch directions through
+the menu handler and compare the saved selection, applied state and a
+measurable gameplay effect. Repeat with optional external resources absent.
+In an isolated test the menu transaction and temporary inventory restore
+could be checked independently. A test controller can prove those paths
+while ordinary player startup and physical input still need separate checks.
+
+Check whether an existing mission interpreter can supply the requested
+behaviour without a player update. Match the released command schema,
+variable space and mission offsets. Decode all branch targets and test
+the script reader separately from the launcher. In a one-mission check,
+a fresh package picked up a loose script and restored the original bytes
+on both disable passes. A branch trace covered scoring, expiry and reset.
+These checks left camera behaviour, input and rendering unverified.
