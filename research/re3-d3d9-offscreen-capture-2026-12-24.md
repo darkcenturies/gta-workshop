@@ -911,6 +911,172 @@ A horizon strip drawn after the cloud backdrop can overwrite it. Resolve
 the same cloud integral over sky and opaque depth after the strip. Include
 a close opaque depth fixture to catch background leakage onto the subject.
 
+## Verify the extracted player and the update path separately
+
+On GTA III PC with a 64-bit re3 player and D3D9 through DXVK 3.1.1,
+the archive passed CRC and per-file SHA-256 checks. The updater still
+rejected an optional engine feature because its folder contained only
+instructions for supplying personal data. We reproduced the rejection
+with the updater's local inspection step before writing an installation.
+
+* Keep rejecting ordinary mods that ship only notes. For an engine feature,
+  verify its exact embedded registration and mapped instructions. Test that
+  the package cannot supply the personal library and that an update into
+  a separate folder preserves a fixture library byte for byte.
+* Run the actual updater against a disposable install. Compare the output
+  with the manifest, then inspect differences in settings as text. Here
+  only line endings changed. Resolve each extracted Windows shortcut with
+  IShellLink::Resolve and check its executable and arguments after relocation.
+* Check the first captured frame dimensions against the reference before
+  timing every profile. A 960 by 540 run verified movement and menu input
+  but could not establish a timing result against a 2560 by 1440 reference.
+
+The local update and preservation tests passed. Online delivery was outside
+this test. Private build inputs, logs and game data remain with the owner.
+
+### Preserve evidence before an extracted player starts
+
+On Windows x64, a GTA III re3 verification run passed its initial file
+checks and failed later when real-time protection quarantined the player.
+The temporary extraction and its manifest were removed together. The
+surviving job log identified the build and archive, but could not establish
+which other files differed from a previous candidate.
+
+* Before starting the player, keep the source revisions, tool inputs,
+  compiled hashes, archive digest and per-file manifest in a local record
+  outside the temporary directory. Label it with the run and attempt.
+  Keep the private record separate from the downloadable package.
+* Correlate timestamps in one time zone. Microsoft documents
+  [Defender events](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus)
+  for detection (1116) and action (1117). Check the resource and action
+  result. Neither a nearby cloud update nor the last successful profile
+  establishes the cause of the alert.
+* Stop testing on detection and retain quarantine for security review.
+  Before export, scan the final package and compare all expected digests
+  with the pre-launch record. Local fixture checks rejected changes to
+  the player, archive, installer companion, manifest and checksums.
+* Compare the newest player with recorded gameplay against the failed
+  run. The latest archived ZIP may predate a tested installation. Match
+  the executable and loaded modules by hash, then compare the source
+  revisions separately. A matching source tree alone cannot establish
+  which bytes ran.
+* Give the compiler a fresh include directory containing only verified
+  headers. Stage the same bytes whose hashes were checked and record the
+  resolved dependencies after downloads. Offline fixtures rejected an
+  altered header and kept unrelated cache files out of the include path.
+
+The original alert remains unresolved. No game files, local paths or
+security logs are included here.
+
+### Separate the verification controller from the player
+
+An optimized build can still include automatic input, mission shortcuts and
+frame capture. Make automation an explicit build target. Keep its temporary
+installation separate from the player and bind each report to the executable
+hash that produced it. Require the source record, compiler record and package
+layout to agree on the target. Reject a renamed test package during update.
+Check runtime consumers before excluding symbol data or other dependencies.
+
+In a source-only check, the ordinary engine tree omitted the controller and
+slot driver. The test tree contained both. Verify gameplay again using the
+actual distribution package after clearance. A separate test process cannot
+prove that the player starts or loads a save.
+
+For an independently compiled HUD or menu, record the module's source
+revision alongside the engine revision. Compare the generated inputs as well
+as the repository diff. A resource script can point at a changed texture
+even when the C++ file is identical. In a Windows packaging check the two
+interface modules had their own resource inputs, while the radar strip
+entered the archive separately. Verify all three against the final archive.
+The engine digest alone cannot identify which interface a player received.
+
+### Check what players see in a combined build
+
+Compare the shortcuts and player notes in the final ZIP with the base
+build’s launch list. In a Windows x64 GTA III package, an optional pack
+added a shortcut absent from that list. Keep the shared introduction in
+one place and describe optional shortcuts alongside their packs. A source
+patch that matches the introduction can break packaging after a prose edit.
+
+Check file roles before telling players what they can remove. In the same
+archive, all 112 files ending in `.patch` matched paths and SHA-256 values
+in the asset recipes. The menu texture recipe combined ranges from the
+original game with bytes from a packaged file. These files supply data at
+launch. Source patches used during a build have a different role. This was
+an archive inspection without a renderer or gameplay test.
+
+For a player guide correction, identify the text file copied into the ZIP
+and check whether optional packs modify it during assembly. Compare the
+result with the actual shortcuts. In a documentation-only packaging check,
+the archive contained 1,931 entries. Reading and hashing every member
+confirmed that only the root player guide changed. Regenerate the file
+manifest and archive checksum even when every executable is unchanged.
+
+### Verify a change to the installed asset layout
+
+Separate the archive inventory, the loose files created by setup and the
+loader's private cache. A loader can keep its native plugin paths in the
+cache while the package has a dedicated engine directory. Compare every
+reconstructed file with the old output digest after importing from the same
+clean game. Repeat setup, check that existing output timestamps stay put
+and remove one generated texture from the disposable copy to test repair.
+When unpacking adjacent sound edits, use each sample's own offset, length
+and rate from the bank index. Verify the whole bank after reassembly.
+
+In a Windows x64 GTA III check, a new archive had no loose patch files.
+The compiled import module produced 136 matching asset digests, including
+95 loose mod files. Two sound banks matched after importing 34 WAVs.
+Offline profile preparation and migration from the earlier folder layout
+passed with synthetic personal files. The updater needed to recognize the
+old layout when reading the previous installation and validate the new
+layout on the incoming side. These checks did not run the D3D9 renderer,
+establish gameplay or authorize distribution. Assets and private build
+records remain with their owner.
+
+### Verify a two-file download
+
+When the only downloads are a player ZIP and an updater, place the
+per-file inventory inside the ZIP. Leave the inventory out of its own
+file list. Publish its digest in the release notes so an updater can
+compare a local installation without fetching the archive. Check the
+archive against the [release asset digest](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
+before reading the inventory. Then validate the inventory against the
+published digest and include its own file in the extraction checks.
+
+A Windows fixture with a simulated release feed detected an altered
+installed executable, refused a missing or incorrect digest and fetched
+only the ZIP during an update. These checks cover integrity relative to
+the feed. They do not authenticate the publisher independently of the
+release account or verify gameplay.
+
+### Prove that a Story save survives process exit
+
+A slot file can survive an update and still fail to load. On GTA III PC
+with a 64-bit re3 verification player and D3D9 through DXVK 3.1.1, test
+each checkpoint twice on an isolated desktop. Use an empty disposable
+profile. Keep saves, personal paths and game scripts outside the repository.
+
+1. Start a new Story. Confirm the save routine refuses to write during a
+   streamed mission. A script running in the mission buffer cannot safely
+   resume from the main script alone.
+2. Advance to a known success handler in the matching mission script. Wait
+   for cleanup and check that the mission flag is clear. Use the normal PC
+   slot writer. Record the mission key, completed count, cash, slot size,
+   SHA-256 and process identity. Exit completely.
+3. Relaunch the same player and choose the saved slot through the frontend
+   load state. Require a different process and fresh controllable gameplay.
+   Compare the restored values and the file digest. With auxiliary progress
+   files, check their identity separately. Never infer that side missions
+   resume correctly from a matching file hash alone.
+
+The local verification build restored three separate early Story slots
+with matching mission keys, counters, cash and slot hashes. This exercised
+the actual save and load routines. Accelerating the objectives means this
+test cannot establish normal mission completion, campaign balance or late
+game compatibility. The private test controller and assets stay with the
+owner. In build automation, retain the result report separately from any
+local save data and require fresh evidence for each packaged player.
+
 ## Wet streets, discharge timing and a live launcher
 
 Checked with a Windows x64 re3 GTA III build using D3D9 through DXVK,
