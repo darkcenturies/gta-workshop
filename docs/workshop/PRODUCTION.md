@@ -420,3 +420,24 @@ the default even when the menu showed it enabled. Verify module loading,
 the shortcut and the gameplay action independently. When switching to a
 single launcher, check the normal shortcut with the feature both ways
 before retiring a secondary entry point.
+
+### Publishing restoration comparisons
+
+Label each side of a comparison with its actual profile and source. A retail
+frame next to a reconstruction shows a difference between two builds. It
+does not establish that the reconstruction matches a historical build.
+Use separate evidence for that claim and label interpretation explicitly.
+
+For a GTA III PC restoration review on 27 December 2026, the published
+Windows x64 release and the development catalogue disagreed about availability.
+Check the public release without relying on an authenticated draft list.
+Read the release instructions, platform and required original game inputs,
+then check the landing page, project entry, social metadata and old deep
+links together. A working trailer alone says nothing about availability.
+For a split view, keep both halves at identical scale and test the divider
+at both endpoints with the keyboard and at phone width. Keep a labelled
+side-by-side view when scripting is unavailable.
+
+This was a publishing review, with no new engine run or binary validation.
+Project media, private community data and deployment details remain with
+the implementation owner.
