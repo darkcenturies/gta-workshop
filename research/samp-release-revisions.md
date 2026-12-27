@@ -144,6 +144,33 @@ Hezkore's archive would miss the vehicle implementation in the door timing
 change. Review related files together and check local patches before testing
 door movement at different frame rates. This was a source comparison only.
 
+### Verifying a mixed-source update
+
+The [GTA III Windows update](https://github.com/darkcenturies/race-n-chase/commit/7f8125cc6e6460770107ac22d60caeb445f1fc5e)
+used Hezkore `5f84f8d` with GTA Extended `f8142f1`. It adapted the vehicle
+and replay changes separately. Run `python tools/check_upstream.py` with
+GitHub CLI to check each named branch. The [first hosted check](https://github.com/darkcenturies/race-n-chase/actions/runs/52189526154)
+matched all four inputs. Repeating the comparison with the old pins flagged
+the nine changes and identified the files supplied by the other fork.
+Keep old downloads intact and verify a new archive before extracting it.
+Clean and previously populated caches produced 1,520 identical staged files.
+
+Run `python -m unittest tests.test_vehicle_doors` in Developer PowerShell.
+Use the same initial hinge velocity and one second of simulated motion at
+30, 60, 120, 165 and 250 FPS. Count hinge updates separately from drawing.
+The R4 test at 165 FPS advanced the hinge 165 times. The revised test
+advanced it 30 times at each rate and reached the same angle each time.
+Verify the final pose on the first stationary tick and separately test
+replay interpolation. These measurements use a stationary test car and
+stand-ins for the clock and renderer.
+
+In separate Windows desktops, the Win64 player on DXVK 3.1.1 reached
+Classic, Demo and Story. Normal door opening and closing were visible
+on Callahan Bridge. The test also loaded an older Story save and checked
+53 switches in both directions in Demo and Story. The plain engine
+reached gameplay on DXVK. Its native Direct3D 9 run exited before drawing.
+These runs did not measure damaged doors or replay timing in live gameplay.
+
 ## Can one update serve multiple revisions?
 
 Compare patch members by relative path and content digest. For each supported
