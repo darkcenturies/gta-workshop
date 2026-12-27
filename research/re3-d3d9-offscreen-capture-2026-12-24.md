@@ -1033,6 +1033,22 @@ layout on the incoming side. These checks did not run the D3D9 renderer,
 establish gameplay or authorize distribution. Assets and private build
 records remain with their owner.
 
+### Verify a two-file download
+
+When the only downloads are a player ZIP and an updater, place the
+per-file inventory inside the ZIP. Leave the inventory out of its own
+file list. Publish its digest in the release notes so an updater can
+compare a local installation without fetching the archive. Check the
+archive against the [release asset digest](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
+before reading the inventory. Then validate the inventory against the
+published digest and include its own file in the extraction checks.
+
+A Windows fixture with a simulated release feed detected an altered
+installed executable, refused a missing or incorrect digest and fetched
+only the ZIP during an update. These checks cover integrity relative to
+the feed. They do not authenticate the publisher independently of the
+release account or verify gameplay.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
