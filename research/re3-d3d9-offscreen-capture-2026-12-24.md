@@ -955,6 +955,15 @@ which other files differed from a previous candidate.
   Before export, scan the final package and compare all expected digests
   with the pre-launch record. Local fixture checks rejected changes to
   the player, archive, installer companion, manifest and checksums.
+* Compare the newest player with recorded gameplay against the failed
+  run. The latest archived ZIP may predate a tested installation. Match
+  the executable and loaded modules by hash, then compare the source
+  revisions separately. A matching source tree alone cannot establish
+  which bytes ran.
+* Give the compiler a fresh include directory containing only verified
+  headers. Stage the same bytes whose hashes were checked and record the
+  resolved dependencies after downloads. Offline fixtures rejected an
+  altered header and kept unrelated cache files out of the include path.
 
 The original alert remains unresolved. No game files, local paths or
 security logs are included here.
