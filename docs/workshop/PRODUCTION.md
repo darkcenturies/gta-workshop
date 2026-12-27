@@ -283,6 +283,16 @@ both loose files and streamed archive members at lower, equal and higher
 priorities. At startup and after each live rebuild, compare both entries
 with their expected sources, including the untouched texture.
 
+For weapon icons, trace the equipped slot through the model ID to its
+texture dictionary and sprite name. The animation group can have a
+different name. An unused dictionary may still parse correctly even when
+its pixels decode as stripes. Inspect every slot on a contrasting field
+and check the armed result with ammunition visible. Compare the native
+raster size of the unarmed icon with each weapon at the same draw size.
+For two-tone icons, resample silhouette coverage and light detail
+separately. Check thin barrels, gaps, trigger guards and any shared frame
+at the target resolution. Verify that unrelated rasters remain identical.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
