@@ -82,3 +82,22 @@ correction, also compare the active full-detail model, distant model and
 collision records in each mode with the intended game source. Both modes
 matched the classic Chinatown corner under Direct3D 9 via DXVK 3.1.1.
 These checks do not establish full campaign compatibility.
+
+## Updating after a download is withdrawn
+
+Removing a release from the public feed can also remove the evidence a
+patch planner uses to recognize an installed copy. Keep the original file
+inventory digest in a reviewed updater. Require a direct patch to the selected
+stable release, verify both ends and compare the installed files before
+replacing anything. A version label alone cannot authorize file removal.
+
+In a [GTA III Windows x64 test](https://github.com/darkcenturies/race-n-chase/commit/19d3e6c2356e37bc6969be8d14870289ca7da792),
+the test feed contained only R3. Separate installs from 1.0 and R2 both
+matched all 1,826 files in the clean target after updating. Repeat with
+a previously used profile. The Classic menu still listed an old provider
+from a generated registration outside the installation. Use an isolated
+Windows profile, verify its resolved cache path, and use the game's
+session lock during cache changes. Check the original digest before
+retiring a generated copy and retain edited files. Reopen the menu and
+inspect the active catalog under Direct3D 9 via DXVK 3.1.1. The updated
+test installation no longer listed the retired provider.
