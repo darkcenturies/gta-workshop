@@ -542,6 +542,15 @@ the last frame. Warm both builds and alternate the order of paired runs.
 Compare each scene only with itself. A clock advancing at a fixed rate
 sets the simulated duration and says nothing about rendering throughput.
 
+Measure normal playback separately. A capture clock advancing by 1/48 s
+per draw at 144 draws per second asks the simulation to advance three
+seconds every real second. For a gameplay rate, advance the camera and
+emitters by elapsed game time, disable readbacks and log the wall time,
+game time and logic ticks over the same interval. Confirm the clocks agree.
+When isolating a render pass, identify any nested passes it also suppresses.
+Use the complete effect for the final timings and compare the same view at
+the same simulation timestamps in a separate visual run.
+
 Count unique sector addresses across the normal and priority passes.
 In a follow-up check every priority sector was also visited by the
 normal pass. Adding the two totals would overstate the area covered.
