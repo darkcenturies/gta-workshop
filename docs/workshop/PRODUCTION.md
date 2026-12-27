@@ -289,9 +289,13 @@ different name. An unused dictionary may still parse correctly even when
 its pixels decode as stripes. Inspect every slot on a contrasting field
 and check the armed result with ammunition visible. Compare the native
 raster size of the unarmed icon with each weapon at the same draw size.
-For two-tone icons, resample silhouette coverage and light detail
-separately. Check thin barrels, gaps, trigger guards and any shared frame
-at the target resolution. Verify that unrelated rasters remain identical.
+For a native port, record the source archive, dictionary, raster name
+and dimensions for each slot. A single HUD can mix multiple resolutions.
+Compare each complete native texture chunk with the packaged copy, including
+mip levels and sampling flags. A larger output size alone cannot prove
+that a higher resolution source exists. Label any reconstruction separately.
+Check thin barrels, gaps, trigger guards and shared frames at the target
+resolution. Verify that unrelated rasters remain identical.
 
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
