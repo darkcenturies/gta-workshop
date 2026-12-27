@@ -982,6 +982,14 @@ slot driver. The test tree contained both. Verify gameplay again using the
 actual distribution package after clearance. A separate test process cannot
 prove that the player starts or loads a save.
 
+For an independently compiled HUD or menu, record the module's source
+revision alongside the engine revision. Compare the generated inputs as well
+as the repository diff. A resource script can point at a changed texture
+even when the C++ file is identical. In a Windows packaging check the two
+interface modules had their own resource inputs, while the radar strip
+entered the archive separately. Verify all three against the final archive.
+The engine digest alone cannot identify which interface a player received.
+
 ### Prove that a Story save survives process exit
 
 A slot file can survive an update and still fail to load. On GTA III PC
