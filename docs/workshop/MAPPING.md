@@ -77,6 +77,34 @@ Mark the visible endpoints and record which ones are obscured.
   sample coordinates and patch sizes. A bright sky or passing headlight can
   overwhelm a single pixel.
 
+### Walk through a shop entrance
+
+Check the pedestrian at the door before editing the building. A visible
+door leaf and a solid wall can belong to different sets of triangles.
+The name of a nearby model is also poor evidence for its contents.
+
+On classic GTA III PC, the Red Light District club has a separate alley
+model. It includes a raised passage that extends into the building. Hiding
+the front glass alone leaves two collision faces across the doorway. Before
+fitting a room, project both models and both collision records into the
+same coordinates. Inspect a slice at pavement level and another through
+the raised passage. Reserve the alley or close its end on both meshes.
+Check the returned DFF triangle list against the Bin Mesh draw indices.
+
+For a reproducible movement check with your own files, start facing west
+at (901.50, -416.75), let the player settle and hold forward for 1.2 game
+seconds. Record the position after 3.2 seconds. Repeat with the replacement
+and then approach from inside facing east. Keep the clock and weather fixed.
+Read the loaded sector and active mod list before comparing frames.
+
+A Windows x64 re3 Classic test with Direct3D 9 through DXVK 3.1.1 at
+1280 by 720 stopped after 1.43 units with the original door. With a 2.94
+unit opening the same input carried the player 5.58 units into the room.
+The reverse run also crossed the threshold, though one test hung after
+recording its result. These are scripted movement checks on an isolated
+desktop. They do not establish mission, camera or save compatibility.
+The game files, edited models and test player remain private.
+
 ### Check a partly hidden shop from both streets
 
 In an offline GTA III PC street study, two views of a sign constrained the
