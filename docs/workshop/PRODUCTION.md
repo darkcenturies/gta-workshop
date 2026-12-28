@@ -468,6 +468,23 @@ a clipped tail when the next word starts. Check the default rate for an
 unknown speaker and confirm that skipping a scene stops the last click.
 The synthetic example requires no game recordings or private assets.
 
+### Verify a rooftop conversation and a distant effect
+
+A vertical floor probe can succeed in a shallow pool. Compare the rendered
+water and paving triangles with the collision height at each foot position.
+Check the full landing area of a fall, both actors in a reverse angle and
+the camera path. For a garage below a road, check elevation separately from
+the arrival radius. Try stopping directly above the marker first.
+
+A weapon event can select its sample from the emitter's current weapon.
+Check the emitter, listener position and audible range before changing the
+volume. For a distant scripted report, trigger one effects cue when the
+action crosses the impact time. Use a separate source so a typing sound
+cannot stop the report. Test a frame that skips over the trigger time, a
+second frame after it, a muted effects setting and a skipped conversation.
+Distinguish a capture of the submitted sample from a recording of the
+listener's final mix. A playing source can still have zero gain.
+
 ### Replace one sound without changing its neighbours
 
 Compare a bank index and decoded payloads before and after the edit.
