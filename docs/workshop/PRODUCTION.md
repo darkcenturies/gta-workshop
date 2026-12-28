@@ -166,6 +166,23 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Check a mission list and its speakers
+
+Count jobs by their completion events. List introductions, alternate drafts
+and checkpoints separately. Two scenes can describe one job, and a single
+script can run several jobs. Trace each start from a fresh save and verify
+that a retry cannot advance the story twice. Check the last handoff for
+an unintended return to a different storyline.
+
+For each dialogue key, resolve the speaker, portrait, texture dictionary
+and framing values in the selected profile. Check every texture referenced
+by the head against that dictionary. A GTA III PC asset check found a
+pedestrian model with two clumps in one archive entry. Reading the first
+clump separately exposed the detailed actor's head frame. Check the frame
+and material names before making that selection on another model.
+Review the resulting portrait in motion, including two speakers who say
+the same words. Matching caption text alone cannot identify the speaker.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
@@ -368,6 +385,31 @@ the final encoded asset and check sample rate, channels, duration, level,
 silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
+
+### Change typing pitch while keeping the letters in time
+
+When a caption uses a typewriter click per letter, changing the playback
+rate of a whole word also changes the spacing between clicks. Resample
+each strike separately at the speaker's rate. Start each one at its
+original sample position and leave room for the slowest strike to finish.
+Check the mixed peaks where strikes overlap.
+
+An offline C++17 mixer check used a synthetic 3,600-sample mono strike at
+48 kHz. To reproduce it, set samples 0 and 240 to 16,000 and 8,000 and
+leave the rest zero. Mix three copies with linear interpolation at each
+rate below. The first peaks stayed at samples 0, 960 and 1,920 in all
+three runs. Measure the second peak relative to each first peak.
+
+| Playback rate | Second peak offset in samples | Total buffer in samples |
+| --- | ---: | ---: |
+| 0.75× | 320 | 6,720 |
+| 1.00× | 240 | 5,520 |
+| 1.25× | 192 | 4,800 |
+
+These measurements cover spacing and allocation. In the game, listen for
+a clipped tail when the next word starts. Check the default rate for an
+unknown speaker and confirm that skipping a scene stops the last click.
+The synthetic example requires no game recordings or private assets.
 
 ### Replace one sound without changing its neighbours
 
