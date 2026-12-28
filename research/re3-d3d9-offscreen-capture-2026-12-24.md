@@ -942,3 +942,53 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+### Check a moving skyline and a climb
+
+* Record a repeatable camera path twice with identical weather, clock, field
+  of view and frame steps. Compare the same path offsets after the first
+  fully rendered frame. For the background, track corners and align adjacent
+  frames with a robust homography. Inspect large connected regions in the
+  blurred absolute difference image as before/after crops. Exclude the HUD
+  and account for foreground parallax, moving foliage, bloom and exposure.
+  A difference region is a lead to inspect, never a count of missing models.
+* Separate a mesh seam from late loading. Hold the camera until requests
+  drain, then inspect the near and far models separately. Compare the top
+  of the vertical faces with the underside of the roof in world space.
+  Duplicated positions can carry distinct normals or UVs. Moving every
+  vertex at a height can also move an unrelated horizontal face.
+* For clouds, verify the loaded renderer and preset, the weather actually
+  selected by the recording script and the layer base and ceiling. Record
+  camera and aircraft heights separately. Check the horizon, entry into
+  the layer and the top of the deck. Looking down from an aircraft below
+  the base may show no clouds even when the pass is enabled.
+* Check the area visibility predicate before attributing an empty road to
+  streaming. In the Vice City PC area enum, AREA_EVERYWHERE (13) is visible
+  on the main map as well as inside other areas. Match both time variants
+  and their distant meshes. Rejecting every nonzero area can leave a hole
+  even with all requested models resident.
+* For a colour change, check the actual mounted file and the loaded shader.
+  An older timestamp on restored source can leave a stale compiled object.
+  Compare identical views with the preset off and on. Sample opaque HUD
+  fills separately from transparent edges and verify the rendering order.
+* When evaluating a native adaptation of timecycle controls, check which
+  module provides the lighting callbacks for the selected profile. A call
+  in the renderer can be a no-op when its provider is absent. Capture the
+  original, weather controls alone and then the combined preset. Compare
+  the same camera offsets and retain separate sample columns for each run.
+  A change in the combined result cannot be attributed to lighting alone.
+  See [GraphicsTweaker](https://github.com/JuniorDjjr/GraphicsTweaker)
+  for an example of the original SA control categories.
+* To check whether a strong night treatment preserves lights, line up
+  moving shots by architecture. On the same Windows x64 re3 D3D9 route
+  through DXVK, the offset between captures changed by three frames
+  during one approach. Compare edges at several points within each shot.
+  Select bright, saturated pixels in the earlier image and reuse those
+  coordinates in the later image. Use the shorter distance around the
+  hue circle, especially for red. In three samples of a hotel frontage
+  at 1920 by 1080, the median shift in each red, blue and amber group
+  was at most two degrees. That says little about dim reflections or
+  white lamp cores. Inspect those separately. A white radar centre stayed
+  white while a translucent meter picked up the changed background.
+  Verify draw order and opacity before attributing that to a HUD filter.
+  Private footage, player binaries and implementation are withheld.
