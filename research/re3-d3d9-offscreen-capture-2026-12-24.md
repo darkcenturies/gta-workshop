@@ -942,3 +942,38 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+## Checking long captures and partial frames
+
+A Windows x64 re3 D3D9 test through DXVK and the LunarG screenshot
+layer used a monitored, unswitched Win32 desktop. A 1920 × 1080 P6
+writer produced 6,220,817-byte files with a 17-byte header. A consumer
+that read each file as soon as its length matched sometimes produced
+an invalid PPM maximum value in FFmpeg 9.0.1. Waiting until the next
+frame appeared before consuming the previous one avoided that diagnostic
+in subsequent short runs. This is an observation about one writer.
+A file length or a later filename alone cannot guarantee completion.
+
+For a reproducible check, record a sequence with motion, a pause and
+a return to motion. Prefer an explicit writer completion signal. Parse
+the P6 dimensions, maximum sample value and payload size before use.
+Take the final frame only after closing the writer. Compare input numbers
+and timestamps with decoded counts. A fixed output rate does not measure
+simulation speed. Keep window ownership, foreground and desktop checks
+active through exit. Record a nonzero exit separately even if the video
+decodes.
+
+The following FFmpeg checks were run on the local edit, with the input
+name generalized here.
+
+```text
+ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,nb_frames -of csv=p=0 edit.mp4
+ffmpeg -hide_banner -xerror -i edit.mp4 -vf "scale=384:216,freezedetect=n=-50dB:d=1.0,blackdetect=d=0.25:pix_th=0.03" -af ebur128=peak=true -f null -
+```
+
+All 5,430 encoded frames decoded at 60 fps over 90.5 seconds. The
+one-second still intervals matched menu and title holds. These checks do
+not detect every damaged frame or certify a renderer. Inspect transitions
+and action frames at full size too. Native D3D9 was outside this follow-up.
+Private builds, video, paths and logs remain with their owner. This is a
+capture method observation only.
