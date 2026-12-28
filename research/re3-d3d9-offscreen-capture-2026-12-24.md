@@ -962,3 +962,12 @@ synthetic basin harness out of the player.
   camera and aircraft heights separately. Check the horizon, entry into
   the layer and the top of the deck. Looking down from an aircraft below
   the base may show no clouds even when the pass is enabled.
+* Check the area visibility predicate before attributing an empty road to
+  streaming. In the Vice City PC area enum, AREA_EVERYWHERE (13) is visible
+  on the main map as well as inside other areas. Match both time variants
+  and their distant meshes. Rejecting every nonzero area can leave a hole
+  even with all requested models resident.
+* For a colour change, check the actual mounted file and the loaded shader.
+  An older timestamp on restored source can leave a stale compiled object.
+  Compare identical views with the preset off and on. Sample opaque HUD
+  fills separately from transparent edges and verify the rendering order.
