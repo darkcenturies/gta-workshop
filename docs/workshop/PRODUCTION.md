@@ -189,6 +189,19 @@ moved by a collision check. Try both sides of the street with a vehicle
 parked nearby. Verify the shot, hit reaction and recovery separately from
 the line describing them.
 
+In a GTA III PC camera test a clear ray to a standing speaker passed
+through the shoulder of a listener. Check the actual cast as well as
+world collision. Sample the lens path at the start, middle and end of
+a move. Hold a clear angle if the move would enter a wall. Review the
+frame with the final letterbox and subtitles visible. A tall actor can
+lose the top of the head even when every ray is clear.
+
+For passengers and drivers, use the occupied seat and the corresponding
+side window. A camera based on a standing conversation can land among
+the seats. Check again after the vehicle settles and when the driver
+answers. On a forced exit, clear the steering animation while the
+vehicle reference still identifies the driving pose.
+
 Check the mounted cast after archive compaction. In a GTA III PC test,
 the portrait builder could read two actors from the original archive
 while the smaller world built from the base script omitted both actors.
