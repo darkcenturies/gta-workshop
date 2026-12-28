@@ -105,6 +105,23 @@ recording its result. These are scripted movement checks on an isolated
 desktop. They do not establish mission, camera or save compatibility.
 The game files, edited models and test player remain private.
 
+### Fit a fixture to an existing interior
+
+An object name in an IDE can describe a whole group. In the classic PC
+Vice City club, model 4726 contains multiple spotlights. Select the lens,
+housing, vent, support and stem together. Check the texture coordinates
+and triangle counts for each material. Aim from the average lens position
+along the face normal and rotate the complete fitting. Measure clearance
+at the mount and where the beam meets the floor.
+
+For a wall light, compare the prelight on the shade, the nearby wall and a
+moving character separately. A texture can look bright on its own and dark
+on the fitting. A sparse wall may have no vertices close enough to show the
+pool of light. Split the local wall faces, preserve the original texture
+coordinates and compare at noon and at night. Check the reverse camera too.
+In a classic PC test the player passed under a pendant easily but the
+third-person camera clipped into the shade when facing the opposite wall.
+
 ### Check a partly hidden shop from both streets
 
 In an offline GTA III PC street study, two views of a sign constrained the
