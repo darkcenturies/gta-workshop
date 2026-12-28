@@ -153,6 +153,22 @@ geometry, weights and texture ownership together. Inspect both halves of
 a duplicate seam during a bend. A contact sheet of neutral poses can hide
 a detached animated head or a collar cutting through the neck.
 
+## Relating an early script to a playable location
+
+Record the draft, page or video time and whether the evidence is a scan,
+a transcription or a later account. Keep stage directions separate from
+spoken lines. An instruction to hear a trial over black gives an audio cue.
+It does not establish a visible courtroom. Mark any new dialogue separately.
+
+Cross-check a named venue against the active map list, the loaded placement
+file and the mission's arrival and pickup points. In a GTA III location
+check, two similarly named warehouse models existed at different sites.
+The vehicle stop was near the second one. A model origin can be well away
+from its doorway. File names and proximity alone cannot establish the
+intended draft location or prove the building can be entered. Check the
+door, interior geometry, collision and mission transition before reporting
+a working interior. This comparison used script and placement data only.
+
 ## Mission handoff
 
 Inspect an existing mission with the same interaction. Log its input binding,
