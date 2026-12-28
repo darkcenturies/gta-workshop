@@ -501,6 +501,30 @@ obscure a reaction even when both camera endpoints have clear sight lines.
 If a cut hides a prop transfer, check that the recipient reaches the prop
 before cutting back. Review the final take at normal speed as well.
 
+### Test captions during a blackout and actors inside moving vehicles
+
+In an isolated GTA III test, fading the entire picture to black also hid
+the dialogue overlay. The sound log still contained the cues. A dark
+surface facing a fixed camera kept the text readable while the game
+rendered the rest of the scene behind it. Check the first and last frames
+of each line and remove the surface on completion, interruption and skip.
+
+A fixed camera can reset player visibility each frame. Check for a second
+appearance in the background when a scene uses a seated double. Keep the
+original character inside the vehicle shell with gravity and collision
+suspended for the shot. Restore both when the character returns to play.
+Inspect the entire approach on sloped roads. A camera with constant
+world height passed through a following vehicle in one take. Sampling
+deck height along the route kept the camera above the escort.
+
+A successful automated visit to a room can miss a blocked passage if the
+test moves directly between objectives. Check the mounted floor with
+vertical probes and test both sides of the route at ankle, torso and head
+height. Record the time from the end of dialogue until the exit activates.
+An exit radius that overlaps the arrival position can end the visit
+before the player takes a step. Walking the route with normal controls
+also tests turns, camera clearance and collisions with other characters.
+
 ### Verify a rooftop conversation and a distant effect
 
 A vertical floor probe can succeed in a shallow pool. Compare the rendered
