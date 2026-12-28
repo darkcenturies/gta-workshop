@@ -153,6 +153,22 @@ geometry, weights and texture ownership together. Inspect both halves of
 a duplicate seam during a bend. A contact sheet of neutral poses can hide
 a detached animated head or a collar cutting through the neck.
 
+## Relating an early script to a playable location
+
+Record the draft, page or video time and whether the evidence is a scan,
+a transcription or a later account. Keep stage directions separate from
+spoken lines. An instruction to hear a trial over black gives an audio cue.
+It does not establish a visible courtroom. Mark any new dialogue separately.
+
+Cross-check a named venue against the active map list, the loaded placement
+file and the mission's arrival and pickup points. In a GTA III location
+check, two similarly named warehouse models existed at different sites.
+The vehicle stop was near the second one. A model origin can be well away
+from its doorway. File names and proximity alone cannot establish the
+intended draft location or prove the building can be entered. Check the
+door, interior geometry, collision and mission transition before reporting
+a working interior. This comparison used script and placement data only.
+
 ## Mission handoff
 
 Inspect an existing mission with the same interaction. Log its input binding,
@@ -165,6 +181,80 @@ Trace normal completion, premature action, failure, missing actor or audio,
 skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
+
+### Check a mission list and its speakers
+
+Count jobs by their completion events. List introductions, alternate drafts
+and checkpoints separately. Two scenes can describe one job, and a single
+script can run several jobs. Trace each start from a fresh save and verify
+that a retry cannot advance the story twice. Check the last handoff for
+an unintended return to a different storyline.
+
+For each dialogue key, resolve the speaker, portrait, texture dictionary
+and framing values in the selected profile. Check every texture referenced
+by the head against that dictionary. A GTA III PC asset check found a
+pedestrian model with two clumps in one archive entry. Reading the first
+clump separately exposed the detailed actor's head frame. Check the frame
+and material names before making that selection on another model.
+Review the resulting portrait in motion, including two speakers who say
+the same words. Matching caption text alone cannot identify the speaker.
+
+Check that an in-person speaker is visible from the chosen camera after
+placement. A clear view of a planned spawn point can still miss a character
+moved by a collision check. Try both sides of the street with a vehicle
+parked nearby. Verify the shot, hit reaction and recovery separately from
+the line describing them.
+
+In a GTA III PC camera test a clear ray to a standing speaker passed
+through the shoulder of a listener. Check the actual cast as well as
+world collision. Sample the lens path at the start, middle and end of
+a move. Hold a clear angle if the move would enter a wall. Review the
+frame with the final letterbox and subtitles visible. A tall actor can
+lose the top of the head even when every ray is clear.
+
+For passengers and drivers, use the occupied seat and the corresponding
+side window. A camera based on a standing conversation can land among
+the seats. Check again after the vehicle settles and when the driver
+answers. On a forced exit, clear the steering animation while the
+vehicle reference still identifies the driving pose.
+
+Review the frames between locations as well. In a GTA III PC test a
+pure black fade selected a loading splash during a camera transition.
+A near-black fade (RGB 1, 1, 1) kept the transition plain. Start the new
+shot with its actors and vehicles in place before fading in, and verify
+that a skip restores control and visibility.
+
+Check the mounted cast after archive compaction. In a GTA III PC test,
+the portrait builder could read two actors from the original archive
+while the smaller world built from the base script omitted both actors.
+Compare the final DIR entries against every special character requested
+by the new script. Check both DFF and TXD entries. When extending a
+profile's own IMG, preserve existing offsets and check for duplicate
+names before appending sector-aligned data.
+
+Play through the previous delivery before checking a meeting point.
+On Windows x64 with re3 and DXVK, the previous car occupied a contact's
+mark and the next automated start placed the player on the roof. Leave
+room to park and use a separate pedestrian meeting point. Check the
+rendered scene even when the objective log shows a pass.
+
+### Diagnose a restart during an unattended campaign
+
+A GTA III PC re3 test on Windows x64 using Direct3D 9 through DXVK
+restarted at 210 seconds of game time with no physical controller input.
+This build started in demo mode. The normal pad input path cleared that
+flag, but automated travel between objectives did not. With demo mode
+disabled for the campaign, a repeat run passed the same point and finished
+at 330 seconds.
+
+To check another build, record the game clock, demo flag, job entry and
+completion events. Compare a hands-off run longer than the attract timeout
+with a run that includes ordinary controller input. Inspect the reset
+condition before changing mission timers. Accelerated time can make the
+reset arrive much earlier by the wall clock. Automated travel and combat
+can verify progression but leave manual difficulty and navigation open.
+The observation applies to one engine build. The local harness, logs and
+game assets stay with their owner.
 
 ### Compare a skip with natural completion
 
@@ -368,6 +458,89 @@ the final encoded asset and check sample rate, channels, duration, level,
 silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
+
+### Change typing pitch while keeping the letters in time
+
+When a caption uses a typewriter click per letter, changing the playback
+rate of a whole word also changes the spacing between clicks. Resample
+each strike separately at the speaker's rate. Start each one at its
+original sample position and leave room for the slowest strike to finish.
+Check the mixed peaks where strikes overlap.
+
+An offline C++17 mixer check used a synthetic 3,600-sample mono strike at
+48 kHz. To reproduce it, set samples 0 and 240 to 16,000 and 8,000 and
+leave the rest zero. Mix three copies with linear interpolation at each
+rate below. The first peaks stayed at samples 0, 960 and 1,920 in all
+three runs. Measure the second peak relative to each first peak.
+
+| Playback rate | Second peak offset in samples | Total buffer in samples |
+| --- | ---: | ---: |
+| 0.75× | 320 | 6,720 |
+| 1.00× | 240 | 5,520 |
+| 1.25× | 192 | 4,800 |
+
+These measurements cover spacing and allocation. In the game, listen for
+a clipped tail when the next word starts. Check the default rate for an
+unknown speaker and confirm that skipping a scene stops the last click.
+The synthetic example requires no game recordings or private assets.
+
+### Show both occupants leaving a parked vehicle
+
+Start with the driver and passenger in their seats. Frame the front of the
+vehicle with space for both open doors and hold the shot through both exits.
+In an isolated GTA III test, a stagger of roughly four tenths of a second
+made both exits readable. Verify the doors from the final parked position.
+Nearby traffic can pass through the far side of the shot.
+
+Wait until the actor is out and can accept commands before assigning the
+next action. A walking objective left active during a close-up carried the
+actor out of frame in a recorded test. Clear that objective, turn the actor
+to face the target and follow the live position during the close-up. Check
+the reverse angle at the exact action frame. A foreground bystander can
+obscure a reaction even when both camera endpoints have clear sight lines.
+If a cut hides a prop transfer, check that the recipient reaches the prop
+before cutting back. Review the final take at normal speed as well.
+
+### Test captions during a blackout and actors inside moving vehicles
+
+In an isolated GTA III test, fading the entire picture to black also hid
+the dialogue overlay. The sound log still contained the cues. A dark
+surface facing a fixed camera kept the text readable while the game
+rendered the rest of the scene behind it. Check the first and last frames
+of each line and remove the surface on completion, interruption and skip.
+
+A fixed camera can reset player visibility each frame. Check for a second
+appearance in the background when a scene uses a seated double. Keep the
+original character inside the vehicle shell with gravity and collision
+suspended for the shot. Restore both when the character returns to play.
+Inspect the entire approach on sloped roads. A camera with constant
+world height passed through a following vehicle in one take. Sampling
+deck height along the route kept the camera above the escort.
+
+A successful automated visit to a room can miss a blocked passage if the
+test moves directly between objectives. Check the mounted floor with
+vertical probes and test both sides of the route at ankle, torso and head
+height. Record the time from the end of dialogue until the exit activates.
+An exit radius that overlaps the arrival position can end the visit
+before the player takes a step. Walking the route with normal controls
+also tests turns, camera clearance and collisions with other characters.
+
+### Verify a rooftop conversation and a distant effect
+
+A vertical floor probe can succeed in a shallow pool. Compare the rendered
+water and paving triangles with the collision height at each foot position.
+Check the full landing area of a fall, both actors in a reverse angle and
+the camera path. For a garage below a road, check elevation separately from
+the arrival radius. Try stopping directly above the marker first.
+
+A weapon event can select its sample from the emitter's current weapon.
+Check the emitter, listener position and audible range before changing the
+volume. For a distant scripted report, trigger one effects cue when the
+action crosses the impact time. Use a separate source so a typing sound
+cannot stop the report. Test a frame that skips over the trigger time, a
+second frame after it, a muted effects setting and a skipped conversation.
+Distinguish a capture of the submitted sample from a recording of the
+listener's final mix. A playing source can still have zero gain.
 
 ### Replace one sound without changing its neighbours
 
