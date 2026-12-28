@@ -245,3 +245,17 @@ The shipped 1.0.4.1 updater's read-only `GitHubReleases.Find(false)` returned
 the stable R5 ZIP, its expected size and both release digests. These checks
 cover discovery and download integrity. No earlier installation was upgraded
 in this test. Original game files, personal saves and local logs stay private.
+
+### Distinguishing a download check from publisher verification
+
+The Windows updater in R4 and R5 has the same SHA-256. A downloaded copy
+matched the GitHub asset digest, while `Get-AuthenticodeSignature` reported
+`NotSigned`. A successful antivirus scan does not verify a publisher.
+Compare `Get-FileHash -LiteralPath $file -Algorithm SHA256` with the intended
+release asset before attributing a warning to a revision. Browsers can
+append a number to a newer download and leave an older file under the
+original name. Check each copy without launching it.
+
+[Microsoft's SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+explains why a trusted signature identifies the publisher but a new binary
+can still trigger a reputation warning. No signed release was tested here.
