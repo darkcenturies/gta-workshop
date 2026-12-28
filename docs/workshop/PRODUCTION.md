@@ -183,6 +183,30 @@ and material names before making that selection on another model.
 Review the resulting portrait in motion, including two speakers who say
 the same words. Matching caption text alone cannot identify the speaker.
 
+Check that an in-person speaker is visible from the chosen camera after
+placement. A clear view of a planned spawn point can still miss a character
+moved by a collision check. Try both sides of the street with a vehicle
+parked nearby. Verify the shot, hit reaction and recovery separately from
+the line describing them.
+
+### Diagnose a restart during an unattended campaign
+
+A GTA III PC re3 test on Windows x64 using Direct3D 9 through DXVK
+restarted at 210 seconds of game time with no physical controller input.
+This build started in demo mode. The normal pad input path cleared that
+flag, but automated travel between objectives did not. With demo mode
+disabled for the campaign, a repeat run passed the same point and finished
+at 330 seconds.
+
+To check another build, record the game clock, demo flag, job entry and
+completion events. Compare a hands-off run longer than the attract timeout
+with a run that includes ordinary controller input. Inspect the reset
+condition before changing mission timers. Accelerated time can make the
+reset arrive much earlier by the wall clock. Automated travel and combat
+can verify progression but leave manual difficulty and navigation open.
+The observation applies to one engine build. The local harness, logs and
+game assets stay with their owner.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
