@@ -87,9 +87,11 @@ These checks do not establish full campaign compatibility.
 
 Removing a release from the public feed can also remove the evidence a
 patch planner uses to recognize an installed copy. Keep the original file
-inventory digest in a reviewed updater. Require a direct patch to the selected
-stable release, verify both ends and compare the installed files before
-replacing anything. A version label alone cannot authorize file removal.
+inventory digest in a reviewed updater. Check the installed files against
+that inventory before authorizing an in-place update. If a direct patch to
+the selected stable release is unavailable, download the verified full ZIP.
+The download format should not decide where to install it. A version label
+alone cannot authorize file removal.
 
 In a [GTA III Windows x64 test](https://github.com/darkcenturies/race-n-chase/commit/19d3e6c2356e37bc6969be8d14870289ca7da792),
 the test feed contained only R3. Separate installs from 1.0 and R2 both
@@ -259,3 +261,27 @@ original name. Check each copy without launching it.
 [Microsoft's SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 explains why a trusted signature identifies the publisher but a new binary
 can still trigger a reputation warning. No signed release was tested here.
+
+### Checking the installation destination
+
+[Open Beta updater 1.0.4.2](https://github.com/darkcenturies/race-n-chase/commit/7bc555b4bce384e776e6e717ab3965f86aee82f7)
+recognized withdrawn GTA III Open Beta 1.0 and R2 inventories and updated
+both test copies in place to R5. The Windows UI test for 1.0 used the live
+feed. The R2 test used an isolated feed containing only the full R5 release.
+Check for the same directory after installation, preserved personal files
+and no extra game folder. A modified inventory blocked the Update action.
+An explicitly selected empty directory stayed empty until Install was
+confirmed. All 1,824 new files then matched the full ZIP.
+
+Exercise these paths on a separate, unswitched Windows desktop. Include
+the shell directories in the temporary user profile so the native folder
+picker can resolve its root. Repeat with a file added before commit and
+verify the updater leaves it intact. The Windows fixture tests cover this
+race and rollback. Run them with
+`python -B -m pytest tests/test_online_updater.py tests/test_update_engine.py tests/test_updater_preferences.py tests/test_self_update.py`.
+
+When replacing only the updater, change its assembly version and release
+metadata together. Check the release feed as read by the old updater as
+well as the direct download. The first feed read briefly returned stale
+metadata. A retry recognized 1.0.4.2 and the isolated 1.0.4.1 client
+replaced itself and reopened. The R5 game ZIP retained its digest.
