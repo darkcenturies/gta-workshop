@@ -820,3 +820,34 @@ follow-up downloaded only installation ZIPs.
 | win-x64 | 11353430244 | 52 | `3decfd074977b6ec4d80c594129d8108144ea9de99da0dd6123439fd61177648` |
 | linux-x64 | 11352677330 | 54 | `c88e39c0809bf9fc7e39d9380edfd12b1d3d6b3bb729d5ce2c0b1201cf61e8ea` |
 | macos-arm64 | 11352930648 | 60 | `5f9debcba95d71a41ba25a688af1bd3dbd3d428abc36e7c55873ef9b51c47fc1` |
+
+## 28 December 2026 follow-up on imported skylines
+
+A skyline can have complete geometry and still look like untextured blocks.
+On a classic PC exterior imported into an extended re3 world, two independent
+checks isolated the failures before any mesh generation was needed.
+
+1. Compare the IDE texture dictionary with the live model slot **after**
+   placement setup. In this host, big buildings outside known level zones
+   were assigned the generic dictionary. Keeping the authored dictionary
+   during the foreign placement pass restored distant windows. Check the
+   loose generic dictionary separately from a same-named archive member.
+   Resolve diffuse material names before trying transparency changes. A
+   texture mask is a separate string. Preserve local overrides, and report
+   conflicting fallback names instead of picking an arbitrary raster.
+2. Check the resident world against the source streamer's island policy.
+   Vice City's mainland and beach each have an aggregate distant mesh.
+   High island loading retires both. Loading them as ordinary placements
+   over resident per-building geometry produced moving triangles across a
+   wall. Even with correct textures and a preloaded nearby building this
+   persisted. Omitting only the two aggregate placements removed the
+   overlap while keeping normal building pairs and both islands.
+
+For reproduction use owner-supplied classic PC data, a separate unswitched
+Windows desktop and D3D9 through DXVK. Repeat a moving street-level camera,
+a canal and a coastal skyline with matched clock and weather. Inspect several
+frames per view. Record missing diffuse bindings independently of the visible
+wall check. Here seven sampled views had no wholly untextured large models
+after correction. Some individual material names remained unresolved. This
+does not establish native D3D9 equivalence, all-weather coverage or correct
+streaming for configurations that unload an island. No game data is included.
