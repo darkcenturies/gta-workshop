@@ -979,3 +979,16 @@ synthetic basin harness out of the player.
   A change in the combined result cannot be attributed to lighting alone.
   See [GraphicsTweaker](https://github.com/JuniorDjjr/GraphicsTweaker)
   for an example of the original SA control categories.
+* To check whether a strong night treatment preserves lights, line up
+  moving shots by architecture. On the same Windows x64 re3 D3D9 route
+  through DXVK, the offset between captures changed by three frames
+  during one approach. Compare edges at several points within each shot.
+  Select bright, saturated pixels in the earlier image and reuse those
+  coordinates in the later image. Use the shorter distance around the
+  hue circle, especially for red. In three samples of a hotel frontage
+  at 1920 by 1080, the median shift in each red, blue and amber group
+  was at most two degrees. That says little about dim reflections or
+  white lamp cores. Inspect those separately. A white radar centre stayed
+  white while a translucent meter picked up the changed background.
+  Verify draw order and opacity before attributing that to a HUD filter.
+  Private footage, player binaries and implementation are withheld.
