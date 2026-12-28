@@ -189,6 +189,20 @@ moved by a collision check. Try both sides of the street with a vehicle
 parked nearby. Verify the shot, hit reaction and recovery separately from
 the line describing them.
 
+Check the mounted cast after archive compaction. In a GTA III PC test,
+the portrait builder could read two actors from the original archive
+while the smaller world built from the base script omitted both actors.
+Compare the final DIR entries against every special character requested
+by the new script. Check both DFF and TXD entries. When extending a
+profile's own IMG, preserve existing offsets and check for duplicate
+names before appending sector-aligned data.
+
+Play through the previous delivery before checking a meeting point.
+On Windows x64 with re3 and DXVK, the previous car occupied a contact's
+mark and the next automated start placed the player on the roof. Leave
+room to park and use a separate pedestrian meeting point. Check the
+rendered scene even when the objective log shows a pass.
+
 ### Diagnose a restart during an unattended campaign
 
 A GTA III PC re3 test on Windows x64 using Direct3D 9 through DXVK
