@@ -942,3 +942,23 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+### Check a moving skyline and a climb
+
+* Record a repeatable camera path twice with identical weather, clock, field
+  of view and frame steps. Compare the same path offsets after the first
+  fully rendered frame. For the background, track corners and align adjacent
+  frames with a robust homography. Inspect large connected regions in the
+  blurred absolute difference image as before/after crops. Exclude the HUD
+  and account for foreground parallax, moving foliage, bloom and exposure.
+  A difference region is a lead to inspect, never a count of missing models.
+* Separate a mesh seam from late loading. Hold the camera until requests
+  drain, then inspect the near and far models separately. Compare the top
+  of the vertical faces with the underside of the roof in world space.
+  Duplicated positions can carry distinct normals or UVs. Moving every
+  vertex at a height can also move an unrelated horizontal face.
+* For clouds, verify the loaded renderer and preset, the weather actually
+  selected by the recording script and the layer base and ceiling. Record
+  camera and aircraft heights separately. Check the horizon, entry into
+  the layer and the top of the deck. Looking down from an aircraft below
+  the base may show no clouds even when the pass is enabled.
