@@ -468,6 +468,23 @@ a clipped tail when the next word starts. Check the default rate for an
 unknown speaker and confirm that skipping a scene stops the last click.
 The synthetic example requires no game recordings or private assets.
 
+### Show both occupants leaving a parked vehicle
+
+Start with the driver and passenger in their seats. Frame the front of the
+vehicle with space for both open doors and hold the shot through both exits.
+In an isolated GTA III test, a stagger of roughly four tenths of a second
+made both exits readable. Verify the doors from the final parked position.
+Nearby traffic can pass through the far side of the shot.
+
+Wait until the actor is out and can accept commands before assigning the
+next action. A walking objective left active during a close-up carried the
+actor out of frame in a recorded test. Clear that objective, turn the actor
+to face the target and follow the live position during the close-up. Check
+the reverse angle at the exact action frame. A foreground bystander can
+obscure a reaction even when both camera endpoints have clear sight lines.
+If a cut hides a prop transfer, check that the recipient reaches the prop
+before cutting back. Review the final take at normal speed as well.
+
 ### Verify a rooftop conversation and a distant effect
 
 A vertical floor probe can succeed in a shallow pool. Compare the rendered
