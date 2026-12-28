@@ -58,6 +58,37 @@ first and call `model_shape(data)` directly. The archive scan expects VER2.
 Run `python tooling/source/workshop/deploy/test-world3d-index.py` to check
 the [version boundary](../../research/gta3-native-methods-2026-10-11.md#portland-chronology).
 
+## Test a stripped map at new game
+
+On a Windows x64 re3 build for GTA III, a mission-free script still ran
+the engine's garage initialization. With all stock placements removed, the
+test crashed while rotating the crusher lid. Restoring just the two crusher
+placements without their collision records moved the failure to the entity
+bounds lookup. Keeping the body and lid with their matching definitions and
+collision records let the same script reach controllable gameplay.
+
+To reproduce the check on a permitted test map, start from working resources
+and trace the active DAT list in load order. Check the two crusher names
+against the loaded IDE, COL and IPL, including any renamed models. Look for
+the garage search by horizontal position in the target source. A valid
+model placed outside that search area cannot supply the door pointer. Keep
+the dependency in a new-game test even if the script has zero missions.
+Also regenerate or omit stale visibility data after changing entity order.
+
+In the 28 December 2026 check, the diagnostic build used Direct3D 9 through
+DXVK on a separate, unswitched desktop. A fresh run reported zero missions,
+5.61 units of movement and stable player height. The campaign control on
+the same host reported 80 missions. One earlier launch during map changes
+failed and did not reproduce on subsequent runs. Native Direct3D 9 could
+not open an adapter on that desktop. These checks cover initialization and
+the starting street only. They do not establish renderer parity or complete
+map coverage.
+
+The investigation used the [map workflow](#start-with-the-running-version),
+local re3 garage and world sources, a symbolized Windows crash trace and
+a Python 3.11 placement and collision inventory. No CLEO script was involved.
+The private build, inputs and diagnostic files remain with their owner.
+
 ## Measure a reference
 
 Use the original pixel dimensions. Enlarge small crops with nearest-neighbour
