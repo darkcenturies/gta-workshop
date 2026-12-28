@@ -971,3 +971,11 @@ synthetic basin harness out of the player.
   An older timestamp on restored source can leave a stale compiled object.
   Compare identical views with the preset off and on. Sample opaque HUD
   fills separately from transparent edges and verify the rendering order.
+* When evaluating a native adaptation of timecycle controls, check which
+  module provides the lighting callbacks for the selected profile. A call
+  in the renderer can be a no-op when its provider is absent. Capture the
+  original, weather controls alone and then the combined preset. Compare
+  the same camera offsets and retain separate sample columns for each run.
+  A change in the combined result cannot be attributed to lighting alone.
+  See [GraphicsTweaker](https://github.com/JuniorDjjr/GraphicsTweaker)
+  for an example of the original SA control categories.
