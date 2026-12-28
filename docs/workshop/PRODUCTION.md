@@ -202,6 +202,12 @@ the seats. Check again after the vehicle settles and when the driver
 answers. On a forced exit, clear the steering animation while the
 vehicle reference still identifies the driving pose.
 
+Review the frames between locations as well. In a GTA III PC test a
+pure black fade selected a loading splash during a camera transition.
+A near-black fade (RGB 1, 1, 1) kept the transition plain. Start the new
+shot with its actors and vehicles in place before fading in, and verify
+that a skip restores control and visibility.
+
 Check the mounted cast after archive compaction. In a GTA III PC test,
 the portrait builder could read two actors from the original archive
 while the smaller world built from the base script omitted both actors.
