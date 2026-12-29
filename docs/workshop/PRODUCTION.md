@@ -149,6 +149,16 @@ for offline inspection. The model archive passed its ZIP CRC check
 Group membership alone does not establish a spawn location. No gameplay
 test was run. Models, textures and previews stay local.
 
+For a second pass, walk the RenderWare chunks in every DFF. Check
+frame extensions for HAnim (0x11E) and geometry extensions for Skin
+(0x116) separately. HAnim can also identify animated props. In the
+same demo, a Python 3.11 scan found either extension in 406 of 5,839
+DFFs in `gta3.img`. In `gta_int.img`, nine of 2,244 DFFs carried
+HAnim and none carried Skin. Both ZIP members passed CRC checks.
+These counts describe archive entries, not distinct people. An outfit
+visible in a video can still be unresolved without the installed
+overrides or a creator credit.
+
 ## Photosculpture
 
 Use a permitted original face, object or building. Record which details
