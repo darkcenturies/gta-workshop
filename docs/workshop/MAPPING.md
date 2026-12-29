@@ -9,6 +9,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 | The lawn looks smooth, but people or pickups float | Ground, collision and scripted heights in world space | [Liberty Campus](#liberty-campus) |
 | A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
+| A bend vanishes as the camera pulls back | Road, verge, collision and the complete distant surface | [Portland roads](#check-a-road-at-three-scales) |
 | Two previews put different buildings on one corner | Camera direction, model instances and independent source dates | [Portland chronology](#portland-chronology) |
 | An arch fits the street but blocks the skyline in another view | Camera position, foreground coverage, road network and collision | [Bedford Point](#bedford-point) |
 | A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
@@ -161,6 +162,53 @@ Thirteen additional inspection angles had no matching reference and
 contributed no scores. The camera harness, licensed data and captures
 remain local. These tests do not establish original camera parameters
 or collision response at every edited object.
+
+### Check a road at three scales
+
+One distant terrain mesh can carry several nearby objects. At Callahan
+Point the detailed ground and its distant model had the same origin and
+orientation. Only the distant model included the adjacent bend. Substituting
+the detailed ground left an opening once the separate road stopped drawing.
+
+1. **At a distance**, project the road footprint onto the combined distant
+   meshes. Repeat with the proposed substitution. Test with the detailed
+   ground resident and the road out of range. Keep the complete distant
+   model unless the replacement covers the same streets.
+2. **At the kerb**, sample vertical lines through the road and verge.
+   Record visible and physical heights separately. Resolve every collision
+   provider, including overlays. Check the winding, material groups,
+   triangle indices and bounds after changing either surface.
+3. **Across the island**, compare upward-facing triangles against the
+   original map in world space. Include replacement roads and driveways.
+   Inspect connected gaps at higher resolution and check stacked surfaces
+   individually. A roof can conceal a missing pavement in plan view.
+
+The following GTA III classic PC observations use world coordinates.
+The first two points agreed in both tested map profiles.
+
+| Site (X, Y) | Measured result |
+| --- | --- |
+| Callahan Point (880, −1022) | Road 708 and collision both reached Z 3.790. Distant model 778 reached 3.169. Substituting model 740 left no road surface. |
+| Harwood (1029, 103) | Road 704 reached 7.829 and collision 7.858. Distant model 215 reached 6.148. Substituting model 201 left no road surface. |
+| Harwood (1038, 113) | A separate near gap retained collision at 9.106. Rejoining the verge gave a visible surface at 9.105. |
+| Hepburn Heights (898, −140) | The visible pavement at 3.930 lacked collision. Adding two faces to both providers restored collision at 3.930. |
+
+An instrumented Windows x64 [R8 Story build](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.0-R8)
+on an unswitched desktop with DXVK showed the bend disappear on retreat
+toward (1150, −1170, 172) looking at (922, −1021, 7). The QA executable
+had SHA-256 `0e789826ba42d6d328b71b575ac520513d23917e11167a3565c66cef22840cb6`.
+The repaired heights are offline measurements. Driving remains a separate check.
+
+Local probes used Python 3.11.8, NumPy 1.26.4, SciPy 1.15.3 and OpenCV
+4.13.0. They called `geometries(data)` and `named_geometries(data)` from
+[`workshop/production/character_mesh.py`](../../tooling/source/workshop/production/character_mesh.py)
+at Workshop revision `d331e77`, SHA-256
+`4a15bb66b0fca7193bb3c25ab589155a8016578191950e822d1398dbb4a9dee4`.
+The local reader accepted static geometry without normals. A grid of three
+samples per metre covered 442 placements across 243 models. Rechecking
+the Harwood verge at 40 samples per metre reduced the uncovered area from
+about 42 m² to zero. Licensed inputs, capture files and integration code
+stay local.
 
 ## Police headquarters
 
