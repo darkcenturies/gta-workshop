@@ -275,6 +275,34 @@ text and let an arriving regular message take priority. Suppressing a
 radio label must leave station selection and audio intact. Verify vehicle,
 district and radio overlays separately during capture.
 
+#### Check the handoff between a tutorial and a reward
+
+In Sergiu's [Liberty City ’01 test at 4:32](https://www.youtube.com/watch?v=6DVkU1-0T3I&t=272s)
+the centre reward already reads $4000 while the corner balance is still
+changing. At 4:34 the balance has settled. The pager is entering at 4:36.
+[The second reward at 8:20](https://www.youtube.com/watch?v=6DVkU1-0T3I&t=500s)
+shares the frame with a help panel. The recording establishes visible
+order and coexistence. It cannot establish the scripts or timing constants.
+
+For a GTA III PC comparison, sample the same three phases around both
+rewards. Record the formatted award and the displayed balance separately.
+Use the award supplied by the mission for the second line. Subtracting
+two sampled balances can give a partial payout. Check the original
+language string before splitting off a currency prefix or suffix. Keep
+the original rendering available for an unsupported string.
+
+An offline MSVC x64 check with synthetic messages on 29 December 2026
+covered two award amounts, missing digits, extra text, line breaks,
+colour changes, a busy help channel and a timer wrapping through zero.
+To repeat, queue a driving hint, occupy the help channel across its
+trigger, then clear the channel. Repeat with the objective cancelled
+before the channel clears. Expect one hint in the first case and none
+in the second. A separate font layout trial exposed a heavy double
+outline when the source glyph already carried a dark edge. Inspect
+both RGB and alpha before adding another stroke. No native playback
+was tested in this check. Private implementation, fonts and footage
+are excluded.
+
 ## Visual comparisons
 
 | Question | View | Common misleading result |
