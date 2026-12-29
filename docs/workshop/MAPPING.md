@@ -290,6 +290,30 @@ vertex prelighting in that order. On this host the bank carried extra vertex
 light. Adjacent ground used little or none. Check daylight and night before
 changing the texture. A global colour filter changes the control surface too.
 
+### Reuse a tiled wall without changing its neighbours
+
+In a GTA III PC asset check, a passage and its street frontage shared a
+concrete material. The building already had three other slots for the top,
+middle and vented base of a road tunnel wall. The decoded 64 by 64 pixels
+of each matched the corresponding tunnel raster. Compare dimensions, colour
+mode and pixel bytes across dictionaries before deciding to add a texture.
+
+With a permitted local model, select inward faces by material, plane and
+height. Measure the donor's horizontal repeat from position and UV differences.
+Split triangles at the band heights and interpolate the baked vertex colours
+on each cut. Give each side of a UV seam its own vertex. Preserve winding
+and compare the resulting geometry triangle list and Bin Mesh as multisets
+of oriented faces with material IDs. The two tables can use different orders.
+
+A local Python 3.11 check found 40 original wall faces and 98 replacements.
+Both tables agreed on all 1,053 final faces. In a Windows DXVK night view
+the wall initially stayed concrete even though the loader listed the add-on
+as enabled. Comparing SHA-256 of the mounted DFF with the generated file
+revealed that another model won. After changing load priority, the hashes
+matched and the same view showed the tiled bands and vents. This checks one
+view. Other renderers and lighting conditions need separate checks. The
+game files, capture and project-specific adapter remain private.
+
 ## Chinatown street
 
 **Inventory the intersection from two views.** Give each pole, light head,
