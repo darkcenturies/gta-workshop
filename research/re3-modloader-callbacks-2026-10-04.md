@@ -122,3 +122,33 @@ size. Use verified file identities alongside the raster measurements.
 The test exercised startup selection, not live replacement or every
 language-specific dictionary. The integration, captures, game data
 and installer records remain private.
+
+## Test the engine with the loader absent
+
+On 27 December 2026 a Windows x64 Release build of
+[Race'n'Chase](https://github.com/darkcenturies/race-n-chase) with original
+GTA III PC data failed during startup without `modloader.asi`. With symbols
+from the same build, the fault resolved to the CD stream path lookup.
+Initialization had returned before setting up the callback table. Checking
+an individual hook still dereferenced that missing table. Adding the loader
+allowed the same executable to pass this lookup even with no content mods.
+
+Initialize the native address table and an empty callback table before
+attempting to load the optional module. Each empty slot then selects the
+engine's own implementation. Restore these defaults on failed registration
+and before unloading a provider whose callbacks point into its code.
+
+To check the fallback, build the native player with MSVC 14.51 using
+`cmake --build native --config Release --target re3 --parallel 4`. Start
+with permitted original game files and the two audio runtime DLLs. Leave
+the loader, content mods and profile launcher out. Check that the menu
+renders, start a new game, pass the opening cutscene and verify normal exit.
+
+The corrected local build (SHA-256 prefix `c41139b37f337b65`) reached
+gameplay at Callahan Bridge and exited normally. In-game captures verified
+the menu and gameplay at 1280 × 720 on a
+[separate, unswitched Windows desktop](re3-d3d9-offscreen-capture-2026-12-24.md).
+Native D3D9 could not open a display adapter there, so the successful run
+used D3D9 through DXVK 3.1.1. This test covered a missing loader. It did
+not exercise every possible registration failure or verify the full campaign.
+Game data, captures, binaries and implementation stay outside this library.
