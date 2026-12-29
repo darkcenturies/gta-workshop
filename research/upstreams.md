@@ -57,4 +57,26 @@ gh api 'repos/Polarrrris/reSA/releases?per_page=3' --jq '.[] | [.tag_name, .asse
 Use the tag endpoint for asset names once newer releases displace these tags.
 The first two repositories identify GPL-3.0 terms. Check each revision and
 dependency separately. No game data, source or binaries are redistributed
-here. No build, local gameplay test or cross-game script check was performed.
+here.
+
+### Native Windows check of Polarrrris/reSA v1.0-test1
+
+On 29 December 2026 the released Windows x86-64 executable ran on native
+Windows with Vulkan 1.4.357, an RTX 5070 and SDL 2.32.10. The executable's
+SHA-256 was `1a58a1f1790130cab8ddb493d0400dcdaf3f14dfb5390f54d52c34bee79c1b94`.
+The original opening rendered. A separate disposable script test reached
+on-foot control, vehicle entry and driving. These checks cover one machine
+and renderer. Mission completion, save compatibility and external native
+plugin support remain unverified.
+
+To repeat with your own PC data, use a separate desktop and verify that
+the window stays there. Launch `gta_sa.exe --data <staged-directory>` with
+`GTASA_USER_DIR` pointing to an empty writable directory, `GTASA_RENDERER=vulkan`,
+`GTASA_PORT_WINDOWED=1` and `GTASA_PORT_PLAY=1`. Set `GTASA_PORT_TEST_PAD` to an
+empty text file before launch. Append LF-terminated commands while running.
+For example, `screenshots 580 C:/capture/m%d.ppm` recorded consecutive frames
+in an existing directory. The [SDL input reader](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/port/linux/platform/window_sdl2.cpp)
+also accepts `key W 1` and `key W 0` for a press and release. Check movement
+in the captured frames. A log of key events alone cannot confirm control.
+Keep the capture outside the installation. At 1280 by 720 these frames
+take about 1.5 GiB. Game data, custom scripts and captures remain local.
