@@ -283,6 +283,16 @@ Successful creation of each shader alone does not check the pair.
    hardware open. A translated renderer was checked separately for
    gameplay and save loading. Captures and game data stay private.
 
+Check the whole street in the same frame. A working door can sit behind
+a missing frontage. In one confirmed case a replacement road shipped
+without its matching building. The camera saw a strip of upper windows
+and a gap below the shops. Restoring the matching near and distant
+building models and their bounds closed the gap with the shader unchanged.
+Verify the actual mounted set in each profile, including the adjoining
+road and collision records. Compare a settled view across the road and
+a second view along the pavement. Reject a package that drops one of
+the paired models, even if its file inventory is internally consistent.
+
 For a HUD comparison keep the unscaled frame and inspect a nearest-neighbour
 enlargement. Sample opaque glyph interiors separately from the top and bottom
 of the gradient, outlines and offset shadow. Check narrow digits, large
