@@ -180,7 +180,22 @@ different SHA-256 hashes but the final 9,374 bytes matched. The first
 button check in that mission followed the start of the credits. Two sets
 of load-time edits ended before the mission. Also check shared script
 state and native overrides before drawing conclusions about play.
-No gameplay was tested. The scripts and project-specific edits remain private.
+That comparison covered script data only. The scripts and project-specific
+edits remain private.
+
+For a new branch, leave one required objective unfinished and confirm that
+the decision stays locked. Repeat with each objective. In a compiled test
+with simulated actors, each surviving guard kept the decision locked.
+Repeat in game with the fire control held through the last shot. Wait until
+both actions are released before accepting a choice, including after a
+simultaneous press. Test a long pause without choosing.
+
+Review each camera cut for a missing actor or a visible duplicate. Inspect
+the mesh the game actually draws, including any separate head or weapon.
+Listen past the last shared line for dialogue that assumes the old outcome.
+Follow both routes through credits and cleanup. Check that the reward is
+paid once, markers disappear and the player regains control. Record where
+a test starts so a checkpoint run cannot be mistaken for a full playthrough.
 
 ### Compare a skip with natural completion
 
