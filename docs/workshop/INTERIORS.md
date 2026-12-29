@@ -404,6 +404,38 @@ informed the comparison. Native filtering, streaming under pressure and
 transitions still need a player test. The art and implementation stay
 with their owners.
 
+### Test the room from the working side
+
+Trace the activity from the operator, customer and entrance. A readable
+keypad in the customer view can mean the entire register faces the wrong
+way. Check where the drawer opens, where the operator stands, which edge
+carries the lower row of keys and where a purchase can change hands.
+The [OSHA checkout illustrations](https://www.osha.gov/sites/default/files/publications/OSHA3192.pdf#page=19)
+show operator and customer positions. Use them as an activity reference.
+Measure the actual game actor and counter separately.
+
+A local classic PC III and Vice City study found that the stock shop
+register occupied just 14 triangles within a much larger store mesh.
+The bank camera model contained two distant assemblies. Visualise the
+source groups separately. Inspect all vertices, UVs and material names
+before choosing the connected set. Fit the camera by its mounting plate,
+then check where the lens points. Keep the bracket, hinge and housing
+together. A texture name alone identifies neither a complete assembly
+nor its working direction.
+
+In the same offline study, a warehouse bed had a collision box about
+4.97 m long. Reducing the bedding alone would leave an invisible obstacle.
+Compare box extents and seams with the walls before choosing the fit.
+Check the new route past the foot of the bed with an actor radius, then
+recheck the original building if the same model has another use. Confirm
+appliance feet sit on the cabinet, table legs meet the floor or rug and
+the smallest items stay inside the tabletop from the reverse view.
+
+The comparisons used locally supplied PC models, placement records,
+collision records and a fixed-light offline renderer. The tests covered
+triangle groups, support heights and sampled routes. They did not verify
+streaming, gameplay or dynamic lighting. No game files are included.
+
 ### Check what the reverse angle reveals
 
 A doorway still can make a well-stocked shop look convincing while hiding
