@@ -205,3 +205,39 @@ in both runs. The lighting differed, so this checks one depth sample only.
   The test recorded static draws in three 1536 × 1536 shadow maps and
   moving geometry in the nearest map. Submission counts alone cannot
   establish shadow alignment, temporal stability or frame cost.
+
+### Diagnosing horizontal lines on a road
+
+With the same Vulkan port at 2560 × 1440, lines stayed on the same screen
+rows when the camera turned. They appeared when a secondary lighting pass
+read a 1280 × 720 depth image. Both runs kept 8× MSAA, smooth gradients
+and vertical sync enabled, with FXAA off. The opening centre depth still
+matched, so checking one pixel missed the fault.
+
+* At half size, a destination pixel centre maps exactly to a boundary
+  between source rows. Flipping the vertical coordinate in floating point
+  and truncating it can alternate which row wins. On a flat slope this
+  changes the spacing between samples from two rows to one or three.
+  Normals reconstructed from these differences can produce visible stripes.
+* Test a linear depth ramp first. For each of 720 row centres, multiply
+  by the negative single-precision reciprocal of 720 and add one with a
+  single rounding. Multiply by 1440, truncate and compare with a regular
+  two-row step. Estimate the local slope on whichever side has the smaller
+  second difference, choosing the next row on ties. Upsample the absolute
+  slope error linearly at pixel centres. This predicted the final dark
+  stripe centred on rows 1070–1071, counting from zero.
+* In a fixed view, capture the same road with the pass enabled, disabled
+  and enabled again. Here the captures were scheduled at 12.5, 14.7 and
+  17.3 seconds after launch. For columns 1880–2364 and rows 808–917,
+  average RGB across each row and take the second difference of both
+  that signal and the prediction. Pearson correlation was −0.93 at half
+  size, +0.05 with the pass disabled and +0.08 with a full-size integer
+  texel fetch. The second difference of row brightness had a standard
+  deviation of 0.91, 0.31 and 0.29 respectively on an 8-bit scale.
+
+These are image checks using Python 3.11.8, Pillow 13.0.0 and NumPy 1.26.4.
+Changing resolution and addressing together leaves the performance cost
+and the effect of integer addressing alone unmeasured. For a smaller
+target, test an integer mapping with a consistent choice of source row.
+Startup waits and total tick counts under concurrent GPU load cannot
+establish steady frame times. Captures and integration code remain private.
