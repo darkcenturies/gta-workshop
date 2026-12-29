@@ -1404,3 +1404,37 @@ were documentation checks only. [GTA Flow](https://github.com/Dryxio/gta-flow/bl
 targets San Andreas and was skipped for these GTA III path checks.
 Licensed images, captured frames, game files, local integrations and
 review histories remain outside the public record.
+
+### Check what a partial animation actually drives
+
+On 27 December 2026 a GTA III classic PC study used a Windows x64 re3
+test build with the Direct3D 9 backend through DXVK on a separate desktop.
+A 32-node skin retained the original action names and simulation timing.
+One build showed nine new upper-body channels during a crouched shot and
+no replacement leg channels. A stale compilation unit survived an
+incremental build. Recompiling the consumers of the changed includes
+produced six leg channels as well. In two 282-frame gameplay recordings
+the ammunition count fell by one and the maximum measured boot drift
+across the stance transitions stayed below 0.003 world units. The sample
+covers one stretch of road and a pistol. A channel trace alone cannot show
+finger contact, muzzle alignment or support on stairs.
+
+To reproduce the check with permitted inputs, use a standing base, a
+short lowering motion and a partial action. Keep the host translation,
+fire event and loop clock. Match key times at raise, discharge and loop
+end. For a donor rotation above the first animated spine joint, compose
+its change from rest into that joint once. Check that the host mask
+actually contains it. Log each sampled clip and joint alongside the host
+action. Capture both feet and toe helpers **at draw time**, before pose
+restoration. Include the last upright frame, hold, shot and first upright
+frame after release. Start a new contact interval after a deliberate roll.
+
+The local conversion used the Workshop
+[ANPK reader](../tooling/source/workshop/production/animation_retarget.py)
+at revision `ef7a99894fbb` with Python 3.11.8. The LF-normalized source
+SHA-256 was `484ab30f65863f7ae42417e7920ec0c65d16658545bae58226df9c35ab806f07`.
+The [public motion tests](../docs/workshop/PRODUCTION.md#animation-contacts)
+cover decoding, clocks, topology and matrix streams. They cannot exercise
+a private runtime. All 19 synthetic checks passed.
+The game inputs, controller, build, recordings and
+derived motion data remain with their owners. No CLEO script was involved.
