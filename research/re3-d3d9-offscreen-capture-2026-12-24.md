@@ -995,3 +995,29 @@ give a perfect gap even when a ray missed. Across nine scripted routes
 the final run logged 2,113 vehicle poses, zero second-pass misses and a
 maximum reported gap of 0.000004 m. This measures the calculated contact
 points. Review the rendered wheels, steering and braking in motion too.
+
+## Matching a cutscene interior to a different cast
+
+On GTA III PC, the animation name, actor model and vehicle textures can
+have independent sources. A reference clip named for a prisoner can
+still drive the civilian model used on the street. In an isolated
+D3D9 through DXVK 3.1.1 recording at 960 × 540, all four seated actors
+kept their exterior models. The scene copy reused three materials from
+the active van. Changing the wall texture also changed the floor until
+the shared triangles received a separate tread material. Check the UVs
+and texture aspect ratio when changing a single mural to repeated tiles.
+
+The replacement arms still passed through the legs on two rigs. Sample
+wrist, elbow, hip and knee positions through the take. After adjusting
+the local joint rotations on the private clip, the shortest measured
+forearm-to-thigh centreline separation was 0.158 m over 61 samples on
+one rig and 0.177 m on the other. The hands were visible over both laps
+in the repeat recording. This measure alone cannot certify clearance
+of the sleeve surfaces. Check both benches and the cut back outside.
+
+For a rescue, log the pedestrian and vehicle together through approach,
+door animation, passenger attachment and departure. The first moving
+test continued to show a stationary getaway car after a successful
+6.8 s boarding sequence. The input fixture supplied pedestrian movement
+after the player took the wheel. Verify driving with vehicle input and
+retain the displacement check. Source data, film and logs stay private.
