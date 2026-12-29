@@ -173,6 +173,33 @@ attention. Avoid hiding it with a permanent invisible spacer. Inspect the
 actual mesh in profile. The [rig study](../../research/re3-sa-character-rigs-2026-10-04.md)
 records an open hand that passed a centroid test.
 
+### Field observation from a rigid handoff
+
+A GTA III PC engine build on Windows x64 used D3D9 through DXVK on
+an unswitched desktop. The initial close-up cut to a recipient whose
+wrist moved 52 cm relative to the body across 44 ms. Both samples fell
+after the edit. Review the first two frames of the incoming shot together.
+
+On the next take the wrist moved smoothly, but the receiving palm
+stopped about 24 cm from the prop centre. Inspecting the shoulder
+showed the torso leaning away during a close gaze task. Controlling
+the torso and glance separately let both participants reach. A later
+take met the distance goal while a thumb obscured the marking.
+
+The revised 1280 × 720 capture held the shot through contact. The
+largest sampled change for that wrist was 5.3 cm in 42 ms. This result
+belongs to one direct scene entry. The rigid fingers still relied on
+wrist orientation and withdrawal to communicate release. The diagnostic
+film was silent. Native presentation, other rigs and the preceding
+gameplay were outside this test. Source, inputs and recordings stay
+with their owner.
+
+To repeat the comparison with the exercise below, start with an
+unmodified take. Change one cue or joint group at a time. Pair the game
+clock with the evaluated shoulder, wrist, palm, object and camera at each
+sample. Compare both actors at the same instant, then have another
+viewer describe the exchange without the dialogue or shot plan.
+
 ### Worked exercise The last token
 
 A booth attendant offers a large brass token. A passenger hesitates,
