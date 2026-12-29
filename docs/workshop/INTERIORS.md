@@ -369,6 +369,29 @@ in footage gives no proof of where its model came from.
   Verify any borrowed material in the dictionary of its placed model,
   then test both the normal and alternate world draw paths when available.
 
+### Check what the reverse angle reveals
+
+A doorway still can make a well-stocked shop look convincing while hiding
+an important problem. Walk to the till and look back. An exterior texture
+on the back of a pane can show its lettering reversed. Inspect the shop
+front from inside and outside, including the recess, frame thickness,
+window sill, threshold and sightline above the stock. Identify a static
+street backdrop explicitly. It cannot establish a live view outdoors.
+
+In a home, follow the floor finish from the door to the main activity.
+A change of material can mark the edge of a small work area. Extending
+that finish over the entire room can erase the distinction. Check how
+many people the fixtures imply. A locker bank suggests a shared facility
+where one locker and a bag can suggest a single tenant.
+
+Check collision primitives individually. A classic PC III washer inspected
+in the generic collision file had eight spheres and no solid triangles.
+A triangle-only check could either reject that usable prop or let a route
+pass through it. Transform sphere centres with the placed model, include
+the radius and player clearance, and exclude shapes above head height.
+Check staff standing space behind the counter separately from the customer
+path. The latter can pass even if the worker spawns on the counter.
+
 ## Check the export and the walk
 
 1. **Read back the delivered files.** Compare transformed bounds, triangle
