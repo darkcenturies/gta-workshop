@@ -178,6 +178,44 @@ frequency. Record active overrides and compare ordinary visits across the
 time boundary before changing spawn rates. Game data and private integration
 details stay with their owners.
 
+### Separate a street incident from the reactions it causes
+
+A GTA III PC reconstruction on Windows x64, D3D9 through DXVK 3.1.1,
+showed a street mugging during the opening mission. On foot near the
+Portland end of the bridge, the player did not initiate the incident.
+The attacker selected a civilian, acquired the successful mugging flag
+and fled. The victim fought back. Both targeted each other during the
+fight. After the victim died, six distinct pedestrians investigated a
+dead pedestrian. Four were within two horizontal game units of the body
+in the same sample. Counting objectives as arrivals would overstate the
+crowd. The camera did not show every participant.
+
+To repeat the observation with a permitted build and matching symbols,
+record mission state, game clock, actor slot and generation, creation
+type, position, objective, target, action and investigation type on
+each sample. Count an investigation type only while the actor is in the
+investigation state. Old values can persist after the action ends.
+Use generation changes to exclude reused slots. Check both ends of a
+fight and distinguish a successful mugging flag from a money pickup.
+
+In a separate controlled stimulus in the same session, the built-in
+vehicle explosion cheat produced a sample with five ambient pedestrians
+fleeing a position and eight investigating explosions. This does not
+measure natural explosion frequency. In the x87 `f8142f1` source,
+compare vehicle and position-only events in `Explosion.cpp` with
+`CheckForExplosions` and the distance checks in `CivilianPed.cpp`.
+A collision alone did not establish a crowd trigger. For dispatch,
+compare `Accident.cpp` victim records and `Fire.cpp` reported fires
+with the separate checks in `CarCtrl.cpp`. Counting crashed vehicles
+cannot predict when a new emergency vehicle will arrive.
+
+The run used a separate unswitched desktop, redirected profile and
+read-only sampling at roughly 0.15-second intervals. An unavailable
+optional vehicle modification was omitted from the test profile.
+This was one mission session, without a retail comparison or a
+free-roam frequency test. Private symbols, player identity, traces,
+recordings and implementation are withheld.
+
 ## Rigs, menus, graphics and platforms
 
 11. **Vehicle poses are more than a readable IFP.** Actual bind rigs, SA animation
