@@ -369,6 +369,41 @@ in footage gives no proof of where its model came from.
   Verify any borrowed material in the dictionary of its placed model,
   then test both the normal and alternate world draw paths when available.
 
+### Review the existing art before adding a prop
+
+In a local classic PC GTA III and Vice City interior study, isolating the
+original store revealed a full bank of coloured tool cabinets behind a
+replacement lining. Removing that lining recovered both the storage and
+the colour on the far wall. Inspect a bare shell from the checkout as
+well as the entrance before covering a surface. Count the fitted objects
+separately from changes to the art on them.
+
+1. Check the original texture dictionary with the model in view. For
+   example, inspect the shop's existing adverts, packets, till face and
+   drawer fronts at source resolution. Recover the actual print with
+   its spacing, mask and wear. A redrawn font on an equally small
+   bitmap can still look foreign to the game.
+2. Inspect a whole sheet before cropping. On one 256 × 256 locker sheet
+   the top quarter contains separate short doors. A full-height strip
+   showed two doors and a second set of vents. Fit the lower door alone.
+   Check the latch and hinge side from close up.
+3. Look down the aisle at an angle. A shelf passing through an end panel
+   obscured a line of lettering. Fit the existing panel clear of the lip
+   and check that its back still meets the rack.
+4. Sample an existing painted tag over both bare and dirty plaster. In
+   the local III check, a hard alpha threshold lost the thin spray at
+   the edges. Keep the original mask, depth-test the paint against
+   furniture and check that transparent texels leave the wall visible.
+   Restore the previous drawing state. Repeat after exiting the room.
+
+For the comparison, render the original room, the fitted room and the
+revision at the same camera height, heading and field of view. Repeat
+at the counter and from the reverse side. The observations above used
+local PC archives and offline renders. The OpenLCS examples above
+informed the comparison. Native filtering, streaming under pressure and
+transitions still need a player test. The art and implementation stay
+with their owners.
+
 ### Check what the reverse angle reveals
 
 A doorway still can make a well-stocked shop look convincing while hiding
