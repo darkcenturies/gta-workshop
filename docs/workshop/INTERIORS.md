@@ -415,6 +415,18 @@ in footage gives no proof of where its model came from.
   Verify any borrowed material in the dictionary of its placed model,
   then test both the normal and alternate world draw paths when available.
 
+### Establish which doorway the footage uses
+
+Start before the fade. Save the district approach, the sign and relative
+positions of the walking entrance and vehicle shutter, then the first
+frame carrying the interior name. Check the original street placement
+and the project entry trigger separately. A classic PC III warehouse
+comparison showed the same courtyard entrance leading to markedly
+different layouts. Matching that door establishes the intended address.
+It cannot establish the interior model, its world coordinates or whether
+a separate instance is used. Keep the unpaired approach frames beside
+the interior comparison so a reader can verify the route.
+
 ### Compare apartments with different plans
 
 Choose the question for each pair of cameras. For a clothing change,
