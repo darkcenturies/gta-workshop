@@ -1301,6 +1301,33 @@ builds, voice and reference material, game-derived files and captured
 sessions are withheld. The public reproduction uses original synthetic
 inputs. No external authoring program is needed for the array checks.
 
+### Which textures does a prop actually use?
+
+An offline GTA III classic PC check found two dumpster models with the same
+vertex positions and triangle topology. The clean model selected by the map
+used one material. Its texture dictionary already contained five additional
+textures that this model never requested.
+
+To reproduce the check with permitted inputs, resolve the [active model and
+dictionary](../docs/workshop/MAPPING.md#start-with-the-running-version).
+Compare positions and triangle connectivity independently of material
+indices. Follow each triangle's material index to its texture name, then
+check the UVs on each panel. Hold the dictionary fixed and change only the
+model. In the supplied alternative, two triangles covered the lid and ten
+covered each of three tagged panels, out of 66 triangles in total. The
+graffiti appeared in an offline preview with the installed dictionary.
+This confirms the binding for that variant. A newly painted approximation
+would be an adaptation. The comparison cannot establish the exact model
+used during development.
+
+Check lettering against the artwork as well. The [prop catalogue](https://thegta.wiki/wiki/beta-content-in-gta-iii/props/)
+calls one dealership Otto's Auto Parts. The centre board in
+[Andrew Soosay's artwork](https://wikiassets.net/gta-wiki-aef1ab/images/45eaa9a3f1f020eb7a9b38c82098205b.webp)
+reads [Otto's Used Autos](https://thegta.wiki/wiki/ottos-used-autos/).
+The image supports the spelling. It leaves the original mesh and street
+location unresolved. No native game test was run. Licensed inputs and
+previews are withheld.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
