@@ -182,6 +182,33 @@ need a vertex at the neighbouring lamp to preserve the light gradient.
 long vehicle. Inspect the landing at night. A preview water surface does not
 establish swimming, buoyancy or changes to the water map.
 
+### Test a mission garage from both directions
+
+On a classic GTA III PC map, the shutter at Salvatore’s mansion still had
+its own placement and collision. Two faces of the surrounding masonry
+covered it. Two different collision faces blocked the drive. The first
+repair showed an open bay, but a full sector took precedence over the
+collision overlay at the same priority. Comparing the **mounted record by
+model name** against the exported record caught the invisible barrier.
+
+1. With a permitted game and map, trace the garage bounds, door rotation,
+   target vehicle and delivery condition in the mission script. Search for
+   every use of the garage handle. A later scene may drive a vehicle out.
+2. With the leaf open, intersect the fixed mesh and collision across the
+   opening. Test the floor all the way to the back wall. Count boxes
+   separately from indexed faces. Check neighbouring walls after the cut.
+3. Compare the effective model and collision bytes after launch, including
+   after a profile change. Confirm the loader’s rule for equal priorities.
+4. Use the actual vehicle length and approach angle. Test entry, a complete
+   stop, closure, acceptance and departure separately. Driving an AI vehicle
+   through a scripted opening cannot establish a player delivery.
+
+In a Windows x64 re3 test on 29 December 2026, D3D9 through DXVK on a
+separate desktop showed a Stretch entering and exiting in separate scripted
+runs. These tests establish clearance. A complete mission replay and the
+historical appearance of the entrance remain separate questions. The
+test assets, implementation, player reports and captures stay private.
+
 ## Liberty Campus
 
 **Separate a real opening from a hole.** Keep the subway visible as context
