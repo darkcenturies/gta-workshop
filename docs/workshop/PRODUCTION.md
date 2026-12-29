@@ -261,6 +261,28 @@ Keep a timing sample and repeat high-motion sequences for performance work.
 | Lamps trail a car | Follow a moving source through braking, fade and removal | Keep updating its position while it exists. Check for an orphaned light after removal. |
 | A whole tower glows | Compare unlit glass, masked rooms and opaque framing in a matched night view | Verify the actual UV mask and stable room selection across frames and distance changes |
 
+**When only some doorways disappear.** In a December 2026 GTA III PC
+x64 Direct3D 9 check, the missing entrances and tunnel panels in reported
+views shared a material pass. The three default world vertex shaders in
+[librw](https://github.com/Hezkore/librw/tree/e5e485b345b34557d5a4ae6020eaf848503edea4/src/d3d/shaders)
+used `vs_2_0`. The replacement pixel shader used `ps_3_0`.
+[Microsoft documents the hardware pairing rule](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/shader-model-3).
+Successful creation of each shader alone does not check the pair.
+
+1. Match the street view to a particular face and texture name. Check the
+   camera is outside the wall. A view from inside a closed shell can
+   expose an unfinished floor even with a working door.
+2. Check both compiled profiles. With permitted source and Windows SDK
+   FXC, run `fxc /T ps_2_0 /E main /Fh shader.inc shader.hlsl` on a
+   compatible world pass. Verify the shipped bytes, sampler, fog,
+   vertex alpha and lighting inputs. Check the draw result too.
+3. Repeat the same outside views with both builds. In 16 paired camera
+   checks the tested NVIDIA driver already drew the old doors and tunnel
+   panels. The compatible pair preserved them. This establishes a
+   portability correction. It leaves reproduction on the reporting
+   hardware open. A translated renderer was checked separately for
+   gameplay and save loading. Captures and game data stay private.
+
 For a HUD comparison keep the unscaled frame and inspect a nearest-neighbour
 enlargement. Sample opaque glyph interiors separately from the top and bottom
 of the gradient, outlines and offset shadow. Check narrow digits, large
