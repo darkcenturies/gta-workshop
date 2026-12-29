@@ -166,6 +166,22 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Check a proposed alternate ending
+
+Separate the design outline from the playable mission. For GTA III on PC,
+read each script's own mission offset table. Compare the selected mission
+from its start to the next start, or to the end of the file for the last
+mission. Check the mission identity before comparing bytes. Trace where
+input is read relative to the success condition, mission pass and credits.
+A button that only skips credits cannot select an earlier outcome.
+
+In an offline comparison of three GTA III PC scripts, the whole files had
+different SHA-256 hashes but the final 9,374 bytes matched. The first
+button check in that mission followed the start of the credits. Two sets
+of load-time edits ended before the mission. Also check shared script
+state and native overrides before drawing conclusions about play.
+No gameplay was tested. The scripts and project-specific edits remain private.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
