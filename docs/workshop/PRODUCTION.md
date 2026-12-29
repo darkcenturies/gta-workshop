@@ -410,6 +410,12 @@ silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
 
+Mapping five proposed dialogue windows across two GTA III captures showed
+how waiting for a player choice shifts the remaining cuts. Time each line
+after the choice from the start of its branch. Test both a prompt decision
+and a long wait. Leave room for the last consonant and for the subtitle
+to clear before the next cue.
+
 ### Match the recorded mix to the action
 
 For an effects test, exclude music before recording. With OpenAL Soft
