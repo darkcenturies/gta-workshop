@@ -197,6 +197,16 @@ Follow both routes through credits and cleanup. Check that the reward is
 paid once, markers disappear and the player regains control. Record where
 a test starts so a checkpoint run cannot be mistaken for a full playthrough.
 
+### Follow an impact through a scripted collapse
+
+A GTA III PC source review found two separate effects. The hit triggered
+one burst. The pedestrian's render pass checked the death animation flag,
+the affected body part and the effects clock before emitting further pulses.
+A scripted pose can bypass both the usual state change and its cleanup.
+Trace the state through the last moving frame and check that the effect
+follows the animated joint. Verify one emitter at a time, including on an
+intact model, and check that the alternate outcome produces no impact.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
@@ -399,6 +409,22 @@ the final encoded asset and check sample rate, channels, duration, level,
 silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
+
+### Match the recorded mix to the action
+
+For an effects test, exclude music before recording. With OpenAL Soft
+[loopback](https://github.com/openalext/openalext/blob/master/ALC_SOFT_loopback.txt),
+multiply elapsed simulation time in seconds by the sample rate. Round the
+cumulative count at each timestamp and subtract the previous total to get
+the number of stereo frames to render. This avoids drift from rounding
+each interval or timing slow video readbacks.
+
+Decode the finished clip and [measure both channels](TOOLS.md#measure-stills-and-sound).
+Check stereo layout, sample count, peak and RMS. Reject a silent effects
+track even when its duration matches. Compare the muzzle flash and impact
+with their separate source events and listen for both in the decoded mix.
+When they overlap, replay with each source isolated. Ambient audio alone
+can pass a level check while either cue is missing.
 
 ### Replace one sound without changing its neighbours
 
