@@ -436,6 +436,39 @@ collision records and a fixed-light offline renderer. The tests covered
 triangle groups, support heights and sampled routes. They did not verify
 streaming, gameplay or dynamic lighting. No game files are included.
 
+### Separate real shelves from their floor reflections
+
+In a local classic PC Vice City store study, a double-sided island looked
+roughly twice as tall as expected. Sorting vertices by height exposed two
+matching sets on opposite sides of the floor. The 40 triangles above the
+floor formed a complete sloping bin. Including its reflected geometry put
+half the stock underground or lifted the bin above the floor.
+
+1. Find the floor in the source model, before translating to the new room.
+   Accept a triangle only when all three corners belong to the assembly.
+   Check the caps, trim and base separately.
+2. Follow the top edge of each slope. The print ran in opposite directions
+   on the two faces. Set the vertical texture coordinate from height when
+   fitting new artwork. Check the centre seam and both ends. One end had
+   no inner skin, so a sign there read backwards from inside. Keep that
+   end plain and put any lettering on the closed end.
+3. For an open locker, include disconnected parts inside the same bounds.
+   One example had 43 connected triangles plus six more for the separate
+   pieces. Check the shelf and door from the hinge and from inside. Check
+   the clear floor in front of the projecting door.
+4. Compare a low island, a pair of opposed cabinets and a single wall unit
+   from the same corner. A double cabinet against glass can trap a stocked
+   face. A high island may hide the worker. Walk each available side, then
+   compare the operator, threshold and reverse views.
+
+The offline PC III and Vice City study used mounted model, texture and
+collision records, a C++17 placement check and fixed-light panoramas. Each
+of three alternatives was inspected from nine positions in each of two
+rooms, with six directions per position. A sampled route with 0.32 m
+clearance passed for all three. This verifies the sampled paths only.
+Actor movement, camera avoidance, streaming and dynamic light still need
+the target player. Local assets and implementation stay with their owner.
+
 ### Check what the reverse angle reveals
 
 A doorway still can make a well-stocked shop look convincing while hiding
