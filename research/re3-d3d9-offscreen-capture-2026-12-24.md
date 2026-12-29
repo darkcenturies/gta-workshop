@@ -977,3 +977,21 @@ script or CLEO validation was involved.
 Reproduce with locally permitted inputs. Game data, private code,
 recordings and machine logs stay with their owner. These observations
 cover the translated renderer and do not establish native D3D9 parity.
+
+## Checking close inserts and vehicle contact
+
+A second isolated PC run used D3D9 through DXVK 3.1.1 at 960 × 540.
+A clear sight line to a handheld object about 0.33 m away still produced
+an empty insert. A 0.07 m near plane for just that shot exposed a gap
+at the wrist. Check the fingers on the animated rig and restore the
+normal near plane at the cut. In a separate seated shot, four baked
+shadow surfaces crossed faces from a new camera angle. Inspect the
+scene copy from both directions before changing the motion or donor.
+
+On a pitched bridge, sample at each wheel, fit the chassis, then probe
+again beneath the inclined tyres. Count second-pass misses separately
+from the vertical gap to the sampled heights. A fallback plane can
+give a perfect gap even when a ray missed. Across nine scripted routes
+the final run logged 2,113 vehicle poses, zero second-pass misses and a
+maximum reported gap of 0.000004 m. This measures the calculated contact
+points. Review the rendered wheels, steering and braking in motion too.
