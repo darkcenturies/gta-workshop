@@ -415,6 +415,34 @@ in footage gives no proof of where its model came from.
   Verify any borrowed material in the dictionary of its placed model,
   then test both the normal and alternate world draw paths when available.
 
+### Test the sign and the room from both sides
+
+In a PC Vice City archive, a 64 by 256 masked image with two triangles
+was lying flat. Looking only for upright models or filenames containing
+"stand" missed it. Inspect the alpha channel and the local UV orientation.
+An existing cutout can take a shop's own printed offer at hand height.
+Look across the counter at the silhouette. High-contrast boxes visible
+through the mask can obscure the joke. Move the stock along the same shelf
+and check its outer edge. Keep any lettering below the counter lip when
+the other side would show it backwards. Look from the operator's eye
+height and from the incoming player's path.
+
+In a PC III warehouse test, the floor changed finish in front of the bed
+without a step, threshold or wall. Trace the original slab to its edges
+in plan. Try one continuous finish first. A rug can sit on that floor.
+A short backsplash can run between worktop and cupboard without carrying
+tile around the corner or across the floor. Turn back towards the door
+to inspect the junction of the interior and the street facade. Here the
+ceiling ended on a diagonal about 36 cm short at one corner. Extending
+only the wall finish left a strip of exterior plaster visible. Inspect
+the shared vertices at floor, wall and ceiling together. Leave the door
+opening and exterior collision intact.
+
+These observations used local model and dictionary inspection, a CPU
+camera comparison and an MSVC x64 D3D9 compile check. Confirm the masked
+edge, depth order, moving camera and door traversal in the player.
+Keep licensed images and private room layouts local.
+
 ### Review the existing art before adding a prop
 
 In a local classic PC GTA III and Vice City interior study, isolating the
