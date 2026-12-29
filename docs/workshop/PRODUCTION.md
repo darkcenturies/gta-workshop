@@ -168,6 +168,23 @@ A script that selects which pedestrians appear does not identify the
 model and texture loaded for a given slot. Keep that attribution open
 until a specific credit or a matching file pair resolves it.
 
+Follow shared author credits when a catalogue title omits the outfit.
+For example, the [evening dress listing](https://www.gtaall.com/gta-san-andreas/skins/209172-girl-in-evening-dress-1.html)
+credits Ladno. The full-length shot rules out that skirt, but the same
+author's gallery leads to [Brunette Girl](https://www.gtaall.com/gta-san-andreas/skins/201648-brunette-girl.html)
+by ladno and dead bird. The V ending above the waist fastening, fitted
+legs and pointed heels match the street footage visually. Compare all
+three views before relying on a cropped thumbnail.
+
+The [LibertyCity archive](https://libertycity.net/files/gta-san-andreas/182858-brunette-girl.html)
+from 25 October 2022 passed ZIP CRC checks. It contains only
+`brunet.dff` (512,754 bytes, RenderWare clump) and `brunet.txd`
+(180,488 bytes, texture dictionary). Both root chunk lengths plus
+their 12-byte headers equal the respective file sizes. The ZIP SHA-256
+is `50280afcd1cf7e3c8c3d20300084d84a3b5517e9d3505778b27dbfe7707b2123`.
+These checks identify the public download. The video's installed
+file hashes and pedestrian slot remain unknown.
+
 ## Photosculpture
 
 Use a permitted original face, object or building. Record which details
