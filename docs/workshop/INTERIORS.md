@@ -335,6 +335,40 @@ text as an executed tutorial. Text by itself establishes no spoken line.
   and reflective trim. Match weather, camera and renderer settings.
   Retain a neutral comparison before adding a colour grade.
 
+### Give a room a local identity at the right resolution
+
+Measure one comparable fixture at a time. In the PC San Andreas interior
+archive the three `CJ_HOBBY_SHELF` variants in Zero's shop have local mesh
+bounds about 0.59 m deep and 2.24 m tall. The narrow unit spans about
+0.75 m and the wide units about 1.51 m. The third uses fewer, taller
+openings. Inspect `MODEL_BOX1` separately. Several 128 × 128 package
+faces give one short row the appearance of mixed stock. Check the
+placement and transform before taking the local axes as world axes.
+
+By comparison, the inspected OpenLCS PC `pm_phil_shopint` uses six
+`pm_cardbox` and four `pm_gunbox` designs at 32 × 32 each in
+`philgunshop`. The apartment `TonisAptInterior1` uses 32 × 32 surfaces
+for the welcome mat and sink and 64 × 64 for dark wood in
+`LDS_GEN_SAFEH`. Verify the local dictionary and any replacements.
+These measurements describe particular installations. A similar shelf
+in footage gives no proof of where its model came from.
+
+- Match the visible pixel density on a box, its side and the price strip.
+  Compare them at arm's length and across the room with the target filter.
+  A small label can occupy part of a larger texture sheet.
+- Give stock a reason to thin out. Leave a gap, face one package sideways
+  or show the backing where the last item sold. Look along the aisle as
+  well as straight at the rack. Check lips, supports and shadow under each
+  tray. Keep the route and reverse camera clear.
+- Give the room one original detail a player can read in passing. A shop
+  joke can refer to an item actually sold at that counter. A ticket,
+  sleeve and wall poster can connect parts of a home. Check whether the
+  idea survives at gameplay distance with the player in front of it.
+- Recheck the exported props with the room. Include decorative geometry
+  when checking walking clearance, even when it has no collision.
+  Verify any borrowed material in the dictionary of its placed model,
+  then test both the normal and alternate world draw paths when available.
+
 ## Check the export and the walk
 
 1. **Read back the delivered files.** Compare transformed bounds, triangle
