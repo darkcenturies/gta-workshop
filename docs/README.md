@@ -8,6 +8,7 @@ Choose a task or research question rather than a developer's product.
 | Find a tool or upstream reference | [Reference catalog](workshop/CATALOG.md) | [Dryxio inventory](../research/dryxio-catalog.md) |
 | Review a production change | [Production guide](workshop/PRODUCTION.md) | [Review record](workshop/PRODUCTION.md#review-record) |
 | Fit or review a building interior | [Interior guide and diagram](workshop/INTERIORS.md) | [Room review sheet](workshop/INTERIORS.md#room-review-sheet) |
+| Direct and animate a scene | [Animation curriculum](workshop/ANIMATION.md) | [Worked exchange](workshop/ANIMATION.md#worked-exercise-the-last-token) |
 | Change a street, landmark or district | [Map editing field guide](workshop/MAPPING.md) | [Review sheet](workshop/MAPPING.md#review-sheet) |
 | Find and run Valkyrie tools | [Named tools](VALKYRIE-TOOLING.md) | [Reference routes](workshop/CATALOG.md), checks and limits |
 | Analyze GTA development evidence | [Nine standalone tools](VALKYRIE-DEVELOPMENT-TOOLS.md) | [Findings](../research/gta3-native-methods-2026-10-11.md) |

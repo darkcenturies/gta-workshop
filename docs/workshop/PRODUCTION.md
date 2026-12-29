@@ -204,6 +204,10 @@ boarding, vehicle replacement and mission retry before generalizing.
 
 ## Animation contacts
 
+Start with the [animation curriculum](ANIMATION.md) for staging, acting,
+physical contact and review. Use the [worked exchange](ANIMATION.md#worked-exercise-the-last-token)
+to practice diagnosing an edit that hides a broken transfer.
+
 Record skeleton revision, rest matrices, local axes, time units, root motion
 and track naming. Compare first, last and intervening keys. After a crop
 verify retained non-root tracks and a strictly increasing clock. Mark heel
