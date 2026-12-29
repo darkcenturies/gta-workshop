@@ -109,6 +109,40 @@ names. For example, [CREATE_COLLECTABLE1](https://github.com/Polarrrris/reSA/blo
 reads three parameters and returns without creating a pickup. Verify a
 pickup by collecting it and checking the resulting state change.
 
+### Diagnosing flicker and missing models
+
+Follow-up on the same Windows Vulkan build, 29 December 2026.
+
+* Compare placements at full detail with distant proxies disabled. A prefix-only
+  LOD filter missed five island meshes whose names contained the marker later.
+  They occupied the same space as streets. Check identical placements and
+  coincident, same-facing triangles in world space with cyclic indexing.
+  Keep opposite windings, different surfaces and shared mesh instances under
+  review. A normal map pass cannot distinguish every intentional decal.
+  Independently check mip levels during a slow pan. Single-resolution opaque
+  textures can shimmer even when depth is correct.
+* Preserve time windows and the draw-last, additive and depth-write flags
+  where the source and [loader](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/Core/FileLoader_overlay.cpp#L452-L474)
+  agree. A test that added 22 timed objects crashed in AddTimeModel. The
+  [time model pool](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/ModelInfo/ModelInfo.h#L38)
+  has its own 169 slots. Replacing an equal number of unused timed entries
+  in an isolated replacement world restored loading. Replacing ordinary
+  entries alone could not free these slots.
+* In vehicle tests, inspect the front-right wheel hierarchy and measure
+  tire contact on the actual road. A donor wheel scaled to its old external
+  wheel convention sank into the road. Native sizing and the original paint
+  palette corrected contact and colour in the sampled view. A matching
+  numeric colour index can refer to a different RGB value in the other game.
+* Test animation and camera origins separately. Applying a one-unit actor
+  offset to the camera as well put faces below the frame. Preserving the
+  authored camera origin while applying the offset only to the cast restored
+  framing. Check at several times and through a skip back to player input.
+  A texture lookup count cannot establish framing or timing.
+
+These are isolated loading, native rendering and input checks. Full map
+coverage, all lighting conditions and general mission compatibility remain open.
+No private art, scripts, character data, recordings or integration code included.
+
 These observations apply to the pinned Windows experiment. No other build,
 save round trip or full campaign was verified. Private inputs, implementation
 and captures remain with their owner.
