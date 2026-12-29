@@ -216,6 +216,35 @@ This was one mission session, without a retail comparison or a
 free-roam frequency test. Private symbols, player identity, traces,
 recordings and implementation are withheld.
 
+### Verify the trigger before calling a behaviour a backport
+
+For GTA III PC, trace the selection, reaction and exit separately. Review
+of [dpteam/reSA, San Andreas 1.0 US](https://github.com/dpteam/reSA/tree/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329),
+a fork of [gta-reversed](https://github.com/gta-reversed/gta-reversed),
+found three useful distinctions.
+
+- [Vehicle damage](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Events/EventHandler.cpp#L2508-L2548)
+  can select [road rage](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexRoadRage.cpp#L85-L167).
+  Check leaving the car, facing the target, gesturing and returning to traffic.
+  Selection weights and gesture compatibility require separate checks.
+- [Patrol scanning](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexWanderCop.cpp#L168-L217)
+  tests range, facing, visibility and activity before sending paired chase
+  and flee events. It does not require witnessing a particular theft.
+  Compare the existing Vice City option in x87 `f8142f1`, `CopPed.cpp`,
+  before installing another pursuit routine.
+- [Escape by any means](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexFleeAnyMeans.cpp#L150-L214)
+  checks separation from the threat and a nearby vehicle ahead. The
+  [theft task](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexStealCar.cpp#L73-L135)
+  handles entry, timeout and driving away. The
+  [wandering criminal scan](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexWanderCriminal.cpp#L9-L42)
+  still calls the original executable. A mugging-specific trigger would
+  require its own evidence or explicit attribution as an adaptation.
+
+Reproduce the source review by following the linked handlers into each task,
+including failed entry and lost targets. No San Andreas executable, new port
+or comparative gameplay trial was run for this review. The preceding GTA III
+observations are baseline evidence only. Private integration details stay local.
+
 ## Rigs, menus, graphics and platforms
 
 11. **Vehicle poses are more than a readable IFP.** Actual bind rigs, SA animation
