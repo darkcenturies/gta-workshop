@@ -6,6 +6,7 @@
   "return_policy": "Every originating task returns committed public-safe methods, results and useful failures.",
   "production": {
     "field_guide": "docs/workshop/PRODUCTION.md",
+    "animation_curriculum": "docs/workshop/ANIMATION.md",
     "field_cases": [
       "reference-alignment",
       "vehicle-materials",
