@@ -942,3 +942,111 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+## Checking hand contacts and restored props in motion
+
+A GTA III PC re3 Windows x64 check used a 960 × 540 D3D9 camera through
+DXVK on a separate, unswitched desktop. Python 3.11 and the Workshop
+ANPK reader and classic rigid rig helpers at `ef7a998` were used for
+the pose comparison. The Dryxio catalog informed the workflow. No CLEO
+script or CLEO validation was involved.
+
+1. With a permitted local pedestrian IFP, run
+   `python valkyrie.py run workshop/deploy/ifp-motion.py -- <ped.ifp>`.
+   Record the clip length and root travel, then evaluate the target rig
+   from the upper arm through the wrist at several times around contact.
+   In one strike the wrist reached about 1.11 m forward at 180 ms and
+   only 0.35 m at 400 ms. A cue near the latter time followed the
+   withdrawal. Measure this again for each rig and blend.
+2. Check the actual moving hand against the handle. Test both low and
+   high frame rates and skips on either side of the transfer. Never
+   infer screen contact from unblended residuals. A separate handheld
+   prop was legible in a close shot, but the actor's face was cropped.
+   A wider lens position kept the face and the object together.
+3. Before declaring a prop missing, compare all atomics and collision
+   under renamed map entries. Three apparent omissions already had
+   equivalents. Trace the active DAT, image, definition, instance,
+   material dictionary and collision. A site with valid offline ground
+   intersections rendered as open water. A second site showed the
+   fittings clearly. A market stall hid another object from one side.
+4. An interior camera can see a room with no working entrance. Test
+   both transfers and record the actor's settled height separately from
+   the camera. One round trip measured 58.86, 27.49 and 58.86 m.
+   This checks access. It cannot certify every path inside the room.
+
+Reproduce with locally permitted inputs. Game data, private code,
+recordings and machine logs stay with their owner. These observations
+cover the translated renderer and do not establish native D3D9 parity.
+
+## Checking close inserts and vehicle contact
+
+A second isolated PC run used D3D9 through DXVK 3.1.1 at 960 × 540.
+A clear sight line to a handheld object about 0.33 m away still produced
+an empty insert. A 0.07 m near plane for just that shot exposed a gap
+at the wrist. Check the fingers on the animated rig and restore the
+normal near plane at the cut. In a separate seated shot, four baked
+shadow surfaces crossed faces from a new camera angle. Inspect the
+scene copy from both directions before changing the motion or donor.
+
+On a pitched bridge, sample at each wheel, fit the chassis, then probe
+again beneath the inclined tyres. Count second-pass misses separately
+from the vertical gap to the sampled heights. A fallback plane can
+give a perfect gap even when a ray missed. Across nine scripted routes
+the final run logged 2,113 vehicle poses, zero second-pass misses and a
+maximum reported gap of 0.000004 m. This measures the calculated contact
+points. Review the rendered wheels, steering and braking in motion too.
+
+## Matching a cutscene interior to a different cast
+
+On GTA III PC, the animation name, actor model and vehicle textures can
+have independent sources. A reference clip named for a prisoner can
+still drive the civilian model used on the street. In an isolated
+D3D9 through DXVK 3.1.1 recording at 960 × 540, all four seated actors
+kept their exterior models. The scene copy reused three materials from
+the active van. Changing the wall texture also changed the floor until
+the shared triangles received a separate tread material. Check the UVs
+and texture aspect ratio when changing a single mural to repeated tiles.
+
+The replacement arms still passed through the legs on two rigs. Sample
+wrist, elbow, hip and knee positions through the take. After adjusting
+the local joint rotations on the private clip, the shortest measured
+forearm-to-thigh centreline separation was 0.158 m over 61 samples on
+one rig and 0.177 m on the other. The hands were visible over both laps
+in the repeat recording. This measure alone cannot certify clearance
+of the sleeve surfaces. Check both benches and the cut back outside.
+
+For a rescue, log the pedestrian and vehicle together through approach,
+door animation, passenger attachment and departure. The first moving
+test continued to show a stationary getaway car after a successful
+6.8 s boarding sequence. The input fixture supplied pedestrian movement
+after the player took the wheel. Verify driving with vehicle input and
+retain the displacement check. Source data, film and logs stay private.
+
+## Did an animation play, move the body and reach the shot?
+
+In an isolated Win64 D3D9 capture through DXVK at 960 x 540, a prop
+handoff looked plausible in sampled stills. Stepping through the edit
+showed the receiving wrist moving 0.52 m relative to the body between
+two consecutive captured poses 44 ms apart. Both images came from
+the same camera after the cut. In a separate dialogue test, a moving
+animation track belonged to someone outside the frame for the entire
+gesture. That can be intentional during a reaction shot.
+
+Pair each recorded frame with the game clock, actor, expected action,
+all live animation layers, playheads, blend weights, and final joint
+positions. Log once per layer but measure a joint once per actor and
+sample. Compare wrists relative to the torso or root, feet against
+the supporting surface, and props against the grip. Inspect both
+sides of each edit, including the first two samples of the new shot.
+Record the actual sample interval. The encoded frame rate can differ.
+
+Use the camera projection to reject off-screen candidates. A projected
+point inside the frame still needs a pixel check for occlusion, bars
+and subtitles. Compare the filmed action to the intended action at
+normal speed before approving it. A deliberate hold can have a fixed
+playhead. A changing playhead can drive no visible bones.
+
+For comparison, Epic's [Rewind Debugger](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-rewind-debugger-in-unreal-engine)
+demonstrates synchronized track inspection in another engine.
+Kovar, Schreiner and Gleicher describe how to treat foot contact as
+an interval in [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Papers/Gleicher/Mocap/cleanup.pdf).
