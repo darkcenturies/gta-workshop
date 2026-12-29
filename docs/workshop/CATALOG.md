@@ -84,6 +84,7 @@ Use the [production guide](PRODUCTION.md) to plan a comparison and the
 
 Use the [map editing field guide](MAPPING.md) to choose a test.
 
+- [Interior fit](MAPPING.md#interior-fit) covers [room plans, sections, fitted fixtures and two-way camera checks](INTERIORS.md) for new and existing rooms.
 - [Police headquarters](MAPPING.md#police-headquarters) covers stacked access and deck lighting.
 - [Liberty Campus](MAPPING.md#liberty-campus) covers intentional openings, pickup clearance, [continuous stone bands](MAPPING.md#wrap-the-stonework-around-a-stepped-building) and [verge seams](MAPPING.md#match-lawns-and-curved-pavements).
 - [Hospital driveway](MAPPING.md#hospital-driveway) covers physical seams and material joins.

@@ -1,0 +1,439 @@
+# Fit an interior to its building
+
+[Map field guide](MAPPING.md#interior-fit) · [Asset discovery](EXAMPLES.md#change-a-map-or-traffic-route) · [Review sheet](#room-review-sheet)
+
+A player who crosses the street, enters a shop and turns around should still
+know which window faces the street, where the counter stands and how to get
+out. A player looking at the counter should recognise the shop's equipment
+at normal camera distance. Test those two things before adding more detail.
+
+Use this method for a new room, a conversion, a repair or a room inherited
+from an earlier version. Apply it separately to every address. It covers
+continuous walk-ins, interiors loaded through a door, mission sets and
+rooms shared by multiple entrances. For a filmed set, identify exactly
+which views and actions it supports.
+
+**Keep a blockout labelled as a blockout.** Flat boxes are useful for
+trying distances, loading, triggers and collision. A finished room needs
+evidence for the building fit, the visible assets, the light and the route
+through the exported scene. A working trigger answers only the interaction
+question.
+
+## Start with the problem
+
+| Symptom | First check | Evidence before sign-off |
+| --- | --- | --- |
+| The room could belong to any building | Place its plan over the occupied floor and its section through the street door | Door, exterior openings, roof and neighbouring spaces agree |
+| Several rooms look like the same box | Hide props and compare views from the doorway, main activity and exit | The route, use and sightlines distinguish the rooms |
+| Everything looks made of blocks | Compare one close, recognisable object with the supplied model and its materials | A fitted assembly with supports, working surfaces and detail at player scale |
+| The textures look right in a viewer but wrong inside | Check the loaded dictionary, UV scale, material tint and vertex colours separately | Matched unlit, lit and in-game views of the same surface |
+| Lamps look like floating squares | Inspect fixture geometry, mount, light source and lit surfaces | The lamp reads correctly from underneath, behind and across the room |
+| The player fits but the camera jumps | Walk back while turning and aiming under the lowest obstruction | A repeatable route with camera, head and collision clearance |
+| A port works in one profile | Resolve the active placement, model, textures, collision and script for each profile | Repeat with the change disabled, then reload the intended profile |
+
+## Survey before drawing
+
+1. **Identify the exact building.** Record the target game, edition, map
+   revision, active overrides, shop or unit, storey and occupancy. Mark
+   the public door and service door separately. Photograph the front,
+   sides, rear and roof where available. Include nearby obstacles.
+2. **Resolve what the game loads.** Follow the [running version](MAPPING.md#start-with-the-running-version)
+   through placements, definitions, models, textures, collision and distant
+   replacements. Inspect the geometry of every candidate. A name containing
+   “interior” might describe an alley or a window display. Trace separate
+   doors, stairwells, neighbouring shops and cutscene duplicates.
+3. **Choose a local frame.** Put the origin at a measured threshold or an
+   equally stable landmark. Record the outward direction, up axis, units,
+   model pivots and complete transforms. Verify a second point off the
+   door axis to catch a mirror or rotation error. Preserve original coordinates
+   alongside any coordinates used to stage an isolated room.
+4. **Separate evidence from proposals.** Mark each item measured, visible
+   in a reference, inferred or newly designed. Give every reference a
+   source, date or timestamp and viewpoint. One image constrains a silhouette
+   much better than it constrains depth. Check a second view independently.
+5. **Choose the comparison set.** Start with occupied interiors of the
+   same game, district, era and use. Collect the view through the door, a
+   close view of the principal activity, the reverse view and a lighting
+   comparison. Establish material wear, trim heights, fixture density,
+   furniture scale, colour range and how dark recesses become.
+
+## Fit in plan and section
+
+![A synthetic shop plan leaves a rear yard clear. A section checks the threshold, camera, hanging lamp and floor above.](interior-fit.svg)
+
+The figure is an editable synthetic example. Its proportions illustrate
+decisions and supply no game measurements.
+
+### Draw the usable volume
+
+Trace the **inside** face of the usable walls at each occupied height.
+Deduct wall thickness, party walls, alleys, yards, lift shafts, service
+voids, stairs and any independently occupied room. Follow stepped or
+angled boundaries. Slice through the door, the deepest furnished point
+and every level change. Mark floor build-up, sills, lintels, beams,
+ceilings, balconies, the next floor and the roof. Include the thickness
+of signs and light housings on both sides of a wall.
+
+A bounding box helps find candidates. It encloses empty space over a yard,
+under stairs and at a setback. Compare the transformed **faces and solid
+volumes** against the available region. Checking just the corners misses
+a wall that spans a concave notch. Check edge crossings, enclosed holes
+and the volume between consecutive height slices. Inspect the render mesh
+and collision independently. Record the worst intrusion with its position,
+depth and owner. Preserve space around the public doorway for the leaf,
+hinge, player, camera and two-way approach.
+
+For a separate room, move a copy of the complete exported room back into
+the building's coordinates for review. Align the entrance, then check
+the remaining doors, windows and stairs without realigning to each one.
+An exterior-to-room transform should round-trip the threshold and a second
+landmark. A convenient staging altitude says nothing about fit. If only a
+single doorway is known, label the unobserved depth as an assumption.
+
+Use judgement where the façade is a painted approximation. Preserve the
+established street rhythm and sightlines. Document a blind window, split
+unit or deliberate scale cheat in the section, with the reason, affected
+views and honest limits. If the fit fails, shorten a back room, move a
+partition, reduce inventory or pick a more suitable site. Keep people,
+stairs, counters and doors at believable scale. Resolve protrusions before
+approving the shell.
+
+### Try a failure that corner checks miss
+
+On paper draw a 12 by 9 unit floor with its origin at the front left.
+Reserve the rear notch from x 5 to 8 and y 6 to 9 for an open yard. The
+outer rectangle has area 108 and only 99 units of floor remain. A stock
+shelf from x 4 to 9 and y 7 to 8 has four corners on legal floor. It still
+occupies three square units of the yard. Split it at the returns or move it
+to a continuous wall. Then give the shop a ceiling at 3.2 and a beam with
+underside at 2.4. A hanging fitting dropping 0.6 from that beam reaches
+1.8 above the floor. Check its lowest point against the actual actor and
+camera paths. These numbers belong only to this exercise.
+
+## Break up a square room with purpose
+
+**Keep the footprint the building supports.** A rectangular shop can feel
+convincing. Repeating four uninterrupted walls, a centred door, a centred
+aisle, matching rows of props and a uniformly bright ceiling makes very
+different addresses feel interchangeable.
+
+Work from the activity. Trace customer, occupant, staff, delivery and
+mission routes before placing furniture. Mark where people turn, wait,
+sit, reach, watch, take cover or pass each other. Decide what the public
+can see immediately and what a turn should reveal.
+
+| Existing constraint | Architectural response | Check from the player's view |
+| --- | --- | --- |
+| Deep narrow storefront | Recess the entrance behind a display, run sales along one wall and turn the counter toward the door | The player sees the service point and can turn back beside the queue |
+| Wide rectangular room | Use a side bay, a short return wall or a group of booths to define smaller occupied areas | The far wall no longer reads as one empty strip |
+| Rear alley, column or stair core | Wrap storage around it, leave a staff passage and use the reveal for shelving | The feature has thickness, support and a purpose on both sides |
+| High ceiling | Expose a beam or soffit above service space, retain height over the busy route | Fixtures have mounts and the camera clears them on the return |
+| Small home above a garage | Screen the bed from the entry, group wet services, put storage in a recess and orient seating to light | The wardrobe opens into usable standing space |
+| Industrial bay | Keep the vehicle sweep clear, use structural bays and a glazed office or loading recess | Office access, shutter travel and the vehicle's turning path coexist |
+
+Make two plausible plans for a disputed room. Compare the same entrance,
+interaction and reverse cameras. Test one in **silhouette** with materials
+and loose clutter hidden. A strong plan already gives the player a
+foreground edge, a readable activity in the middle and a more distant
+landmark or destination. Check the ceiling and floor plan together.
+A change of finish can reinforce a real boundary. Avoid gratuitous
+zigzags, random rotations, arbitrary steps, striped borders and glowing
+trim used to hide an empty shell. Preserve straightforward rooms when
+the building and reference call for them.
+
+## Find real assemblies before modelling replacements
+
+Search the target game first. Inspect suitable interiors, cutscene sets,
+nearby businesses and related locations in other permitted sources.
+For classic GTA work this can include III, Vice City, San Andreas and
+Liberty City Stories where the relevant inputs and tools are available.
+Record which game, version, archive, model, material and texture provide
+each piece. Check permissions before using or distributing any material.
+
+1. Inspect the actual geometry and dictionary together. Look inside large
+   combined meshes for furniture, fittings and architectural modules.
+   Inspect both sides, the underside, the silhouette and how each part
+   attaches. A filename match or a texture thumbnail is a lead.
+2. Prefer the intact assembly. Preserve the counter front, top, end panels,
+   trim, register and fittings, or the lamp stem, mount, housing, shade,
+   lens and any visible cable. Preserve meaningful local pivots. Separate
+   unrelated pieces by connectivity, material and position, then verify
+   against a view of the complete source.
+3. Fit it to measured landmarks. Undo any transform already baked into
+   the source before applying the new placement. Check scale against a
+   door, a seat and a hand contact. Shorten a modular run at a joint.
+   Avoid stretching stools, taps, light shades or printed graphics.
+4. If a candidate fails, record the reason. Examples include an unusable
+   angle, incompatible scale, unsupported material, the wrong period or
+   missing permission. Author the missing shell, junction, trim or unique
+   prop to the target's construction and texture language. Keep a record
+   of which surfaces were retained, adapted and newly drawn.
+5. Prove one complete, distinctive view before repeating the technique
+   around the room. Include the fixture, its attachment, the supporting
+   wall or furniture, nearby small objects and their lighting. Compare
+   the source, fitted asset and exported result side by side.
+
+### Worked example from a classic PC club
+
+An early approach used invented strips, luminous patches and simplified
+furniture. The useful change was to inspect each working group. A GTA III
+frontage, upholstery, bottle racks and signs established locality. A Vice
+City stage, curtains, suspended lights and small tables supplied recognisable
+silhouettes. San Andreas counter fittings, stools, register and wall lights
+completed the service area. The shell still needed custom junctions,
+clearance, stairs and collision. Booths, a raised staff area and a separate
+performance space broke up a largely rectangular plan.
+
+For a shop, apply the same reasoning to the door display, till, product
+shelving, stockroom and staff access. For an apartment, study the wardrobe,
+wash area, seating, bedding and everyday clutter as groups. Carry over the
+method and the target game's visual character. Choose props appropriate
+to the new address.
+
+## Follow the actual doors
+
+Inventory the front, back, yard, kitchen, staff and mission entrances.
+Draw them on the same plan. Give each one its own row, including a door
+that remains locked or appears only during a shot.
+
+| Question | What to identify |
+| --- | --- |
+| What is the player looking at? | Original frame, recess, threshold, separate leaf, handle, window, sign, lamps and visible surfaces on the far side |
+| What can move? | Pivot and axis, opening direction, heading limits or slide vector, hinge or guide, door thickness and movement controller |
+| What stops a person? | Independent collision on the building, leaf, steps, other room, invisible barriers and mission state |
+| Who owns access? | Normal gameplay object, garage controller, script handle, temporary animated prop, security gate or transfer trigger |
+| Who may pass, and when? | Staff, guard, player, escort or vehicle in ordinary play, cutscene, mission, failure, retry and reload |
+
+Retain an existing door assembly when it fits. Check the original game
+objects and the matching engine implementation first. Trace the model from
+the placed world **and** the script's object table. A leaf may be created
+at runtime even when no placement exists. Inspect the pivot in the model's
+frame hierarchy, compare the actual collision shape with the visible mesh
+and measure the closed gap on both sides. A door-shaped texture cannot
+replace a working leaf.
+
+### Choose the access behaviour
+
+- **Continuous walk-in.** Preserve an open passage where supported. If
+  it needs a moving leaf, give the building, frame and swept leaf separate
+  collision and check both approaches. Keep the route clear when the door
+  returns. A stock hinge or slider can be the right reference even if the
+  opening is elsewhere.
+- **Controlled door.** Keep the original object's handle and controller.
+  Resolve each actor's standing point, the path through the opening and
+  the condition that permits closing. Reserve space for an attendant to
+  step back and for the player to stand outside the swing. A staff member
+  passing through establishes staff access for that scene.
+- **Transfer to a separate room.** Use a real door and a plausible recess.
+  Match arrival position, facing, height and exit to that specific door.
+  Check walking out through a second exit, failed streaming, cancellation
+  and a return while an access rule has changed. A transfer can coexist
+  with a moving leaf. Test each independently.
+- **Scene-only or closed.** Preserve the designed restriction and visible
+  depth. Check how a cinematic prop takes over, when the world object
+  returns and whether collision, visibility and control recover after a
+  skip. Check later missions before sealing an apparently unused corridor.
+
+### Check the full swing and the next mission
+
+In a classic PC III review the main script created a separate rear door.
+Two early scenes hid the normal object while a cutscene used a different
+animated model. A later mission changed the heading of the original
+object. A standing script returned it when the area cleared. The front
+entrance could pass its walking test while the new rear wall crossed the
+later door's path.
+
+The reviewed PC III script has SHA-256
+`e4f809e770418842565c86d133edf88f42c85d61a4825d1322cd70c584d17e96`.
+For a read-only check on that revision, start at file byte 22570.
+The main script creates the object named `backdoor` and stores its handle
+in global byte 52. Resolve the name against the target's object table and
+definition file. Compare the visibility calls at bytes 208488 and 209237
+with the animated `LUDOOR` object in between. Follow the same normal door
+to the heading change at 373686 in `ASUKA1` and the return logic in
+`ASUK_DR`. These offsets identify the reviewed script only.
+
+The example hinge was at world x 891.00. At 90 degrees the collision box
+reached x 892.103. A replacement wall occupied x 891.10 to 891.20 at
+the same depth and height. This is a geometric conflict. No live mission
+failure was reproduced during the document review. The previous positive
+walking evidence covered the street entrance on a Windows x64 classic
+re3 build with D3D9 through DXVK 3.1.1 at 1280 by 720. It did not cover
+this rear route.
+
+To reproduce the reasoning with permitted inputs, trace creation, all
+reads and writes of the object handle, closest-object searches and cleanup.
+In a matching re3 tree inspect the handlers for creating an object without
+offset, changing visibility, attaching a cutscene animation, setting
+heading, rotating, sliding and setting collision. Check the garage
+controller separately. Read the resulting transform and collision state.
+A command can return a completion flag in an obstruction branch without
+achieving the requested pose.
+
+Transform the full leaf and its collision about the **actual hinge** at
+each scripted pose. For a slider sweep along the entire track. Include
+intermediate movement and the closing path. Sampled poses alone can miss
+a thin obstacle between frames. Use a continuous sweep or conservatively
+bound the motion between samples for a clearance claim. Test the wall,
+other leaf, jamb, handrail, actor path and camera at their real heights.
+Check a guard handoff, a second actor leaving, a mission skip, a blocked
+return and the later reuse of the door.
+
+## Separate shared mechanics from a port claim
+
+Compare a complete sequence in layers. For each timed beat record the
+visible action, the matching feature in the target game, the candidate
+source and the evidence still missing. A marker, a scene, the shop menu,
+the purchase rule and the voice track can each have a different origin.
+
+For example, the reviewed [reLCS radar code](https://github.com/revcs/relcs/blob/90f42b7fddacae3f91f14b187b957bf976b00db1/src/core/Radar.cpp#L1118-L1153)
+names hardware and clothing icons. Its [shop effect](https://github.com/revcs/relcs/blob/90f42b7fddacae3f91f14b187b957bf976b00db1/src/control/Script7.cpp#L321-L330)
+registers a light. Its [clothing pickup](https://github.com/revcs/relcs/blob/90f42b7fddacae3f91f14b187b957bf976b00db1/src/control/Script7.cpp#L1254-L1264)
+and [outfit commands](https://github.com/revcs/relcs/blob/90f42b7fddacae3f91f14b187b957bf976b00db1/src/control/Script4.cpp#L625-L645)
+cover different parts of a wardrobe. Inspect the relevant build options,
+script branches, text keys, inventory and save state to establish how they
+work together. The cited revision was read as a reference. A visual
+resemblance alone cannot establish that another project imported its code.
+
+As a second check, align script text labels with the matching language
+dictionary. In a reviewed local Stories script, the VIC4 objective sequence
+includes a shop, a sponsored firearm, a car and a respray. The English
+clothing labels describe a shirt icon and outfit availability at a home.
+The clothing controls distinguish browse, apply and cancel. A bike
+weight-shift instruction provides evidence for that input only. Pedalling
+and a charged jump require separate evidence. For an adaptation, record
+where the objective, weapon, price, location and unlock rule differ.
+
+The local Stories script checked here has SHA-256
+`2ab65c950b86f02078b56fbac10724c0bf90eb2329bddc7a480c98cc8a7a65d4`.
+Search for `VIC4O1A`, `A_VIC4`, `VIC4_61`, `VIC4_62`, `BENZ_H1`,
+`CLOTHA` and `HELP39` in the script and in the matching text tables.
+Check control flow and the target's button mapping before treating the
+text as an executed tutorial. Text by itself establishes no spoken line.
+
+## Preserve material and lighting relationships
+
+- Compare existing or adapted target textures first. Preserve texture
+  coordinates (UVs), repeat scale, seams, normals, vertex colours, material
+  groups, alpha masks, sidedness and filtering where applicable. Check labels,
+  cloth, tile joints and grain at walking distance. Inspect mapped corners
+  and cut faces. Rebuild a seam or trim piece where the source ends.
+- Compare unlit textures, material tint, baked vertex light and renderer
+  effects independently. Check the loaded dictionary for name collisions,
+  missing rasters, substitutes and distant versions. A familiar image on a
+  cube still has the silhouette of a cube.
+- Locate each source at a physical fitting. Check the visible emitter,
+  pool on a wall or floor, response on moving actors and any glow separately.
+  Aim a directional source from its actual lens and verify the pool hits
+  the intended surface. Check the reverse view for a floating glow.
+- If a wall stays dark beside a bright lamp, inspect its vertex spacing
+  before increasing intensity. Subdivide only where needed, preserve the
+  texture layout and carry the gradient across seams. Check for leakage
+  through the ceiling, a party wall and the exterior.
+- Compare the same views at noon and night with a moving character. Check
+  thresholds, daylight through windows, shadowed corners, dark clothing
+  and reflective trim. Match weather, camera and renderer settings.
+  Retain a neutral comparison before adding a colour grade.
+
+## Check the export and the walk
+
+1. **Read back the delivered files.** Compare transformed bounds, triangle
+   groups, draw indices, UVs, texture bindings, collision and placement
+   against the editable scene. Check renamed dependencies, model IDs,
+   area flags, visible and solid state, distant replacements and adjacent
+   rooms. Verify which files won in the target profile.
+2. **Exercise the actual route.** Follow the street approach, door,
+   arrival, activity, turn and exit in both directions. Check support under
+   the feet along each segment, headroom, step transitions, sloped surfaces,
+   the door swing and camera orbit. Repeat facing walls, backing out, aiming
+   and moving beside a companion. Test a blocked passage and a small gap in
+   a synthetic floor to make sure the checks can fail.
+3. **Test the activity.** Verify hands reach the counter or locker, props
+   meet surfaces, staff can reach their side, seated feet meet the floor,
+   and interaction markers work without trapping the camera. Include
+   the busiest mission state, interruption, failure, retry and skip.
+4. **Check transitions.** Revisit the street, neighbouring rooms and the
+   opposite side of the door. Test every paired exit, shared model,
+   inactive layer, save and reload where supported. Verify a stable return
+   after the last frame. Check for duplicate props, stranded player,
+   invisible collision, lost input or a light left on outside.
+5. **Compare like with like.** Record the unmodified control, reference,
+   proposed room and actual in-game result with matched cameras. Include
+   exterior context, first impression, activity close-up, reverse route
+   and night. Show unmatched views separately. A diagram, editor render,
+   scripted camera and freely controlled gameplay each answer different
+   questions. State which one was captured.
+
+A floor probe can pass inside a room that extends beyond the street wall.
+A player can walk under a pendant that catches the rotating camera. A
+preview can have an extra closing wall for navigation. Keep these tests
+independent. If a run hangs after recording movement, retain the movement
+observation and record the failed exit.
+
+## Review existing interiors
+
+Inventory addresses by source generator, placement, area and profile.
+Group repeated shells and identical prop arrangements for comparison.
+Prioritise rooms built from visible primitives, repeated dimensions with
+no survey, unexplained off-map staging, unresolved materials or untested
+doors. Retain proven artwork and successful mission behaviour. Recheck
+each instance at its actual site before extending a pass to a family.
+
+For each inherited room, preserve the previous view, name the specific
+failure, and choose the smallest corrective change. Replace a test that
+requires one arbitrary width or a centred aisle with the measured footprint,
+the actual route and the required clearances for that address. Keep the
+negative cases. Repeat the affected comparisons when placement, camera,
+geometry, lighting, renderer or profile changes.
+
+## Room review sheet
+
+Copy one sheet per address into the implementation owner's records. Link
+evidence for each claim. Mark unknowns and restrictions explicitly.
+
+~~~text
+Address, floor, intended use and target profile
+Build, renderer, active overrides and change-disabled control
+Reference IDs, timestamps, view direction and known uncertainties
+Measured building outline and floor section, coordinate frame and units
+Door transforms, threshold, lintel, window and second landmark residuals
+Each leaf | original model | controller | swing or slide | permitted users
+Front and rear approaches, guard marks, cutscene swaps and later mission use
+Exclusions, floor above and below, worst intrusion and proposed remedy
+Arrival, activity, staff and return routes with minimum clearances
+Two design options when disputed and reason for the selected layout
+Asset group | source and rights | retained parts | edits or rejection reason
+Original and exported appearance, texture scale, UVs, tint and lighting
+Unresolved dependencies, placeholder list and approved design exceptions
+Export readback, collision comparison, loaded files and control result
+Matched daylight, night, reverse and moving camera evidence
+Interaction, interruption, retry, return, save and reload results
+Target-specific verdict, failed checks and next corrective action
+~~~
+
+Use **blockout** when proxy geometry still carries the appearance.
+Use **art review** when the visible materials and assemblies are in place
+but the measured fit or runtime remains unproven. Use **verified** only
+for a stated scope with the required evidence. Record an inaccessible
+test as pending. An untested profile inherits no verdict.
+
+## Tools and evidence
+
+- The [world tools](../VALKYRIE-TOOLING.md#valkyrie-world) include
+  [world3d-index.py](../../tooling/source/workshop/deploy/world3d-index.py)
+  and [world3d-bounds.py](../../tooling/source/workshop/deploy/world3d-bounds.py).
+  Follow the [map guide](MAPPING.md#check-the-local-box-before-projecting-it)
+  to check local bounds before comparing placed geometry.
+- The [texture tools](../VALKYRIE-TOOLING.md#valkyrie-textures) include
+  [world3d-texture-audit.py](../../tooling/source/workshop/deploy/world3d-texture-audit.py).
+  Use the [wall test](TOOLS.md#test-the-wall-before-scoring-the-view)
+  for UV and surface checks. See [model](../VALKYRIE-TOOLING.md#valkyrie-models)
+  and [collision](../VALKYRIE-TOOLING.md#valkyrie-collision) support before conversion.
+- Consult the [authoring references](CATALOG.md#authoring), including the
+  [GTA Scout example](EXAMPLES.md#change-a-map-or-traffic-route). Record the
+  actual entry ID, tool revision, input identity, units and command used.
+  The examples establish a method. Verify tool support on the target.
+- The club example is a retrospective of a private classic PC GTA III
+  adaptation. No assets, executable, source art, private screenshots or
+  implementation are included. The diagram and numeric exercise are
+  original teaching examples. This review did not run a player.

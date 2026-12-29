@@ -30,6 +30,15 @@ maintainer's private workspace index, not this library. Public reference links
 must teach a relevant technique or support evidence, with original attribution.
 Historical findings may retain target names without becoming project navigation.
 
+For every new, inherited or converted interior, start with the
+[interior guide](docs/workshop/INTERIORS.md). Check the actual building
+in plan and section, inspect permitted existing fixtures and materials,
+and review the approach and return cameras. Trace all public and service
+doors through the original objects, scripts and later missions. Record
+each address separately.
+Label proxy rooms as blockouts until their visible art has been replaced
+and distinguish offline checks from in-game evidence.
+
 ## Mandatory return of findings
 
 Maintain reusable production methods and tools here. Start with

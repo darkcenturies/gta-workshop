@@ -4,6 +4,8 @@
 
 Start with the exact game, executable, asset revision and target behavior.
 For world surfaces and placements use the [map field guide](MAPPING.md).
+For a room or a staged interior, include the [building survey and room
+review](INTERIORS.md) in both the art and mission checks.
 Find previous observations in the [findings catalogue](../../research/gta3-public-findings.json).
 Keep the previous failure and the changed assumption beside every new trial.
 Rerun the affected checks when an input, winner, camera, rig or take changes.

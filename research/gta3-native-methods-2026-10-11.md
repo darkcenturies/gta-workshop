@@ -1086,6 +1086,7 @@ used permitted local inputs. They establish no claim of recovered design intent.
 
 | Case | What was reviewed or repeated | What remains open |
 | --- | --- | --- |
+| [Interior fit](../docs/workshop/MAPPING.md#interior-fit) | The classic PC club review separated a measured entrance, fitted fixtures and playable clearance. The [synthetic exercise](../docs/workshop/INTERIORS.md#try-a-failure-that-corner-checks-miss) independently exposes a plan error with four apparently valid corners. | Read back occupied volumes and repeat the camera turn and stable exit on the target build. |
 | [Police headquarters](../docs/workshop/MAPPING.md#police-headquarters) | Earlier sector comparison found four changed records of 145. This review repeated the deck geometry and light check. | Drive beneath and above the deck, then repeat at night. |
 | [Liberty Campus](../docs/workshop/MAPPING.md#liberty-campus) | Cross-sections of installed model and collision verified supports, passages and both recessed wall panels. The two pickup offsets come from the earlier script review. | Collect both pickups on fresh and existing saves. |
 | [Hospital driveway](../docs/workshop/MAPPING.md#hospital-driveway) | Repeated 399 transverse sample pairs on each of three surfaces and five travel lines. The largest step measured 0.00009253 units. | Actual wheel movement and night lighting. |

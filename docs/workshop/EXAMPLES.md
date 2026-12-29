@@ -51,6 +51,9 @@ and reasoning without exporting restricted logs or implementation.
 
 ## Change a map or traffic route
 
+For an interior, [survey the host building](INTERIORS.md#survey-before-drawing)
+and trace the original doors and mission states before replacing geometry.
+
 Start with the [map editing field guide](MAPPING.md). Pick the symptom,
 repeat a measurement on your own scene and keep one review sheet per profile.
 
