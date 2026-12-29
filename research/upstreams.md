@@ -258,15 +258,25 @@ an offscreen effects pass. To locate delays, time each handoff separately.
 * Keep the camera, game clock, weather and input sequence fixed. Reserve
   repeated screenshots for a separate visual check. Choose the sampling
   window in advance and investigate long frames separately.
+* Trace the counter behind the rate display. In this build the `fps` line
+  in `osw_linux.cpp` (line 1862) uses `CTimer::m_FrameCounter`. It counts
+  simulation steps. The simulation can stay near 30 steps per second while
+  the renderer draws several frames between steps.
+* To estimate average rendered frames per second, take two captures in the
+  same run after warmup. Subtract the hosted renderer's frame index at the
+  first capture from its index at the second. Divide by the seconds between
+  the two files' last-write timestamps. Use a long interval and check that
+  the counter did not reset. This estimate includes capture overhead and
+  cannot establish how many frames reached the display.
 
 Three 23-second runs skipped the same two scenes and held the same daytime
 road view at 2560 × 1440 with 8× MSAA, vertical sync on and FXAA off.
 Background GPU load changed after the first run, so the baseline was
 repeated immediately after the candidate. Taking the median of the last
-ten one-second rate reports in each run gave 29.85 frames per second for
-the candidate and 27.35 for the repeated baseline. The first baseline
-had measured 24.2. The baseline drift exceeded the 2.5 frames per second
-gap between the paired runs.
+ten one-second rate reports in each run gave 29.85 simulation steps per
+second for the candidate and 27.35 for the repeated baseline. The first
+baseline had measured 24.2. The baseline drift exceeded the gap between
+the paired runs. These reports cannot establish a rendering speedup.
 
 Only the candidate recorded individual phases. Six complete batches of
 48 frames fell inside the comparison window. Their mean elapsed times per
@@ -277,8 +287,8 @@ preceded the return upload and presentation.
 
 These wall times include queue delays. A 467 ms startup frame in the
 repeated baseline included 442 ms waiting on the render queue, with no
-reported streaming reads or pipeline builds. The different instrumentation
-and variable load prevent attributing the rate change to the transfer
-alone. Repeat both orders with identical timing and controlled load.
+reported streaming reads or pipeline builds. Different instrumentation
+and variable load prevent attributing the change in simulation rate to
+the transfer alone. Repeat both orders with identical timing and controlled load.
 Use GPU timestamps to investigate device costs.
 The measurements are local observations. Captures and raw logs stay private.
