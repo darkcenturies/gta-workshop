@@ -415,6 +415,40 @@ in footage gives no proof of where its model came from.
   Verify any borrowed material in the dictionary of its placed model,
   then test both the normal and alternate world draw paths when available.
 
+### Compare apartments with different plans
+
+Choose the question for each pair of cameras. For a clothing change,
+look towards the storage from the main walk, stand at the outfit spot,
+then turn back towards the seating. At a floor transition, include both
+ends of the threshold. For a bedside detail, include the supporting
+surface and whatever the player can reach from the bed. Label a close
+match by activity separately from a repeat of the exact camera pose.
+Keep a source timestamp next to each gameplay still. A character in
+the shot is a valuable scale reference and can also obscure the floor.
+
+For a local OpenLCS PC check, resolve the three safehouse definitions
+in leedsbits.ide against their placements in leedsbits.ipl. Look for
+nearby furniture in the island placement files too. Staunton has a
+separate `iz_stSfHs_rugs` in commer.ipl. Shoreside has `iz_shsfhs_rug`
+in suburb.ipl. Use their own dictionaries. Bring each placement into the
+room's local coordinates with the inverse room transform. The Shoreside
+room has a nonzero rotation, so subtracting positions alone misplaced
+the rugs. Inspect the edges against the seats and the floor height.
+
+An offline CPU review of these models showed three ways to organise
+the floor. The Portland kitchen changes finish at a wide opening.
+Staunton carries timber through to the cooking area. Shoreside meets
+blue carpet at an opening from the hall. Follow an actual wall return
+or an opening if changing floor material. Use a rug to group loose
+seats on a continuous slab. Check the reverse camera before deciding.
+
+The comparison used local archives and the installed map definitions.
+Four Portland triangles referenced `gb_clothesbed01`, unresolved in the
+inspected dictionary. Record such omissions, any constant lift to vertex
+colours, missing glass and the lack of a street scene. These local views
+do not establish live lighting, script behaviour or original console
+appearance. Keep the rendered images and source artwork with the owner.
+
 ### Test the sign and the room from both sides
 
 In a PC Vice City archive, a 64 by 256 masked image with two triangles
