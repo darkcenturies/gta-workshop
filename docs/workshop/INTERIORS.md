@@ -279,6 +279,45 @@ other leaf, jamb, handrail, actor path and camera at their real heights.
 Check a guard handoff, a second actor leaving, a mission skip, a blocked
 return and the later reuse of the door.
 
+### Inspect the passage caps as well as the new wall
+
+On the PC III Portland example, a short passage still ended in two
+collision triangles. Four triangles of another building also covered
+the opening visually. Cutting only the added wall would have left
+both obstructions. Inspect the neighbouring building, the corridor
+and the added room as separate placements, including their draw
+indices. Two locally available versions ordered the six vertices of
+the same visual panel differently. Match upper and lower vertices by
+position and check their UVs before changing the lower edge.
+
+For an offline check, read the exported model and collision again.
+Subtract the hinge from the placed vertices. Bound the rotating leaf
+by the largest corner radius on the swinging side, with space for
+the short tail behind the hinge. In this example a conservative prism
+in metres ran from (-0.034, -1.104, 0.148) to (1.104, 0.034, 2.229).
+After the edit no added wall or room solid overlapped this prism.
+The two neighbouring models cleared a narrower central probe. The
+original head and jambs remain close enough to require a separate
+check. This result covers geometry only. Actor movement and mission
+playback remain open.
+
+### Count visits separately from rooms
+
+Group each campaign action by physical address, entrance, floor and
+story state. Several entrances may lead to one space. Two businesses
+can share an area number. A single objective coordinate can also be
+reused for different scenes. Project the approach onto the installed
+geometry before choosing which wall to open. Check the named surface
+underfoot and the next surface overhead. A valid ground hit can be
+a sloping driveway beneath a tower or an apron in front of a shed.
+
+For a workshop visited before and after evacuation, keep a fixed view
+of the work surface. Remove finished goods and stock on the machines
+along with the staff. Keep a second view facing the loading lane.
+For a moving shutter, compare the solid and visible lower edge at the
+start, midpoint and end. A delayed ally spawn alone cannot stop a
+player walking through the panel while it is still down.
+
 ## Separate shared mechanics from a port claim
 
 Compare a complete sequence in layers. For each timed beat record the
