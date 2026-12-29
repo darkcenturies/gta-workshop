@@ -123,6 +123,32 @@ For a replacement garment isolate overlapping original panels and inspect
 the collar, shoulders and cuffs at full joint travel before removing any
 hidden faces. Preserve seam weights and the approved face and hair.
 
+### Identify an outfit when two pedestrians share a texture name
+
+Start with the model and dictionary columns in `data/peds.ide`. Check
+`data/pedgrp.dat` for likely groups, then resolve each pair separately
+in `models/gta3.img`. Keep the dictionary name in the texture lookup key.
+A previewer that caches by material name alone can show the same clothing
+and face on two different pedestrians.
+
+In Freetime Studios' [Carcer City demo](https://www.moddb.com/mods/gta-carcer-city/downloads/gta-carcer-city-demo)
+for San Andreas PC (10 April 2026), the office group includes slots
+148 and 150. Both DFFs request `Bfybu`. The two TXDs each contain a
+texture of that name and have identical chunk lengths, but the texture
+data differs. Separate front views showed different hair and suit colours.
+
+With permitted local inputs, run
+`python tooling/source/workshop/deploy/sarw.py bfybu.dff wfybu.dff`.
+Python 3.11 and the registered reader at `cd25766` (SHA-256
+`7f5a4111df9de105f0b277ffe7121d9b9bcc0fbcc21e567da5a7c809aeafd67a`)
+reported 1,027 and 1,011 vertices respectively and 32 bones each.
+[DragonFF](https://github.com/Parik27/DragonFF) decoded each dictionary
+for offline inspection. The model archive passed its ZIP CRC check
+(SHA-256 of the extracted IMG
+`9b164be3fc5ed189ae0be0d09083121c8d1db00d730d98951be76b375142d4cc`).
+Group membership alone does not establish a spawn location. No gameplay
+test was run. Models, textures and previews stay local.
+
 ## Photosculpture
 
 Use a permitted original face, object or building. Record which details
