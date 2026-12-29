@@ -159,6 +159,15 @@ These counts describe archive entries, not distinct people. An outfit
 visible in a video can still be unresolved without the installed
 overrides or a creator credit.
 
+Check a creator's mod list separately from the release inventory.
+For example, [Noctis's list](https://www.youtube.com/post/UgkxuMF65-UPxt5raJssogcR97LtANMEQHor)
+lists a street encounter mod and custom pedestrian models separately
+(items 11 and 12). It gives no model filenames for the
+[street shot at 0:25](https://www.youtube.com/watch?v=l8jjR-CB6-Y&t=25s).
+A script that selects which pedestrians appear does not identify the
+model and texture loaded for a given slot. Keep that attribution open
+until a specific credit or a matching file pair resolves it.
+
 ## Photosculpture
 
 Use a permitted original face, object or building. Record which details
