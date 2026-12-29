@@ -226,7 +226,12 @@ found three useful distinctions.
 - [Vehicle damage](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Events/EventHandler.cpp#L2508-L2548)
   can select [road rage](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexRoadRage.cpp#L85-L167).
   Check leaving the car, facing the target, gesturing and returning to traffic.
-  Selection weights and gesture compatibility require separate checks.
+  In one PC San Andreas installation, the collision row (event 73) in
+  `data/decision/Allowed` includes [road rage task 1031](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Enums/eTaskType.h#L427)
+  in `R_Norm.ped` and `R_Tough.ped`, absent from `R_Weak.ped`. Read two
+  header fields then [13 fields per choice](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/DecisionMakers/DecisionMakerTypesFileLoader.cpp#L99-L132).
+  Selection weights alone cannot establish encounter frequency. Check
+  profile assignment and gesture compatibility in gameplay.
 - [Patrol scanning](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexWanderCop.cpp#L168-L217)
   tests range, facing, visibility and activity before sending paired chase
   and flee events. It does not require witnessing a particular theft.
