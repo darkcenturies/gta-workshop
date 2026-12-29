@@ -415,6 +415,30 @@ in footage gives no proof of where its model came from.
   Verify any borrowed material in the dictionary of its placed model,
   then test both the normal and alternate world draw paths when available.
 
+### Fit a recessed bay under an existing ceiling
+
+Use the mounted PC model to compare the connected floor and ceiling
+polygons at the same origin. A garage floor may share a model with a
+dwelling. Exclude it from the room and check the wall at intermediate
+heights. In the PC III warehouse one wall comes inward about 14 cm
+above a seam at 1.74 m. A tall cupboard can clear the floor plan and
+still protrude outside at its upper corners.
+
+When moving an appliance within the model, inspect every use of its
+material. On this warehouse the front loader and high vents share a
+texture. Separate the eight low appliance triangles by position, keep
+the vent faces and verify the resulting counts. Check the exposed end
+of the cupboard from inside the recess and the contact between the
+appliance and anything resting on it.
+
+Check each beam against both support faces. Record the clear width
+between posts and the height to the underside. Test a turn around
+the post, an approach beside the open locker door and a return past
+the table. Check for a stale solid in the old appliance position and
+an interaction prompt through the return wall. Keep changes to a
+separate visit's collision local to that visit. Test street access
+again after unloading it.
+
 ### Establish which doorway the footage uses
 
 Start before the fade. Save the district approach, the sign and relative
