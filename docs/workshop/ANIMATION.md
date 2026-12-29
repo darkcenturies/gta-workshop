@@ -90,6 +90,15 @@ Pass when the support changes read clearly, the feet follow the actual
 surface, and neither the sole nor the body slides through the stop. On a
 moving platform repeat the measurement relative to the deck.
 
+**Distance drill.** For a scripted path, measure travel along the curve.
+When the clip's root moves steadily forward or backward, locate that
+distance between successive root keys and interpolate their times. Check
+the planted foot against the ground again. In an offline GTA III PC
+walk test on one rigid skeleton, the ankle moved about 6 cm along the
+path during each central plant with uniform clip timing. Following root
+travel reduced that to under 2 cm. Repeat on the actual rig and turns.
+An ankle measurement alone cannot establish sole contact.
+
 ### 4. Control spacing, arcs and overlap
 
 Draw the wrist position at equal time intervals. Wide gaps indicate speed.
@@ -350,6 +359,25 @@ every layer. Use actual timestamps for displacement and speed. A frame gap
 can mimic a teleport. An unchanged clip time can be intentional while
 another layer still moves the arm. Keep findings and suspected causes
 separate until a controlled change reproduces or removes the fault.
+
+**When a running actor glides.** In a GTA III PC test on Windows x64
+using D3D9 through DXVK, one actor travelled over three metres while
+both feet stayed fixed relative to the body. The running clip advanced
+at full weight. A crouch labelled partial still controlled the legs.
+Only 30 ms separated its scheduled release from the next approach.
+One long frame could skip the release. Clear the outgoing pose as the
+next action starts, even if recovery was missed. A test that advanced
+108 ms across the transition confirmed the crouch lost its weight.
+Check the recorded stride separately for a pop or a drifting foot.
+
+**When a take is silent.** Check the cue, the mixer and the exported
+track separately. OpenAL Soft's [null backend](https://github.com/kcat/openal-soft/blob/master/alc/backends/null.cpp)
+discards the mix. Where supported, [OpenAL Soft loopback](https://openal-soft.org/openal-extensions/SOFT_loopback.txt)
+lets the application render the game mix into a buffer. Use the same
+time origin for picture and audio. At each update, multiply
+elapsed seconds by the sample rate, round once and render the difference
+from the previous sample count. Listen to the exported take at a visible
+impact near each end. A cue log alone cannot verify audible sync.
 
 ## Critique and retest
 
