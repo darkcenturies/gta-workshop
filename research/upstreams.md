@@ -143,6 +143,41 @@ These are isolated loading, native rendering and input checks. Full map
 coverage, all lighting conditions and general mission compatibility remain open.
 No private art, scripts, character data, recordings or integration code included.
 
+### Verifying a secondary effects renderer and game audio
+
+The following checks used the same Windows Vulkan build family and an
+unswitched test desktop.
+
+* Registration proved that a module loaded. It gave no evidence of a rendered
+  frame. For an effects provider with a separate graphics API, check the
+  device, camera and depth handoff. Query the cloud result after background
+  generation and before the final resolve clears its per-frame flag. Sample
+  the resolved target at several times, then compare the same camera and hour
+  in the main game with the effect enabled and disabled.
+* A native D3D9 device returned `0x8876086c` on this desktop. The same
+  single-sample, unpresented target through a local DXVK build returned sky
+  pixels. The foreground renderer still used Vulkan. A depth buffer for the
+  sky alone is insufficient to validate shadows from world geometry.
+* Passing a screen quad directly between D3D9-style coordinates and Vulkan
+  softened fine details in this port. In the first attempt a four-pixel mean
+  predicted the captured image better than the reference. Offsetting texture
+  coordinates by half a source texel restored single-pixel detail. Recheck
+  this convention before applying the adjustment on another backend.
+* For [the OpenAL implementation](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/port/linux/audio/dsound_openal.cpp),
+  test the exact callback-buffer extension. One 1.21 library offered only
+  the experimental name. OpenAL Soft 1.24.3 exposed the required extension
+  and supported a 48 kHz stereo wave writer for isolated tests. Separate
+  startup from driving when measuring output. In one custom startup sequence
+  the loading-screen fade left effects at 0.04 even while the menu volume
+  was set to 60 out of 64. Checking the mixer exposed the cause.
+* After a map conversion, verify that streamed pickup models have valid
+  collision bounds before object creation. Testing a parked collectible
+  missed a failure that a pedestrian cash drop exposed. A targeted creation
+  and collection check exercised the missing-bounds case separately.
+* For a particle palette conversion compare each affected RGB triple against
+  the original, normalize the channel ratios together when the target uses
+  unit multipliers, and check unrelated emitters sharing a material.
+
 These observations apply to the pinned Windows experiment. No other build,
 save round trip or full campaign was verified. Private inputs, implementation
 and captures remain with their owner.
