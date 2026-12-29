@@ -675,6 +675,45 @@ the radius and player clearance, and exclude shapes above head height.
 Check staff standing space behind the counter separately from the customer
 path. The latter can pass even if the worker spawns on the counter.
 
+### Prove the whole floor and check the shutter from inside
+
+A warehouse can have several identical painted bays and only one modelled
+interior. Measure each opening at its own address. Start by transforming
+the proposed room outline into street coordinates. Project the triangles
+of the load-bearing floor onto the ground plane, take their union and
+subtract that union from the outline. Repeat for the lowest overhead slab.
+Report any uncovered area, even a strip along the return. Check intermediate
+columns and obstructions separately. A high sloping roof and a painted
+sill can establish space for an adaptation while leaving the floor height
+unknown. State which height came from a neighbouring bay.
+
+Try three passes with the ordinary renderer's back-face culling enabled.
+
+1. Look at a stock leaf from outside, then behind it. A two-triangle
+   shutter can disappear entirely when its normal points away from the
+   player. Check the winding, pivot, travel direction and approach side.
+   Check the model and collision at rest, halfway and at full clearance.
+   Include the top of the moving leaf when measuring overhead space.
+2. Follow every part of a donor fixture down to its support. In one PC
+   interior a metal table used a dark material for its frame and a
+   differently named door finish for its worktop. Selecting the frame
+   alone left the merchandise suspended. Another material covered two
+   amplifiers standing at different heights. Isolate complete connected
+   parts, inspect the underside and check every supporting surface
+   before placing a second object on it.
+3. Keep the same lens on successive visits. Compare the permanent
+   equipment, stock, contents of a work surface and the path used by
+   staff. In an evacuation, account for where packed goods go. Recheck
+   the later empty room and the reset after a failed visit. Include a
+   case with optional inputs absent.
+
+A useful offline check can feed the installed positions, material
+groups and UVs through the same selection and placement routines used
+by the player. Draw those triangles with the resulting collision boxes
+and probe the walking routes. This can catch a missing tabletop or an
+inverted panel. Streaming, texture lifetime, controller ownership and
+pedestrian behaviour still require the game.
+
 ## Check the export and the walk
 
 1. **Read back the delivered files.** Compare transformed bounds, triangle
