@@ -14,3 +14,47 @@ Commercial game data remains a local prerequisite. Exact-version data and binary
 ## Additional evaluation references
 
 The [Dryxio review](dryxio-workflow.md) catalogs Ghidra Bridge, ReAgent, plugin-sdk-sa, the two R5 reconstruction projects, Ariane, GTA Scout/Flow, CLEO AI, MTA Neon and SkyGfx. [dryxio-upstreams.json](dryxio-upstreams.json) records the full commits reviewed on 2026-09-30 and immutable documentation links. These references were not inputs to the existing archive and do not change the pins above or the plugin-sdk submodule. Proposed uses remain unevaluated locally.
+
+## Can a San Andreas project run the game independently?
+
+For San Andreas PC 1.0, record which executable runs, which game data it reads
+and where testing stopped. Several projects use the name reSA. A Windows
+package, a run under Wine and a mission played on Windows answer different
+questions.
+
+On 2026-12-29 a review of upstream documentation and GitHub release metadata
+found the following evidence. These are upstream reports.
+
+- [Almamu/sa_modern](https://github.com/Almamu/sa_modern/blob/4693964c06a197d02e485c07c40c0c330e8b4d9e/README.md)
+  builds its own Windows executables. [Version 0.4.0](https://github.com/Almamu/sa_modern/releases/tag/v0.4.0)
+  lists x86 and x64 packages and scripts compiled from source. Its
+  [mod interface notes](https://github.com/Almamu/sa_modern/blob/4693964c06a197d02e485c07c40c0c330e8b4d9e/docs/companion-mod-interface.md)
+  explain how to check the build against its symbols before using them.
+- [Polarrrris/reSA](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/README.md)
+  uses sa_modern game code and librw-vulkan. The
+  [test release](https://github.com/Polarrrris/reSA/releases/tag/v1.0-test1)
+  records Windows testing under Wine only. Separate Linux/Vulkan reports
+  describe [driving](https://github.com/Polarrrris/reSA/issues/2) and
+  [following a moving mission marker](https://github.com/Polarrrris/reSA/issues/3).
+  They establish neither mission completion nor native Windows coverage.
+- [pedrokilo/ReSA](https://github.com/pedrokilo/ReSA/blob/d9b2031e99aaaa4ba991c63fdaa2c3c2117bb2e7/README.md)
+  reports a standalone save load and over five minutes running. The first
+  full mission and a save round trip were still open in that report.
+- [ghosty2004/sa-engine](https://github.com/ghosty2004/sa-engine/blob/da48049642e56ae5506b025003ed3b5b4b1182f4/README.md)
+  describes a Rust implementation with Linux free roam and the opening
+  sequence through the drop-off. Check later missions individually.
+
+To repeat the package check with GitHub CLI 2.96.0, compare the asset names
+and the testing qualifications in the release bodies.
+
+```sh
+gh api repos/Almamu/sa_modern/releases/tags/v0.4.0 --jq '.body'
+gh api repos/Polarrrris/reSA/releases/tags/v1.0-test1 --jq '.body'
+gh api 'repos/Almamu/sa_modern/releases?per_page=3' --jq '.[] | [.tag_name, .assets[].name]'
+gh api 'repos/Polarrrris/reSA/releases?per_page=3' --jq '.[] | [.tag_name, .assets[].name]'
+```
+
+Use the tag endpoint for asset names once newer releases displace these tags.
+The first two repositories identify GPL-3.0 terms. Check each revision and
+dependency separately. No game data, source or binaries are redistributed
+here. No build, local gameplay test or cross-game script check was performed.
