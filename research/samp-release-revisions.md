@@ -264,6 +264,15 @@ can still trigger a reputation warning. No signed release was tested here.
 
 ### Checking the installation destination
 
+Resolve the updater shortcut the player actually uses. Compare the target
+executable's assembly version and SHA-256 with the published updater, then
+verify the selected game's inventory separately. In a GTA III Windows x64
+check, the local files matched their own inventory apart from allowed
+settings and shortcuts, but the game executable differed from the release.
+If build records confirm a newer private build, explain that in the update
+prompt and leave it in place. Keep its original inventory and version.
+An unknown hash alone cannot establish which build is newer.
+
 [Open Beta updater 1.0.4.2](https://github.com/darkcenturies/race-n-chase/commit/7bc555b4bce384e776e6e717ab3965f86aee82f7)
 recognized withdrawn GTA III Open Beta 1.0 and R2 inventories and updated
 both test copies in place to R5. The Windows UI test for 1.0 used the live
