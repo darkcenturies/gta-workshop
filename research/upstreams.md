@@ -181,3 +181,27 @@ unswitched test desktop.
 These observations apply to the pinned Windows experiment. No other build,
 save round trip or full campaign was verified. Private inputs, implementation
 and captures remain with their owner.
+
+### Checking world depth and shadow placement
+
+The same Windows Vulkan experiment captured the opaque world before water
+and the HUD. Both a 1280 × 720 single-sample frame and a 2560 × 1440 frame
+with 4× MSAA used `R16G16B16A16_UNORM` colour and `D24S8` depth. Each
+produced a 1280 × 720 top-down BGRA8 image and a matching plane of
+floating-point depth values. The centre of the same opening view read 0.99940658
+in both runs. The lighting differed, so this checks one depth sample only.
+
+* Resolve colour before resizing. For depth, select the nearest covered
+  surface at each sampled pixel. With near at zero and far at one, use the
+  minimum across samples. Keep depth in projection space until reconstructing
+  distance with that frame's camera. Flip both planes together.
+* Place the camera where a nearby moving object crosses a sunlit road
+  against a distant skyline. Check that the silhouette follows the colour
+  edge during a pan. Keep the eye, view direction, clip planes, weather
+  and clock fixed for a comparison with shadows disabled.
+* Render caster depth from the light's direction. Snap the orthographic
+  camera to shadow texels and account for changes in the viewer's origin
+  when reusing a map. Restore the main camera's depth before compositing.
+  The test recorded static draws in three 1536 × 1536 shadow maps and
+  moving geometry in the nearest map. Submission counts alone cannot
+  establish shadow alignment, temporal stability or frame cost.
