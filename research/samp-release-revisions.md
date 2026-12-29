@@ -294,3 +294,32 @@ metadata together. Check the release feed as read by the old updater as
 well as the direct download. The first feed read briefly returned stale
 metadata. A retry recognized 1.0.4.2 and the isolated 1.0.4.1 client
 replaced itself and reopened. The R5 game ZIP retained its digest.
+
+### Can a republished release replace this build?
+
+Compare the installed inventory with the selected release before choosing
+the download. A later publication date can belong to an older revision.
+Check both listed and withdrawn starting versions. Treat R10 as newer
+than R9 and an omitted revision as R1. Stop on conflicting labels,
+unknown order or a different inventory under the same version.
+
+For a development build, require an independently reviewed transition
+in the selected stable release. Match both the source revision and the
+installed inventory digest, require a newer target and reject duplicate
+or conflicting approvals for that digest. A local receipt alone cannot
+authorize replacement. Keep these approvals separate from published
+inventories.
+
+Exercise both a patch and a full download against one installation.
+Stage changed files and keep any replacement executable in a separate
+subdirectory so the staged files cannot form a working game. Verify them
+before committing, put the player in place last and check rollback after
+an interruption. Neither route needs a second playable directory.
+
+In a Windows x64 GTA III Open Beta updater working tree based on
+[9308a99](https://github.com/darkcenturies/race-n-chase/commit/9308a9906de707f58496df8999e8dbab27e9cdc1),
+`python -B -m unittest discover -s tests -p test_online_updater.py`
+passed 28 tests using local feed responses. The tests compared reviewed
+withdrawn inventory digests directly and exercised installation with
+synthetic listed releases. These checks cover the proposed updater
+changes. They do not establish live deployment or game compatibility.
