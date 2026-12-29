@@ -80,3 +80,35 @@ also accepts `key W 1` and `key W 0` for a press and release. Check movement
 in the captured frames. A log of key events alone cannot confirm control.
 Keep the capture outside the installation. At 1280 by 720 these frames
 take about 1.5 GiB. Game data, custom scripts and captures remain local.
+
+### Checking a custom map on the Windows Vulkan port
+
+A separate native Windows x64 build of the same tag, using LLVM MinGW
+20261215 and SDL 2.32.10, exposed two independent failure modes.
+
+* The [text IPL loader](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/Core/FileLoader_overlay.cpp#L1064-L1067)
+  reserves 4096 entity pointers. Include related streamed placements in
+  that total. The [insertion](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/Core/FileLoader_overlay.cpp#L2143)
+  increments the index without a local capacity check. An oversized file
+  produced file-open errors later in startup. Splitting the placements
+  into smaller IPLs cleared those errors. Keep each LOD reference with its
+  target and remap indices within the new file.
+* A road loaded with collision triangles but the vertical ground query
+  missed and the player fell through. The [building pass](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/Core/FileLoader_overlay.cpp#L1174-L1176)
+  calls [SetupBigBuilding](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/Core/Entity.cpp#L1235-L1241)
+  for a model with LOD children or an effective LOD distance over 300.
+  This disables collision. With unchanged geometry, changing the test
+  road distance from 380 to 280 restored a ground hit at the expected
+  height. Check the effective value under the intended display settings.
+  Repeat with the character standing, entering a car and driving.
+
+The upstream [embedded framework revision](https://github.com/Almamu/gtasa-multiplatform-modding/blob/af93ee4125d72ca2d5af43bb07910b85184fb645/README.md)
+only bootstraps. Check the actual submodule revision before using later API
+documentation. For scripts, compare the dispatch cases as well as command
+names. For example, [CREATE_COLLECTABLE1](https://github.com/Polarrrris/reSA/blob/f04143bc76efb45544670320554c53a0daa906cd/src/Game/Control/script3.cpp#L1093-L1098)
+reads three parameters and returns without creating a pickup. Verify a
+pickup by collecting it and checking the resulting state change.
+
+These observations apply to the pinned Windows experiment. No other build,
+save round trip or full campaign was verified. Private inputs, implementation
+and captures remain with their owner.
