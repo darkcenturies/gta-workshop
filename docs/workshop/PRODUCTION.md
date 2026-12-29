@@ -415,6 +415,8 @@ how waiting for a player choice shifts the remaining cuts. Time each line
 after the choice from the start of its branch. Test both a prompt decision
 and a long wait. Leave room for the last consonant and for the subtitle
 to clear before the next cue.
+Use normalized cross-correlation to check that each exclusive line matches
+its cue window and has no match in the other branch.
 
 ### Match the recorded mix to the action
 
