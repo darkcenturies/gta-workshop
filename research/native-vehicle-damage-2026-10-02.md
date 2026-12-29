@@ -767,3 +767,48 @@ before and
 `fc5737c6373bbd22cd7f03ba2ff3903b6b9747c3c39ed605aab11fac6d3f7650`
 after. The test invoked the native tyre event directly. Assets,
 instrumentation and captures remain local.
+
+## Drive axles, wheel faces and voice lifetime, 2026-12-26
+
+Further local Windows x64 checks used the same re3 and GTA Extended
+revisions above, an unswitched desktop and D3D9 through DXVK. These
+are scripted gameplay tests. Keep the vehicle assets and audio local.
+
+- Read the live transmission field. In the automobile wheel array the
+  order is left front, left rear, right front, right rear. From a stop,
+  release the handbrake and press both pedals together. Sample spinning
+  wheels as a four-bit mask, bit zero first. Expect 5 for front drive
+  (Manana), 10 for rear drive (Banshee), 15 for four-wheel drive
+  (Patriot and Stinger). Record ground contact, signed wheel rates,
+  chassis speed and pedal release as well. Smoke alone can hide a wheel.
+- A braked wheel can lose all thrust before slip classification. A
+  separate differential limiter can also reduce thrust to zero when
+  a standing burnout has already released adhesion. Decide both axles
+  before the first wheel, and keep ordinary launch slip separate.
+  On a slope, releasing every axle let the four-wheel car roll beyond
+  the entry threshold within 0.25 seconds. A bounded brake force along
+  the chassis kept all four spinning in 29 samples over 2.3 seconds on
+  each of the two test vehicles. The six front, rear and four-wheel
+  runs across two control paths each returned to zero spinning wheels.
+- Measure the selected LOD in wheel space. One custom 244-vertex
+  wheel had tread at radius 0.50 and four corners of a textured face
+  at radius 0.61. Exclude the oversized face from contact deformation.
+  The tandem truck used a single rear damage index for two visual
+  wheels on each side. Check spark origins at both longitudinal
+  positions and keep one emission budget for the pair.
+- A queued sound event can still reference an empty optional sample.
+  Verify descriptor size, frequency, channel start, gain and captured
+  signal independently. For a held starter, sustain the motor and
+  compression until the actual ignition event. Exercise failure, a
+  fresh pedal press, cutout, a dead-engine click and cancellation.
+  OpenAL Soft wave output with streams suppressed confirmed those
+  events, the tyre pop, rolling loop, scrape and an injected bump.
+
+Diagnostic SHA-256 values were
+`32079fb21c5556077438d5c637fbd882aeb830647b6a74b75b344f4777a1ba1d`
+for the standing start,
+`8a3e0a4de82cad97d5ff5f7ed3e3bfbd7e8131c033a00ad7115af928ae754f34`
+for the slope correction and
+`1a1e9c9a4b255fd20eae9eed046565ff68e371ce7ee587beeb3e8fa72f3c46fc`
+for audio capture. The ignition tests exercised a local adaptation.
+They do not establish matching waveforms or exact SA failure thresholds.
