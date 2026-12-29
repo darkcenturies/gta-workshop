@@ -355,6 +355,27 @@ Retire notes on deleted shots. Distinguish rendered inserts, gameplay
 captures and reconstructed titles. Check the final encode for repeated
 shots, missing HUD layers, truncated sound tails and a stale closing card.
 
+### Check the scene clock before slowing dialogue
+
+A GTA III PC cutscene capture on 29 December 2026 used a local Win64 re3
+review build with Direct3D 9 through DXVK. One take mixed loading
+art into the opening fade. Inspect the first decoded frames even when
+the scene timer has started. Capture the transition again if needed.
+
+On the clean take, 1,471 successive scene readings advanced by 33 or
+34 ms per frame. Eight camera changes matched their authored times
+within one 30 fps frame. On your own footage, compare the first, middle
+and last cut with the scene clock before assigning a playback rate.
+File creation times can instead measure how fast the recorder drained.
+
+For a verified 30 fps source, playing every frame once at 24 fps gives
+80 percent speed. For example, 1,440 frames last 60 seconds. Use a
+pitch-preserving audio tempo adjustment such as FFmpeg's `atempo=0.8`.
+If adding a pause, check the quiet interval by ear and move the following
+picture and sound together. Check the last syllable after encoding.
+These observations cover the recorded sequence only. Game assets,
+private capture code and media stay with their owners.
+
 ## Sound production
 
 Check existing banks, dialogue keys, transcript, trigger, locale, usage rights
