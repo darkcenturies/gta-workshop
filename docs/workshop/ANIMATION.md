@@ -273,6 +273,24 @@ Map the actual gameplay and cinematic slots. Test the unmodified action
 first, then one changed track on the same actor. Preserve a list of the
 bones that should stay untouched.
 
+**Seated retarget exercise.** Keep the seat and floor fixed. Fit the same
+motion to two rigs with different bind offsets. Include each rig's root
+translation before measuring contact. Sample the whole take, including
+the approach to each key. Track left and right soles separately against
+the floor, lateral knee separation, wrist clearance above each thigh and
+the crown against the roof. Inspect from the side and along the bench.
+A moving head and a running clock can coexist with a pelvis turned onto
+the wrong axis. Repeat in the live skin and through the reverse angle.
+
+**Interrupted action exercise.** Log the pose owner before and after the
+world update. Give an actor a sustained target, then trigger a short
+action on the same arm. Check for a phase returning to zero or clamping
+before the contact frame. Repeat with the target task released during
+the action. For a dialogue turn, log the requested and accepted gaze
+targets separately. Test a rapid reply inside the look timer and one
+after it expires. Verify the camera sees the reaction before the next
+line starts. Repeat after skipping and after re-entering the scene.
+
 | Target | First comparison | Evidence to consult |
 | --- | --- | --- |
 | GTA III or a re3 build | Identify rigid attachments or a skinned model. Compare a native pose with the changed pose at the shoulder, wrist, neck and prop. Inspect both standing and moving. | [Rig and attachment observations](../../research/re3-sa-character-rigs-2026-10-04.md) |
