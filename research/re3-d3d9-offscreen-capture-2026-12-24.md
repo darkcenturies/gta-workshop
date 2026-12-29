@@ -1021,3 +1021,32 @@ test continued to show a stationary getaway car after a successful
 6.8 s boarding sequence. The input fixture supplied pedestrian movement
 after the player took the wheel. Verify driving with vehicle input and
 retain the displacement check. Source data, film and logs stay private.
+
+## Did an animation play, move the body and reach the shot?
+
+In an isolated Win64 D3D9 capture through DXVK at 960 x 540, a prop
+handoff looked plausible in sampled stills. Stepping through the edit
+showed the receiving wrist moving 0.52 m relative to the body between
+two consecutive captured poses 44 ms apart. Both images came from
+the same camera after the cut. In a separate dialogue test, a moving
+animation track belonged to someone outside the frame for the entire
+gesture. That can be intentional during a reaction shot.
+
+Pair each recorded frame with the game clock, actor, expected action,
+all live animation layers, playheads, blend weights, and final joint
+positions. Log once per layer but measure a joint once per actor and
+sample. Compare wrists relative to the torso or root, feet against
+the supporting surface, and props against the grip. Inspect both
+sides of each edit, including the first two samples of the new shot.
+Record the actual sample interval. The encoded frame rate can differ.
+
+Use the camera projection to reject off-screen candidates. A projected
+point inside the frame still needs a pixel check for occlusion, bars
+and subtitles. Compare the filmed action to the intended action at
+normal speed before approving it. A deliberate hold can have a fixed
+playhead. A changing playhead can drive no visible bones.
+
+For comparison, Epic's [Rewind Debugger](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-rewind-debugger-in-unreal-engine)
+demonstrates synchronized track inspection in another engine.
+Kovar, Schreiner and Gleicher describe how to treat foot contact as
+an interval in [Footskate Cleanup for Motion Capture Editing](https://research.cs.wisc.edu/graphics/Papers/Gleicher/Mocap/cleanup.pdf).
