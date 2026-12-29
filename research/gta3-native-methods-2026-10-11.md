@@ -114,6 +114,142 @@ claimed. Original upstream notices and the existing evidence ledger are retained
     can occlude them. Use native counts and captures together. See
     [distance controls](https://github.com/darkcenturies/gta3-faithful/blob/ed918ec17d37149bb639d272846cd35dc191ea7e/docs/DISTANCE-CONTROLS.md).
 
+### How often does a passing driver see a street encounter?
+
+Count one approach per visit, even if the driver waits at the corner for
+hundreds of frames. Define the exit boundary and the conditions for another
+visit before recording. Log all visits, eligible visits, selections, successful
+starts and cues visible or audible from the ordinary driving view. Keep forced
+starts separate. For example, if eight of ten approaches qualify, four scenes
+are selected, three start and two can be seen, the player sees two in ten.
+Raising the selection chance alone would leave the failed start and the
+missed sightline unexplained. These counts illustrate the method.
+
+Repeat the route without intervening. Check that the scene ends by itself,
+then compare stopping to help, leaving with a vehicle and starting a mission
+midway. Check traffic and actor counts after each exit. Track who now controls
+the vehicle before interpreting a remaining car as a cleanup failure.
+
+A synthetic GTA III capacity check with Workshop `cd25766` and Python 3.11.8
+used this `pass.csv` input with the [population tool](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-population).
+
+```csv
+scenario,time_s,walkers,occupants,vehicles,near_vehicles,far_vehicles,near_walkers,far_walkers
+pass,0,9,6,6,6,0,9,0
+pass,1,11,7,7,7,0,11,0
+pass,2,9,6,6,6,0,9,0
+```
+
+```powershell
+python -B valkyrie.py run valkyrie-population -- pass.csv --ped-capacity 20 --vehicle-capacity 12 --ped-reserve 2
+```
+
+Only the middle sample reached the two-slot pedestrian reserve, with five
+vehicle slots still free. Sampling just the endpoints would miss it. These
+are invented capacities. The check measures neither spawn failures nor
+encounter frequency in a game. No game ran. Private integration details
+and game inputs are excluded.
+
+### Which encounters belong in a neighbourhood?
+
+In a classic GTA III PC sample, two different neighbourhood names used the
+same pair of pedestrian groups. Both groups included a criminal, but the
+model changed at night. Another neighbourhood included one only at night.
+Using a group comment as a unique map label would miss that distinction.
+
+To check a permitted copy, compare the zone group command in the main
+script with the zone definitions, translated place names, pedestrian groups
+and model types. Follow the type through population selection to the civilian
+decision that can start a mugging or vehicle theft. A model's personality
+statistic alone does not establish its type. In particular, check whether a
+police reaction comes from an optional port before attributing it to retail.
+
+The offline check used a bounded Python 3.11 scan for opcode `0324` (hex),
+an eight-byte label and two tagged byte literals. Read the label up to its
+first zero even when later bytes are nonzero. The scan found 43 candidate
+day and night pairs including the engine's root zone. Check zone type
+before counting an assignment as effective. The script SHA-256 was
+`e4f809e770418842565c86d133edf88f42c85d61a4825d1322cd70c584d17e96`.
+The comparison used Hezkore's re3 `5f84f8d` and x87's GTA Extended
+`f8142f1`, including the group setter, clock and pedestrian routines.
+This was a pattern check, not a full script decode or a trace of execution.
+Neither group membership nor shared reconstruction code establishes retail
+frequency. Record active overrides and compare ordinary visits across the
+time boundary before changing spawn rates. Game data and private integration
+details stay with their owners.
+
+### Separate a street incident from the reactions it causes
+
+A GTA III PC reconstruction on Windows x64, D3D9 through DXVK 3.1.1,
+showed a street mugging during the opening mission. On foot near the
+Portland end of the bridge, the player did not initiate the incident.
+The attacker selected a civilian, acquired the successful mugging flag
+and fled. The victim fought back. Both targeted each other during the
+fight. After the victim died, six distinct pedestrians investigated a
+dead pedestrian. Four were within two horizontal game units of the body
+in the same sample. Counting objectives as arrivals would overstate the
+crowd. The camera did not show every participant.
+
+To repeat the observation with a permitted build and matching symbols,
+record mission state, game clock, actor slot and generation, creation
+type, position, objective, target, action and investigation type on
+each sample. Count an investigation type only while the actor is in the
+investigation state. Old values can persist after the action ends.
+Use generation changes to exclude reused slots. Check both ends of a
+fight and distinguish a successful mugging flag from a money pickup.
+
+In a separate controlled stimulus in the same session, the built-in
+vehicle explosion cheat produced a sample with five ambient pedestrians
+fleeing a position and eight investigating explosions. This does not
+measure natural explosion frequency. In the x87 `f8142f1` source,
+compare vehicle and position-only events in `Explosion.cpp` with
+`CheckForExplosions` and the distance checks in `CivilianPed.cpp`.
+A collision alone did not establish a crowd trigger. For dispatch,
+compare `Accident.cpp` victim records and `Fire.cpp` reported fires
+with the separate checks in `CarCtrl.cpp`. Counting crashed vehicles
+cannot predict when a new emergency vehicle will arrive.
+
+The run used a separate unswitched desktop, redirected profile and
+read-only sampling at roughly 0.15-second intervals. An unavailable
+optional vehicle modification was omitted from the test profile.
+This was one mission session, without a retail comparison or a
+free-roam frequency test. Private symbols, player identity, traces,
+recordings and implementation are withheld.
+
+### Verify the trigger before calling a behaviour a backport
+
+For GTA III PC, trace the selection, reaction and exit separately. Review
+of [dpteam/reSA, San Andreas 1.0 US](https://github.com/dpteam/reSA/tree/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329),
+a fork of [gta-reversed](https://github.com/gta-reversed/gta-reversed),
+found three useful distinctions.
+
+- [Vehicle damage](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Events/EventHandler.cpp#L2508-L2548)
+  can select [road rage](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexRoadRage.cpp#L85-L167).
+  Check leaving the car, facing the target, gesturing and returning to traffic.
+  In one PC San Andreas installation, the collision row (event 73) in
+  `data/decision/Allowed` includes [road rage task 1031](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Enums/eTaskType.h#L427)
+  in `R_Norm.ped` and `R_Tough.ped`, absent from `R_Weak.ped`. Read two
+  header fields then [13 fields per choice](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/DecisionMakers/DecisionMakerTypesFileLoader.cpp#L99-L132).
+  Selection weights alone cannot establish encounter frequency. Check
+  profile assignment and gesture compatibility in gameplay.
+- [Patrol scanning](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexWanderCop.cpp#L168-L217)
+  tests range, facing, visibility and activity before sending paired chase
+  and flee events. It does not require witnessing a particular theft.
+  Compare the existing Vice City option in x87 `f8142f1`, `CopPed.cpp`,
+  before installing another pursuit routine.
+- [Escape by any means](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexFleeAnyMeans.cpp#L150-L214)
+  checks separation from the threat and a nearby vehicle ahead. The
+  [theft task](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexStealCar.cpp#L73-L135)
+  handles entry, timeout and driving away. The
+  [wandering criminal scan](https://github.com/dpteam/reSA/blob/5f1419b99844a0bb3d5c1fcc490a201b6a6a9329/source/game_sa/Tasks/TaskTypes/TaskComplexWanderCriminal.cpp#L9-L42)
+  still calls the original executable. A mugging-specific trigger would
+  require its own evidence or explicit attribution as an adaptation.
+
+Reproduce the source review by following the linked handlers into each task,
+including failed entry and lost targets. No San Andreas executable, new port
+or comparative gameplay trial was run for this review. The preceding GTA III
+observations are baseline evidence only. Private integration details stay local.
+
 ## Rigs, menus, graphics and platforms
 
 11. **Vehicle poses are more than a readable IFP.** Actual bind rigs, SA animation
