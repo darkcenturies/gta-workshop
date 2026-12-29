@@ -486,6 +486,34 @@ This was a local diagnostic. Native Direct3D 9, photometric accuracy and
 other scenes remain unverified by this comparison. Game captures, assets,
 test binaries and private implementation are withheld.
 
+## Check an extracted profile with a clean Windows profile
+
+On 28 December 2026 a GTA III classic PC re3 x64 player was tested after
+moving its profile package to another folder. A shortcut created inside
+the staging tree retained the staging account's directory and identifier
+in its binary data even though the relative target and arguments looked
+correct. Reading the arguments alone missed both fields.
+
+1. Generate the link in a temporary directory at the drive root. Remove
+   that directory before testing. Inspect the item list and extra data
+   for account details as well as checking the relative target.
+2. Extract into a different directory containing spaces. Load the shortcut
+   with Windows Shell, call `IShellLink::Resolve` without UI or search, then
+   compare `GetPath` with the extracted executable and check `GetArguments`.
+   Inspect compiler paths separately from player settings and link data.
+3. Recheck the archive inventory and extract under a disposable profile.
+   Confirm the actual Windows special folders before starting the game.
+   With a separately supplied original game, launch the resolved command
+   on a verified, unswitched desktop. Keep renderer overrides in the test
+   environment and check which library actually loads.
+
+The relocated link resolved to the adjacent player with the expected
+profile argument. Native Direct3D 9 failed to open an adapter on this
+desktop. The same player through DXVK reached on-foot gameplay at
+1280 by 720. The test supplied the original game path in the disposable
+configuration. It did not exercise the folder picker or another computer.
+The private package, account information and game data are withheld.
+
 ## Match hidden gameplay reports to the right session
 
 On 26 December 2026 two successive GTA III PC re3 Windows x64 Release
