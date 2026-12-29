@@ -1404,3 +1404,40 @@ were documentation checks only. [GTA Flow](https://github.com/Dryxio/gta-flow/bl
 targets San Andreas and was skipped for these GTA III path checks.
 Licensed images, captured frames, game files, local integrations and
 review histories remain outside the public record.
+
+## Finding a sculpture inside a building model
+
+An unchanged placement can hide a changed landmark. In a GTA III classic
+PC comparison at Newport, the building had the same pivot in both maps.
+The replacement model included a sculpture about 70 map units west of
+that pivot. Searching for another placement beside the pedestrian plaza
+would have missed it.
+
+1. Follow the [loaded map and overrides](../docs/workshop/MAPPING.md#start-with-the-running-version)
+   for each profile. Compare the building's placement, then compare the
+   actual DFF geometry and the matching record inside the active COL file.
+   Hash each resource separately, excluding archive sector padding.
+2. Measure the local vertices of the feature and apply the building's
+   placement transform. Here the building spanned 180 units along X.
+   The sculpture fitted inside that span. A bounding box for the whole
+   building alone cannot tell you whether the sculpture is present.
+3. Check every texture name against the final TXD. The first dictionary
+   lacked one of ten required names. A later mounted dictionary contained
+   all ten. Take the camera to the plaza to check the base, walkway and
+   distant model when a runtime test is available.
+
+The [published recreation](https://libertycity.net/files/gta-3/174546-face-statue-on-a-stand.html)
+credits B_Smiles and describes three variants. Matching filenames cannot
+identify the local revision or authenticate a recovered development mesh.
+The tested model and collision matched the selected reconstruction.
+
+This offline check used permitted local inputs, Python 3.11.8 and NumPy
+1.26.4 at Workshop revision `c9ce9e0`. For a paired IMG and DIR, resolve
+the model first and pass its bytes to `model_shape(data)` in
+[`workshop/deploy/world3d-bounds.py`](../tooling/source/workshop/deploy/world3d-bounds.py)
+(`valkyrie-world`, SHA-256
+`72840b37c69aaf3984e28a8950e16eea58a9036225b4f99158bb82629ee6a096`).
+Compare the result with the vertex ranges. Both synthetic checks in
+`python -B tooling/source/workshop/deploy/test-world3d-index.py` passed.
+Rendering and pedestrian clearance remain untested here. Licensed assets
+and installation records stay private.
