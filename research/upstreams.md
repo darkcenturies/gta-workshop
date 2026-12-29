@@ -241,3 +241,44 @@ and the effect of integer addressing alone unmeasured. For a smaller
 target, test an integer mapping with a consistent choice of source row.
 Startup waits and total tick counts under concurrent GPU load cannot
 establish steady frame times. Captures and integration code remain private.
+
+### Timing a frame that crosses two graphics APIs
+
+The same Windows experiment used Vulkan for the main camera and D3D9 for
+an offscreen effects pass. To locate delays, time each handoff separately.
+
+* Check actual dimensions and sample counts on both sides. At 2560 × 1440,
+  one resolved colour image and one depth image at four bytes per pixel
+  each total 29,491,200 bytes. That figure describes the payload. It says
+  nothing about how many times the data moves.
+* Use a monotonic clock on the game thread. Record the time until the
+  second API makes the result readable separately from the time spent
+  copying those pixels. A short draw call can leave work in the queue.
+  Waiting for pixels may then include earlier draws and scheduling delays.
+* Keep the camera, game clock, weather and input sequence fixed. Reserve
+  repeated screenshots for a separate visual check. Choose the sampling
+  window in advance and investigate long frames separately.
+
+Three 23-second runs skipped the same two scenes and held the same daytime
+road view at 2560 × 1440 with 8× MSAA, vertical sync on and FXAA off.
+Background GPU load changed after the first run, so the baseline was
+repeated immediately after the candidate. Taking the median of the last
+ten one-second rate reports in each run gave 29.85 frames per second for
+the candidate and 27.35 for the repeated baseline. The first baseline
+had measured 24.2. The baseline drift exceeded the 2.5 frames per second
+gap between the paired runs.
+
+Only the candidate recorded individual phases. Six complete batches of
+48 frames fell inside the comparison window. Their mean elapsed times per
+frame were 14.6 ms for scene capture and preparation, 0.01 ms for target
+setup, 5.0 ms for input upload, 2.7 ms for draw submission, 7.4 ms waiting
+for readable pixels and 1.5 ms copying the result. The last timestamp
+preceded the return upload and presentation.
+
+These wall times include queue delays. A 467 ms startup frame in the
+repeated baseline included 442 ms waiting on the render queue, with no
+reported streaming reads or pipeline builds. The different instrumentation
+and variable load prevent attributing the rate change to the transfer
+alone. Repeat both orders with identical timing and controlled load.
+Use GPU timestamps to investigate device costs.
+The measurements are local observations. Captures and raw logs stay private.
