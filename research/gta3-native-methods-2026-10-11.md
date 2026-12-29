@@ -150,6 +150,34 @@ are invented capacities. The check measures neither spawn failures nor
 encounter frequency in a game. No game ran. Private integration details
 and game inputs are excluded.
 
+### Which encounters belong in a neighbourhood?
+
+In a classic GTA III PC sample, two different neighbourhood names used the
+same pair of pedestrian groups. Both groups included a criminal, but the
+model changed at night. Another neighbourhood included one only at night.
+Using a group comment as a unique map label would miss that distinction.
+
+To check a permitted copy, compare the zone group command in the main
+script with the zone definitions, translated place names, pedestrian groups
+and model types. Follow the type through population selection to the civilian
+decision that can start a mugging or vehicle theft. A model's personality
+statistic alone does not establish its type. In particular, check whether a
+police reaction comes from an optional port before attributing it to retail.
+
+The offline check used a bounded Python 3.11 scan for opcode `0324` (hex),
+an eight-byte label and two tagged byte literals. Read the label up to its
+first zero even when later bytes are nonzero. The scan found 43 candidate
+day and night pairs including the engine's root zone. Check zone type
+before counting an assignment as effective. The script SHA-256 was
+`e4f809e770418842565c86d133edf88f42c85d61a4825d1322cd70c584d17e96`.
+The comparison used Hezkore's re3 `5f84f8d` and x87's GTA Extended
+`f8142f1`, including the group setter, clock and pedestrian routines.
+This was a pattern check, not a full script decode or a trace of execution.
+Neither group membership nor shared reconstruction code establishes retail
+frequency. Record active overrides and compare ordinary visits across the
+time boundary before changing spawn rates. Game data and private integration
+details stay with their owners.
+
 ## Rigs, menus, graphics and platforms
 
 11. **Vehicle poses are more than a readable IFP.** Actual bind rigs, SA animation
