@@ -335,6 +335,52 @@ text as an executed tutorial. Text by itself establishes no spoken line.
   and reflective trim. Match weather, camera and renderer settings.
   Retain a neutral comparison before adding a colour grade.
 
+### Inspect the whole fixture and the light around it
+
+A repeated graphic can make different fixtures look like copies. In a PC
+hardware store test, the busiest part of several cabinets was the same
+image of crossed tools. Keep the drawer faces and the depth of the frame.
+Try changing just one display panel to the existing pegboard finish, then
+mount the original tools with their backs against it. Check the aisle at
+eye level. The clerk, counter and entrance should still be easy to find.
+
+Search by texture as a first pass. Look at the isolated object before
+accepting the match. A workshop texture turned up on a discarded vehicle
+door. The useful service unit included the screen, keyboard, support and
+leads in a 158-triangle selection. Keep the small disconnected parts that
+explain the object. Turn it around. A wall unit can be open at the back or
+missing an end. Use its own opposite end where the fit allows, or keep it
+against a wall. Check for reversed writing, coplanar faces and open seams.
+
+For a dwelling, stand at the door and trace the view to the bed. A garment
+rail can provide privacy if its feet leave room to walk around it. Align
+the kitchen with the existing plumbing and keep working space in front of
+the appliances. Look along the counter at tap, sink and cooker heights.
+Carry the floor finish to the edge of the work area. From the bed check
+that the wall meets the headboard and the desk chair can be pulled out.
+
+A white tube on a ceiling can leave the wall below it uniformly dark.
+Test the light on the receiving surface with the source out of frame.
+A coarse wall may have vertices only at corners far from the light. On a
+private copy, split long edges and interpolate UVs and vertex colours at
+their midpoints. Preserve material boundaries. Compare the same camera
+with and without local light. Check for a gradual pool on the wall,
+contact at the feet of furniture and light leaking through a partition.
+
+In one offline PC III and Vice City study, edge targets of about 35 cm on
+floors and 59 cm elsewhere were useful starting points. A temporary grid
+of 12 cells per metre sampled obstruction between surfaces and fittings.
+Sample the centre and ends of a long tube. Keep transparent blinds outside
+the solid grid, draw the street first and restore blend and depth states.
+Measure triangle growth and cap the work per visit. These values depend
+on the room and have no standing as original game settings.
+
+Keep the camera position, aim, lens and output resolution fixed for the
+comparison. Inspect all six cube faces per position as well as natural
+views. A CPU panorama and an MSVC x64 D3D9 object compile can test layout
+and compilation. Check actor lighting, streaming, frame time, collision
+and camera motion separately in the target player.
+
 ### Give a room a local identity at the right resolution
 
 Measure one comparable fixture at a time. In the PC San Andreas interior
