@@ -114,6 +114,42 @@ claimed. Original upstream notices and the existing evidence ledger are retained
     can occlude them. Use native counts and captures together. See
     [distance controls](https://github.com/darkcenturies/gta3-faithful/blob/ed918ec17d37149bb639d272846cd35dc191ea7e/docs/DISTANCE-CONTROLS.md).
 
+### How often does a passing driver see a street encounter?
+
+Count one approach per visit, even if the driver waits at the corner for
+hundreds of frames. Define the exit boundary and the conditions for another
+visit before recording. Log all visits, eligible visits, selections, successful
+starts and cues visible or audible from the ordinary driving view. Keep forced
+starts separate. For example, if eight of ten approaches qualify, four scenes
+are selected, three start and two can be seen, the player sees two in ten.
+Raising the selection chance alone would leave the failed start and the
+missed sightline unexplained. These counts illustrate the method.
+
+Repeat the route without intervening. Check that the scene ends by itself,
+then compare stopping to help, leaving with a vehicle and starting a mission
+midway. Check traffic and actor counts after each exit. Track who now controls
+the vehicle before interpreting a remaining car as a cleanup failure.
+
+A synthetic GTA III capacity check with Workshop `cd25766` and Python 3.11.8
+used this `pass.csv` input with the [population tool](../docs/VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-population).
+
+```csv
+scenario,time_s,walkers,occupants,vehicles,near_vehicles,far_vehicles,near_walkers,far_walkers
+pass,0,9,6,6,6,0,9,0
+pass,1,11,7,7,7,0,11,0
+pass,2,9,6,6,6,0,9,0
+```
+
+```powershell
+python -B valkyrie.py run valkyrie-population -- pass.csv --ped-capacity 20 --vehicle-capacity 12 --ped-reserve 2
+```
+
+Only the middle sample reached the two-slot pedestrian reserve, with five
+vehicle slots still free. Sampling just the endpoints would miss it. These
+are invented capacities. The check measures neither spawn failures nor
+encounter frequency in a game. No game ran. Private integration details
+and game inputs are excluded.
+
 ## Rigs, menus, graphics and platforms
 
 11. **Vehicle poses are more than a readable IFP.** Actual bind rigs, SA animation
