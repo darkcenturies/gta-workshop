@@ -123,6 +123,68 @@ For a replacement garment isolate overlapping original panels and inspect
 the collar, shoulders and cuffs at full joint travel before removing any
 hidden faces. Preserve seam weights and the approved face and hair.
 
+### Identify an outfit when two pedestrians share a texture name
+
+Start with the model and dictionary columns in `data/peds.ide`. Check
+`data/pedgrp.dat` for likely groups, then resolve each pair separately
+in `models/gta3.img`. Keep the dictionary name in the texture lookup key.
+A previewer that caches by material name alone can show the same clothing
+and face on two different pedestrians.
+
+In Freetime Studios' [Carcer City demo](https://www.moddb.com/mods/gta-carcer-city/downloads/gta-carcer-city-demo)
+for San Andreas PC (10 April 2026), the office group includes slots
+148 and 150. Both DFFs request `Bfybu`. The two TXDs each contain a
+texture of that name and have identical chunk lengths, but the texture
+data differs. Separate front views showed different hair and suit colours.
+
+With permitted local inputs, run
+`python tooling/source/workshop/deploy/sarw.py bfybu.dff wfybu.dff`.
+Python 3.11 and the registered reader at `cd25766` (SHA-256
+`7f5a4111df9de105f0b277ffe7121d9b9bcc0fbcc21e567da5a7c809aeafd67a`)
+reported 1,027 and 1,011 vertices respectively and 32 bones each.
+[DragonFF](https://github.com/Parik27/DragonFF) decoded each dictionary
+for offline inspection. The model archive passed its ZIP CRC check
+(SHA-256 of the extracted IMG
+`9b164be3fc5ed189ae0be0d09083121c8d1db00d730d98951be76b375142d4cc`).
+Group membership alone does not establish a spawn location. No gameplay
+test was run. Models, textures and previews stay local.
+
+For a second pass, walk the RenderWare chunks in every DFF. Check
+frame extensions for HAnim (0x11E) and geometry extensions for Skin
+(0x116) separately. HAnim can also identify animated props. In the
+same demo, a Python 3.11 scan found either extension in 406 of 5,839
+DFFs in `gta3.img`. In `gta_int.img`, nine of 2,244 DFFs carried
+HAnim and none carried Skin. Both ZIP members passed CRC checks.
+These counts describe archive entries, not distinct people. An outfit
+visible in a video can still be unresolved without the installed
+overrides or a creator credit.
+
+Check a creator's mod list separately from the release inventory.
+For example, [Noctis's list](https://www.youtube.com/post/UgkxuMF65-UPxt5raJssogcR97LtANMEQHor)
+lists a street encounter mod and custom pedestrian models separately
+(items 11 and 12). It gives no model filenames for the
+[street shot at 0:25](https://www.youtube.com/watch?v=l8jjR-CB6-Y&t=25s).
+A script that selects which pedestrians appear does not identify the
+model and texture loaded for a given slot. Keep that attribution open
+until a specific credit or a matching file pair resolves it.
+
+Follow shared author credits when a catalogue title omits the outfit.
+For example, the [evening dress listing](https://www.gtaall.com/gta-san-andreas/skins/209172-girl-in-evening-dress-1.html)
+credits Ladno. The full-length shot rules out that skirt, but the same
+author's gallery leads to [Brunette Girl](https://www.gtaall.com/gta-san-andreas/skins/201648-brunette-girl.html)
+by ladno and dead bird. The V ending above the waist fastening, fitted
+legs and pointed heels match the street footage visually. Compare all
+three views before relying on a cropped thumbnail.
+
+The [LibertyCity archive](https://libertycity.net/files/gta-san-andreas/182858-brunette-girl.html)
+from 25 October 2022 passed ZIP CRC checks. It contains only
+`brunet.dff` (512,754 bytes, RenderWare clump) and `brunet.txd`
+(180,488 bytes, texture dictionary). Both root chunk lengths plus
+their 12-byte headers equal the respective file sizes. The ZIP SHA-256
+is `50280afcd1cf7e3c8c3d20300084d84a3b5517e9d3505778b27dbfe7707b2123`.
+These checks identify the public download. The video's installed
+file hashes and pedestrian slot remain unknown.
+
 ## Photosculpture
 
 Use a permitted original face, object or building. Record which details
