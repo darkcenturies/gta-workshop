@@ -185,6 +185,21 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+For a replacement objective, trace the first side effect as well as the
+visible instruction. An old pickup or route can already exist when its
+text appears. Check the loaded mission segment before it starts, including
+its bounds and revision. Leave unfamiliar segments alone. Test the original
+cleanup paths with no pickup, a failed visit and a retry. While waiting for
+a purchase, the mission should still yield to other scripts, arrest and
+death handling. Check that the next actor first appears at the intended
+handoff and that a second confirmation cannot charge twice.
+
+For a temporary room, test a clear walk from arrival to interaction and
+back to the exit. Check floor contact before moving the player. When a save
+format lacks a room identifier, verify where the next load puts the player
+after a save inside. Compare the stored position with the exterior threshold
+and confirm that taking the save did not move the live player.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
