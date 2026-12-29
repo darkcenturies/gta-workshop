@@ -942,3 +942,38 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+## Checking hand contacts and restored props in motion
+
+A GTA III PC re3 Windows x64 check used a 960 × 540 D3D9 camera through
+DXVK on a separate, unswitched desktop. Python 3.11 and the Workshop
+ANPK reader and classic rigid rig helpers at `ef7a998` were used for
+the pose comparison. The Dryxio catalog informed the workflow. No CLEO
+script or CLEO validation was involved.
+
+1. With a permitted local pedestrian IFP, run
+   `python valkyrie.py run workshop/deploy/ifp-motion.py -- <ped.ifp>`.
+   Record the clip length and root travel, then evaluate the target rig
+   from the upper arm through the wrist at several times around contact.
+   In one strike the wrist reached about 1.11 m forward at 180 ms and
+   only 0.35 m at 400 ms. A cue near the latter time followed the
+   withdrawal. Measure this again for each rig and blend.
+2. Check the actual moving hand against the handle. Test both low and
+   high frame rates and skips on either side of the transfer. Never
+   infer screen contact from unblended residuals. A separate handheld
+   prop was legible in a close shot, but the actor's face was cropped.
+   A wider lens position kept the face and the object together.
+3. Before declaring a prop missing, compare all atomics and collision
+   under renamed map entries. Three apparent omissions already had
+   equivalents. Trace the active DAT, image, definition, instance,
+   material dictionary and collision. A site with valid offline ground
+   intersections rendered as open water. A second site showed the
+   fittings clearly. A market stall hid another object from one side.
+4. An interior camera can see a room with no working entrance. Test
+   both transfers and record the actor's settled height separately from
+   the camera. One round trip measured 58.86, 27.49 and 58.86 m.
+   This checks access. It cannot certify every path inside the room.
+
+Reproduce with locally permitted inputs. Game data, private code,
+recordings and machine logs stay with their owner. These observations
+cover the translated renderer and do not establish native D3D9 parity.
