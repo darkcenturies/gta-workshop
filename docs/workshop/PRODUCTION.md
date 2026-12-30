@@ -201,6 +201,13 @@ Have dispatch tell the courier which gate to use. Mark it on the radar.
 Let the guard wave through a courier who surrendered the pass. Trace
 all four cases again before testing in game.
 
+Try a clock change on paper. A crane takes bookings daily from 14:00
+to 15:00. Saving and resting from 13:55 to 15:10 skips a trigger that
+checks for exactly 14:00. Keep the delivery pending and check the whole
+window on return. Book at 14:59 the next day. Give the player two minutes
+to load, even past closing. On retry, keep the booking and restart the
+timer. Only a successful load completes the delivery.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
