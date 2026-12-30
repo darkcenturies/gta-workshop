@@ -279,6 +279,27 @@ text and let an arriving regular message take priority. Suppressing a
 radio label must leave station selection and audio intact. Verify vehicle,
 district and radio overlays separately during capture.
 
+#### Measure the gap between a mission title and its instruction
+
+In a 1280 × 720 GTA III re3 capture (Windows x64, D3D9 through DXVK
+3.1.1), a right-aligned title and a centred objective shared columns
+898–1001. The last row of gold title ink was 586 and the first row of
+yellow objective ink was 594. That leaves seven intervening rows before
+accounting for shadows. The coloured letters cleared each other in this
+frame. A second line, a long destination or an earlier point in the fade
+could change the result.
+
+To repeat the check on a permitted frame, isolate each text region at
+native size. In this example a Pillow RGB scan kept pixels with red above
+168, green above 140 and blue below 65. Inspect the mask against the
+scene, especially near lamps. Intersect the horizontal spans before
+subtracting the last occupied row above from the first below, then
+subtract one. Repeat with outlines, remapped controls and wrapped text.
+If the space is tight, try moving the title while keeping the instruction
+in a stable position. Compare on the same frame and check the transition
+in motion separately. The private frame and build are withheld. This
+measurement covers one still, with no new player run.
+
 ## Visual comparisons
 
 | Question | View | Common misleading result |
