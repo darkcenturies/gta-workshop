@@ -42,8 +42,9 @@ Measurements describe individual builds. Choose tolerances for your own scene.
 | Vice City | Verify placement and path formats against this host. Trace the shore, water, street graph and map tiles independently. |
 | San Andreas | Inspect text and streamed binary placements, interior and LOD relationships, and the installed collision format. Re-establish the tests on SA before reporting compatibility. |
 
-The examples cover classic PC GTA III and Vice City derivatives. SA is a
-transfer checklist. No SA map was tested in this review.
+The original review covered classic PC GTA III and Vice City derivatives.
+The later [frontage comparison](#separate-the-public-walk-from-the-frontage)
+used San Andreas PC map data offline. Gameplay there remains untested.
 
 ### Check the local box before projecting it
 
@@ -76,6 +77,41 @@ Mark the visible endpoints and record which ones are obscured.
   with geometry, then compare colour in shadow, midtone and highlight. Log
   sample coordinates and patch sizes. A bright sky or passing headlight can
   overwhelm a single pixel.
+
+### Separate the public walk from the frontage
+
+How much of the space in front of a building belongs to the street?
+In an offline comparison of classic San Andreas PC map sections, one
+shop met the rear edge of the road model's pavement. Another had a
+separate concrete approach on the shop model. A residential section
+continued into a lawn with its own texture scale. Treat each side of a
+corner separately. The front entrance and the side yard can differ.
+
+1. Follow the [active placements](#start-with-the-running-version),
+   including streamed sections. Transform the near meshes into world
+   coordinates. Take cuts perpendicular to the curb at the entrance,
+   along the wall and through any vehicle opening.
+2. Record where pavement ends, where the material or height changes
+   and where the first ground-floor wall stands. Track the model that
+   owns each interval. Keep parking stripes and shrubs on a separate
+   list so they cannot shorten the measured ground.
+3. Use the material drawn by each mesh split. Interpolate UVs at both
+   ends of each cut through a triangle. Measure repeats along the street
+   and across it independently, keeping full UV values through wraps.
+   Record the sampled range if one strip uses only part of the image.
+
+Try a synthetic sidewalk 3.6 units wide. A square texture spans three
+repeats along 14.4 units of curb and 0.75 repeats across the walk. Both
+give 4.8 units per repeat. Set the wall 9.6 units from the curb. Stretching
+the same UV range to the door now gives 12.8 units per repeat across it.
+Keeping the original scale would take two repeats across the full depth.
+First check what occupies the extra six units. A shop entrance may need
+a distinct apron there. A garden may need only a path to the door.
+
+These illustrative widths were checked with Python 3.11.8 (`python -B -`)
+by dividing each distance by its UV span. Keep the public walk connected
+past the driveway, compare collision at every height break, then walk to
+the door and reverse a vehicle out of the bay in the target player.
 
 ### Check a partly hidden shop from both streets
 
