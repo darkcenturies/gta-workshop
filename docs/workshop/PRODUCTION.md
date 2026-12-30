@@ -381,6 +381,17 @@ filtering and district fades produce intermediate colours. A separate
 scripted test on the same player exercised partial armour, a rifle clip
 and two and six active stars without changing the shipped scripts.
 
+To restore a previous radar style on a newer city, retain the current
+street geometry and compare archive entries by name, offset and size.
+In one follow-up build all 49 changed entries were radar tiles. The
+archive directory, collision, routes and scripts matched the live
+installation. Restoring the tile colours also required restoring the
+original draw pass, border and rotating symbols. Check the actual map
+interior separately from mission and service markers, which can remain
+coloured over a monochrome map. Run the overlay twice on an already
+configured build and compare bytes. A new wrapper can contain the entire
+old draw call, so finding the old call alone does not prove a rollback.
+
 Check the settings file after closing the player even if no preferences
 were edited. In this check the pause route rewrote the radio selection
 and two sensitivity values. Preserve a comparison of the active settings
