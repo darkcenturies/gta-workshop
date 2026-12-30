@@ -70,6 +70,9 @@ Use the [production guide](PRODUCTION.md) to plan a comparison and the
 - [Rendering controls](PRODUCTION.md#rendering-controls) — The tests do not establish native colour, visibility, frame timing or pass order.
 - [Visual comparisons](PRODUCTION.md#visual-comparisons) — The metric assumes registration and cannot isolate a lighting cause.
 - [Sound production](PRODUCTION.md#sound-production) — Neither sample counts nor alignment checks establish delivery or perceptual mix quality.
+  **Important for radio and interiors.** [Audit the selected broadcast](PRODUCTION.md#trace-a-station-from-its-menu-entry-to-the-speaker)
+  before choosing music. Check the [bank and decoded clock](PRODUCTION.md#check-the-bank-and-the-playback-clock)
+  and [listen on both sides of the door](INTERIORS.md#listen-on-both-sides-of-the-door).
 
 <a id="authoring"></a>
 
@@ -85,6 +88,7 @@ Use the [production guide](PRODUCTION.md) to plan a comparison and the
 
 Use the [map editing field guide](MAPPING.md) to choose a test.
 
+- [Interior fit](MAPPING.md#interior-fit) covers [room plans, sections, fitted fixtures and two-way camera checks](INTERIORS.md) for new and existing rooms.
 - [Police headquarters](MAPPING.md#police-headquarters) covers stacked access and deck lighting.
 - [Liberty Campus](MAPPING.md#liberty-campus) covers intentional openings, pickup clearance, [continuous stone bands](MAPPING.md#wrap-the-stonework-around-a-stepped-building) and [verge seams](MAPPING.md#match-lawns-and-curved-pavements).
 - [Hospital driveway](MAPPING.md#hospital-driveway) covers physical seams and material joins.

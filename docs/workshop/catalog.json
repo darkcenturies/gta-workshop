@@ -1,12 +1,17 @@
 {
   "schema_version": 2,
-  "checked_on": "2026-12-22",
+  "checked_on": "2026-12-29",
   "scope": "Public GTA reference library, organized by task and method; no private product inventory",
   "inventory": "../../research/dryxio-catalog.json",
   "return_policy": "Every originating task returns committed public-safe methods, results and useful failures.",
   "production": {
     "field_guide": "docs/workshop/PRODUCTION.md",
     "animation_curriculum": "docs/workshop/ANIMATION.md",
+    "sound_review": [
+      "docs/workshop/PRODUCTION.md#trace-a-station-from-its-menu-entry-to-the-speaker",
+      "docs/workshop/PRODUCTION.md#check-the-bank-and-the-playback-clock",
+      "docs/workshop/INTERIORS.md#listen-on-both-sides-of-the-door"
+    ],
     "field_cases": [
       "reference-alignment",
       "vehicle-materials",
@@ -58,6 +63,7 @@
       ],
       "field_guide": "docs/workshop/MAPPING.md",
       "field_cases": [
+        "interior-fit",
         "police-headquarters",
         "liberty-campus",
         "hospital-driveway",

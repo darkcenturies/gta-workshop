@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-24",
+  "reviewed_on": "2026-12-29",
   "scope": "Source/documentation inspection and reusable public methods; historical native checks are attributed. Separately dated world/pose composition, seat-role, driver-translation and seat-surface investigations record their actual native and rendered checks without establishing a completed seating repair. Separately dated radio findings distinguish authored artwork adaptation, public provenance and sampled native audio/render checks.",
   "records": [
     {
@@ -678,6 +678,26 @@
       "observation": "Glass brightness recovered door notices without repainting.",
       "limitations": "A filmed screen does not determine the original colour values.",
       "sources": [
+        {
+          "path": "research/gta3-native-methods-2026-10-11.md"
+        }
+      ]
+    },
+    {
+      "id": "interior-fit",
+      "title": "Fit a room to the occupied building and review the return camera",
+      "target": "Classic PC GTA III interior adaptation and synthetic shop exercise, December 2026",
+      "kind": "authored-reconstruction",
+      "validation": "inspected",
+      "observation": "A rectangular club plan combined raised service space, booths and fitted fixtures. In the synthetic example a shelf overlaps a yard despite all four corners lying on usable floor.",
+      "limitations": "The example dimensions are illustrative. Historical movement checks do not verify a different address, a different renderer, missions or all camera paths.",
+      "sources": [
+        {
+          "path": "docs/workshop/MAPPING.md"
+        },
+        {
+          "path": "docs/workshop/INTERIORS.md"
+        },
         {
           "path": "research/gta3-native-methods-2026-10-11.md"
         }

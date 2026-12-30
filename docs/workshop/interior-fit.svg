@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="728" viewBox="0 0 1080 728" role="img" aria-labelledby="heading summary">
+  <title id="heading">Fit an interior to its building</title>
+  <desc id="summary">A synthetic shop plan shows an unavailable rear yard, a stockroom, a counter, an offset display and a clear return path. A section through the entrance and counter checks the street threshold, camera, hanging lamp and floor above.</desc>
+  <rect width="1080" height="728" fill="#faf8f2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#163443">
+    <text x="36" y="46" font-size="33" font-weight="bold">Fit the room to the building</text>
+    <text x="1038" y="44" text-anchor="end" font-size="17" font-weight="bold" fill="#516779">SYNTHETIC SHOP  /  SCHEMATIC</text>
+    <path d="M36 69H1044M589 92V558" fill="none" stroke="#b8c5c6" stroke-width="2"/>
+    <text x="36" y="111" font-size="24" font-weight="bold">01   Plan</text>
+    <text x="617" y="111" font-size="24" font-weight="bold">02   Section through the door</text>
+    <g font-size="18">
+      <text x="36" y="139">Keep the yard clear. Give each recess a use.</text>
+      <text x="617" y="139">Check the full height of the camera path.</text>
+    </g>
+
+    <!-- Keep the trace of the exterior and its openings visible. -->
+    <path d="M55 175H356V258H546V502H55Z" fill="#fffdf8"/>
+    <path d="M356 175H546V258H356Z" fill="#fae4da"/>
+    <path d="M356 175H546V258" fill="none" stroke="#b5442c" stroke-dasharray="9 6" stroke-width="3"/>
+    <path d="M58 179H184V282H58Z" fill="#e1e9ee"/>
+    <path d="M61 282H184V267M184 216V179" fill="none" stroke="#526879" stroke-width="6"/>
+    <path d="M184 267H133M184 216A51 51 0 0 0 133 267" fill="none" stroke="#7d94a1" stroke-width="2"/>
+    <path d="M242 502H55V175H356V258H546V502H314" fill="none" stroke="#163443" stroke-width="10"/>
+    <path d="M113 502H208M357 502H469" fill="none" stroke="#88bdcf" stroke-width="11"/>
+    <path d="M113 502H208M357 502H469" fill="none" stroke="#fffdf8" stroke-width="3"/>
+
+    <!-- An L counter, a fitted bay and a freestanding display create rooms within the shop. -->
+    <g stroke="#865408" stroke-width="2" fill="#f3cf86">
+      <path d="M168 287H324V224H350V326H168Z"/>
+      <path d="M61 310H101V412H61Z"/>
+      <path d="M380 367H448V440H380Z"/>
+      <path d="M509 286H540V441H509Z"/>
+    </g>
+    <path d="M66 331H96M66 353H96M66 375H96M66 397H96M515 307H535M515 329H535M515 351H535M515 373H535M515 395H535M515 417H535M414 370V437" fill="none" stroke="#af7929" stroke-width="2"/>
+    <path d="M242 502V430M242 430A72 72 0 0 1 314 502" fill="none" stroke="#7d94a1" stroke-width="2"/>
+    <path d="M278 515V381Q278 358 298 358H311Q335 358 335 385V463Q335 476 314 476H301V515" fill="none" stroke="#c1e9dc" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M278 515V381Q278 358 298 358H311Q335 358 335 385V463Q335 476 314 476H301V515" fill="none" stroke="#00745d" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M268 411L278 392L288 411ZM325 412L335 431L345 412Z" fill="#00745d"/>
+    <g font-size="18" text-anchor="middle">
+      <text x="121" y="211" font-weight="bold">Stock</text>
+      <text x="253" y="210">Staff</text>
+      <text x="451" y="210" font-weight="bold" fill="#993721">Rear yard</text>
+      <text x="451" y="234" fill="#993721">Outside</text>
+      <text x="250" y="313" font-weight="bold">Counter</text>
+      <text x="416" y="350">Display</text>
+      <text x="178" y="380" fill="#006451" font-weight="bold">Walk in</text>
+      <text x="178" y="403" fill="#006451">and back</text>
+      <text x="162" y="541">Window</text>
+      <text x="278" y="541" font-weight="bold">Entry</text>
+      <text x="414" y="541">Window</text>
+    </g>
+    <path d="M223 390H263" stroke="#00745d" stroke-width="2"/>
+
+    <!-- Long section from the pavement to the back wall. -->
+    <path d="M681 175H1032V502H681Z" fill="#fffdf8"/>
+    <path d="M681 175H1032V250H681Z" fill="#e1e9ee"/>
+    <path d="M681 502H1032V175H681V309M681 250H1032" fill="none" stroke="#163443" stroke-width="10"/>
+    <path d="M618 502H682" fill="none" stroke="#526879" stroke-width="10"/>
+    <path d="M683 309H744" fill="none" stroke="#163443" stroke-width="5"/>
+    <path d="M921 498V416H965V498Z" fill="#f3cf86" stroke="#865408" stroke-width="2"/>
+    <path d="M902 255V281" fill="none" stroke="#163443" stroke-width="3"/>
+    <path d="M883 300L892 282H912L921 300Z" fill="#f3cf86" stroke="#865408" stroke-width="2"/>
+    <path d="M884 303H920L973 413H851Z" fill="#fff2cb"/>
+    <path d="M650 351H848Q878 351 878 381V497H650Z" fill="#c1e9dc"/>
+    <path d="M650 351H848Q878 351 878 381V497H650" fill="none" stroke="#00745d" stroke-dasharray="8 6" stroke-width="2.5"/>
+    <g fill="#163443">
+      <rect x="703" y="384" width="33" height="23" rx="3"/>
+      <path d="M738 391L752 384V407L738 400Z"/>
+      <circle cx="839" cy="392" r="13"/>
+      <path d="M831 414V450L821 491M831 450L851 491M831 418L852 443" fill="none" stroke="#163443" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <text x="856" y="219" font-weight="bold">Floor above</text>
+      <text x="970" y="299">Lamp</text>
+      <text x="765" y="334" font-weight="bold" fill="#006451">Clearance</text>
+      <text x="725" y="439">Camera</text>
+      <text x="944" y="400">Counter</text>
+      <text x="655" y="541">Street</text>
+      <text x="868" y="541">Flush threshold</text>
+    </g>
+    <path d="M686 502L710 533H787" fill="none" stroke="#00745d" stroke-width="2"/>
+    <circle cx="685" cy="502" r="6" fill="#00745d"/>
+
+    <path d="M36 568H1044" stroke="#b8c5c6" stroke-width="2"/>
+    <g font-size="19" font-weight="bold">
+      <text x="37" y="606">Trace the shell</text>
+      <text x="381" y="606">Shape the route</text>
+      <text x="721" y="606">Test in both directions</text>
+    </g>
+    <g font-size="18">
+      <text x="37" y="635">Match the placed walls, doors,</text>
+      <text x="37" y="660">windows and floor levels. Exclude</text>
+      <text x="37" y="685">yards and neighbouring rooms.</text>
+      <text x="381" y="635">Use an offset counter and display</text>
+      <text x="381" y="660">to frame the approach. Reserve</text>
+      <text x="381" y="685">space to turn at the counter.</text>
+      <text x="721" y="635">Walk, interact, turn and exit.</text>
+      <text x="721" y="660">Watch the camera at the lintel</text>
+      <text x="721" y="685">and under hanging fixtures.</text>
+    </g>
+  </g>
+</svg>

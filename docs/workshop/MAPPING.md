@@ -5,6 +5,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 
 | What you see | First comparison | Worked case |
 | --- | --- | --- |
+| The shop looks like an empty box or cannot fit behind its façade | Floor plan and section against the placed building, then a fitted fixture and reverse camera | [Interior fit](#interior-fit) |
 | The building looks right, but the ramp is blocked | Cross-sections at both travel heights | [Police headquarters](#police-headquarters) |
 | The lawn looks smooth, but people or pickups float | Ground, collision and scripted heights in world space | [Liberty Campus](#liberty-campus) |
 | A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
@@ -161,6 +162,31 @@ Thirteen additional inspection angles had no matching reference and
 contributed no scores. The camera harness, licensed data and captures
 remain local. These tests do not establish original camera parameters
 or collision response at every edited object.
+
+## Interior fit
+
+Use the [interior guide and diagram](INTERIORS.md) for every new room,
+adaptation and existing interior under review. Start with one record per
+address. A working door settles only one part of the review.
+
+In a classic PC club, a rectangular footprint supported an entrance desk,
+a raised staff area, booths and a performance floor. The distinguishing
+details came from complete light fittings, furniture, working surfaces
+and their materials. A new collection of bright rectangles would lose
+the original supports and silhouettes. In a separate shop exercise a
+shelf passed all four corner checks but crossed a recessed yard.
+
+- Trace the [usable volume](INTERIORS.md#fit-in-plan-and-section) through
+  the door, rear passage and floor above. For remote sets, place a copy
+  back in the street model for this check.
+- [Shape the room](INTERIORS.md#break-up-a-square-room-with-purpose)
+  around activities, daylight and the actual structure. Inspect existing
+  assemblies before building visible substitutes.
+- [Trace each door](INTERIORS.md#follow-the-actual-doors) from frame and
+  collision to script and cutscene. Include back doors and later missions.
+- Record [export and movement](INTERIORS.md#check-the-export-and-the-walk)
+  independently of artwork. Retain the [room sheet](INTERIORS.md#room-review-sheet)
+  and compare existing rooms individually when a shared source changes.
 
 ## Police headquarters
 

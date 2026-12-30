@@ -4,6 +4,8 @@
 
 Start with the exact game, executable, asset revision and target behavior.
 For world surfaces and placements use the [map field guide](MAPPING.md).
+For a room or a staged interior, include the [building survey and room
+review](INTERIORS.md) in both the art and mission checks.
 Find previous observations in the [findings catalogue](../../research/gta3-public-findings.json).
 Keep the previous failure and the changed assumption beside every new trial.
 Rerun the affected checks when an input, winner, camera, rig or take changes.
@@ -372,6 +374,88 @@ the final encoded asset and check sample rate, channels, duration, level,
 silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
+
+### Trace a station from its menu entry to the speaker
+
+**Important.** Before declaring a recording missing or choosing a substitute,
+trace the active edition from its source inventory through the generated
+profile, saved selection, resolved file and decoder. Repeat for each launch
+mode. A profile can have every expected file and still lack a local addition
+that never entered its manifest.
+
+| Evidence | What it answers | What remains to check |
+| --- | --- | --- |
+| Source registration, aliases and old build notes | Which dial, station, variant and unlock rules existed? | Was a recording ever included with that build? |
+| Generated profile and shared providers | Which entries and file owners reached this edition? | Check whether a parent package absorbed multiple controls. |
+| Saved choices and live switches | What did this player select? | Verify priority against loose overrides and fallback files. |
+| Resolved path, size, hash and decoded duration | Which take did the loader open? | Listen at a point where the takes differ. |
+| Menu, vehicle and room playback | Which contexts actually use the selected take? | Check retuning, story progression, pause, departure and re-entry. |
+
+Audit in both directions. Verify each manifest file and separately subtract
+the installed controls from the source inventory. Classify each difference
+as bundled with supporting paths, intentionally excluded, optional local
+input, or unresolved. Keep installed-but-disabled entries on the installed
+side. A package, a switch and a physical file have different counts.
+Deduplicate shared files for hashing while preserving every owning profile.
+Keep an explicit filename list for expected local inputs. An absent switch
+can result from a builder that emits entries only for supplied files.
+
+One PC comparison found an intact selection of restored recordings, station
+art and a custom broadcast alongside a separate local dial with no supplied
+streams. A logo-only module supplied no audio. The full broadcast and its
+short fallback had the same basename. Another pair shared the original
+opening and differed only at the end. Looking at the first seconds or
+counting files alone would have missed both distinctions. These observations
+apply to the inspected modified setup.
+
+### Check the bank and the playback clock
+
+**PC GTA III, classic Steam data, local tests on 29 December 2026.**
+Trace a sound from the script position through the script sound mapping
+to the bank. For example, the club emitter near (891.875, -416.875, 16.0625)
+used the second short strip-club loop in the inspected PC script. A numbered
+party sample suggested by the club name would select a different sound.
+Identify a competing emitter by both cue and position. Preserve its handle,
+previous enabled state and any replacement a mission creates.
+
+- The inspected PC sound table had 3,032 records of 20 bytes. Check offset,
+  byte count, rate and loop bounds against the corresponding raw bank.
+  Several promising ambience labels had only milliseconds of data. Two
+  restaurant loops contained music. Listen before treating either as voices.
+  Check adjacent pedestrian lines for context. A seemingly useful cheer
+  may continue into a football chant. Give each exchange a nearby listener.
+- Two exterior cues were mono at 6 kHz, with 22,596 and 31,248 decoded
+  frames. The first had eight even pulses with a short lead-in. The second
+  had two groups of five uneven accents. A uniform eight-count missed
+  visible hits. Treat these as measurements for these bank versions only.
+- For IMA ADPCM, walk bounded RIFF chunks, including odd-byte padding.
+  Tests found audio starting at byte 48, 60 or 94. A LIST chunk could
+  precede the audio and a fact chunk could follow it. In one variant
+  the declared frame count exceeded physical capacity by 867. Bound the
+  read by complete blocks and the smaller valid frame count. Check the
+  block format, predictor index, channel order and first decoded frame.
+  Seek by block, then discard the frames before the intended start.
+- Compare the cursor with decoded sample frames after resampling. For
+  queued OpenAL playback, account for retired buffers and the playhead
+  within the current queue. Sent frames include audio still waiting to
+  play. In a browser use the audio context clock relative to the scheduled
+  start. See the [door and crowd checks](INTERIORS.md#listen-on-both-sides-of-the-door).
+
+**Reproduction and limits.** With permitted local recordings, inspect the
+stream with `ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,duration -of csv=p=0 INPUT`.
+Decode the same interval from the beginning with FFmpeg and compare decoded
+samples after applying identical channel averaging and edge fades. The
+Windows x64 reader matched 3,140,432 sample positions across two test
+intervals. Test a second bank, truncated reads, a live switch and a loop
+seam independently. Keep the recordings local.
+
+The reference checks used Python 3.11.8, FFmpeg 9.0.1, an isolated OpenAL
+loopback and headless Chrome 159. The two browser mixes produced stereo
+output. Listening through the simulated door reduced high frequencies.
+The test clips each contained 12 seconds of video and stereo AAC at
+48 kHz. Native object compilation and loopback established neither live
+gameplay nor hardware output. Private profile inventories, adapters,
+recordings and generated reviews stay with their respective owners.
 
 ### Replace one sound without changing its neighbours
 
