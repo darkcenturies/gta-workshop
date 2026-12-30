@@ -200,6 +200,69 @@ step alignment and the last exit separately. A different bus needs its own
 door, aisle and seat survey. Repeat with an occupied seat, interrupted
 boarding, vehicle replacement and mission retry before generalizing.
 
+### Keep the same car across a cut
+
+Park a car facing the opposite way from the rehearsal. Can both actors
+reach their doors, take their seats and leave on camera? Track three
+identities separately. The player index handles input, the player's
+pedestrian handle receives movement orders, and the vehicle handle
+identifies the car each actor must actually occupy.
+
+In GTA III PC, the `EIGHT` mission checks the driver and passenger seats
+separately. It also orders the two actors out and back into the same car
+while player control is disabled. Compare the exit checks in Vice City
+PC's `BANKJO4` and `HAIT1`. Both check whether the player is still in
+any vehicle after ordering the player's character out.
+
+1. Stop the car. For a scripted handoff, disable control **before** giving
+   the driver a boarding objective. In the reviewed III engine, disabling
+   control can cancel a player entry already in progress. For a playable
+   handoff, leave input enabled until the player takes the intended seat.
+2. Check that both actors and the car still exist. Wait for the seated
+   state in the specified car for each actor. In the reviewed III engine,
+   clearing a seated passenger's objective can order them to leave. Keep
+   the passenger seated until the intended exit. Then wait until each
+   actor is on foot and inspect the door and foot contact in the recording.
+   Bound the wait and test a blocked passenger door, death, retry and skip.
+3. Place the camera relative to the parked car. For horizontal forward
+   direction `(x, y)`, the right direction is `(y, -x)`. A fixed camera
+   can turn toward the moving car while its eye stays at the original
+   spot. For a moving eye, update its position too. Release the camera
+   before removing its target. Check brakes and input on every exit.
+
+The offline check decoded all 81 III script sections and 97 Vice City
+mission sections using separate PC formats. Of 24 III camera commands
+targeting a car, 17 used a fixed camera with an immediate cut. These
+counts establish script usage. Door clearance, animation timing and
+visibility still need a native run.
+
+### Check a van's rear doors
+
+Why can a passenger walk through the closed half of a split door when
+the other half opens correctly? In the GTA III PC Pony, the two hinges,
+seat positions and approach points are different landmarks. Identify
+each hinge by name in the vehicle model. A frame's file index, its
+runtime component and the door's damage slot use different numbering.
+Follow the door actually chosen on exit. An obstruction can make the
+passenger use the opposite side.
+
+An offline check of the PC Pony and pedestrian animations found the
+rear seats about 0.41 m either side of the centre seam. The final left
+entry key moves the waist about 0.64 m left. Subtracting that motion
+from the left seat puts the starting point about 0.23 m **right** of
+the seam. The right entry mirrors it. Approaching from the left can
+therefore select the right door.
+
+To reproduce with your own files, plot the waist keys for entry and
+exit relative to the rear bumper. Mark which half is open as the feet,
+hips and shoulders cross the sill. If the hinge works, try a sideways
+step before climbing in and keep the actor in that half until the last
+foot clears on exit. Preserve the reach and seated endpoints. Check
+other vans that share the clip. Review both sides in a continuous rear
+view, first at speed and then frame by frame. The offline measurements
+predict the waist path only. They cannot establish foot clearance or
+the door angle visible in the game.
+
 ## Animation contacts
 
 Start with the [animation curriculum](ANIMATION.md) for staging, acting,
