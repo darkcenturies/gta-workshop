@@ -331,6 +331,56 @@ silhouette would otherwise be cropped. Label reconstructed copy and
 verify the skyline, type size and line breaks in the projected sign.
 A matching crop can hide an inverted or missing lower half.
 
+### Check a whole block before repainting signs
+
+For a GTA III PC or Vice City PC street, start with the loaded IPL
+placements. Walk the block in both directions and look down from above.
+List the frontage, alley walls, roof equipment, fire escapes, signs and
+street furniture separately. Record each placement's transform, active
+map state and distance partner. A single model name can account for
+several different stairways.
+
+Trace the curb in world coordinates. A road object can carry both
+sidewalks, recessed grates and a strip of asphalt. Select the near side
+by position, material and height. Project its walking triangles onto the
+ground plane and take their union. Check the outside ring against the
+actual curb arcs and inspect every interior ring before filling anything.
+A courtyard and a gap in the footway require different treatment.
+Check the visible surface and collision independently at both alley mouths.
+
+**Which way does a sign face?** Compare the geometry face table with the
+RenderWare Bin Mesh before changing the art. Expand strips with alternating
+winding, counting degenerate windows for parity. Compare the number of
+occurrences of each oriented triangle. Start at any of its three vertices
+and keep the same direction. If both tables carry real material IDs,
+compare the slot on each occurrence too. If one table has placeholder
+slots, verify the native groups against the displayed sign first.
+
+**Reproducible offline check.** With Python 3.11.8 and
+[`use_native_material_groups`](../../tooling/source/workshop/production/preview_materials.py)
+at `c9ce9e0`, use the synthetic strip `0 1 2 2 3 4`. Its visible triangles
+are `0 1 2` and `3 2 4` after two degenerate windows. Give them material
+slots 0 and 1. Compare decoded face lists with two available materials.
+
+| Change to the first face | Preview helper | Oriented face and material comparison |
+| --- | --- | --- |
+| Start at vertex 2, giving `2 0 1` | Passed | Passed |
+| Reverse to `2 1 0` | Passed | Failed |
+| Change slot 0 to 1 | Passed | Failed |
+| Use absent slot 2 or duplicate the face | Failed | Failed |
+
+The helper checks unordered topology and available slots. Save the original
+table before calling it. Then inspect both sides of each sign and trace its
+UV bounds across any repeated or split panels. Check the new text in reading
+order from both approaches. A contact sheet cannot reveal a mirrored panel
+or a sign split across a seam.
+
+The fixture ran via `python -B -` with synthetic face records and the
+registered `workshop/production/preview_materials.py` helper (SHA-256
+`227b94258ef9c98619b802505072f20d5dd329edceea7e8ea3178a321b9b35f2`).
+It used no game files and tested no renderer. Keep licensed inputs and
+their derived images local.
+
 ### Keep the street readable at distance
 
 Start with the loaded placement, then follow its model, dictionary,
