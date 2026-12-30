@@ -136,6 +136,19 @@ with different pixels, and the actor's hands sampled the face texture.
    Mirroring duplicates highlights as well as features. A good match to
    the original lighting can hide an obvious seam under another light.
 
+7. With higher resolution art, inspect both ears and the back under even
+   light. A frontal painting stretched across the rear triangles produced
+   a patch of forehead in the hair. Split the UVs along the ear, hair and
+   nape boundaries, copying positions and normals at each seam. Rebuild
+   the draw list and compare the old and new corners by position and
+   material. A raw index comparison fails on valid UV splits.
+8. Sample a triangular grid across the suspect UVs in the exported raster.
+   A dark hair swatch made a brightness check useful for this example.
+   Pick a criterion appropriate to the actual palette. Verify the sampler
+   and mip count in the native dictionary and check that all affected
+   appearances use the same head raster. A close-up alone cannot establish
+   distant filtering or the streaming cost of a larger dictionary.
+
 The offline check used Python 3.11 and the Workshop `character_mesh`
 helper at `ef7a998`. All 15 other geometry chunks and the original
 rasters stayed byte-identical. Sampling six local clips at 20 phases each
