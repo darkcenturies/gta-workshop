@@ -356,6 +356,16 @@ five palettes within each state. Check the outlines
 visually as well. A flat tint applied to the alpha mask can erase dark
 outlines while preserving the silhouette.
 
+To check a wanted row, render two and six active stars on the same
+frame. In one 720p offline test, a bright sign showed through the gaps
+around an inactive star. Its 25 × 25 sample contained 158 bright pixels,
+close to the 170 around an active star over a dark wall. The test counted
+pixels with mean RGB above 145 on an 8-bit scale. That count alone could
+misidentify the state. Compare the same slot across both renders or
+sample only the interior of its mask. Keep a second case with a mixed
+eight-digit cash value to expose spacing problems hidden by repeated
+zeros. Inspect both at the intended display size.
+
 Check the settings file after closing the player even if no preferences
 were edited. In this check the pause route rewrote the radio selection
 and two sensitivity values. Preserve a comparison of the active settings
