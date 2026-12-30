@@ -105,6 +105,87 @@ weights and bind transforms. A rigid-part attachment check from another
 game does not establish a valid weighted skin. Retain the native baseline
 and test a second costume through the same transition.
 
+### Match a streamed face to its portrait
+
+A classic PC GTA III review found two different heads for one speaker.
+Two mounted IMG files agreed on the actor. A separate appearance export
+supplied the portrait. The same texture name occurred in both dictionaries
+with different pixels, and the actor's hands sampled the face texture.
+
+1. Read each active DIR record, seek to its IMG sector and hash the RenderWare
+   chunks without sector padding. Compare the head geometry and native raster
+   separately. Root renaming alone can change a whole-model digest.
+2. Follow the head frame through its atomic to the geometry. List every
+   other part that uses the same texture. Give the head its own material
+   name and raster when the hands must keep their original pixels.
+3. Move coincident seam vertices together but preserve separate UVs at the
+   hairline. Recompute bounds and check triangle winding and draw tables.
+   Generate the portrait from the same fitted surface before clipping the
+   neck and recalculating the portrait camera.
+4. Render both versions at one fixed angle and scale. Compare the side and
+   front as a second check. A single period image leaves depth uncertain.
+5. Keep the collar in frame. A head-only preview hid excess space between
+   the jaw and shirt even though all body checks passed. Lock the camera
+   to the torso for the comparison, then check the neck attachment ring
+   through turns and car entry. If the jaw moves, move the portrait cut
+   with it. An extra sloped plane can trim the nape while retaining the
+   chin. Reopen the exported portrait and inspect both turns.
+6. When using a supplied photograph or render for a mirrored face, estimate
+   the light gradient before projecting the features. Check the centre
+   seam, mouth corners and eye whites under a second, more even light.
+   Mirroring duplicates highlights as well as features. A good match to
+   the original lighting can hide an obvious seam under another light.
+
+7. With higher resolution art, inspect both ears and the back under even
+   light. A frontal painting stretched across the rear triangles produced
+   a patch of forehead in the hair. Split the UVs along the ear, hair and
+   nape boundaries, copying positions and normals at each seam. Rebuild
+   the draw list and compare the old and new corners by position and
+   material. A raw index comparison fails on valid UV splits.
+8. Sample a triangular grid across the suspect UVs in the exported raster.
+   A dark hair swatch made a brightness check useful for this example.
+   Pick a criterion appropriate to the actual palette. Verify the sampler
+   and mip count in the native dictionary and check that all affected
+   appearances use the same head raster. A close-up alone cannot establish
+   distant filtering or the streaming cost of a larger dictionary.
+
+9. Compare the expression at the target texture size. A larger face map
+   made the upper lip read as an outline and changed the apparent expression.
+   Projecting a whole patch from another view left a colour boundary on
+   the cheek. Projecting the brightness of the crease alone with a soft
+   edge preserved the surrounding skin. Check the corners, lower lip and
+   shadow under the lip separately after decoding the final dictionary.
+   Inspect both a frontal view and a matched crop at integer magnification.
+
+10. For a clothing colour match, check the UVs and sample separate regions
+    for the jacket, sleeves, tie knot, tie blade and shirt. A global colour
+    shift also tinted the shirt in a shared garment map. Treat each donor
+    dictionary separately, compare with fixed side light, then check the
+    whole outfit under neutral light. For a small facial correction, compare
+    unchanged landmark UVs and decoded lip rows as well as mesh positions.
+    A shadow can move when the normals change even with identical positions.
+
+11. Compare a suit from the side as well as head-on. A raised back collar
+    can make a correctly placed neck look detached. Measure the shoulder
+    pivots and jacket depth as well as the torso width. When narrowing a
+    rigid outfit, move the sleeve pivots with it, match all seam duplicates
+    by position across differently ordered exports and recheck the winding
+    and bounds. Check seated and reaching poses as well as standing.
+12. Follow each mounted path back to its physical source before updating
+    an actor. Two profiles may share an archive, and a portrait may share
+    a garment dictionary until it needs its own face map. Split that mount
+    first. For a growing archive member, validate sector spans, append the
+    larger payload and compare every unrelated directory row and payload
+    with the original. Read the model back through each profile after the
+    update and verify that a second review has no remaining changes.
+
+The offline check used Python 3.11 and the Workshop `character_mesh`
+helper at `ef7a998`. All 15 other geometry chunks and the original
+rasters stayed byte-identical. Sampling six local clips at 20 phases each
+also preserved the other parts in pose. Native lighting, speech and live
+streaming remain unverified. Game data and private adapters stay with
+their owner.
+
 ### Sort a donor archive before fitting
 
 Inventory each release, author, version, rights, archive digest and internal
