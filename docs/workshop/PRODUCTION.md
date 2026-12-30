@@ -123,6 +123,23 @@ For a replacement garment isolate overlapping original panels and inspect
 the collar, shoulders and cuffs at full joint travel before removing any
 hidden faces. Preserve seam weights and the approved face and hair.
 
+### Trim the neck on a rigid portrait
+
+An offline GTA III mesh check found that the neck and chin could share
+one connected surface. Removing that whole component would take the jaw
+with it. A flat cut can also shorten a beard or long hair.
+
+Work on the portrait copy. Account for the camera pitch before measuring
+height and depth from the lips. Trace the underside of the chin in profile.
+Start the cut behind the jaw and taper it to spare hair at the nape.
+Clip triangles at the boundary. Interpolate UVs and normals separately
+on each side of a texture seam.
+
+Reopen the export and refit the camera. If speech depends on vertex counts
+or indices, verify the new mapping. Render a nod and a full mouth opening
+straight on and from below. Check for holes, a visible neck stump and a
+clipped chin. Geometry checks alone cannot confirm these views.
+
 ## Photosculpture
 
 Use a permitted original face, object or building. Record which details
