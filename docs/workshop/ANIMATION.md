@@ -147,6 +147,32 @@ continuing through silence. Test the final audio against the picture and
 inspect the last speaking pose as control returns. Mark sound unverified
 if the take is silent. Follow [sound production](PRODUCTION.md#sound-production).
 
+#### Match a speaking portrait to the actor
+
+The mouth can move on cue and still open through the chin. In an offline
+GTA III PC check, two skins on one rigid head put the painted lip crease
+about 3 mm apart. A fit selected by vertex count alone missed that shift.
+
+1. Render each neutral face with its active texture and camera pitch.
+   Mark the lip crease at the centre and both corners. For each mark,
+   take the visible triangle and interpolate its 3D position with the
+   same weights used to sample the texture. A screen coordinate alone
+   loses the depth of the lips.
+2. Measure the half width along the face and mark which side is left.
+   Transform the landmarks into the actor's head frame. Project them
+   back onto both faces. Check the centre and corners again after an
+   outfit change. In the seven pairs checked, all had vertices near
+   the lips and below the crease. That establishes where to try bending
+   the jaw. It does not establish a clean opening.
+3. Give both faces the same cue. For text revealed with a ticking sound,
+   use the first tick of each word and check the last audible tick before
+   closing the mouth. This tests the rhythm of the text effect. A spoken
+   performance needs separate timing from its recording.
+4. Put a silent listener with the same model in the shot. Alternate
+   speakers, interrupt a line and cut to a remote caller. Watch for a
+   second moving mouth or a jaw left open after the cut. Review those
+   transitions in the game before judging the fit.
+
 ### 7. Make the edit support the action
 
 Establish the line between the actors and their left/right relationship.
