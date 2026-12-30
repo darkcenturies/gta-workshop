@@ -210,6 +210,43 @@ the Harwood verge at 40 samples per metre reduced the uncovered area from
 about 42 m² to zero. Licensed inputs, capture files and integration code
 stay local.
 
+### Follow the shop threshold and the curb
+
+A grid built from car paths can miss the entire front walk when the
+building supplies the pavement. Include the building and the neighbouring
+ground models. Transform both into world space before comparing edges.
+Follow the joint lengthwise and test short lines across it. A two-metre
+grid can step over a three-centimetre break at every placement.
+
+On GTA III classic PC, compare [the preceding road repair](https://github.com/darkcenturies/race-n-chase/commit/d39532fda36d47b17650d7cc0cdd8530fb66a6bc)
+with [the Bedford follow-up](https://github.com/darkcenturies/race-n-chase/commit/4435b875b5cc618c0d879912cafa5d8e148e06f7).
+These were local Windows x64 QA runs on an unswitched desktop using DXVK.
+The map probe executable had SHA-256
+`92589fa7bac4853d0b4372a6f95e68686076ca9f6bf19135c4373dae4363aef3`.
+
+* **Threshold.** Aim from (72, −1083, 26.7) towards (70.16, −1090.47,
+  25.1). A gap of a few millimetres between models 1699 and 1630 showed
+  daylight. Extending just the outer edge under the shop floors closed
+  the line. The curb and traffic lanes stayed put.
+* **Repeated junction.** For model 1115, use 73 local X coordinates from
+  −9.85 to 9.85 inclusive. At each X test Y values 9.99, 9.95, 9.85,
+  −14.99, −14.95 and −14.85 at local Z zero. Apply each placement's
+  rotation and translation. Query ground from 0.8 units above the point
+  and flag absent hits or height differences over 0.35. Of 5,694 checks
+  at 13 placements, 1,395 flagged in the initial Story run. Aligning the
+  tarmac with the curb cleared all of them in Story and Demo.
+* **Camera control.** The bottom of a solid building box may return a
+  plausible floor several metres below a sealed shop. Check the walls
+  at chest height too. A fixed camera inside a pillar can see past the
+  facade. Restore the normal follow camera and check both directions
+  from the pavement. In a separate player test, all 17 standing positions
+  in each profile had footing and the follow camera did not reproduce
+  the cutaway. That test used SHA-256
+  `7dc6f9f9a530188d32ab4ead59d3cbc9d85b02679bf6869528637f1013e538f9`.
+
+These are sampled checks. Driving and dynamic camera transitions require
+separate passes. The licensed map data and recordings remain local.
+
 ## Police headquarters
 
 **Keep the lower route open.** At Torrington the upper parking deck and the
