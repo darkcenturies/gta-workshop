@@ -305,6 +305,65 @@ For sound confirm the recording includes the target output and compare
 one visible cue with its audible onset. A silent track in a valid container
 does not show that the engine was silent.
 
+For fixed camera timings, check the camera raster, render target and back
+buffer. In a Windows x64 GTA III re3 test with Direct3D 9 through DXVK
+3.1.1, all three measured 2560 × 1421 despite a 2560 × 1440 request.
+Two runs at the full size allowed 70 simulation ticks per view, then
+required four ticks with no pending streaming requests before timing
+4,320 frames. In the west-facing bridge view, the queue was empty at
+both the warm-up capture and the final frame. Loaded model counts still
+rose from 1,160 to 1,161 in one run and from 1,235 to 1,237 in the other.
+Treat an empty queue as a warm-up check. Count visible entities and draw
+calls separately. Archive sector counts reflect file sizes and can change
+when a texture cache expands paletted images.
+
+To verify that a selected effect runs, count completed passes per frame.
+A separate re3 check at 2560 × 1440 used one diagnostic build for
+three fixed views in sunny weather. With the effect on, each view
+logged 720 successful material captures and 720 successful world lighting
+resolves over 720 frames. The near, middle and far shadow cameras updated
+720, 240 and 120 times respectively. With the effect off, all five
+counts fell to zero in every view. These host callbacks establish update
+frequency. To measure how many pixels receive reflections in a combined
+shader, capture a mask of the reflection contribution separately.
+
+Check whether the same frames in each six-frame cycle take longer. For
+each 720-frame run, group the first 360 intervals by frame number modulo
+six and select the three positions with the highest median times. Rank
+the positions again using the last 360 intervals. Across three views
+and two runs per view, the two halves agreed on the three slowest
+positions in all six runs with the effect on and none with it off.
+With the effect on, the three selected medians in the second half
+averaged 0.44–0.63 ms more than the other three. Use that pattern to
+choose events to time. It cannot identify the cause or predict savings.
+
+In matched uncapped re3 runs, all five enabled counts above agreed in
+each view, yet the number of captured meshes varied. To test whether an
+optimization preserves the work, alternate the old and new paths in
+equal blocks spanning whole shadow cycles. Check both paths on the same
+scene state outside the timed frames. When skipping empty pool blocks,
+compare the ordered live handles against a full scan. For each shadow
+camera, compare reused candidates and their bounding spheres against a
+fresh list before culling. When skipping a shader constant write, read
+back the registers before the draw and compare every value. Count beam
+draws separately if needed. A ready flag cannot confirm a draw.
+
+For a guided drive, log the vehicle's actual XY position and the camera
+at each sample. Report the fixed simulation step separately from elapsed
+render time. Exclude runs that overlap another game or build. Two
+720-frame sections in re3 at 2560 × 1440 on Direct3D 9 through DXVK 3.1.1
+returned paired CPU and GPU timings. Bracket each pass with a CPU counter
+and GPU timestamp queries. Poll older pairs with `GetData` and zero flags
+without waiting or flushing. Mark unavailable pairs as missing. Never
+add nested intervals to their parent. GPU timings can include idle gaps.
+
+Check shader output outside timing. Replay the candidate on the same
+frame into a separate target with matching dimensions and format. For a
+blended pass, copy the destination before the original draw
+and preserve its blend state. Compare both outputs row by row using each
+surface's pitch. Ignore only the unused X byte in X8R8G8B8 and compare
+all four channels where alpha is defined.
+
 For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
 before launch. Native Direct3D 9 worked with a never-shown window and
 camera readback on the default desktop. For an existing windowed player,
