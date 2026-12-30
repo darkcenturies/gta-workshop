@@ -185,6 +185,19 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Check a reaction shot against the dialogue
+
+In a synthetic preview at 24 frames per second, the guard speaks on
+frames 0–47. Cut to the courier listening at frame 36. The courier
+replies on frames 48–83. Using the visible face to label the speaker
+misattributes the last half second of the guard’s line.
+
+Track the shot and speaker separately. Play through, then seek directly
+to frames 36, 48 and 84. Compare the picture, speaker label and caption
+at each stop. At 84 the objective replaces the dialogue. Skip straight
+there and check that no queued line returns. Verify the first playable
+input separately in the game.
+
 ### Follow both routes into the next mission
 
 At the first shared objective, list what the player saw, what each
