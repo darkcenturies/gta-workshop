@@ -185,6 +185,42 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Check a reaction shot against the dialogue
+
+In a synthetic preview at 24 frames per second, the guard speaks on
+frames 0–47. Cut to the courier listening at frame 36. The courier
+replies on frames 48–83. Using the visible face to label the speaker
+misattributes the last half second of the guard’s line.
+
+Track the shot and speaker separately. Play through, then seek directly
+to frames 36, 48 and 84. Compare the picture, speaker label and caption
+at each stop. At 84 the objective replaces the dialogue. Skip straight
+there and check that no queued line returns. Verify the first playable
+input separately in the game.
+
+### Follow both routes into the next mission
+
+At the first shared objective, list what the player saw, what each
+character learned and who still holds each required item. Repeat each
+route with optional clues skipped.
+
+Try this on paper. A courier either keeps a pass or gives it to a guard.
+Only the player sees a cutaway revealing Gate 4. The next objective says
+“Show your pass at the gate.” Giving it away makes that impossible.
+Skipping the cutaway also leaves the player without a destination on
+either route. Even after the cutaway, how did the courier learn the number?
+
+Have dispatch tell the courier which gate to use. Mark it on the radar.
+Let the guard wave through a courier who surrendered the pass. Trace
+all four cases again before testing in game.
+
+Try a clock change on paper. A crane takes bookings daily from 14:00
+to 15:00. Saving and resting from 13:55 to 15:10 skips a trigger that
+checks for exactly 14:00. Keep the delivery pending and check the whole
+window on return. Book at 14:59 the next day. Give the player two minutes
+to load, even past closing. On retry, keep the booking and restart the
+timer. Only a successful load completes the delivery.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
