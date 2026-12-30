@@ -11,6 +11,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
 | Two previews put different buildings on one corner | Camera direction, model instances and independent source dates | [Portland chronology](#portland-chronology) |
 | An arch fits the street but blocks the skyline in another view | Camera position, foreground coverage, road network and collision | [Bedford Point](#bedford-point) |
+| Drivers stop on the crossing or turn through walkers | Lane side, stop line, signal face and crossing occupancy | [Signal approaches](#check-both-directions-at-a-signal) |
 | A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
 
 Use the [review sheet](#review-sheet) before the first edit. Each case below
@@ -482,6 +483,53 @@ would leave an invisible obstruction.
    visible surface can follow the existing collision plane. Its appearance
    is an interpretation when a photograph cannot resolve individual treads.
    Walk both ways and try the transition at speed before claiming traversal.
+
+### Check both directions at a signal
+
+Pick a two-way street and label each approach by the direction of travel.
+Follow an ordinary car from the preceding block into each permitted exit.
+Repeat from the opposite side. Include a straight run, the tight turn by
+the kerb and the turn across opposing traffic.
+
+1. **Check the side twice.** On a plan with east to the right and north
+   up, call the unit travel direction `(dx, dy)` and the offset from the
+   road centre to the lane `(x, y)`. The signed distance `dx*y - dy*x`
+   is positive on the driver's left. Sample before the stop line and again
+   after the turn using the outgoing road's direction. On a bend, take
+   each direction from the local road tangent. A screen with Y increasing
+   downwards needs conversion first.
+2. **Measure the bumper.** Mark the stop line, both edges of the crossing
+   and the first vehicle's front corners in the same overhead view. Measure
+   clearance along the approach to the nearer edge of the stop stripe.
+   Repeat with a longer vehicle. A route point can stop short while the
+   bumper already covers the stripe.
+3. **Match the faces to the movement.** Check the controlling vehicle signal
+   from the driver's seat at the stop line. From each kerb, check the
+   pedestrian signal across the road. Record which heads are readable.
+   Check for a permanently bright lens during its dark phase, including
+   at night and after the distant model takes over.
+4. **Time the crossing.** Record a full cycle and the following change
+   on one clock. Mark vehicle colour changes, the last permitted start
+   for a walker, the last walker clear and the first car across the line.
+   For each turn, mark when the vehicle and walker enter and leave the
+   same patch of road. A turn permitted during a walk signal needs a
+   separate yielding check. Observe a walker who starts just before the
+   change and a car already committed to the junction.
+
+**Synthetic check.** In a left-driving example, a northbound lane two units
+west of centre and a southbound lane two units east both give +2. Keep the
+southbound car west instead and the result is −2. A reference point one
+unit short of the stripe with 1.6 units of front overhang puts the bumper
+0.6 units over it. If the walker occupies the turning path from 6 to 8.5
+seconds and the vehicle from 7.75 to 9, the intervals overlap by 0.75
+seconds. Inspect those frames for a failure to yield. Shared time in a
+broad test area alone cannot establish contact.
+
+The arithmetic was checked with Python 3.11.8. The numbers are original
+test inputs. [GTA Flow's route guide](https://github.com/Dryxio/gta-flow/tree/c3d9ad40c0facfbe7351a134ba3601e49be8d6be)
+was consulted for its San Andreas preview limits. No game or route editor
+ran for this example. Keep build-specific data and captures with their
+owner and record live results separately for each profile.
 
 ## Vice City bridge
 
