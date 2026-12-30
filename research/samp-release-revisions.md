@@ -355,11 +355,17 @@ changes. They do not establish live deployment or game compatibility.
 ### Can the old updater read a new label?
 
 Keep the public label separate from the machine value expected by an
-installed reader. In the [Windows updater 1.1 example](https://github.com/darkcenturies/race-n-chase/commit/455658b8e30e020b05c86c613c211654a6999fa5),
+installed reader. In the [Race'n'Chase Updater 1.1 example](https://github.com/darkcenturies/race-n-chase/commit/455658b8e30e020b05c86c613c211654a6999fa5),
 the product version and title show `1.1`. The build verifies the mapping
 to the four assembly fields. A separate line inside a multiline HTML
 comment preserves the older reader's input in the raw release description.
 Check the rendered text, raw feed and downloaded assembly independently.
+
+Before renaming a download, check which fields installed clients read.
+The [Windows x64 release](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.1)
+changed the link text to `Download Race'n'Chase Updater 1.1` and kept
+`Race-n-Chase-Updater.exe`, the version line and the manifest hash intact.
+The release API returned the same asset IDs and SHA-256 digests after the edit.
 
 Two Windows x64 tests used disposable copies on unswitched desktops.
 A copy of updater 1.0.4.4 fetched the published R9 updater from GitHub,
