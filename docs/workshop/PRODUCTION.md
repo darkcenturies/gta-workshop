@@ -253,6 +253,15 @@ materials and HUD. Compare gameplay, scripted camera, cutscene and return.
 Check the real frame order if a treatment disappears at a transition.
 Keep a timing sample and repeat high-motion sequences for performance work.
 
+For GTA III, record how the camera scales traffic and pedestrian spawn
+distances before applying the draw distance slider to scenery. In
+[Hezkore’s re3 camera](https://github.com/Hezkore/hez-gta-re3/blob/4b9007403805304b0c8eeb1f87a40b46ac99b9eb/src/core/Camera.cpp#L766-L778)
+with bug fixes enabled, a 70° field of view and a 1.8 slider give a
+generation multiplier of 1.0 and a detail multiplier of 1.8. Hold the
+camera still and move only the slider. Check that the first value stays
+fixed. Then change the weather and record the far clipping distance
+separately. Matching slider values alone can hide a different workload.
+
 ### Isolate a lighting or HUD fault
 
 | Symptom | Controlled comparison | Inspect next |
