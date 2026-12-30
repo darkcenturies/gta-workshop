@@ -293,6 +293,14 @@ If build records confirm a newer private build, explain that in the update
 prompt and leave it in place. Keep its original inventory and version.
 An unknown hash alone cannot establish which build is newer.
 
+When several shortcuts share an executable, compare the deployed profile
+catalog with the proposed update. A release label alone cannot identify
+the profiles a player supports. Review the exact files that would change,
+verify unrelated catalogs stay byte-identical and test that the public
+export rejects a mixed build. Test profile paths, launch arguments and
+the compressed layout. A word such as `Alpha` in a vehicle name cannot
+establish that a separate campaign is present.
+
 [Open Beta updater 1.0.4.2](https://github.com/darkcenturies/race-n-chase/commit/7bc555b4bce384e776e6e717ab3965f86aee82f7)
 recognized withdrawn GTA III Open Beta 1.0 and R2 inventories and updated
 both test copies in place to R5. The Windows UI test for 1.0 used the live
