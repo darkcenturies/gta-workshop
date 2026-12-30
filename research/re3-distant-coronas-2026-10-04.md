@@ -140,6 +140,85 @@ established by this comparison. Replacing a host also requires revalidating
 exact-executable/PDB plugins; source-derived features cannot be assumed to load
 as ordinary asset replacements through Mod Loader.
 
+### Fitting night lights to a shopfront
+
+A night sign can stay dark while a bright dot hangs above its old doorway.
+Check the **visible surface, lamp, pavement and passing traffic** separately.
+The following source review used a Windows x64 GTA III re3 derivative with
+the extended lighting route described above. It covers the native D3D9
+render path. Other forks and optional renderers can change the limits.
+
+**Trace the actual fixture.** Start with the loaded near and distant meshes
+and follow the drawn triangles to their texture dictionaries. Locate the
+lit face, its housing, its mounting points and the underside of any canopy.
+Use the fitted corners of the final panel to reconstruct the emitter in
+model space. For a tapered face, retain the original triangle and its
+barycentric weights. Transform the result with the placed object's matrix.
+Check adjacent copies, the reverse side and the approach where the display
+switches to the distant mesh. Keep one owner for each light.
+
+A synthetic horizontal sign was widened from 6 to 8.4 units about its left
+end. The lamp sits at half width, 0.08 units toward negative Y and 3.2
+above its base. Rotate the model 90 degrees about positive Z and translate
+by (10, 30, 1). The old lamp lands at (10.08, 33, 4.2). The fitted position
+is (10.08, 34.2, 4.2). A 1.2-unit error survives the correct world rotation.
+Measure the mounting offset along the final face normal too.
+
+For a fitted row, split the prelight gradient at the lintel and sign returns.
+Reuse the existing trim and mask. Check that sharing a vertex across the
+joint has not lit a neighbouring shutter. Compare the original lamp mount
+and the exported one after grading the sidewalk. Give the same panel one
+day view, a dry night view and a wet night view from a fixed camera.
+
+| Symptom | Source observation | Check in the map |
+| --- | --- | --- |
+| Bright dot with dark lettering | The corona sprite and the material on the sign have separate inputs. In the reviewed light registration path the sprite receives full alpha independently of the IDE colour alpha. | Check lettering, trim and recess separately. Give visible bulbs a small halo at their lens. For broad illuminated print, retain the sign on the mesh and test zero sprite size with no flare or road reflection. |
+| Cars take colour but the wall stays dark | The ordinary static building and vehicle paths set up lighting differently. A point light does not guarantee a lit wall. | Inspect the material, geometry lighting flags and vertex prelight. Compare the panel to the awning underside and opaque returns. Fixed vertex colour also appears by day. |
+| No light on the sidewalk | A nonzero shadow size requests an additive projection onto nearby collision triangles. This path uses a separate texture, extent, intensity and draw distance. | Check the actual receiving triangles and height below the emitter. Verify kerbs, stairs, spill through walls and the shaded side of the door. |
+| Pavement changes only after rain | Wet-road reflection uses the corona's size and reflection setting. Its receiver depends on a vertical ground query. | Compare dry and wet frames at the same hour. Disable the reflection alone before changing the additive projection. Check any bloom pass separately. |
+
+**Count definitions and instances independently.** Trace the effective IDE
+order through `Load2dEffect`, `Add2dEffect` and `Get2dEffect`. This model
+record holds a pointer to its first entry and an unsigned byte count. Group
+all effects of one model together across the effective load sequence. With
+rows A, B, A the two-entry slice starting at A reads A, B. Reordering to
+A, A, B fixes the slice. Reject a 256th row for the same model. Reserve
+space for other maps and effect types in the shared store. The inspected
+build allowed 10,000 definitions, 2,000 registered coronas and 128 static
+shadows. Check each limit separately against your target configuration.
+
+For a synthetic A with one visible lamp and one zero-size wash, four
+placements produce eight potential submissions. Add one B with one wash.
+Three definitions now account for nine uses, four with visible halos.
+In the reviewed near pass even zero-size sprites reached registration.
+The separate distant building pass rejected nonpositive sizes before
+testing the camera frustum. Check both paths before adding a new row
+of lights. Model count, candidate count and actual occupied slots differ.
+
+**Measure a moving camera.** In this configuration the native point list
+held 32 entries. At 16.5 units from the camera the fade began and at 22
+the point was culled. The object's own distance to the lamp and its radius
+also matter. Four extra directional lights could affect a receiving object.
+An optional renderer can receive submissions before the native cap. Count
+near candidates at successive camera positions and repeat with moving
+headlights. Test a separate distant-sprite range, including any override.
+
+The steady night setting switched on at 19:00 and off at 07:00. Capture
+18:59, 19:00, 06:59 and 07:00 with the same weather. In this branch light
+flag 1 requests a line-of-sight test for the sprite, 2 selects normal fog,
+and 4 selects fog-only point processing and clears 2 on load. These are
+light flags, distinct from the flags on a model definition. A halo behind
+a wall needs an occlusion check even if its screen position looks right.
+
+**Evidence boundary.** The 2026-12-30 follow-up traced the loader, model
+records, light processing, shadow receiver and reflection paths and expanded
+an authorized placement set offline. Python 3.11.8 reproduced the synthetic
+row ordering, placement counts, time gates and sign transform above. The
+[street comparison](../docs/workshop/MAPPING.md#keep-the-street-readable-at-distance)
+covers matched camera checks. No game executable was built or run for this
+review. The camera checks are proposed validation. Private source, game
+content, placement data and local configuration remain excluded.
+
 ### Follow-up source-feature integration checks
 
 A pinned Windows x64 D3D9/OpenAL build used MSVC 19.51.36257, v145 and SDK
