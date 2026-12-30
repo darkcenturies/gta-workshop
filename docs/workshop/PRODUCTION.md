@@ -53,6 +53,40 @@ publication bound. It cannot date the pictured build on its own. For a
 title treatment, compare silhouette, letter spacing, arch and legibility
 at the delivery size before choosing colour or adding motion.
 
+### Verify a city reel after a map change
+
+For a GTA III PC derivative, check the installed model archive, index,
+definitions, placement, collision, paths and water against the same
+build report. Match each selected image to an original capture by SHA-256
+and read the map identity from that run. For moving shots, preserve the
+source time range and the capture log. A recent video export can contain
+much older scenes. A common map does not prove identical mission scripts,
+time of day, traffic or lighting.
+
+In a December 2026 offline edit, seven installed map files matched the
+build output. Six selected city images matched logged DXVK captures.
+A slow pan over one such image is still a single exposure. Keep those
+shots separate from recorded motion in the edit list.
+
+Check the first and last frames **and** interior samples of each cut.
+One 1280 by 544 test export clipped the subtitle line but left the tops
+of letters visible. A second included a transient mission notice in a
+street shot. A tighter vertical crop fixed the first. For the second,
+check the boundary again after replacing the shot. One stray frame can
+survive when an edit rounds a timestamp to a different source frame.
+
+With FFmpeg 9.0.1, repeat the stream and decoding checks on a permitted
+local clip.
+
+```sh
+ffprobe -v error -count_frames -show_streams reel.mp4
+ffmpeg -v error -xerror -i reel.mp4 -f null -
+```
+
+These checks cannot judge framing or confirm map provenance. The source
+imagery, private edit list and build logs stay with their owner. No new
+game run or CLEO check was needed for this edit.
+
 ## Vehicle materials
 
 Identify the car by body, doors and model slot. Paint is weak identification.
