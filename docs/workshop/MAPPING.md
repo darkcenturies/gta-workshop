@@ -211,6 +211,36 @@ floors. The side facing the subway reads as pairs divided by pale masonry.
 Those are interpretations of a small reference. Compare the corner from
 both streets before choosing between a wider sash and two narrow ones.
 
+**Check the wall behind each proposed bay.** On a GTA III PC building
+with a recessed entrance, project the outward-facing triangles of one
+wall into distance along that wall and height above the pavement. Select
+by depth as well as direction. The door at the back of the recess can
+face the same way as the wall. Including it fills the opening in the
+projection and can hide a clipped window.
+
+Take the union of the projected triangles. For each intended window or
+shutter, divide its intersection area with that union by its own area.
+Test the complete frame including the sill. A row can span several mesh
+edges without losing any of its area. If a recess interrupts the row,
+fit whole bays on either side. Check the last opening beneath each step
+in the roofline as well.
+
+An offline exercise used Python 3.11.8 and Shapely 2.1.2 via `python -B -`.
+Start with a synthetic wall 12 m wide and 8 m high. Leave out the door
+from 4 to 6 m along the wall and 0 to 3 m above ground. Split the two
+full-height sides and the lintel into two triangles each. Their union
+covers 90 m². Including the recessed door would give 96 m².
+
+| Bay along the wall | Height above ground | Measured coverage |
+| --- | --- | ---: |
+| 2 to 6 m | 1 to 3 m | 50% |
+| 6 to 10 m | 1 to 3 m | 100% |
+| 2 to 10 m | 4 to 6 m | 100% |
+
+This tests the projection on synthetic geometry. Check the fitted model
+from the street and down the service lane for texture stretch, lighting
+seams and obstructions that a wall projection cannot show.
+
 1. Locate a thin highlight that runs under several windows. Record its
    height at both ends of each terrace. Fit each wing independently.
    In one reconstruction two repeats measured 8.691 and 8.090 model units.
@@ -366,6 +396,40 @@ fixed lighting. A pale rectangle ending at the last interior vertex can
 be an unfinished lighting gradient. Carry it to the outer edge only on
 the selected wall. Preserve the recessed neighbour. A glowing night pane,
 a transparent day pane and the frame may each have a different owner.
+
+### When a railing becomes a solid rectangle
+
+In a GTA III PC street check, two texture dictionaries (TXDs) contained
+the same texture name. One raster had alpha 255 throughout. The railing's
+local raster ranged from 0 to 255. An importer that kept the first match
+across all dictionaries baked the opaque version into the railing. A
+glazed door and a shadow also had conflicting matches. Check the binding
+before changing blend flags or rebuilding the mesh.
+
+Try three synthetic dictionaries with one texture named `panel` in each.
+Keep RGB constant. Read the four alpha values of each 2×2 image by row.
+
+| Dictionary | Top row | Bottom row |
+| --- | --- | --- |
+| A | 255, 255 | 255, 255 |
+| B | 0, 255 | 255, 0 |
+| C | 255, 0 | 0, 255 |
+
+Load the dictionaries in each of the six orders. Always request A, B,
+then C and compare all four pixels against the table. In an offline check
+(Python 3.11.8, `python -B -`), keeping the first match by name returned
+AAA, BBB or CCC, just one correct binding per order. Looking up the pair
+of dictionary and name returned ABC every time. B and C have identical
+alpha ranges and counts, yet disagree at every pixel.
+
+Follow each model definition to its declared TXD and each material slot
+to its texture and mask. Check documented shared fallbacks for missing
+entries. When packing several TXDs into one, give conflicting rasters
+distinct output names and update the corresponding material references.
+Reopen the exported model and compare the bound images, including alpha
+and mip levels, with the intended sources. Then check the gaps against
+a bright wall up close and at distance in the player. The synthetic test
+isolates lookup order and leaves that rendering check separate.
 
 ## Portland chronology
 
