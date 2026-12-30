@@ -262,6 +262,86 @@ eight connected patches within a 0.01-unit visual and collision tolerance.
 An old check still counted a retired grass slot after it became vertical
 trim. Resolve the current material names and face orientation first.
 
+**Look along the bank after removing a wall.** A plan view can miss an
+almost vertical opening. In a modified GTA III PC court, the old mural
+hid a gap between a flat verge and a bank roughly 22 units long and up
+to 2.44 units high. The collision already spanned the gap while the street
+camera saw sky through the side.
+
+1. Compare both visible edges in world space with the collision faces.
+   Check every lighting variant of the neighbouring mesh. Split UVs can
+   give a single crest point several vertex indices.
+2. Reuse the lower edge and connect each break in the crest. Carry the
+   lawn texture up the slope at the same scale. Check winding in both the
+   geometry and material index lists. Keep collision if it already fits.
+3. Repeat a fixed oblique street view and a low view from each end.
+   In this test, three new vertices and six faces closed the opening.
+   The same 1280 × 720 street view had 5,038 pixels with all three colour
+   channels above 195 in the affected rectangle before and zero after.
+   Two selections showed the filled bank through DXVK. The brightness
+   check only works for that light sky and framing. Inspect the views too.
+
+The [source and synthetic test](https://github.com/darkcenturies/race-n-chase/commit/1910a46e75fde624a38befcd91354f72d20a7fcf)
+show the index check. Run `python -B -m unittest discover -s tests -p test_standalone.py`
+there. The in-game comparison used local assets and an isolated QA camera.
+It did not test traversal or native Direct3D 9. Game data and captures
+stay with their owners.
+
+### Court markings, grass and benches
+
+Compare the ground and the paint separately. On two adjacent courts the
+same concrete and paint were available, but one slab stopped about 2.8 m
+short. Check material assignments and texture scale before replacing a
+texture. Trace the lines against the actual sloping triangles underneath.
+Inspect both ends from eye height. A line can fall below one pixel in a
+shallow view even when its geometry is intact.
+
+Count edges by position across material boundaries. A long edge may face
+several shorter ones with different UVs. Split at every break and keep
+the texture coordinates and light on each side independent. On this pair
+of courts the repaired outer edges all had a neighbour. Where a single
+lawn changes shade abruptly, compare light values and the fractional
+part of the tiled UVs at coincident vertices in both models.
+
+Check a seat by transforming its foot vertices into world coordinates.
+Sample both the visible surface and collision under every foot. Check
+the facing direction from the backrest, then look for overlaps with
+hedges, fences and walking routes. A rigid seat across a sharp change in
+slope can fit better a short distance along the path.
+
+The [surface repair and test](https://github.com/darkcenturies/race-n-chase/commit/9d84a65cbf223c6d0d0c77fd48fa68896f2b046f)
+include a check for unmatched edges. Two selections were inspected from
+31 fixed camera positions each using DXVK. The foot measurements used
+the models and collision data, without a pedestrian traversal test.
+
+When a path ends abruptly, follow the pedestrian links to the next
+sidewalk. Check the original material assignments along that route. A
+continuous ground mesh can hide a missing section of path if the last
+triangles use the lawn material. Check the hedge opening against the
+full width of the trail, including the flare before the bend.
+
+At a raised strip, check for a second surface underneath before filling
+anything. Compare the highest collision hit to the visible surface.
+Repeat the test after compressing each model's vertices in local space.
+On the [Portland path](https://github.com/darkcenturies/race-n-chase/commit/fdd83f8d44b9f253eb083b9b78497343d40b2545),
+42,883 samples across the trail and 36,421 at the entrance found
+continuous support. The largest trail height difference went from
+2.9 mm to 9.2 mm after compression, rounded up. At the street, joining
+both sets of curb and pavement vertices closed a separate 2 mm gap
+between road models. Check this seam from both sides at eye height.
+
+For a look-around comparison, keep the same camera origin and aim list
+in both revisions. In GTA III Open Beta with DXVK, eight stops used
+ten headings 36° apart at each of three elevations (−45°, 0° and +45°)
+and one view towards each pole. Check the recorded eye position of
+every frame before comparing. For a 70° horizontal field at 4:3 with
+vertical framing preserved at 1280 × 720, the focal length is
+`480 / tan(35°)` pixels. Compare stationary features across adjacent
+headings. Keep overlays outside the visible part of each frame.
+Preserve heading, pitch and zoom when switching versions. Moving litter
+or traffic can change between exposures. Fixed views do not establish
+whether a player can traverse the route.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
