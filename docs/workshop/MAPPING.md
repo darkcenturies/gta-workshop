@@ -397,6 +397,40 @@ be an unfinished lighting gradient. Carry it to the outer edge only on
 the selected wall. Preserve the recessed neighbour. A glowing night pane,
 a transparent day pane and the frame may each have a different owner.
 
+### When a railing becomes a solid rectangle
+
+In a GTA III PC street check, two texture dictionaries (TXDs) contained
+the same texture name. One raster had alpha 255 throughout. The railing's
+local raster ranged from 0 to 255. An importer that kept the first match
+across all dictionaries baked the opaque version into the railing. A
+glazed door and a shadow also had conflicting matches. Check the binding
+before changing blend flags or rebuilding the mesh.
+
+Try three synthetic dictionaries with one texture named `panel` in each.
+Keep RGB constant. Read the four alpha values of each 2×2 image by row.
+
+| Dictionary | Top row | Bottom row |
+| --- | --- | --- |
+| A | 255, 255 | 255, 255 |
+| B | 0, 255 | 255, 0 |
+| C | 255, 0 | 0, 255 |
+
+Load the dictionaries in each of the six orders. Always request A, B,
+then C and compare all four pixels against the table. In an offline check
+(Python 3.11.8, `python -B -`), keeping the first match by name returned
+AAA, BBB or CCC, just one correct binding per order. Looking up the pair
+of dictionary and name returned ABC every time. B and C have identical
+alpha ranges and counts, yet disagree at every pixel.
+
+Follow each model definition to its declared TXD and each material slot
+to its texture and mask. Check documented shared fallbacks for missing
+entries. When packing several TXDs into one, give conflicting rasters
+distinct output names and update the corresponding material references.
+Reopen the exported model and compare the bound images, including alpha
+and mip levels, with the intended sources. Then check the gaps against
+a bright wall up close and at distance in the player. The synthetic test
+isolates lookup order and leaves that rendering check separate.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
