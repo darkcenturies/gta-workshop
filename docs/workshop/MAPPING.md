@@ -290,6 +290,34 @@ vertex prelighting in that order. On this host the bank carried extra vertex
 light. Adjacent ground used little or none. Check daylight and night before
 changing the texture. A global colour filter changes the control surface too.
 
+### Measure the setback and test a loading turn
+
+Where does the building meet the street? Trace the curb, the back of the
+footway and the ground-floor wall separately. Cast a perpendicular from
+the back of the walk at each end of the facade and at its midpoint.
+Record the first wall hit at each position. Roof overhangs and clearance
+added to a [placement box](#check-the-local-box-before-projecting-it)
+can hide the real gap.
+
+Try a straight walk ending at Y = 4 with a wall from (0, 6) to (10, 8).
+At X = 0, 5 and 10 the setbacks are 2, 3 and 4 units. A single reading
+of 3 hides the widening gap. For a whole district, sample both sides at
+fixed intervals along the street. Keep the same points and search depth
+for both versions. Count walls, loading aprons and open views separately.
+Mark water, parks and crossings so a planned opening stays visible in the
+comparison.
+
+Find the actual shutter on the placed model. Trace the approach from
+the lowered curb through the gate, then turn toward the shutter. A
+2-by-6 van fits straight down a 4-unit lane. At 30 degrees it spans
+4.73 units across the lane. Leave room to turn beyond the gate and check
+the reverse path with the parked vehicles in place.
+
+In a synthetic plan check using Shapely 2.1.2, a 4-by-10 lane contained
+the centred van at 0 and 15 degrees and clipped it at 30. A 7-by-10
+lane contained it at all three angles. These are sample poses. Verify
+the full swept path, collision and wheel travel in the target build.
+
 ## Chinatown street
 
 **Inventory the intersection from two views.** Give each pole, light head,
