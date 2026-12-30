@@ -47,6 +47,28 @@ def check_field_guides(topics, tracked):
     print(f"{len(checked)} field cases matched their guide, catalogue links and findings.")
 
 
+def check_versioning(rule, tracked):
+    """Keep the mandatory Kalcor policy reachable from each review entry point."""
+    assert rule["name"] == "Kalcor" and rule["required"] is True, "Kalcor versioning is required"
+    policy, anchor = rule["policy"].split("#")
+    assert policy in tracked and rule["evidence"] in tracked
+    guide = (ROOT / policy).read_text(encoding="utf-8")
+    heading = "## Kalcor versioning"
+    assert guide.splitlines().count(heading) == 1 and anchor == "kalcor-versioning"
+    assert f"](#{anchor})" in guide.split("## Review record\n", 1)[1]
+    for entry in ("AGENTS.md", "CONTRIBUTING.md", "PUBLICATION.md",
+                  ".github/pull_request_template.md", "docs/workshop/CATALOG.md", rule["evidence"]):
+        source = ROOT / entry
+        links = re.findall(r"\[Kalcor versioning\]\(([^)]+)\)", source.read_text(encoding="utf-8"))
+        assert len(links) == 1, f"Missing or duplicate Kalcor policy link in {entry}"
+        link = links[0]
+        if link.startswith("https://"):
+            assert link == "https://github.com/darkcenturies/gta-workshop/blob/main/" + rule["policy"]
+        else:
+            destination, _, fragment = link.partition("#")
+            assert (source.parent / destination).resolve() == ROOT / policy and fragment == anchor, entry
+
+
 def main():
     registry = json.loads((ROOT / "tooling/registry.json").read_text())
     ids = set()
@@ -88,6 +110,7 @@ def main():
         }
     approved = json.loads((ROOT / "publication/approved-files.json").read_text())["paths"]
     tracked = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    check_versioning(catalog["versioning"], set(tracked))
     production = catalog["production"]
     expected = {
         "reference-alignment", "vehicle-materials", "character-continuity",

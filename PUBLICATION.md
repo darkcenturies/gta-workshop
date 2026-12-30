@@ -14,6 +14,11 @@ timing, rendering, population, settings, saves, capture, diagnostics and restora
 The approved catalogue now has nineteen tools/families; this does not authorize
 exporting unrelated source or runtime implementations.
 
+Before assigning or publishing any version, apply
+[Kalcor versioning](docs/workshop/PRODUCTION.md#kalcor-versioning).
+Resolve missing or conflicting labels, compatibility evidence and upgrade
+paths before release. A review of these items grants no distribution rights.
+
 | Material | Boundary |
 | --- | --- |
 | Defined tool source, helpers, launcher, tests and synthetic examples | Public under `tooling/`, inventoried by `tooling/registry.json` |

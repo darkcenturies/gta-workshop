@@ -10,6 +10,10 @@ before use. [Detailed inventory](../../research/dryxio-catalog.md) ·
 [Revisions/metadata](../../research/dryxio-catalog.json) ·
 [Structured routes](catalog.json) · [Colored maps](../GTA-WORKSHOP.md)
 
+Use [Kalcor versioning](PRODUCTION.md#kalcor-versioning) for every versioned
+item across all tasks. See the [SA-MP release history](../../research/samp-release-revisions.md)
+for the original labels and examples of updater tests.
+
 <a id="scripting"></a>
 
 ## CLEO scripting
@@ -107,6 +111,8 @@ remaining limits in the returned finding.
 <a id="multiplayer"></a>
 
 ## Multiplayer and server research
+
+[SA-MP revision numbers and patch naming](../../research/samp-release-revisions.md)
 
 Match exact client/server revisions; separate byte-matching claims, functional behavior and documentation; use synthetic data.
 
