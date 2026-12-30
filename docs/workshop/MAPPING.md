@@ -58,6 +58,20 @@ first and call `model_shape(data)` directly. The archive scan expects VER2.
 Run `python tooling/source/workshop/deploy/test-world3d-index.py` to check
 the [version boundary](../../research/gta3-native-methods-2026-10-11.md#portland-chronology).
 
+### Check for solid shapes
+
+Before moving a storefront, check what stops pedestrians on its original
+street. A classic `COLL` record can have a name, a radius and a bounding
+box while containing no shapes. Inspect its sphere, box and face counts
+and check nearby collision models before assigning a new wall.
+
+For a detached building, measure the wall at street height. A roof or
+awning can extend well over the pavement. Keep the visual bounds large
+enough for those projections and trace collision along the shopfront.
+Try walking under the awning and across the corner from both directions.
+The [two-record example](../../research/gta3-native-methods-2026-10-11.md#a-collision-record-with-no-shapes)
+shows why the bounds alone cannot answer this question.
+
 ## Measure a reference
 
 Use the original pixel dimensions. Enlarge small crops with nearest-neighbour
