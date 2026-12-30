@@ -17,6 +17,7 @@ with task-specific multiplayer and engine research.
 | Make a native ASI plugin | [SDK and engine references](docs/workshop/CATALOG.md#native) | Executable version, architecture, layouts and hook signatures |
 | Understand a binary or protocol | [Reverse-engineering references](docs/workshop/CATALOG.md#analysis) | Input hash, provenance, observations versus inference |
 | Plan an asset or scene review | [Production guide](docs/workshop/PRODUCTION.md) | Compare references, photosculpture, vehicles, characters, missions, motion, rendering and sound |
+| Animate and direct a scene | [Animation curriculum](docs/workshop/ANIMATION.md) | Study acting, contacts and camera choices, then review the performance in game |
 | Edit maps, models or traffic | [Map editing field guide](docs/workshop/MAPPING.md) · [Authoring references](docs/workshop/CATALOG.md#authoring) | Diagnose a seam, preserve access, test routes and compare profiles |
 | Study multiplayer or server behavior | [Multiplayer references](docs/workshop/CATALOG.md#multiplayer) | Exact client/server version, interfaces and reproducible evidence |
 | Study graphics, navigation or radar | [Graphics references](docs/workshop/CATALOG.md#presentation) | Supported target, dependency conflicts and measured behavior |

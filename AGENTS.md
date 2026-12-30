@@ -14,6 +14,15 @@ Read research/dryxio-catalog.md and applicable original upstream documentation.
 For implementation read the owner's AGENTS.md, component guide and publishing
 rules. Never use this public repository as staging for private work.
 
+For animation, cutscenes, character direction and animated interactions,
+start with the [animation curriculum](docs/workshop/ANIMATION.md). Before
+editing, identify the intended visible action, the reference and the
+failure to test. Apply the relevant lessons to one complete shot or
+interaction first. Review motion in context at speed and through the
+transitions. In the review record distinguish the plan, engine playback,
+visible result and any unverified conditions. Use the worked exercise
+when learning the method or diagnosing a failed transfer.
+
 The public tree contains guides, catalogs, editable graphs/rendered SVGs,
 findings, target metadata, checksums and approved generated research archives.
 It also contains public source, helpers, launcher and examples for the approved

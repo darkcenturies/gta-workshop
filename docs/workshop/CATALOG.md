@@ -65,6 +65,7 @@ Use the [production guide](PRODUCTION.md) to plan a comparison and the
 - [Character continuity](PRODUCTION.md#character-continuity) — A stationary face gives no speech or neck-motion evidence.
 - [Photosculpture](PRODUCTION.md#photosculpture) — The same-view residual is constrained by construction. Unseen depth is authored.
 - [Mission handoff](PRODUCTION.md#mission-handoff) — The trace interprets a selected command subset. Real streaming and input were outside this check.
+- [Animation curriculum](ANIMATION.md) — Learn to stage, animate and critique a complete performance. [Diagnose a failed take](ANIMATION.md#diagnose-a-failed-take) and [record the review](ANIMATION.md#review-record).
 - [Animation contacts](PRODUCTION.md#animation-contacts) — Hand contact, foot sliding and camera continuity require moving footage.
 - [Rendering controls](PRODUCTION.md#rendering-controls) — The tests do not establish native colour, visibility, frame timing or pass order.
 - [Visual comparisons](PRODUCTION.md#visual-comparisons) — The metric assumes registration and cannot isolate a lighting cause.
