@@ -279,6 +279,125 @@ text and let an arriving regular message take priority. Suppressing a
 radio label must leave station selection and audio intact. Verify vehicle,
 district and radio overlays separately during capture.
 
+#### Measure the gap between a mission title and its instruction
+
+In a 1280 × 720 GTA III re3 capture (Windows x64, D3D9 through DXVK
+3.1.1), a right-aligned title and a centred objective shared columns
+898–1001. The last row of gold title ink was 586 and the first row of
+yellow objective ink was 594. That leaves seven intervening rows before
+accounting for shadows. The coloured letters cleared each other in this
+frame. A second line, a long destination or an earlier point in the fade
+could change the result.
+
+To repeat the check on a permitted frame, isolate each text region at
+native size. In this example a Pillow RGB scan kept pixels with red above
+168, green above 140 and blue below 65. Inspect the mask against the
+scene, especially near lamps. Intersect the horizontal spans before
+subtracting the last occupied row above from the first below, then
+subtract one. Repeat with outlines, remapped controls and wrapped text.
+If the space is tight, try moving the title while keeping the instruction
+in a stable position. Compare on the same frame and check the transition
+in motion separately. The private frame and build are withheld. This
+measurement covers one still, with no new player run.
+
+#### Compare a counter layout with its source
+
+Keep the recorded corner separate from the proposed one. In an offline
+GTA III re3 comparison, two captures used the same 16:9 aspect ratio but
+different heights. A 400 × 220 corner at 720p corresponds to 800 × 440
+at 1440p. Comparing a fixed number of pixels would have cut off part
+of the larger example. Keep the originals for checking individual texels.
+
+Render the target digits from their actual sprite cells or draw routines.
+Use one clock, cash value and weapon state for both candidates. Check what
+the ammunition field counts before comparing numbers. In this example,
+50 in reserve plus 30 loaded appeared as 50-30 in one layout and 80 in
+the other. Both represented the same ammunition. Check empty slots too.
+Two equipment states on three scene backgrounds exposed where bright
+signs showed through transparent weapon tiles. These were browser previews
+using local artwork and an offline C++ counter sample. They establish
+neither native blending nor gameplay behaviour. The assets and private
+implementation stay with their owner.
+
+For a full-frame comparison, save an ordinary gameplay frame before
+entering photo mode. In a Windows x64 re3 check at 1280 × 720 (D3D9
+through DXVK 3.1.1), hiding the photo interface gave a clear view of
+the same street. The camera framing changed, and a mission marker visible
+on foot disappeared. Use one clean frame for every candidate in a given
+state. Keep the original as a separate reference and label simulated
+values. Do not treat the two camera views as a registered pair.
+
+Check the ammunition separator at display size. In a follow-up offline
+preview at 720p, a small atlas dash disappeared between two clear pairs
+of digits. Reducing the weapon alone would not ensure the punctuation
+survived. Giving the dash an explicit horizontal stroke in its own cell
+made it visible in all four armed previews. Compare the armed corner
+with the empty slot and check the whole frame again. The same two
+unobstructed scene regions matched the source pixels in all twelve
+previews. This checks the comparison layout, not the native font sampler.
+
+For a transparent weapon tile, compare the proposed frame with two
+controls. Outside the tile, pixels should match the previous HUD. Inside
+the clear parts of the tile they should match the clean scene. A second
+720p test rendered a separate double-resolution RGBA layer for four
+designs in three states. Testing only the corresponding 2 × 2 alpha
+samples gave a few one-pixel discrepancies at filtered edges. Requiring
+a clear one-output-pixel margin around those samples gave exact RGB
+matches in all twelve interiors. Inspect edges separately at integer
+magnification. A transparent centre alone cannot rule out a dark fringe.
+
+For a palette comparison, check whether the source icon already carries
+its final colours. At native size and full opacity, sample opaque fill
+against the original sprite and clear pixels against the scene. Exclude
+the ammo text from both tests. Across five palettes in three states,
+both samples matched exactly in all fifteen offline frames. Pixels outside
+the counter, meter and wanted regions also stayed identical across the
+five palettes within each state. Check the outlines
+visually as well. A flat tint applied to the alpha mask can erase dark
+outlines while preserving the silhouette.
+
+To check a wanted row, render two and six active stars on the same
+frame. In one 720p offline test, a bright sign showed through the gaps
+around an inactive star. Its 25 × 25 sample contained 158 bright pixels,
+close to the 170 around an active star over a dark wall. The test counted
+pixels with mean RGB above 145 on an 8-bit scale. That count alone could
+misidentify the state. Compare the same slot across both renders or
+sample only the interior of its mask. Keep a second case with a mixed
+eight-digit cash value to expose spacing problems hidden by repeated
+zeros. Inspect both at the intended display size.
+
+When coloured radar tiles look grey in play, inspect the shader around
+the final tile draw. In a Windows x64 re3 test the correct region grid
+was already streaming. A shared monochrome pass still converted its
+colours. Drawing those tiles in colour retained the grid and the normal
+blip pass. Test at a junction with a distinct road and railway, then
+turn the player and verify the compass and player arrow independently.
+
+To confirm one repeated accent colour, capture a fully visible district
+name at the same instant as the clock and radar. In a 1280 × 720 DXVK
+3.1.1 gameplay capture on an unswitched desktop, the same exact RGB
+triplet occurred in all three regions. Sample solid interiors. Edge
+filtering and district fades produce intermediate colours. A separate
+scripted test on the same player exercised partial armour, a rifle clip
+and two and six active stars without changing the shipped scripts.
+
+To restore a previous radar style on a newer city, retain the current
+street geometry and compare archive entries by name, offset and size.
+In one follow-up build all 49 changed entries were radar tiles. The
+archive directory, collision, routes and scripts matched the live
+installation. Restoring the tile colours also required restoring the
+original draw pass, border and rotating symbols. Check the actual map
+interior separately from mission and service markers, which can remain
+coloured over a monochrome map. Run the overlay twice on an already
+configured build and compare bytes. A new wrapper can contain the entire
+old draw call, so finding the old call alone does not prove a rollback.
+
+Check the settings file after closing the player even if no preferences
+were edited. In this check the pause route rewrote the radio selection
+and two sensitivity values. Preserve a comparison of the active settings
+in memory for the session, verify any restoration against that input and
+check the live cache separately. A clean process exit alone missed this.
+
 ## Visual comparisons
 
 | Question | View | Common misleading result |
