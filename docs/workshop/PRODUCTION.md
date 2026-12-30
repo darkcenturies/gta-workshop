@@ -218,10 +218,12 @@ any vehicle after ordering the player's character out.
    the driver a boarding objective. In the reviewed III engine, disabling
    control can cancel a player entry already in progress. For a playable
    handoff, leave input enabled until the player takes the intended seat.
-2. Check both actors and the car still exist. Wait for the seated state
-   in the specified car for each actor. On exit, wait until each is on
-   foot and inspect the door and foot contact in the recording. Bound
-   the wait and test a blocked passenger door, death, retry and skip.
+2. Check that both actors and the car still exist. Wait for the seated
+   state in the specified car for each actor. In the reviewed III engine,
+   clearing a seated passenger's objective can order them to leave. Keep
+   the passenger seated until the intended exit. Then wait until each
+   actor is on foot and inspect the door and foot contact in the recording.
+   Bound the wait and test a blocked passenger door, death, retry and skip.
 3. Place the camera relative to the parked car. For horizontal forward
    direction `(x, y)`, the right direction is `(y, -x)`. A fixed camera
    can turn toward the moving car while its eye stays at the original
