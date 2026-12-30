@@ -327,6 +327,16 @@ counts fell to zero in every view. These host callbacks establish update
 frequency. To measure how many pixels receive reflections in a combined
 shader, capture a mask of the reflection contribution separately.
 
+Check whether the same frames in each six-frame cycle take longer. For
+each 720-frame run, group the first 360 intervals by frame number modulo
+six and select the three positions with the highest median times. Rank
+the positions again using the last 360 intervals. Across three views
+and two runs per view, the two halves agreed on the three slowest
+positions in all six runs with the effect on and none with it off.
+With the effect on, the three selected medians in the second half
+averaged 0.44–0.63 ms more than the other three. Use that pattern to
+choose events to time. It cannot identify the cause or predict savings.
+
 For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
 before launch. Native Direct3D 9 worked with a never-shown window and
 camera readback on the default desktop. For an existing windowed player,
