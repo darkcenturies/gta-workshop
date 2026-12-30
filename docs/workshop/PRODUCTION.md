@@ -305,6 +305,18 @@ For sound confirm the recording includes the target output and compare
 one visible cue with its audible onset. A silent track in a valid container
 does not show that the engine was silent.
 
+For fixed camera timings, check the camera raster, render target and back
+buffer. In a Windows x64 GTA III re3 test with Direct3D 9 through DXVK
+3.1.1, all three measured 2560 × 1421 despite a 2560 × 1440 request.
+Two runs at the full size allowed 70 simulation ticks per view, then
+required four ticks with no pending streaming requests before timing
+4,320 frames. In the west-facing bridge view, the queue was empty at
+both the warm-up capture and the final frame. Loaded model counts still
+rose from 1,160 to 1,161 in one run and from 1,235 to 1,237 in the other.
+Treat an empty queue as a warm-up check. Count visible entities and draw
+calls separately. Archive sector counts reflect file sizes and can change
+when a texture cache expands paletted images.
+
 For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
 before launch. Native Direct3D 9 worked with a never-shown window and
 camera readback on the default desktop. For an existing windowed player,
