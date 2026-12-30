@@ -907,6 +907,28 @@ date the opening or establish which draft was playable.
   A subsequent run finished the opening after the renderer skipped the
   invalid scan. Check the next visible frame and the next camera move.
 
+#### Trace a conversation from the street and back
+
+A GTA III PC source review on Windows x64 found that a conversation
+could inherit the player's approach position. The effects recorder also
+excluded streamed audio. These are separate limits on what a review clip
+can establish. The checks below still need a live run. Private scripts
+and recordings are withheld.
+
+1. Record three positions for each exchange. Where does the player trigger
+   it, where do the actors meet, and where does control return? Check the
+   stage directions for who comes through the door. A guard who steps
+   outside and a customer who sits down inside can share a street marker.
+   Approach from both directions. Check the doorway, facing and camera
+   on arrival, then the exit, vehicle and next objective after play and skip.
+2. Record one reply at normal speed with the usual player settings.
+   Repeat with just the word clicks disabled, then with only those clicks
+   audible. Match the first and last audible clicks to the text reveal.
+   If the clicks disappear in the full mix, compare street ambience,
+   indoor sources and streamed audio separately at the same levels.
+   An offline tap can confirm cue timing only for the channels it captures.
+   Check for a lingering click after a skip and for sound returning on exit.
+
 #### Follow the sound, captions and input
 
 1. Play the bank scene (`BET`) and bridge (`JB`) in full, then repeat with
