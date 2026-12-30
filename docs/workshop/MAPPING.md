@@ -464,6 +464,31 @@ answers before choosing a variant.
   sidewalk formed a separate loop. Compare with the source layout before
   adding a crossing.
 
+### Place crossings at angled forks
+
+Check each end of a proposed crossing against **all** nearby road centrelines.
+In a synthetic GTA III PC / re3 layout study (2026-12-30), the eastbound
+road and a branch at 45 degrees shared a junction. The road half-width was
+4.25 units and the footpath ran 5.8 units from the centre. Eight units east
+of the junction, the crossing's north end was only 1.5556 units from the
+diagonal centreline. A pedestrian waiting there would stand in the road.
+
+Reproduce the plan distances with Python 3.11.8 and Shapely 2.1.2.
+
+```python
+from shapely import MultiLineString, Point
+roads = MultiLineString([((0, 0), q) for q in [(48, 0), (48, 48), (-48, 0)]])
+print([round(roads.distance(Point(x, 5.8)), 4) for x in (8, 14, 15)])
+```
+
+The measured distances were 1.5556, 5.7983 and 5.8. Moving the crossing
+to 15 units gave both ends the full setback. Split each footpath edge at
+the new endpoint, then use that same pair of points for the road markings.
+Verify that each end connects to both directions of the walk and that the
+crossing intersects just one road. Recheck the exported graph after rounding.
+This exercise uses synthetic coordinates only. Curb height, obstructions
+and pedestrian behaviour still need an in-game check.
+
 ### Compare steps with the physical slope
 
 At the rounded tower the visible stairs descended four units. Collision
