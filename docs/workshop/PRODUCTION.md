@@ -200,6 +200,40 @@ step alignment and the last exit separately. A different bus needs its own
 door, aisle and seat survey. Repeat with an occupied seat, interrupted
 boarding, vehicle replacement and mission retry before generalizing.
 
+### Keep the same car across a cut
+
+Park a car facing the opposite way from the rehearsal. Can both actors
+reach their doors, take their seats and leave on camera? Track three
+identities separately. The player index handles input, the player's
+pedestrian handle receives movement orders, and the vehicle handle
+identifies the car each actor must actually occupy.
+
+In GTA III PC, the `EIGHT` mission checks the driver and passenger seats
+separately. It also orders the two actors out and back into the same car
+while player control is disabled. Compare the exit checks in Vice City
+PC's `BANKJO4` and `HAIT1`. Both check whether the player is still in
+any vehicle after ordering the player's character out.
+
+1. Stop the car. For a scripted handoff, disable control **before** giving
+   the driver a boarding objective. In the reviewed III engine, disabling
+   control can cancel a player entry already in progress. For a playable
+   handoff, leave input enabled until the player takes the intended seat.
+2. Check both actors and the car still exist. Wait for the seated state
+   in the specified car for each actor. On exit, wait until each is on
+   foot and inspect the door and foot contact in the recording. Bound
+   the wait and test a blocked passenger door, death, retry and skip.
+3. Place the camera relative to the parked car. For horizontal forward
+   direction `(x, y)`, the right direction is `(y, -x)`. A fixed camera
+   can turn toward the moving car while its eye stays at the original
+   spot. For a moving eye, update its position too. Release the camera
+   before removing its target. Check brakes and input on every exit.
+
+The offline check decoded all 81 III script sections and 97 Vice City
+mission sections using separate PC formats. Of 24 III camera commands
+targeting a car, 17 used a fixed camera with an immediate cut. These
+counts establish script usage. Door clearance, animation timing and
+visibility still need a native run.
+
 ## Animation contacts
 
 Start with the [animation curriculum](ANIMATION.md) for staging, acting,
