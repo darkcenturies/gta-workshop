@@ -37,6 +37,32 @@ required a disposable selection. Keep the original payload, hash, texture
 dictionary, UV mapping and attribution attached to a chosen donor. Inspect
 the exported result through the actual target loader separately.
 
+### Check indexed textures before fitting them to a street
+
+A readable sign can still have the wrong colours. For an indexed source,
+check palette order with a two-by-two synthetic image. In one eight-bit
+format, the middle groups of eight entries in each 32-colour bank traded
+places. Use pixel indices 0, 8, 16 and 31. Put opaque red in palette slot
+16, transparent green in slot 8 and opaque blue in slot 31. Read the
+individual RGBA values. The upper right should be red, the lower left
+green with zero alpha and the lower right blue. A black background alone
+would conceal the green sample. Establish the ordering for each format
+before applying any permutation.
+
+In an offline check with Python 3.11.8 and Pillow 13.0.0, both tested
+header alignments passed that control. Eleven permitted images at 128 or
+256 pixels per side retained their dimensions and decoded RGBA hashes
+after PNG export and reload. One window strip covered only about 55% of
+its area with opaque pixels. A pavement sample was entirely opaque.
+Test the strip over a wall colour before deciding which material should
+provide the backing. Check the pavement in a repeated patch and compare
+its joint spacing to the intended UV span. Keep directional markings
+aligned with the road through bends.
+
+The pixel check covers the local conversion. Test seams, mip levels and
+day and night lighting in the target renderer separately. Source images,
+archive details and the adapter remain with the input owner.
+
 ### Separate design drafts from playable evidence
 
 Keep a row for each dated script, revision, caption, screenshot and
