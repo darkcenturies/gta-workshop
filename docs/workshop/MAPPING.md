@@ -414,6 +414,23 @@ at the guessed site can make the wrong camera look convincing. Keep the
 rejected frame with its marks, then test the corrected view in the game.
 An offline view may omit a scripted door.
 
+**Separate a passenger stop from a building.** In the [early versions of
+Luigi's Girls](https://thegta.wiki/wiki/beta-content-in-gta-iii/missions/),
+one outline sends two passengers out from the club. Another has the driver
+collect them and return. Record the direction and draft with each stop.
+The [account of Reverend Flannery's](https://thegta.wiki/wiki/reverend-flannerys/)
+places a pickup in Saint Mark's and describes flats there in the released
+game. The earlier façade remains unknown.
+
+Check the stop, the player and the model origin independently in the
+loaded zone file. In classic PC GTA III, two test points in `data/gta3.zon`
+ten units apart, (1384, −400, 15) and (1394, −400, 15), fall in `LITTLEI`
+and `EASTBAY` respectively. Both also fall in `IND_ZON`. Compare all three
+axes against each type 0 box and keep overlapping matches. The district
+label alone cannot identify the façade. To locate a specific building,
+trace the active DAT to the IPL instance and check its entrance against
+an independent view from the same period.
+
 ## Bedford Point
 
 ### Fit the camera before moving the building
