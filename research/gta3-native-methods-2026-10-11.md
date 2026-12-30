@@ -1301,6 +1301,57 @@ builds, voice and reference material, game-derived files and captured
 sessions are withheld. The public reproduction uses original synthetic
 inputs. No external authoring program is needed for the array checks.
 
+### Which textures does a prop actually use?
+
+An offline GTA III classic PC check found two dumpster models with the same
+vertex positions and triangle topology. The clean model selected by the map
+used one material. Its texture dictionary already contained five additional
+textures that this model never requested.
+
+To reproduce the check with permitted inputs, resolve the [active model and
+dictionary](../docs/workshop/MAPPING.md#start-with-the-running-version).
+Compare positions and triangle connectivity independently of material
+indices. Follow each triangle's material index to its texture name, then
+check the UVs on each panel. Hold the dictionary fixed and change only the
+model. In the supplied alternative, two triangles covered the lid and ten
+covered each of three tagged panels, out of 66 triangles in total. The
+graffiti appeared in an offline preview with the installed dictionary.
+This confirms the binding for that variant. A newly painted approximation
+would be an adaptation. The comparison cannot establish the exact model
+used during development.
+
+Check lettering against the artwork as well. The [prop catalogue](https://thegta.wiki/wiki/beta-content-in-gta-iii/props/)
+calls one dealership Otto's Auto Parts. The centre board in
+[Andrew Soosay's artwork](https://wikiassets.net/gta-wiki-aef1ab/images/45eaa9a3f1f020eb7a9b38c82098205b.webp)
+reads [Otto's Used Autos](https://thegta.wiki/wiki/ottos-used-autos/).
+The image supports the spelling. It leaves the original mesh and street
+location unresolved. No native game test was run. Licensed inputs and
+previews are withheld.
+
+### Does a mission use the restored location?
+
+In the GTA III [location notes](https://thegta.wiki/wiki/portland-power-and-chemical-plant/),
+both Portland plants were intended for missions and scenery. The
+[Van Heist outline](https://thegta.wiki/wiki/beta-content-in-gta-iii/missions/)
+names the chemical plant as the payroll destination. The player intercepts
+the van and takes it to a warehouse. Those are two different routes.
+
+1. Compare the original IPL placements and COL records with the files
+   each profile actually mounts. A shared archive can retain models from
+   a retired map. Check which instances and collision records still load.
+2. Transform the individual collision bounds into world space. A district
+   rectangle can include a neighbouring scrapyard or a boat route. In an
+   offline classic PC check, a crusher objective inside the broad rectangle
+   fell outside every transformed plant collision box.
+3. Follow the [mission transitions](../docs/workshop/PRODUCTION.md#mission-handoff).
+   Separate the destination in dialogue, an actor's route and the trigger
+   that advances the player's objective. Check scripted and native logic
+   for computed positions before ruling out a visit. Ambient guards or
+   alarms alone establish no mission requirement.
+
+The comparison used permitted local inputs. Native play and the complete
+historical mission list remain unverified. Game data stays private.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
