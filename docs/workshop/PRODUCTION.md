@@ -157,6 +157,14 @@ with different pixels, and the actor's hands sampled the face texture.
    shadow under the lip separately after decoding the final dictionary.
    Inspect both a frontal view and a matched crop at integer magnification.
 
+10. For a clothing colour match, check the UVs and sample separate regions
+    for the jacket, sleeves, tie knot, tie blade and shirt. A global colour
+    shift also tinted the shirt in a shared garment map. Treat each donor
+    dictionary separately, compare with fixed side light, then check the
+    whole outfit under neutral light. For a small facial correction, compare
+    unchanged landmark UVs and decoded lip rows as well as mesh positions.
+    A shadow can move when the normals change even with identical positions.
+
 The offline check used Python 3.11 and the Workshop `character_mesh`
 helper at `ef7a998`. All 15 other geometry chunks and the original
 rasters stayed byte-identical. Sampling six local clips at 20 phases each
