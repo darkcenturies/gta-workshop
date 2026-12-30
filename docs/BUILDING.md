@@ -82,6 +82,26 @@ to check the final libraries, APK packaging and a device separately.
 No APK was built, installed or run in this investigation. The reference
 files were inspected for metadata only. Check reuse terms independently.
 
+### Offer a separate Android download
+
+Check the download page and the desktop updater independently. In the
+30 December review, the updater filtered assets by platform and file type.
+The desktop buttons used [GitHub's latest release links](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases).
+An Android-only release marked latest would leave those buttons pointing
+at a release without the desktop files, even if the updater ignored it.
+
+For independent releases, link the APK by tag and keep the desktop
+release marked latest. The [GitHub CLI](https://cli.github.com/manual/gh_release_create)
+documents `--latest=false`, also confirmed with `gh release create --help`.
+Check both download links and the platform each updater selects.
+
+For [direct distribution](https://developer.android.com/distribute/marketing-tools/alternative-distribution),
+provide a signed APK. Keep the application ID and signing key stable,
+raise the version code and [test an in-place update](https://developer.android.com/google/play/app-updates)
+with an existing save. Confirm that settings and imported game data
+survive the update. Check a fresh installation separately with permitted
+inputs. This was a release configuration review. No package was published.
+
 ## Report separate validation gates
 
 | Gate | What it establishes |
