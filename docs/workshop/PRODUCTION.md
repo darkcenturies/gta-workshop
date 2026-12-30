@@ -319,6 +319,20 @@ using local artwork and an offline C++ counter sample. They establish
 neither native blending nor gameplay behaviour. The assets and private
 implementation stay with their owner.
 
+For a full-frame comparison, save an ordinary gameplay frame before
+entering photo mode. In a Windows x64 re3 check at 1280 × 720 (D3D9
+through DXVK 3.1.1), hiding the photo interface gave a clear view of
+the same street. The camera framing changed, and a mission marker visible
+on foot disappeared. Use one clean frame for every candidate in a given
+state. Keep the original as a separate reference and label simulated
+values. Do not treat the two camera views as a registered pair.
+
+Check the settings file after closing the player even if no preferences
+were edited. In this check the pause route rewrote the radio selection
+and two sensitivity values. Preserve a comparison of the active settings
+in memory for the session, verify any restoration against that input and
+check the live cache separately. A clean process exit alone missed this.
+
 ## Visual comparisons
 
 | Question | View | Common misleading result |
