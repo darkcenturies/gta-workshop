@@ -183,6 +183,8 @@ boundary, a repeat visit and a failed attempt. Distinguish an instruction
 displayed on screen from spoken dialogue. A script can establish an outfit
 change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
+[Test both sides of a wall](MAPPING.md#test-both-sides-of-a-wall) to catch
+premature completion outside the building.
 Inspect the retired address for stale signs.
 
 ### Stage a full vehicle

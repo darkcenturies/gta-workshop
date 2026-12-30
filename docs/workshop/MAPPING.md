@@ -6,6 +6,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 | What you see | First comparison | Worked case |
 | --- | --- | --- |
 | The building looks right, but the ramp is blocked | Cross-sections at both travel heights | [Police headquarters](#police-headquarters) |
+| An indoor objective finishes outside | Arrival distance at the nearest exterior wall and adjacent floor | [Mission destinations](#test-both-sides-of-a-wall) |
 | The lawn looks smooth, but people or pickups float | Ground, collision and scripted heights in world space | [Liberty Campus](#liberty-campus) |
 | A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
@@ -57,6 +58,36 @@ first and call `model_shape(data)` directly. The archive scan expects VER2.
 
 Run `python tooling/source/workshop/deploy/test-world3d-index.py` to check
 the [version boundary](../../research/gta3-native-methods-2026-10-11.md#portland-chronology).
+
+### Test both sides of a wall
+
+An indoor marker can be far from the entrance and still trigger through a
+side wall. In an offline GTA III map review on Windows, the path through
+an open doorway was clear, yet the arrival radius reached the ground
+outside another wall. Check the route and the completion rule separately.
+
+1. Transform collision triangles and box faces into world space. Sample the
+   floor and headroom along the route. Cast across the threshold at shin and
+   shoulder height, then repeat on both sides of the centreline. A vertical
+   ground probe alone can miss a wall.
+2. Read the actual arrival rule. Identify the measured point on the player
+   or vehicle, the axes used, any floor check and the required stop time.
+   Try reachable points beside every exterior wall and on the floors above
+   and below. If a smaller radius rules out the intended stop, require a
+   doorway crossing or an interior area as well.
+3. Check each actor's floor, headroom and sight line from the player's eye.
+   Repeat after a blocked spawn forces an alternate position. A straight
+   sight line cannot establish a clear throwing arc.
+
+**Synthetic check.** Put the doorway eight units from the target. An
+exterior point 2.5 units away in plan and 0.9 higher is about 2.66 units
+away in space. A radius of three accepts it. A radius of two excludes it.
+Reproduce the distance with `python -c "import math; print(math.hypot(2.5, .9))"`.
+
+The local check used Python 3.11.8, NumPy 1.26.4 and SciPy 1.15.3 with
+classic COL boxes and triangles. It omitted spheres, dynamic objects and
+live AI. The map and mission inputs remain private. In game, wait outside
+for the full trigger interval, then enter and finish the objective once.
 
 ## Measure a reference
 
