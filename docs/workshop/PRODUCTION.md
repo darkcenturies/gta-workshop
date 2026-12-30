@@ -105,6 +105,33 @@ weights and bind transforms. A rigid-part attachment check from another
 game does not establish a valid weighted skin. Retain the native baseline
 and test a second costume through the same transition.
 
+### Match a streamed face to its portrait
+
+A classic PC GTA III review found two different heads for one speaker.
+Two mounted IMG files agreed on the actor. A separate appearance export
+supplied the portrait. The same texture name occurred in both dictionaries
+with different pixels, and the actor's hands sampled the face texture.
+
+1. Read each active DIR record, seek to its IMG sector and hash the RenderWare
+   chunks without sector padding. Compare the head geometry and native raster
+   separately. Root renaming alone can change a whole-model digest.
+2. Follow the head frame through its atomic to the geometry. List every
+   other part that uses the same texture. Give the head its own material
+   name and raster when the hands must keep their original pixels.
+3. Move coincident seam vertices together but preserve separate UVs at the
+   hairline. Recompute bounds and check triangle winding and draw tables.
+   Generate the portrait from the same fitted surface before clipping the
+   neck and recalculating the portrait camera.
+4. Render both versions at one fixed angle and scale. Compare the side and
+   front as a second check. A single period image leaves depth uncertain.
+
+The offline check used Python 3.11 and the Workshop `character_mesh`
+helper at `ef7a998`. All 15 other geometry chunks and the original
+rasters stayed byte-identical. Sampling six local clips at 20 phases each
+also preserved the other parts in pose. Native lighting, speech and live
+streaming remain unverified. Game data and private adapters stay with
+their owner.
+
 ### Sort a donor archive before fitting
 
 Inventory each release, author, version, rights, archive digest and internal
