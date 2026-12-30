@@ -370,6 +370,22 @@ next action starts, even if recovery was missed. A test that advanced
 108 ms across the transition confirmed the crouch lost its weight.
 Check the recorded stride separately for a pop or a drifting foot.
 
+**Trace the actor in the shot.** A cutscene can use a double while the
+player stays off camera. Match the actor ID to the visible costume and
+projected feet on a frame before and after the handoff. If the double
+has no samples, mark the interval unverified. A clean player trace can
+miss the entire action.
+
+**Drill.** Hold both feet fixed relative to the double until the crouch
+releases, then let the legs swing. Move the double 0.8 m over 320 ms
+from the first update at or after 520 ms. Keep the player still.
+Allow release only at times `512 ms ≤ t < 520 ms`. Try every whole
+millisecond offset within one frame, starting at zero. In a synthetic
+Python 3.11 test the double glided in 32 of 40 trials at 25 Hz and
+12 of 20 at 50 Hz. Clearing the crouch when the run began released
+the legs in all 60 trials. The player trace detected no glides either way.
+This tests timing and actor selection. Review foot contact in game.
+
 **When a take is silent.** Check the cue, the mixer and the exported
 track separately. OpenAL Soft's [null backend](https://github.com/kcat/openal-soft/blob/master/alc/backends/null.cpp)
 discards the mix. Where supported, [OpenAL Soft loopback](https://openal-soft.org/openal-extensions/SOFT_loopback.txt)
