@@ -149,6 +149,14 @@ with different pixels, and the actor's hands sampled the face texture.
    appearances use the same head raster. A close-up alone cannot establish
    distant filtering or the streaming cost of a larger dictionary.
 
+9. Compare the expression at the target texture size. A larger face map
+   made the upper lip read as an outline and changed the apparent expression.
+   Projecting a whole patch from another view left a colour boundary on
+   the cheek. Projecting the brightness of the crease alone with a soft
+   edge preserved the surrounding skin. Check the corners, lower lip and
+   shadow under the lip separately after decoding the final dictionary.
+   Inspect both a frontal view and a matched crop at integer magnification.
+
 The offline check used Python 3.11 and the Workshop `character_mesh`
 helper at `ef7a998`. All 15 other geometry chunks and the original
 rasters stayed byte-identical. Sampling six local clips at 20 phases each
