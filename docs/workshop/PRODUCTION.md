@@ -185,6 +185,22 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Follow both routes into the next mission
+
+At the first shared objective, list what the player saw, what each
+character learned and who still holds each required item. Repeat each
+route with optional clues skipped.
+
+Try this on paper. A courier either keeps a pass or gives it to a guard.
+Only the player sees a cutaway revealing Gate 4. The next objective says
+“Show your pass at the gate.” Giving it away makes that impossible.
+Skipping the cutaway also leaves the player without a destination on
+either route. Even after the cutaway, how did the courier learn the number?
+
+Have dispatch tell the courier which gate to use. Mark it on the radar.
+Let the guard wave through a courier who surrendered the pass. Trace
+all four cases again before testing in game.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
