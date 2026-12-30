@@ -203,6 +203,17 @@ An optional renderer can receive submissions before the native cap. Count
 near candidates at successive camera positions and repeat with moving
 headlights. Test a separate distant-sprite range, including any override.
 
+**Count the clipped polygons as well.** The static shadow path also had
+300 polygon records. One projection can consume several as it crosses
+collision triangles. In Shapely 2.1.2 a synthetic 4 by 4 patio split on
+one diagonal received a centred 3 by 3 light footprint. Intersect each
+triangle with the footprint and count positive-area results. There were
+two polygons. Dividing the same patio into four equal squares and splitting
+each along the same diagonal gave eight. Both cases covered nine square
+units. For an actual street filter by elevation and surface orientation
+before counting. The result estimates demand before visibility and other
+runtime tests. A small number of lights can touch many kerb triangles.
+
 The steady night setting switched on at 19:00 and off at 07:00. Capture
 18:59, 19:00, 06:59 and 07:00 with the same weather. In this branch light
 flag 1 requests a line-of-sight test for the sprite, 2 selects normal fog,
