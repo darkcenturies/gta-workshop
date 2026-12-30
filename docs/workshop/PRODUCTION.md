@@ -317,6 +317,16 @@ Treat an empty queue as a warm-up check. Count visible entities and draw
 calls separately. Archive sector counts reflect file sizes and can change
 when a texture cache expands paletted images.
 
+To verify that a selected effect runs, count completed passes per frame.
+A separate re3 check at 2560 × 1440 used one diagnostic build for
+three fixed views in sunny weather. With the effect on, each view
+logged 720 successful material captures and 720 successful world lighting
+resolves over 720 frames. The near, middle and far shadow cameras updated
+720, 240 and 120 times respectively. With the effect off, all five
+counts fell to zero in every view. These host callbacks establish update
+frequency. To measure how many pixels receive reflections in a combined
+shader, capture a mask of the reflection contribution separately.
+
 For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
 before launch. Native Direct3D 9 worked with a never-shown window and
 camera readback on the default desktop. For an existing windowed player,
