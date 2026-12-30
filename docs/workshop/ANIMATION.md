@@ -379,6 +379,29 @@ elapsed seconds by the sample rate, round once and render the difference
 from the previous sample count. Listen to the exported take at a visible
 impact near each end. A cue log alone cannot verify audible sync.
 
+**When play separates two lines.** In an isolated Windows capture, a
+failed objective repeated the opening exchange in the same process.
+Another scene had a final reply after a drive. Give each attempt its own
+ID, even within one run. List the expected dialogue beats for each scene
+and check them in order through the last reply. Record the mission
+outcome separately. A usable take can precede a failed objective.
+
+Mark each return to play and each resumption of dialogue on the game
+clock. Investigate gaps in the frame log before cutting them out. A
+dropped frame can also leave a gap. Trim picture and sound to the same
+intervals, including each start and excluding each end. Join the retained
+intervals in order. With 48 kHz, 16-bit stereo PCM, each millisecond from
+the start of the audio corresponds to 192 bytes of sample data. In a
+synthetic check, keeping seconds 1–3 and 8–9 produced 576,000 bytes.
+The second interval began two seconds into the edit. Decode the result
+and listen across the join for a clipped word or a repeated cue.
+
+Before clearing scratch space, verify the encoded copy and close the
+recorder. In the Windows test, several paths shared one file. Count each
+file identity once and exclude it from the space estimate if any hard
+link survives outside the disposable set. Keep saves and originals.
+Private recordings and logs stay with their owner.
+
 ## Critique and retest
 
 ### 12. Judge the entire performance
