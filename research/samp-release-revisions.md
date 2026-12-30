@@ -439,3 +439,22 @@ DXVK at 1280 × 720 compared ten views at 15:35 and 22:35 before and
 after the change. The street view from (911, −366, 16.4) towards
 (941, −304, 29) showed grey walls and matching windows. This test
 covered the map assets in an instrumented player.
+
+### Measuring launch time after an update
+
+Record setup, the first launch with an empty cache and later launches
+separately. Match the renderer, resolution, data source, audio settings
+and starting mode. Record the first window, renderer start, first frame
+and first response to input for the same process. A responsive menu
+and movement in a running mission measure different things. Report the
+slowest repeat alongside the median. In one 720p DXVK test, the slow
+repeat opened its window in 225 ms but took another 5.9 seconds to react
+to input. Window timing alone would have missed the delay.
+
+When moving work off the main thread, test a broken input and check
+that it leaves no incomplete file or successful verification record.
+Check that a later recipe can still read an earlier output and that
+the second launch can reuse the verified files.
+[These tests](https://github.com/darkcenturies/race-n-chase/commit/279d186d836753155bb18a06a637af2a5ac06241)
+also distinguish a bundled skin from an imported bitmap. An installer
+can change a bundled file's date without changing the skin.
