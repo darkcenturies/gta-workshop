@@ -346,6 +346,16 @@ a clear one-output-pixel margin around those samples gave exact RGB
 matches in all twelve interiors. Inspect edges separately at integer
 magnification. A transparent centre alone cannot rule out a dark fringe.
 
+For a palette comparison, check whether the source icon already carries
+its final colours. At native size and full opacity, sample opaque fill
+against the original sprite and clear pixels against the scene. Exclude
+the ammo text from both tests. Across five palettes in three states,
+both samples matched exactly in all fifteen offline frames. Pixels outside
+the counter, meter and wanted regions also stayed identical across the
+five palettes within each state. Check the outlines
+visually as well. A flat tint applied to the alpha mask can erase dark
+outlines while preserving the silhouette.
+
 Check the settings file after closing the player even if no preferences
 were edited. In this check the pause route rewrote the radio selection
 and two sensitivity values. Preserve a comparison of the active settings
