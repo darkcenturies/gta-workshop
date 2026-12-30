@@ -300,6 +300,25 @@ in a stable position. Compare on the same frame and check the transition
 in motion separately. The private frame and build are withheld. This
 measurement covers one still, with no new player run.
 
+#### Compare a counter layout with its source
+
+Keep the recorded corner separate from the proposed one. In an offline
+GTA III re3 comparison, two captures used the same 16:9 aspect ratio but
+different heights. A 400 × 220 corner at 720p corresponds to 800 × 440
+at 1440p. Comparing a fixed number of pixels would have cut off part
+of the larger example. Keep the originals for checking individual texels.
+
+Render the target digits from their actual sprite cells or draw routines.
+Use one clock, cash value and weapon state for both candidates. Check what
+the ammunition field counts before comparing numbers. In this example,
+50 in reserve plus 30 loaded appeared as 50-30 in one layout and 80 in
+the other. Both represented the same ammunition. Check empty slots too.
+Two equipment states on three scene backgrounds exposed where bright
+signs showed through transparent weapon tiles. These were browser previews
+using local artwork and an offline C++ counter sample. They establish
+neither native blending nor gameplay behaviour. The assets and private
+implementation stay with their owner.
+
 ## Visual comparisons
 
 | Question | View | Common misleading result |
