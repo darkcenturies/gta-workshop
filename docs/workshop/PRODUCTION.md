@@ -313,6 +313,27 @@ On a separate desktop without switching, native adapter initialization
 failed while DXVK produced gameplay frames through Vulkan. Confirm the
 actual renderer, fresh output and exit status separately.
 
+### Check the camera multiplier before comparing render times
+
+Read the distance constant in the selected build. In one Windows x64
+GTA III re3 check on 30 December 2026, the bug-fix configuration already
+included the camera multiplier in the 300-unit sector distance. Applying
+it again at 70 degrees and a 1.8 draw distance changed the reach from
+771 to 1,984 units. The 12,000-unit far plane did not change. Both runs
+reported the same menu settings.
+
+To reproduce the diagnostic with a local build, count normal and
+priority sector visits separately from entities accepted for rendering.
+Aim from (860, -939, 39) toward (786, -940, 32) at sunny midday. A
+Direct3D 9 run through DXVK 3.1.1 at 2560 × 1440 visited 2,811 sectors
+with the repeated factor and 505 with one factor. Both lists reached 655
+entries. Another game ran concurrently, so the timings from that run
+were discarded. Counts alone cannot establish equal images. Compare
+model IDs and placements, inspect distant road seams, and repeat at
+night. Keep independently extended models in range. Capture before the
+timed window and alternate the order of the two cases. Local binaries,
+inputs, counters and captures stay with their owner.
+
 ### Review a changing set of shots
 
 Keep a stable view ID, source identity, target version, camera, crop,
