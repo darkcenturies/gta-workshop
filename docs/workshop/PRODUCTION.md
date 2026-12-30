@@ -366,6 +366,21 @@ sample only the interior of its mask. Keep a second case with a mixed
 eight-digit cash value to expose spacing problems hidden by repeated
 zeros. Inspect both at the intended display size.
 
+When coloured radar tiles look grey in play, inspect the shader around
+the final tile draw. In a Windows x64 re3 test the correct region grid
+was already streaming. A shared monochrome pass still converted its
+colours. Drawing those tiles in colour retained the grid and the normal
+blip pass. Test at a junction with a distinct road and railway, then
+turn the player and verify the compass and player arrow independently.
+
+To confirm one repeated accent colour, capture a fully visible district
+name at the same instant as the clock and radar. In a 1280 × 720 DXVK
+3.1.1 gameplay capture on an unswitched desktop, the same exact RGB
+triplet occurred in all three regions. Sample solid interiors. Edge
+filtering and district fades produce intermediate colours. A separate
+scripted test on the same player exercised partial armour, a rifle clip
+and two and six active stars without changing the shipped scripts.
+
 Check the settings file after closing the player even if no preferences
 were edited. In this check the pause route rewrote the radio selection
 and two sensitivity values. Preserve a comparison of the active settings
