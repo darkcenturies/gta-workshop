@@ -754,6 +754,33 @@ floor itself. A point light that reaches actors may leave a prelit room
 unchanged. Check pause, resume and the loop seam, then check actors and
 the real room in the player separately. Record what the viewer simulates.
 
+### Match a visible flight to the walk
+
+Inspect the stair in place with nearby collision records loaded. A
+visible stair can have empty collision while the adjoining room carries
+the slope. In two classic PC interiors, the inclined pair of triangles
+met the leading edges of the treads. A slope from the bare floor to the
+back edge of the landing would leave feet below those edges.
+
+Keep each visible tread and riser together with its own UVs. In a
+carpeted example, they use different halves of one tile. Preserve the
+shadow at the nosing. When narrowing the flight, adjust the repeat
+across the width and inspect the cut ends of the rail. Clipping the
+skirt and the upper post at the same plane can flatten the whole post.
+Check the exposed side, below the rail, from the top and from the foot.
+
+Sample each nosing after collision quantisation. Test a centre line and
+two side paths in both directions. At low frame rates one stride may
+cross both the toe and part of the slope. Check the actual first rise
+separately so an otherwise walkable flight does not catch at its foot.
+
+For a populated review, hold both camera and lights fixed while playing
+the crowd motion. Then freeze the people and move the light. Check
+hand clearance through the entire loop at the controls, including any
+item already attached to a hand. Count the bodies, compare repeated
+models in adjacent groups and preserve the route through them. State
+which gestures have a matching runtime path and which are viewer only.
+
 ## Check the export and the walk
 
 1. **Read back the delivered files.** Compare transformed bounds, triangle
