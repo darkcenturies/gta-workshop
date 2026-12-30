@@ -403,3 +403,12 @@ the published archive separately and matched the local bytes. It stopped
 before installation. The local tests applied the release to copies of R6
 through R9 and checked every target entry, personal files and downgrade
 protection. The extracted player showed the label in Story and Classic.
+
+Test the move from `1.1-RC1` to `1.1` with an unchanged executable as well.
+The [manual update test](https://github.com/darkcenturies/race-n-chase/blob/a9bde5079c7c2ae873e8c2695404d26c451bcf2c/tests/test_patch.py#L96-L107)
+used synthetic archives. The patch included the revised layout, version
+file and map, omitted the unchanged executable and listed no removals.
+Run `python -B -m unittest discover -s tests -p test_patch.py` from the
+repository root to repeat it. A separate [feed test](https://github.com/darkcenturies/race-n-chase/blob/a9bde5079c7c2ae873e8c2695404d26c451bcf2c/tests/test_online_updater.py#L371)
+selected the stable release with previews both on and off. Check the
+packaged player and live feed separately when publishing.
