@@ -412,3 +412,30 @@ Run `python -B -m unittest discover -s tests -p test_patch.py` from the
 repository root to repeat it. A separate [feed test](https://github.com/darkcenturies/race-n-chase/blob/a9bde5079c7c2ae873e8c2695404d26c451bcf2c/tests/test_online_updater.py#L371)
 selected the stable release with previews both on and off. Check the
 packaged player and live feed separately when publishing.
+
+### Does each shortcut still reach the intended game?
+
+Two shortcuts can share every mod selection and still need different
+startup paths. Test the shortcut with no navigation input first. For
+a direct start, confirm the expected mission is running and measure
+horizontal movement after a walking input. For a title screen, check
+that navigation changes the selection. A test that always presses Enter
+can start the game successfully while hiding an unwanted menu.
+
+Read the spawned character's geometry and texture names before changing
+skins. Applying even the same skin can replace a failed initial model.
+Then open Player Setup and check the preview and alternate choices.
+[This GTA III example](https://github.com/darkcenturies/race-n-chase/commit/1c1b51db910fb7542c22f4ed7c8645564ea16aa3)
+separates the launch decision from active mods and moves the character
+check ahead of the first toggle.
+
+For a map update, identify the model that actually wins at each distance.
+Compare texture pixels across aliases, window UVs and vertex colours
+independently. In [one Portland block](https://github.com/darkcenturies/race-n-chase/commit/1a7358c4847853193c2058b5fb50ae30e5b5cc08),
+five wings shared a mesh. The distant model already used grey brick but
+still had warm vertex colours. Check both models from fixed positions
+in daylight and at night. A Windows x64 camera test using D3D9 through
+DXVK at 1280 × 720 compared ten views at 15:35 and 22:35 before and
+after the change. The street view from (911, −366, 16.4) towards
+(941, −304, 29) showed grey walls and matching windows. This test
+covered the map assets in an instrumented player.
