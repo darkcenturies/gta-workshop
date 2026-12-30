@@ -714,6 +714,46 @@ and probe the walking routes. This can catch a missing tabletop or an
 inverted panel. Streaming, texture lifetime, controller ownership and
 pedestrian behaviour still require the game.
 
+### Review artwork across the whole room
+
+Make an inventory of decorative surfaces before placing another sign.
+For each one record its purpose, source dictionary, atlas rectangle, pixel
+dimensions, orientation, location and the cameras that see it. Check the
+entrance, reverse, operator and seating views together. Two distinct
+material names can still show the same picture. An exterior fascia can
+already carry the venue name several times before a player comes inside.
+
+* Count placements of each print. Compare the decoded pixels of the
+  selected cells, including their dimensions. A sheet of three different
+  posters is three choices. Tinting or flipping one print still counts
+  as a repeat. Inspect those variants by eye alongside the pixel check.
+* Keep one main identity sign. Give other displays jobs, such as a
+  performance bill by a seat, a staff notice above an opening or a menu
+  at the bar. Leave a wall clear when there is no suitable source.
+  Repeated fire exits and directional notices can be essential.
+* Check the visible aspect of the selected cell against the original
+  mesh. Read the letters from the approach and the reverse. Correct
+  sideways storage with UVs. Keep native resolution and the alpha mask.
+  Reject a crop that includes the next cell, trims a word or turns neon
+  into an opaque rectangle.
+* Look for copies one level up. Three shelves of identical bottle groups
+  still repeat even if each label is appropriate. Keep reserve stock, a
+  partly used row and accessible serving glasses distinct. Any omitted
+  content must also be absent in the fallback and walkthrough.
+
+### Check the surface that actually changes
+
+Use the high back and seat centre to establish where a chair faces.
+Use the keypad and drawer for the register. A model pivot or the longest
+edge of its bounding box can point anywhere. When removing an attached
+tray, preserve the remaining mesh at its original scale and position.
+Probe the vacated space against collision on every visit.
+
+For moving lights, hold the camera still and compare two phases on the
+floor itself. A point light that reaches actors may leave a prelit room
+unchanged. Check pause, resume and the loop seam, then check actors and
+the real room in the player separately. Record what the viewer simulates.
+
 ## Check the export and the walk
 
 1. **Read back the delivered files.** Compare transformed bounds, triangle
