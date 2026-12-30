@@ -1011,6 +1011,42 @@ A continuous boat trip, traffic behaviour and complete mission progression
 remain open. Game images, models, executable inputs and implementation
 files are withheld because their redistribution is outside this research note.
 
+### Checking what a San Andreas campaign port supplies
+
+How much of a campaign can another Windows host reuse? On 30 December
+2026, [Oscar Vidal’s installation guide](https://github.com/oscarvida/Claude-GTA-III-Story/tree/dc17e25ac8ba7dea401452d092c6286cbd6b9788)
+reported 35 GTA III missions in version 2.0 for classic San Andreas PC 1.0.
+The [earlier coverage breakdown](https://www.reddit.com/r/sanandreas/comments/1xli59j/recreating_the_full_gta_iii_storyline_inside_san/)
+includes eight Portland payphone jobs and five Asuka jobs on Staunton.
+Count optional work separately before comparing two story routes.
+The [author describes individual C++ mission rewrites](https://www.reddit.com/r/sanandreas/comments/1y8o761/claude_gta_iii_story_a_gta_vstyle_character/)
+that call San Andreas script commands.
+
+GitHub CLI 2.96.0 returned only the README for
+`gh api repos/oscarvida/Claude-GTA-III-Story/git/trees/main?recursive=1`
+at that revision. The release API listed [Patch 2](https://github.com/oscarvida/Claude-GTA-III-Story/releases/tag/v2.0-patch2)
+separately from the base installation. The ZIP matched its published size
+of 12,522,231 bytes and SHA-256
+`f3f9a6854d3473d2b0daa15a6cad36eb3ae22b67aadbb15d61fff3b565c64995`.
+
+To repeat the static check, list the ZIP central directory, select the
+ASI members and verify their CRCs after decompression. Read the little-endian
+offset at byte 60 in each PE file, then the two-byte machine field four
+bytes past that offset. Python 3.11.8 with `hashlib`, `zipfile` and
+`struct` found 100 files and seven ASIs, all x86 (`0x014c`). All CRCs
+passed. The main story plugin named in the
+[base installation guide](https://drive.google.com/file/d/1DDufm22wTX9XG-XVty9FvjshFSNhO4au/view) was absent
+from the patch. [Windows cannot run those x86 plugins inside a 64-bit process](https://learn.microsoft.com/en-us/windows/win32/winprog64/running-32-bit-applications).
+Neither reviewed GitHub artifact supplied editable mission code or a
+reuse license. The separate base archive was outside this check.
+
+Use the reported faults as tests. Enter the required car before visiting
+the respray shop, verify that the delivery marker clears once the vehicle
+is inside, and check passenger recovery after gunfire. At a branching
+contact, save with two jobs available, complete one, reload and verify the
+other remains available. No game or plugin ran in this review. These are
+proposed checks, and no game files or third-party implementation are included.
+
 ### Verifying a Liberty City mission in a Vice City host
 
 **Question (14 December 2026).** How far does a script import take a
