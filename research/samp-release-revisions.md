@@ -368,3 +368,30 @@ artwork and creating the window, the helper can discard the working
 copy too early. The window failure test restored and relaunched the
 previous updater. This check covers startup through window creation.
 It cannot guarantee recovery from a later crash.
+
+### Does the release candidate label reach the player?
+
+Check each place that reads a version. The package builder and updater
+both accepted `1.1-RC1`, but a menu filter still allowed only digits,
+dots, hyphens and the letter R. That single check hid both the version
+and the logo. [The menu fix](https://github.com/darkcenturies/race-n-chase/commit/9b3f0c234cf78b07508a4dfadd48d900d0fd8889)
+adds C to the display filter. The package parser still rejects incomplete
+labels, zero revisions and leading zeroes.
+
+Test the normal download and the preview separately. Start from the last
+stable installation. Check the version offered with default settings,
+enable release candidates and check the new offer and download size.
+After applying the update, compare installed files with the release
+inventory and check the rendered menu. Turn previews off and verify that
+the older stable version cannot overwrite the candidate. Keep a test
+where the preview disappears from the feed, too.
+
+In a [Windows x64 release test](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.1-RC1),
+the published updater identified R9 as current until the tester enabled
+candidates. It then offered 65 files for 21.5 MB. This was the sum of
+the changed compressed members. A separate local upgrade requested
+21,789,814 bytes including ZIP records. The live test read the ends of
+the published archive separately and matched the local bytes. It stopped
+before installation. The local tests applied the release to copies of R6
+through R9 and checked every target entry, personal files and downgrade
+protection. The extracted player showed the label in Story and Classic.
