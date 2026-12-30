@@ -124,6 +124,17 @@ with different pixels, and the actor's hands sampled the face texture.
    neck and recalculating the portrait camera.
 4. Render both versions at one fixed angle and scale. Compare the side and
    front as a second check. A single period image leaves depth uncertain.
+5. Keep the collar in frame. A head-only preview hid excess space between
+   the jaw and shirt even though all body checks passed. Lock the camera
+   to the torso for the comparison, then check the neck attachment ring
+   through turns and car entry. If the jaw moves, move the portrait cut
+   with it. An extra sloped plane can trim the nape while retaining the
+   chin. Reopen the exported portrait and inspect both turns.
+6. When using a supplied photograph or render for a mirrored face, estimate
+   the light gradient before projecting the features. Check the centre
+   seam, mouth corners and eye whites under a second, more even light.
+   Mirroring duplicates highlights as well as features. A good match to
+   the original lighting can hide an obvious seam under another light.
 
 The offline check used Python 3.11 and the Workshop `character_mesh`
 helper at `ef7a998`. All 15 other geometry chunks and the original
