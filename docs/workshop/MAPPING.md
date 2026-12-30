@@ -314,6 +314,22 @@ include a check for unmatched edges. Two selections were inspected from
 31 fixed camera positions each using DXVK. The foot measurements used
 the models and collision data, without a pedestrian traversal test.
 
+When a path ends abruptly, follow the pedestrian links to the next
+sidewalk. Check the original material assignments along that route. A
+continuous ground mesh can hide a missing section of path if the last
+triangles use the lawn material. Check the hedge opening against the
+full width of the trail, including the flare before the bend.
+
+At a raised strip, check for a second surface underneath before filling
+anything. Compare the highest collision hit to the visible surface.
+Repeat the test after compressing each model's vertices in local space.
+On the [Portland path](https://github.com/darkcenturies/race-n-chase/commit/fdd83f8d44b9f253eb083b9b78497343d40b2545),
+42,883 samples across the trail and 36,421 at the entrance found
+continuous support. The largest trail height difference went from
+2.9 mm to 9.2 mm after compression, rounded up. At the street, joining
+both sets of curb and pavement vertices closed a separate 2 mm gap
+between road models. Check this seam from both sides at eye height.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
