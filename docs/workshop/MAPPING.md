@@ -318,6 +318,36 @@ of another building. Preserve the source alpha when fitting a new frame.
 Compare the same view with that background present and absent. Inspect
 from inside too. Check that the opaque frame still occludes the edges.
 
+**Fit a shop photograph across unequal panels.** For a GTA III PC
+storefront, first mark the sill, door jambs, transom and sign casing in
+the image and on the model. Follow the entire opening from left to right
+as seen from the street. Measure the final widths after fitting the block.
+If the photographic door already has lettering above it, check where it
+falls relative to the projecting canopy.
+
+A synthetic 256-pixel photograph spans a 10 m shop with a mesh edge 3 m
+from the left. A single projection puts the join at U = 0.3. To reproduce
+the measurements, multiply each panel's change in U by 256 and divide by
+its width in metres. Sum the changes in U before applying texture wrap.
+
+| U on the 3 m panel | U on the 7 m panel | Pixels per metre, left and right | Copies of the photo |
+| --- | --- | --- | --- |
+| 0 to 0.3 | 0.3 to 1 | 25.60 and 25.60 | 1 |
+| 0 to 1 | 0 to 1 | 85.33 and 36.57 | 2 |
+| 0 to 0.5 | 0.5 to 1 | 42.67 and 18.29 | 1 |
+| 0 to 0.3 | 0.3 to 2 | 25.60 and 62.17 | 2 |
+
+The last two fits meet exactly at the join. One stretches the doorway
+and the other repeats it. Check the join, scale and copy count together.
+Carry the shadow under the canopy across the whole opening. Give its
+end caps a separate unlettered surface so they cannot magnify a slice
+of the shop name. Inspect the returns from both directions, then walk
+to the back of the recess to check the threshold and collision.
+
+The table was checked with Python 3.11.8 via `python -B -` on synthetic
+intervals only. It tests the mapping arithmetic. Lighting, occlusion
+and access require a scene check with locally permitted inputs.
+
 For an angled overhang record the top pitch, front lip, underside and
 solid end cap separately. Reuse an existing profile only where the
 reference supports it. A flat continuation around a recessed shop can
