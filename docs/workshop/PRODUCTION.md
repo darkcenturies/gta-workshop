@@ -327,6 +327,15 @@ on foot disappeared. Use one clean frame for every candidate in a given
 state. Keep the original as a separate reference and label simulated
 values. Do not treat the two camera views as a registered pair.
 
+Check the ammunition separator at display size. In a follow-up offline
+preview at 720p, a small atlas dash disappeared between two clear pairs
+of digits. Reducing the weapon alone would not ensure the punctuation
+survived. Giving the dash an explicit horizontal stroke in its own cell
+made it visible in all four armed previews. Compare the armed corner
+with the empty slot and check the whole frame again. The same two
+unobstructed scene regions matched the source pixels in all twelve
+previews. This checks the comparison layout, not the native font sampler.
+
 Check the settings file after closing the player even if no preferences
 were edited. In this check the pause route rewrote the radio selection
 and two sensitivity values. Preserve a comparison of the active settings
