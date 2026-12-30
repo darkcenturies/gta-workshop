@@ -330,6 +330,18 @@ continuous support. The largest trail height difference went from
 both sets of curb and pavement vertices closed a separate 2 mm gap
 between road models. Check this seam from both sides at eye height.
 
+For a look-around comparison, keep the same camera origin and aim list
+in both revisions. In GTA III Open Beta with DXVK, eight stops used
+ten headings 36° apart at each of three elevations (−45°, 0° and +45°)
+and one view towards each pole. Check the recorded eye position of
+every frame before comparing. For a 70° horizontal field at 4:3 with
+vertical framing preserved at 1280 × 720, the focal length is
+`480 / tan(35°)` pixels. Compare stationary features across adjacent
+headings. Keep overlays outside the visible part of each frame.
+Preserve heading, pitch and zoom when switching versions. Moving litter
+or traffic can change between exposures. Fixed views do not establish
+whether a player can traverse the route.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
