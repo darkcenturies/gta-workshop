@@ -165,6 +165,20 @@ with different pixels, and the actor's hands sampled the face texture.
     unchanged landmark UVs and decoded lip rows as well as mesh positions.
     A shadow can move when the normals change even with identical positions.
 
+11. Compare a suit from the side as well as head-on. A raised back collar
+    can make a correctly placed neck look detached. Measure the shoulder
+    pivots and jacket depth as well as the torso width. When narrowing a
+    rigid outfit, move the sleeve pivots with it, match all seam duplicates
+    by position across differently ordered exports and recheck the winding
+    and bounds. Check seated and reaching poses as well as standing.
+12. Follow each mounted path back to its physical source before updating
+    an actor. Two profiles may share an archive, and a portrait may share
+    a garment dictionary until it needs its own face map. Split that mount
+    first. For a growing archive member, validate sector spans, append the
+    larger payload and compare every unrelated directory row and payload
+    with the original. Read the model back through each profile after the
+    update and verify that a second review has no remaining changes.
+
 The offline check used Python 3.11 and the Workshop `character_mesh`
 helper at `ef7a998`. All 15 other geometry chunks and the original
 rasters stayed byte-identical. Sampling six local clips at 20 phases each
