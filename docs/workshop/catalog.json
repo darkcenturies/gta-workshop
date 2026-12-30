@@ -7,6 +7,11 @@
   "production": {
     "field_guide": "docs/workshop/PRODUCTION.md",
     "animation_curriculum": "docs/workshop/ANIMATION.md",
+    "sound_review": [
+      "docs/workshop/PRODUCTION.md#trace-a-station-from-its-menu-entry-to-the-speaker",
+      "docs/workshop/PRODUCTION.md#check-the-bank-and-the-playback-clock",
+      "docs/workshop/INTERIORS.md#listen-on-both-sides-of-the-door"
+    ],
     "field_cases": [
       "reference-alignment",
       "vehicle-materials",

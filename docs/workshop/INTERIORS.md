@@ -781,6 +781,34 @@ item already attached to a hand. Count the bodies, compare repeated
 models in adjacent groups and preserve the route through them. State
 which gestures have a matching runtime path and which are viewer only.
 
+### Listen on both sides of the door
+
+1. Follow the area's script emitters to their bank rows. Audition each one.
+   A convincing exterior bass loop may contain very little sound above the
+   low end. Identify the indoor source separately. Check the installed
+   profile, the saved selection and any switch the player can change live.
+   An entry in a station list alone does not establish that its recording
+   is available. Keep local listening material out of public artifacts.
+2. Locate the speaker faces, booth, patrons and doors in room coordinates.
+   Walk past the stacks, turn around and listen at the bar. The stereo
+   image should follow the camera. Keep the same playhead when the sound
+   moves to the nearest doorway. Attenuate high frequencies through walls.
+   Avoid doubling the existing script emitter. Restore its state on exit.
+3. Measure attacks on the decoded audio. Count complete beats over a loop
+   and check different sections for drift. For a steady pulse, multiply
+   played sample frames by beats per loop and divide by loop length in
+   frames. Use the actual attack times for an uneven groove. Drive performer
+   poses and lamps from this clock. Preserve individual gesture offsets and
+   let conversational motion keep its natural pace.
+4. Give each exchange a plausible speaker and listener. Leave pauses, check
+   that the words fit the action and make room for mission lines. Confirm
+   the music and effects controls independently. Check pause, retry, a
+   missing recording, a live switch and at least one full loop boundary.
+5. In a browser review require a clear sound button. Verify signal in the
+   output mix, then compare the direct and filtered views at equal volume.
+   Label a through-door listening test separately from an exterior walk.
+   Test the actual player independently, including device or context loss.
+
 ## Check the export and the walk
 
 1. **Read back the delivered files.** Compare transformed bounds, triangle
