@@ -336,6 +336,16 @@ with the empty slot and check the whole frame again. The same two
 unobstructed scene regions matched the source pixels in all twelve
 previews. This checks the comparison layout, not the native font sampler.
 
+For a transparent weapon tile, compare the proposed frame with two
+controls. Outside the tile, pixels should match the previous HUD. Inside
+the clear parts of the tile they should match the clean scene. A second
+720p test rendered a separate double-resolution RGBA layer for four
+designs in three states. Testing only the corresponding 2 × 2 alpha
+samples gave a few one-pixel discrepancies at filtered edges. Requiring
+a clear one-output-pixel margin around those samples gave exact RGB
+matches in all twelve interiors. Inspect edges separately at integer
+magnification. A transparent centre alone cannot rule out a dark fringe.
+
 Check the settings file after closing the player even if no preferences
 were edited. In this check the pause route rewrote the radio selection
 and two sensitivity values. Preserve a comparison of the active settings
