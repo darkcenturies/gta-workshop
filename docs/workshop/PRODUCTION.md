@@ -337,6 +337,17 @@ With the effect on, the three selected medians in the second half
 averaged 0.44–0.63 ms more than the other three. Use that pattern to
 choose events to time. It cannot identify the cause or predict savings.
 
+In matched uncapped re3 runs, all five enabled counts above agreed in
+each view, yet the number of captured meshes varied. To test whether an
+optimization preserves the work, alternate the old and new paths in
+equal blocks spanning whole shadow cycles. Check both paths on the same
+scene state outside the timed frames. When skipping empty pool blocks,
+compare the ordered live handles against a full scan. For each shadow
+camera, compare reused candidates and their bounding spheres against a
+fresh list before culling. When skipping a shader constant write, read
+back the registers before the draw and compare every value. Count beam
+draws separately if needed. A ready flag cannot confirm a draw.
+
 For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
 before launch. Native Direct3D 9 worked with a never-shown window and
 camera readback on the default desktop. For an existing windowed player,
