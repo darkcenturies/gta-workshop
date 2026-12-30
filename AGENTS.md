@@ -14,6 +14,13 @@ Read research/dryxio-catalog.md and applicable original upstream documentation.
 For implementation read the owner's AGENTS.md, component guide and publishing
 rules. Never use this public repository as staging for private work.
 
+[Kalcor versioning](docs/workshop/PRODUCTION.md#kalcor-versioning) is
+mandatory whenever a Workshop task assigns or changes a version, including
+work implemented elsewhere. Apply it separately to every versioned item.
+Check the last published label, channel, compatibility and update path
+before choosing the next label. Record the decision in the review record.
+Preserve upstream names and required machine formats.
+
 For animation, cutscenes, character direction and animated interactions,
 start with the [animation curriculum](docs/workshop/ANIMATION.md). Before
 editing, identify the intended visible action, the reference and the

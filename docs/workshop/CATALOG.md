@@ -10,6 +10,10 @@ before use. [Detailed inventory](../../research/dryxio-catalog.md) ·
 [Revisions/metadata](../../research/dryxio-catalog.json) ·
 [Structured routes](catalog.json) · [Colored maps](../GTA-WORKSHOP.md)
 
+Use [Kalcor versioning](PRODUCTION.md#kalcor-versioning) for every versioned
+item across all tasks. See the [SA-MP release history](../../research/samp-release-revisions.md)
+for the original labels and examples of updater tests.
+
 <a id="scripting"></a>
 
 ## CLEO scripting

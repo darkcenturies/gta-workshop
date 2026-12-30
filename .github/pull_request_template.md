@@ -6,6 +6,10 @@ Explain the guide, reference correction, finding or generated research update.
 
 For production work include the relevant [review record](https://github.com/darkcenturies/gta-workshop/blob/main/docs/workshop/PRODUCTION.md#review-record).
 
+For [Kalcor versioning](https://github.com/darkcenturies/gta-workshop/blob/main/docs/workshop/PRODUCTION.md#kalcor-versioning),
+give each affected item, previous and proposed labels, channel, reason,
+compatibility and update test. Otherwise write `No version change`.
+
 Exact targets/revisions, reproduction, observed results, checks actually run
 and remaining limitations. Review navigation/catalog/graph consistency and
 research checksums where applicable.

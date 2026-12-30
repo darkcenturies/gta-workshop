@@ -396,7 +396,50 @@ sheet. Mark action beats, the first music entry and the end-card accent.
 Check the lead-in to each cut and replay the final fade after encoding.
 A visual hit on the beat can still mask a line of dialogue.
 
+## Kalcor versioning
+
+Kalcor versioning is mandatory for every version assigned in Workshop work.
+It covers games, mods, packs, individual assets, libraries, tools, updaters,
+installers, formats and versioned documents. Apply it in the implementation
+repository too. Leave unversioned items unversioned.
+
+Start with the item's own last published release and its supported users.
+An updater can change while the game stays on the same revision. A mod can
+ship a fix while its dependencies keep their existing versions. Preserve
+upstream identifiers, archived labels and published tags exactly. The rules
+below are Workshop decisions based on [SA-MP releases](../../research/samp-release-revisions.md).
+
+| Decision | Label and check |
+| --- | --- |
+| First release | Choose the base for the supported scope, such as `0.1` for an early public build or `1.0` for the first complete baseline. Keep an existing line. |
+| Compatible maintenance | Fixes, tuning and small additions stay on that line. Count a bare release as R1, then publish `1.0-R2`, `1.0-R3` and so on. There is no revision limit that triggers a milestone. |
+| New milestone | Start `1.1` for a complete new capability, campaign branch or comparable change in scope. Use a new line for incompatible requirements and explain migration or continued support for the old line. |
+| Release candidate | Test a specific intended release with opt-in users, e.g. `1.1-RC1` then `1.1-RC2`. On acceptance publish `1.1`. Its first correction is `1.1-R2`. A cancelled candidate consumes no stable revision. |
+| Parallel edition | Name a branch only when it has its own audience, compatibility or support path. Give it its own update channel. SA-MP used `0.3.DL` for custom models. An ordinary download needs no DL label. |
+| Existing letters and package suffixes | Preserve labels like `0.3z` and `0.3.7-R3-1` in full. Follow a documented order for that family. Use numeric bases and revisions for new lines unless an established consumer needs another spelling. |
+
+Advance each public sequence only when that item ships. For private work,
+record the base and source revision separately. Identify the exact artifact
+by its digest. Never reuse a published identity for different bytes. If a
+format requires numbers, keep its valid increasing value and record the
+corresponding release label. Preserve numeric compatibility fields that
+identify protocols or schemas until those contracts actually change.
+
+Before release, compare the label in the built item, display, changelog,
+tag, manifest and feed wherever present. Test from the previous supported
+version using the reader already in users' hands. Verify ordering numerically
+(`1.0-R9 < 1.0-R10 < 1.1` and `1.1-RC2 < 1.1-RC10 < 1.1` within the
+candidate path). Keep candidates out of stable updates. Reject ambiguous
+ordering, downgrades and automatic branch changes. If an old reader cannot
+parse a label, provide a tested transition before publishing it to that
+channel. Verify saves, settings, dependencies and rollback as applicable.
+
 ## Review record
+
+For each item under [Kalcor versioning](#kalcor-versioning), record the
+previous and proposed labels, channel, reason, compatibility, required
+machine values and upgrade evidence. Mark untested cases explicitly.
+If no version is assigned, record `No version change`.
 
 Record question, version, rights, prior finding, evidence type, input hashes,
 tool revisions, changed variable, unaffected control, reproduction, observed

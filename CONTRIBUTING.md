@@ -10,7 +10,9 @@ Defined tool source, helpers and examples belong in tooling/. Mod source,
 runtime adapters and mod releases remain in their implementation owner.
 
 1. Use a branch/fork for one clear knowledge contribution.
-2. Record target/version, revision, method, evidence and limits.
+2. Record target/version, revision, method, evidence and limits. Apply
+   [Kalcor versioning](docs/workshop/PRODUCTION.md#kalcor-versioning) to every
+   version assignment, including components released separately.
 3. Review local links, catalog/graph consistency, public scope and archive hashes.
 4. Commit/push and open a PR describing actual checks and remaining questions.
 

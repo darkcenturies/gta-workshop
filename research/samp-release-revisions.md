@@ -3,6 +3,10 @@
 When identifying a GTA San Andreas multiplayer client, record its full revision.
 Two downloads described as `0.3.7` can contain different clients.
 
+Use [Kalcor versioning](../docs/workshop/PRODUCTION.md#kalcor-versioning)
+for current Workshop decisions. Historical releases show several choices
+of spelling and scope.
+
 ## What the archive shows
 
 The [archived SA-MP client index](https://github.com/Struptos/sa-mp-archive/blob/ebdc9a94467a51fce69fdd285cf26af9b858b457/README.md)
@@ -16,9 +20,25 @@ preserves these examples from Kalcor's SA-MP releases.
 | `0.3.8-RC1` | A release candidate. Keep candidates separate from published revisions. |
 | `0.3.DL-R1` | Another line explicitly uses R1. The first suffix varies across lines. |
 
-This describes observed naming practice. No formal numbering specification
-by Kalcor was located. The filenames alone do not establish which revisions
-can connect to a given server or what changed between builds.
+The [mirrored project announcements](https://hertanion.github.io/samp-mirror/index.html)
+describe `0.2.2 R3` as an optional client update compatible with existing
+servers. Later bases ran through `0.3a`, `0.3b`, `0.3c`, `0.3d`, `0.3e`,
+`0.3x`, `0.3z` and `0.3.7`. The [download page](https://hertanion.github.io/samp-mirror/download.html)
+lists a client at R5 and servers at R2. It identifies fixes and security
+updates as reasons for a revision. Verify each component independently.
+
+In the [preserved 0.3.7 announcement](https://breadfish.de/thread/214690-sa-mp-0-3-7-rc1-erschienen/?pageNo=1),
+Kalcor explained that 0.3z needed attention while 0.4 was still premature.
+The [0.3.8 test notes](https://breadfish.de/thread/245808-sa-mp-update-0-3-8-rc-4-0-3-dl-gel%C3%B6scht/)
+opened testing early so server operators could plan for custom models.
+The [0.3.DL announcement](https://breadfish.de/thread/241355-sa-mp-0-3-dl-r1-release/?postID=2300589)
+reports a separate branch carrying the work from `0.3.8-RC4-4` into
+`0.3.DL-R1`. A candidate need never replace the stable line.
+
+These records establish no fixed revision cutoff or universal ordering
+of letters. The playful [Kalver essay](https://kalcor.video.blog/2018/11/21/my-attempt-at-a-versioning-system/)
+uses invented examples. Its authorship is unverified here. For actual
+compatibility rely on dated announcements and tests of the exact builds.
 
 ## Applying the pattern to a mod
 
@@ -323,3 +343,28 @@ passed 28 tests using local feed responses. The tests compared reviewed
 withdrawn inventory digests directly and exercised installation with
 synthetic listed releases. These checks cover the proposed updater
 changes. They do not establish live deployment or game compatibility.
+
+### Can the old updater read a new label?
+
+Keep the public label separate from the machine value expected by an
+installed reader. In the [Windows updater 1.1 example](https://github.com/darkcenturies/race-n-chase/commit/455658b8e30e020b05c86c613c211654a6999fa5),
+the product version and title show `1.1`. The build verifies the mapping
+to the four assembly fields. A separate line inside a multiline HTML
+comment preserves the older reader's input in the raw release description.
+Check the rendered text, raw feed and downloaded assembly independently.
+
+Two Windows x64 tests used disposable copies on unswitched desktops.
+A copy of updater 1.0.4.4 fetched the published R9 updater from GitHub,
+replaced itself and reopened. Its digest matched the published asset.
+Separately, the unmodified R9 reader recognized the new updater in
+synthetic R10 metadata and rejected a preview. An R9 build using local
+feed and download inputs then handed off to the real 1.1 test executable.
+The title matched and the game check resumed. Neither test installed a
+game. The second test does not establish a live R10 release.
+
+Force window initialization to fail as well as process creation. If
+the replacement acknowledges startup before reading settings, decoding
+artwork and creating the window, the helper can discard the working
+copy too early. The window failure test restored and relaunched the
+previous updater. This check covers startup through window creation.
+It cannot guarantee recovery from a later crash.

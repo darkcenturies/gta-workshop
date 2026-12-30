@@ -4,6 +4,13 @@
   "scope": "Public GTA reference library, organized by task and method; no private product inventory",
   "inventory": "../../research/dryxio-catalog.json",
   "return_policy": "Every originating task returns committed public-safe methods, results and useful failures.",
+  "versioning": {
+    "name": "Kalcor",
+    "required": true,
+    "scope": "Every version assignment across all Workshop tasks",
+    "policy": "docs/workshop/PRODUCTION.md#kalcor-versioning",
+    "evidence": "research/samp-release-revisions.md"
+  },
   "production": {
     "field_guide": "docs/workshop/PRODUCTION.md",
     "animation_curriculum": "docs/workshop/ANIMATION.md",
