@@ -87,6 +87,27 @@ These checks cannot judge framing or confirm map provenance. The source
 imagery, private edit list and build logs stay with their owner. No new
 game run or CLEO check was needed for this edit.
 
+### Compare two night lighting setups
+
+Record the same camera path twice. Fix the in-game time and weather
+at the start of each pass. Check both the selected setting and the
+value that the running renderer read. A loaded effects library alone
+does not establish that its lighting pass ran.
+
+In a local DXVK test, the effects library was present for both states.
+Two 1,050-frame recordings used identical camera instructions, map
+geometry and timecycle data. Enabling local lighting as part of the
+effects preset made light pools visible on the pavement, darkened
+some signs and changed the wall tint. That test compared the whole
+preset. It cannot attribute every change to one shader.
+
+Align the takes by the first moving frame of each shot. Transitions
+drifted by up to three frames between the two runs. Play the results
+side by side and step through any sudden dark surfaces. A count of
+near-black pixels can help locate suspect frames. Check the original
+geometry, lighting and camera clearance before diagnosing depth
+conflicts. Exclude fades and cuts from that count.
+
 ## Vehicle materials
 
 Identify the car by body, doors and model slot. Paint is weak identification.
