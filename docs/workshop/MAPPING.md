@@ -244,6 +244,34 @@ had 16 measured contacts with the stone strip. The worst offset in the
 original model check was 0.0033 texel. These are construction checks.
 A repeating strip can still look too heavy in the game.
 
+#### Keep window spacing consistent around a chamfer
+
+Measure the distance between window centres along each wall, including the
+short diagonal wall at a corner. A rectangular UV island can cover every
+texel once and still squeeze six windows into the space of two.
+
+Try this synthetic example for GTA III and Vice City PC mapping. Draw six
+evenly spaced panes in one horizontal repeat. Multiply the absolute change in
+U by six to count the panes. Divide wall length by that count to get spacing.
+
+| Wall | Length | Change in U | Panes | Spacing |
+| --- | ---: | ---: | ---: | ---: |
+| Long wall | 18 m | 2 | 12 | 1.5 m |
+| Corner using a whole repeat | 3 m | 1 | 6 | 0.5 m |
+| Corner using two panes | 3 m | 1/3 | 2 | 1.5 m |
+
+For a repeating grid, start the corner at the previous wall's ending U and
+carry its ending U onto the next face. Keep floor lines aligned in V. If
+the windows share a sheet with a shop sign, sample a complete pane group
+inside its own rectangle. Wrapping the whole sheet can pull the sign into
+an upper storey.
+
+Compare finishes on two copies of the same block. Give the office glass and
+shop masonry separate tints. Leave lettering and doors unchanged. Check that
+the vertex positions, pane counts and sign rectangles still match. Then use
+the same street view by day and night to check legibility and glare. The
+spacing calculation alone cannot tell you how bright the glass will look.
+
 ### Match lawns and curved pavements
 
 Separate the road edge, curb, walk, verge and lawn in plan. Sample sidewalk
