@@ -166,6 +166,47 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Check a proposed alternate ending
+
+Separate the design outline from the playable mission. For GTA III on PC,
+read each script's own mission offset table. Compare the selected mission
+from its start to the next start, or to the end of the file for the last
+mission. Check the mission identity before comparing bytes. Trace where
+input is read relative to the success condition, mission pass and credits.
+A button that only skips credits cannot select an earlier outcome.
+
+In an offline comparison of three GTA III PC scripts, the whole files had
+different SHA-256 hashes but the final 9,374 bytes matched. The first
+button check in that mission followed the start of the credits. Two sets
+of load-time edits ended before the mission. Also check shared script
+state and native overrides before drawing conclusions about play.
+That comparison covered script data only. The scripts and project-specific
+edits remain private.
+
+For a new branch, leave one required objective unfinished and confirm that
+the decision stays locked. Repeat with each objective. In a compiled test
+with simulated actors, each surviving guard kept the decision locked.
+Repeat in game with the fire control held through the last shot. Wait until
+both actions are released before accepting a choice, including after a
+simultaneous press. Test a long pause without choosing.
+
+Review each camera cut for a missing actor or a visible duplicate. Inspect
+the mesh the game actually draws, including any separate head or weapon.
+Listen past the last shared line for dialogue that assumes the old outcome.
+Follow both routes through credits and cleanup. Check that the reward is
+paid once, markers disappear and the player regains control. Record where
+a test starts so a checkpoint run cannot be mistaken for a full playthrough.
+
+### Follow an impact through a scripted collapse
+
+A GTA III PC source review found two separate effects. The hit triggered
+one burst. The pedestrian's render pass checked the death animation flag,
+the affected body part and the effects clock before emitting further pulses.
+A scripted pose can bypass both the usual state change and its cleanup.
+Trace the state through the last moving frame and check that the effect
+follows the animated joint. Verify one emitter at a time, including on an
+intact model, and check that the alternate outcome produces no impact.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
@@ -372,6 +413,30 @@ the final encoded asset and check sample rate, channels, duration, level,
 silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
+
+Mapping five proposed dialogue windows across two GTA III captures showed
+how waiting for a player choice shifts the remaining cuts. Time each line
+after the choice from the start of its branch. Test both a prompt decision
+and a long wait. Leave room for the last consonant and for the subtitle
+to clear before the next cue.
+Use normalized cross-correlation to check that each exclusive line matches
+its cue window and has no match in the other branch.
+
+### Match the recorded mix to the action
+
+For an effects test, exclude music before recording. With OpenAL Soft
+[loopback](https://github.com/openalext/openalext/blob/master/ALC_SOFT_loopback.txt),
+multiply elapsed simulation time in seconds by the sample rate. Round the
+cumulative count at each timestamp and subtract the previous total to get
+the number of stereo frames to render. This avoids drift from rounding
+each interval or timing slow video readbacks.
+
+Decode the finished clip and [measure both channels](TOOLS.md#measure-stills-and-sound).
+Check stereo layout, sample count, peak and RMS. Reject a silent effects
+track even when its duration matches. Compare the muzzle flash and impact
+with their separate source events and listen for both in the decoded mix.
+When they overlap, replay with each source isolated. Ambient audio alone
+can pass a level check while either cue is missing.
 
 ### Replace one sound without changing its neighbours
 
