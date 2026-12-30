@@ -502,6 +502,49 @@ the far turn. Check the water edge from below, radar alignment at turns and
 streaming on a second pass after reloading. A continuous road surface alone
 cannot prove a connected traffic graph.
 
+### Measure lamp spacing along a road
+
+Start with the active placement list for the approach. A section origin
+may locate a whole block. Count individual fixtures separately and check
+the position of each pole's foot in the placed model. Exclude distant
+copies and split the sample at junctions, changes of width and different
+deck heights. Keep the centreline independent of the lamps so a missing
+row cannot shift the measured road.
+
+Project each foot onto the corresponding centreline segment. Record
+distance along the road from a common end, including preceding bends,
+and signed perpendicular offset. Group by side. Sort each row by distance
+along the road and inspect the successive gaps before taking a median.
+Check whether opposite rows line up or alternate. Report the long gaps
+at entrances separately. A section boundary alone need not reset a row.
+
+Try this synthetic example in local road coordinates. Both rows have
+posts at distances 0, 35, 70 and 105, with offsets +5 and −5. The nearest
+post to each one is **10 units away across the road**. The pitch along
+either side is **35 units**. Rotate the whole example together and check
+that these measurements hold.
+
+At the post (35, 5), test a walking link from (31, 4.2) to (39, 4.2).
+The closest point lies halfway along the link. Allow 0.18 for the post
+radius and 0.40 for the walker. Moving the link to offset 4.5 changes
+the free margin from +0.22 to −0.08, even though both endpoints remain
+over four units away. Test the full link against the transformed collision
+shape. Check kerb ramps, doors, signs and overhead fittings separately.
+Sight along the road at night to confirm that the lens faces the lane.
+
+Record peak streamed memory and frame times separately. Even two runs
+with the same peak and mean can feel different. Four frames of 20 ms
+and a sequence of 10, 10, 10 and 50 ms both average 20 ms. Their population
+variances are 0 and 300 ms². On the target player, repeat the same drive
+with fixed renderer, settings, weather and camera. Separate first loads
+from warm returns. Report the median and 99th percentile frame times
+per pass and mark stalls on the route before attributing them to scenery.
+
+The distances and frame intervals above were checked offline with Python
+3.11.8 (`python -B -`) using a rotated road direction (0.6, 0.8), segment
+projection and population variance. These are synthetic inputs. They
+establish no player performance result or universal clearance limit.
+
 ### Extend the check past the bridge
 
 Compare block lengths, lot depths, setbacks, intersection spacing and
