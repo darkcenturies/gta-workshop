@@ -1181,6 +1181,61 @@ synthetic records above are provided for reproduction. Licensed models,
 collision data, placements and project-specific edits remain private.
 This inspection did not run a game or an editor.
 
+### Check the outer clump boundary
+
+30 December 2026. A second inspection used the eleven individual DFFs
+from the [collision sample](#a-collision-record-with-no-shapes). Two
+classic PC GTA III props had an empty extension immediately **after**
+the declared clump end. Both carried the legacy library ID `0x310`.
+The last declared child in each was an atomic. The next 12 bytes in
+the original IMG member were a complete header with tag 3, size zero
+and matching library ID. All remaining bytes in each member were zero.
+The other nine files already had an extension inside the declared size,
+including another file with the same legacy ID.
+
+For these two entries, the declared sizes gave valid mesh measurements
+but omitted an entire child when used to trim the archive members.
+Reusing the verified header and counting it in the outer payload put the
+extension inside the clump in both local exports. A second walk reached
+the expected end for all eleven models. This observation applies to
+these inputs only. It gives no general rule to append data, reinterpret
+an unfamiliar trailer or read beyond an IMG member.
+
+**Synthetic reproduction.** Run this Python block from the repository
+root. It uses only two illustrative headers and zero padding. The empty
+atomic serves as a label for testing the boundary.
+The tool is `workshop/deploy/world3d-bounds.py` at the revision and hash
+reported in the collision sample, with Python 3.11.8 and NumPy 1.26.4.
+
+```python
+from runpy import run_path
+from struct import pack
+
+walk = run_path("tooling/source/workshop/deploy/world3d-bounds.py")["chunks"]
+atomic = pack("<3I", 0x14, 0, 0x310)
+extension = pack("<3I", 3, 0, 0x310)
+member = atomic + extension + bytes(32)
+for end in (len(atomic), len(atomic + extension)):
+    tags = [kind for kind, _, _ in walk(member, 0, end)]
+    print(end, tags, any(member[end:]))
+```
+
+The first walk stops at byte 12 and sees only tag 20. The second includes
+the extension header. The last column indicates nonzero bytes after the
+selected end.
+
+```text
+12 [20] True
+24 [20, 3] False
+```
+
+In a separate local check on a Windows x64 re3 derivative under DXVK,
+the original shortened export failed during scene loading. A trial
+including the headers rendered the scene at 1280 × 720 and closed
+normally. This checks one map configuration on one renderer. It does
+not verify each asset's appearance, gameplay collision or other builds.
+The host build, source assets and diagnostic files remain private.
+
 ## Portland chronology
 
 **Classic model bounds, 19 December 2026.** A GTA III PC map check at

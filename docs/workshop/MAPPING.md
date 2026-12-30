@@ -58,6 +58,13 @@ first and call `model_shape(data)` directly. The archive scan expects VER2.
 Run `python tooling/source/workshop/deploy/test-world3d-index.py` to check
 the [version boundary](../../research/gta3-native-methods-2026-10-11.md#portland-chronology).
 
+Before trimming a DFF to the length in its first header, compare its
+final child with the bytes left inside the same IMG member. Two classic
+props had an [extension beyond the declared end](../../research/gta3-native-methods-2026-10-11.md#check-the-outer-clump-boundary).
+For a known exception, verify the child order, tag, length, library ID and
+remaining padding against the original. Keep any adjustment specific to
+that input. Reopen the export and check the final child again.
+
 ### Check for solid shapes
 
 Before moving a storefront, check what stops pedestrians on its original
