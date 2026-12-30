@@ -287,6 +287,33 @@ there. The in-game comparison used local assets and an isolated QA camera.
 It did not test traversal or native Direct3D 9. Game data and captures
 stay with their owners.
 
+### Court markings, grass and benches
+
+Compare the ground and the paint separately. On two adjacent courts the
+same concrete and paint were available, but one slab stopped about 2.8 m
+short. Check material assignments and texture scale before replacing a
+texture. Trace the lines against the actual sloping triangles underneath.
+Inspect both ends from eye height. A line can fall below one pixel in a
+shallow view even when its geometry is intact.
+
+Count edges by position across material boundaries. A long edge may face
+several shorter ones with different UVs. Split at every break and keep
+the texture coordinates and light on each side independent. On this pair
+of courts the repaired outer edges all had a neighbour. Where a single
+lawn changes shade abruptly, compare light values and the fractional
+part of the tiled UVs at coincident vertices in both models.
+
+Check a seat by transforming its foot vertices into world coordinates.
+Sample both the visible surface and collision under every foot. Check
+the facing direction from the backrest, then look for overlaps with
+hedges, fences and walking routes. A rigid seat across a sharp change in
+slope can fit better a short distance along the path.
+
+The [surface repair and test](https://github.com/darkcenturies/race-n-chase/commit/9d84a65cbf223c6d0d0c77fd48fa68896f2b046f)
+include a check for unmatched edges. Two selections were inspected from
+31 fixed camera positions each using DXVK. The foot measurements used
+the models and collision data, without a pedestrian traversal test.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
