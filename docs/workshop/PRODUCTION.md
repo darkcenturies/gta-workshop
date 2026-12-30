@@ -348,6 +348,22 @@ fresh list before culling. When skipping a shader constant write, read
 back the registers before the draw and compare every value. Count beam
 draws separately if needed. A ready flag cannot confirm a draw.
 
+For a guided drive, log the vehicle's actual XY position and the camera
+at each sample. Report the fixed simulation step separately from elapsed
+render time. Exclude runs that overlap another game or build. Two
+720-frame sections in re3 at 2560 × 1440 on Direct3D 9 through DXVK 3.1.1
+returned paired CPU and GPU timings. Bracket each pass with a CPU counter
+and GPU timestamp queries. Poll older pairs with `GetData` and zero flags
+without waiting or flushing. Mark unavailable pairs as missing. Never
+add nested intervals to their parent. GPU timings can include idle gaps.
+
+Check shader output outside timing. Replay the candidate on the same
+frame into a separate target with matching dimensions and format. For a
+blended pass, copy the destination before the original draw
+and preserve its blend state. Compare both outputs row by row using each
+surface's pitch. Ignore only the unused X byte in X8R8G8B8 and compare
+all four channels where alpha is defined.
+
 For re3, choose a [tested capture path](../../research/re3-d3d9-offscreen-capture-2026-12-24.md)
 before launch. Native Direct3D 9 worked with a never-shown window and
 camera readback on the default desktop. For an existing windowed player,
