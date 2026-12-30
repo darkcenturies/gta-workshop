@@ -114,6 +114,23 @@ claimed. Original upstream notices and the existing evidence ledger are retained
     can occlude them. Use native counts and captures together. See
     [distance controls](https://github.com/darkcenturies/gta3-faithful/blob/ed918ec17d37149bb639d272846cd35dc191ea7e/docs/DISTANCE-CONTROLS.md).
 
+11. **Check replay field widths before raising pool capacity.** In the
+    inspected GTA III re3 replay packet the pedestrian index is unsigned
+    eight-bit, while a vehicle reference uses a signed byte for slot plus
+    one. Zero represents a pedestrian on foot. Trace both the writer and
+    reader. With that format vehicle slot 126 encodes as 127 and slot 127
+    cannot round-trip. Larger pools need a separate compatibility decision.
+
+12. **Check the skyline without a campaign provider.** On a separate
+    desktop with D3D9 through DXVK 3.1.1, matched daylight fixed cameras
+    showed gaps in the distant shore when the projection and island LOD
+    policy fell back to the weather range. Requesting the final building
+    LOD on every island and extending the projection filled those gaps.
+    Record projection, detail-sector range and island policy together.
+    Keep near-detail work bounded by the weather and LOD handoff distances.
+    A skyline comparison cannot establish that a street-level triangle
+    is caused by clipping. The private fixture and game data are omitted.
+
 ## Rigs, menus, graphics and platforms
 
 11. **Vehicle poses are more than a readable IFP.** Actual bind rigs, SA animation

@@ -798,3 +798,224 @@ the top of the rear and front sights exposed a solid mesh at an apparent
 aperture. Check triangles as well as textures before relying on an opening.
 These checks do not prove continuous visual contact during play. Licensed
 inputs, private runtime code and gameplay captures remain with the owner.
+
+### Compare animation labels and channel coverage separately
+
+The [three-way movement comparison at 0:42](https://www.youtube.com/watch?v=LQNVDc383tE&t=42s)
+labels separate animation sets. Check the same limb and phase of a stride
+before deciding which motion a reference depicts. Treat bike contact and
+weapon carry as separate checks.
+
+In a local read-only comparison, the III PC and OpenLCS pedestrian files
+both had ANPK headers. The [Workshop animation reader](../tooling/source/workshop/production/animation_retarget.py)
+at revision 89942b0 (SHA-256
+`484ab30f65863f7ae42417e7920ec0c65d16658545bae58226df9c35ab806f07`)
+read 236 and 226 clips respectively. For each file, use read_anpk on the
+bytes, lowercase each clip name and compare the sets of lowercased track
+names with at least one key. Keep leading whitespace and singular/plural
+differences for this first diagnostic. The two sets shared 160 clip
+names, but none of those 160 had an identical set of active track names.
+This includes NPCs. Raw labels alone do not measure semantic compatibility,
+joint axes or bind-pose agreement. No animation was converted or distributed.
+
+The local inputs had SHA-256
+`579b86445956dee767827aa1ec662365a7fa36a98bda2837b11b157013679f91`
+and `0df178013e9ba54b65cce1000ebc531e3cc1a79f7d94dd0342836a7c0d028207`
+respectively. These identify the measured files only. Game assets,
+private adaptations and captures remain with their owners.
+
+### Separate a rig comparison from a motion comparison
+
+A 32-node skinned test actor used 20 weighted joints and received 16
+independent rotation channels from the player. Count these separately.
+Helper transforms can inherit a parent pose without having their own
+tracks. Verify the runtime tag mapping against the frame hierarchy before
+using a numeric ID as an array index.
+
+For a rig comparison, keep the same motion and record the slot names and
+blend weights on each frame. In a 492-frame side view at 30 samples per
+second, keeping associations above 0.05 captured the idle, stride, jump
+and melee transitions. Match phases by foot contact or takeoff because
+the same input sequence can start a few frames apart. For a motion
+comparison, hold the rig fixed and also trace which replacement tracks
+actually supplied each rotation. An active slot name alone cannot identify
+its keyframes.
+
+For stationary loops, log the world positions of each boot at the heel
+and toe after posing and before restoring the hierarchy. Compare horizontal
+excursion over the same settled interval and record vertical error separately.
+In one fitted-jacket test the measured horizontal drift fell from about
+85 mm to below 1 mm during idle. This test says nothing about stride slip.
+For walking, measure only the planted phase against world displacement.
+
+During loading, the player object can outlive its render object. Check that
+the incoming clump is the current non-null render object before inspecting
+its type or hierarchy. Recheck after a wardrobe swap. Include repeated
+starts in the test since a single clean load can miss this transition.
+
+## Check the displayed rig after selection
+
+A replacement can succeed in the stream reader and still disappear when
+the appearance selector constructs the playable instance. Compare the
+model immediately after loading with the clump actually rendered after
+a scripted outfit change. Record skin presence and hierarchy node count,
+then check the matching texture on the face, sleeves and shoes. In a
+local test the stream supplied skin geometry, but the final selector
+restored a rigid actor. Verifying the mod list alone missed this failure.
+
+Check the preview as well as gameplay. An idle animation with rotation
+keys alone needs each joint's local bind translation before freezing
+translations. Freezing zero offsets collapsed a working skinned actor
+in the preview. For skinned actors, sample the local hierarchy keys
+between simulation steps, use the short quaternion arc and restore the
+exact logical pose before the next update. Clear that history when the
+clump is destroyed. Rigid frame interpolation alone missed the skin.
+
+Record game timestamps alongside the frames. In one local jump test
+the relative knee angle changed by less than 0.01 degrees across 23 of
+38 landing intervals before interpolation and 2 of 33 afterwards.
+These were separate runs with different render rates. Inspect the
+rendered soles too. A temporary draw correction can be absent from a
+matrix dump taken after the draw scope restores the skeleton. For a
+two-handed prop, check the supporting palm relative to the moving prop
+at several points in the stride, including the far end of each arm swing.
+
+For a stance and lateral movement check, capture standing, low stance,
+fire, ammunition after recovery, both roll directions and return to
+standing. Log the simulation clock, signed roll phase and position.
+Repeat with the component disabled and with a rigid actor. Compare floor
+contact visually even when the final displacement is correct. Disable
+temporal blur in the capture harness only and label that choice.
+A matched rear view still needs the same leading leg and stride phase
+before measuring elbow swing or heel height.
+
+### Check hands through a whole stride
+
+A valid wrist transform can still produce a flat hand. In a 32-node
+test rig, two extra finger joints per side stayed at rest relative to the
+palm throughout a run. Compare the parent-relative basis of each joint
+with the bind basis over several strides. Check the skin weights as well.
+A helper can exist without influencing the visible fingertips. Inspect
+the palm side and the back of each hand before choosing the bend axis.
+Mirrored limbs need separate checks.
+
+Record the same continuous stride from behind and from the side. Include
+the wrist at maximum backswing and when passing the sleeve. A tight bend
+can hide the fingers in the cuff. A render-only correction must carry
+child joints with their parent and restore the original pose after the
+draw. Log both the posed matrices and the restored matrices if measuring
+the correction numerically. A post-draw trace alone will miss it.
+
+Test the camera for the entire path too. A bridge parapet hid a crouch
+and part of a roll from a side camera even though the actor finished
+at the expected location. Move the verification lens to the road side
+and repeat the continuous capture before judging the contact.
+
+### Separate stance from the firing track
+
+On a GTA III re3 D3D9 test with a 32-node skinned player, a shot
+decremented the ammunition count while both arms swung down and one
+sole lifted. A full-body duck association with its arm tracks masked
+still changed the pelvis under the weapon animation. A lower-body
+solve using measured thigh and shin lengths retained the incoming
+pelvis transform. For the two-handed pose the chest also needed to
+turn far enough for the support wrist to reach without extending the
+forearm past its rest length.
+
+Check the weapon origin at simulation time and the attachment during
+the draw. A temporary draw pose can change one without the other.
+Measure the wrist separation, shoulder-to-wrist forward projection and
+both ankle heights before restoring the draw matrices. Check these at
+rest, extension and recovery. Use the boot surface to calibrate the
+ankle offset. Treating the toe helper itself as another contact sphere
+added about 0.034 world units of clearance on this test rig.
+
+The isolated Windows run used D3D9 through DXVK 3.1.1 at 1280 × 720.
+A fixed rear view showed the foot contact and a side view showed the
+pistol, muzzle flash and return. With the correction, the ankle-height
+difference rounded to zero at those three samples and the wrist gap
+stayed near 0.086 world units. Repeated the movement probe on a rigid
+actor and with the controller disabled. These measurements apply only
+to the fitted rig on that stretch. They do not prove contact on stairs
+or with other weapons. Game assets, recordings and integration sources
+stay private.
+
+
+### Measure horizontal boot slip through recoil
+
+A constant ankle height can hide both translation and rotation. Sample
+each shoe matrix after the leg solve and before the render pose is
+restored. Transform one local heel point and one toe point into world
+space. Measure their horizontal displacement from the first planted
+frame and log the actor position separately. Start a new interval after
+each deliberate step or roll.
+
+On the same fixed bridge test with D3D9 through DXVK 3.1.1, the actor
+stayed still but a hip-relative target let one toe travel 0.262 world
+units through crouch entry and 0.089 in the firing window. Caching
+both ankle positions and shoe headings in world space and solving the
+knees to those targets reduced peak horizontal drift below 0.001 in
+both windows. Side and rear captures agreed. These are boot probes,
+not mesh collision tests. Release the targets for movement and large
+turns. A stationary test cannot establish traction on slopes.
+
+
+### Audit the outfit slots separately from the visible costume
+
+In a read-only GTA III PC / re3 inventory, seven skinned gameplay
+variants each had a named prison model and texture dictionary. Within
+every variant, SHA-256 matched the street model to the prison model
+and the street dictionary to the prison dictionary. Those slots alone
+could not supply a different uniform. Check the bitmap override and
+scripted cutscene slots separately. Conversely, different hashes only
+establish different bytes. Verify the clothes and the face visually.
+
+On a rigid character a separate head can be fitted to the scripted
+uniform. A one-piece skinned character has no equivalent detachable
+head. Check for an authored pair before proposing the same swap.
+Also inspect whether an outfit preference redirects the prison slot
+to street wear before any replacement is resolved. For a missing mod,
+compare the executable, manifest, and installed files independently.
+One inspected executable exposed both feature identifiers while the
+installed manifest and data contained neither. This was an offline
+inventory check, not a gameplay test.
+
+
+For a profile-based loader, check the last generated mod catalogue and
+the saved selection as well. In the same inventory, two other modules
+were present on disk and listed as disabled in the active profile.
+Both were enabled in a separate test profile. Check the shortcut target
+and arguments before comparing these records. A successful test in an
+isolated profile says nothing about a saved selection in another one.
+
+
+### Check referenced materials and the streamed prison body
+
+For a GTA III PC rigid model with 17 frames and 16 parts, both hand
+geometries declared seven materials. All triangles in each hand used
+slot zero. The same atlas covered the other fourteen parts. Listing
+all the material names would have suggested missing textures incorrectly.
+Compare triangle material indices and active mesh splits to the supplied
+texture dictionary, then inspect the hands in the renderer.
+
+In an isolated x64 re3 D3D9 test using DXVK 3.1.1, the character preview
+showed the street replacement while the opening still used the original
+prison head. A separate probe retained the scripted uniform and applied
+the selected rigid head on model creation. The rendered head changed
+from 267 to 668 vertices. A matched run with the replacement disabled
+provided a visual control. Check collar overlap while turning and crouching.
+This test does not establish cutscene compatibility or automatic support
+for a skinned head. No model or texture is included here.
+
+
+### Verify a replacement after relocating a Windows profile
+
+A second install directory can still select the first installation’s
+per-user mod list. In a separate x64 re3 installation, check the resolved
+shortcut target, working directory and mode arguments after copying.
+When the launcher supports a folder-local cache, use the same local
+profile for verification and regular play. Compare the mounted DFF hash
+to the supplied file, then check the active module list and a gameplay
+capture. A D3D9 / DXVK run on an unswitched desktop confirmed the street
+model and movement controls together. That check does not exercise the
+normal native renderer or prove the scripted prison outfit changed.

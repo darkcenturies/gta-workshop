@@ -57,6 +57,54 @@ geometry draw distance. The expected limitation is that geometry beyond the
 host clip cannot occlude these clamped-depth sprites; nighttime visual behavior
 and performance still require gameplay verification.
 
+## Checking nearby lamps independently
+
+A visible halo does not establish that the fixture has streamed in or that
+the lens emits light. For a separate GTA III Windows x64 D3D9 check through
+DXVK 3.1.1, the [host change](https://github.com/darkcenturies/race-n-chase/commit/ed8a3d6)
+was evaluated with matching fixed views around 04:32 in Chinatown. Moving
+only the camera from the bridge left low-detail facades and missing poles in
+the view. Move the player to the test block too, allow streaming to settle
+and check the area label before comparing frames.
+
+With both views on the same street, the nearest amber halo surrounded a dull
+lens. Inspecting the two detail meshes of the local lamppost1 model found
+the lens on white64 and the pole on a separate material. Selecting the lens
+by model and texture produced a bright center while preserving the ambient
+light on the pole, also in a foggy view. Matching a shared white texture
+globally would affect unrelated materials. This check covers the local
+fixture and the tested views only. Check different map replacements, damage,
+daylight and distant occlusion separately. Game meshes, textures, private
+renderer inputs and frames are omitted.
+
+## Checking the skyline behind lights
+
+When checking visibility from above, separate three questions. Is the
+building streamed, does it have a distant model, and does that model have
+upward-facing surfaces? In matched midday views of Torrington, a tower
+remained visible with an open top. Increasing the far clip alone left it
+open. Near Belleville Park, trees and several roof surfaces changed
+independently when switching the scenery provider.
+
+Start with the loaded IDE and IPL lists. For classic PC IMG v1, read the
+separate DIR index in 2048-byte sectors. The Workshop world3d-bounds reader
+can locate the geometry chunks. Check each model's internal distance
+stages and the engine's related-model lookup before counting gaps. A missing
+name match after the first three characters is only a lead. Grouped blocks,
+decals, doors and underground geometry can all give misleading counts.
+
+Compare both meshes from above. Weld split UV positions for the inspection,
+follow the upper edges of outward walls and reject courtyards or parapets
+over an existing roof. Review incomplete outlines individually. A convex
+cover across a whole block can close streets and bridge openings.
+
+Cross the fade threshold in both directions. On Windows x64 D3D9 through
+DXVK 3.1.1, a test crashed when visibility accepted a distant mesh and the
+alpha pass repeated the lookup against only the original model. Using the
+same distance and mesh selection for both passes allowed the same camera
+path to finish. A visible cap says nothing about landing collision. Test
+that separately against the collision model.
+
 ## ABI and actual validation
 
 The private implementation compiled with MSVC 19.51.36257, Visual Studio 2026,
