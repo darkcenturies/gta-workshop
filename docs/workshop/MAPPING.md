@@ -262,6 +262,36 @@ eight connected patches within a 0.01-unit visual and collision tolerance.
 An old check still counted a retired grass slot after it became vertical
 trim. Resolve the current material names and face orientation first.
 
+### Check the exported pavement one tile at a time
+
+Where a wide road narrows or a yard cuts into a walk, inspect the short
+edges left by the cut. Read back the stored vertices and triangle indices
+from each ground model and its collision. Check triangle orientation
+in local coordinates first. Apply the placements before comparing
+coverage across tile boundaries.
+
+Try these three synthetic checks, reproduced with Python 3.11.8 and
+Shapely 2.1.2.
+
+1. **Collapsed edge.** A flat triangle at (32, 0), (32.000001, 0) and
+   (32, 6) has area about 0.000003 square units. Round-trip each XY pair
+   through Python's `struct` with format `<ff`. The first two points now
+   coincide. Recut the seam if removing that triangle opens a gap.
+2. **Folded curb.** Split (0, 0), (2, 0), (0.9375, 0.5), (1.0625, 0.5)
+   along the first-to-third diagonal. The signed areas are +0.5 and
+   −0.03125. Both triangles have area, but their normals disagree.
+   At a bend, measure the curb direction over enough distance on either
+   side of a short edge to keep the inner and outer edges advancing
+   together. Inspect vertical faces in 3D. They project to lines in plan.
+3. **Hidden hole.** Cover an 8-by-4 rectangle with full-height strips
+   spanning X = 0–4, 5–8 and 2–3. Their areas sum to 32. The union covers
+   only 28. Four square units of overlap mask four missing square units.
+   Compare the union with the intended surface in both directions. Report
+   gaps, spill and overlap separately for the drawing and collision.
+
+Repeat the [driveway height checks](#hospital-driveway) at the cut.
+An area check alone cannot show whether a wheel will catch the lip.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
