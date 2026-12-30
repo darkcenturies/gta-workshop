@@ -1115,6 +1115,127 @@ with Windows checkout line endings. Future revisions and line endings may differ
 python valkyrie.py run valkyrie-restoration -- research/gta3-public-findings.json --root . --output work/findings-report.json
 ```
 
+### A collision record with no shapes
+
+30 December 2026. A check of eleven selected classic PC map objects from
+GTA III, Vice City and a community reconstruction of GTA III found two
+variants of one ornate corner with no collision shapes. Both had a
+92-byte `COLL` record. The radii were 19.195 and 19.737 local units,
+yet all five counts were zero. The other nine records had at least one
+sphere, box or triangle. This was a targeted sample. It cannot establish
+how often this occurs or which adjacent object blocks a player in the
+original scenes.
+
+For each empty corner, compare the whole visible mesh with vertices less
+than 0.20 units above the lowest point. The street wall at minimum X was
+1.468 units inside the projected outline in both examples. At minimum Y
+the differences were 1.474 and 1.363 units. A box around the whole model
+would block part of the footway. A separate offline fit retained the
+different lower contours and checked outward face winding. Walking the
+corner, parking beside the wall and testing roof access remain open.
+See [the placement guide](../docs/workshop/MAPPING.md#check-for-solid-shapes).
+
+**Synthetic reproduction.** Run this Python block from the repository
+root. It builds two classic records in memory with identical bounds.
+The reader returns the record end and bounds for this format. The loop
+then steps past each count and its array in order. This example assumes
+a well-formed synthetic record. Do not apply it to COL2 or later versions.
+
+```python
+from runpy import run_path
+from struct import pack, unpack_from
+
+read = run_path("tooling/source/workshop/deploy/col-read.py")["read_one"]
+bounds = (2., 0., 0., 0., -1., -1., -1., 1., 1., 1.)
+for count in (0, 1):
+    body = pack("<22sH10f3I", b"sample", 1, *bounds, 0, 0, count)
+    body += pack("<6f4x", *bounds[4:]) * count + pack("<2I", 0, 0)
+    data = pack("<4sI", b"COLL", len(body)) + body
+    info, end = read(data, 0)
+    pos, counts = 72, []
+    for stride in (20, 24, 28, 12, 16):
+        n, = unpack_from("<I", data, pos)
+        counts.append(n)
+        pos += 4 + n * stride
+    assert pos == end == len(data)
+    print(end, info["bounds"][-1], counts)
+```
+
+Python 3.11.8 printed the following results. In order, the counts describe
+spheres, lines, boxes, vertices and faces. The box adds 28 bytes.
+
+```text
+92 2.0 [0, 0, 0, 0, 0]
+120 2.0 [0, 0, 1, 0, 0]
+```
+
+**Tools and scope.** At Workshop revision `c9ce9e0`, the local check
+used `read_one(data, 0)` from `workshop/deploy/col-read.py` (SHA-256
+`269325fcbaa0b9f090f83cd7def2484b57ab2c3f8d08e9b3948e0010a2cb4fb0`)
+and `model_shape(data)` from `workshop/deploy/world3d-bounds.py` (SHA-256
+`72840b37c69aaf3984e28a8950e16eea58a9036225b4f99158bb82629ee6a096`)
+with NumPy 1.26.4. All eleven collision records ended at the expected
+byte. Doubling each visible half extent matched the corresponding span
+in the separately decoded vertex array within 0.00001 units. Only the
+synthetic records above are provided for reproduction. Licensed models,
+collision data, placements and project-specific edits remain private.
+This inspection did not run a game or an editor.
+
+### Check the outer clump boundary
+
+30 December 2026. A second inspection used the eleven individual DFFs
+from the [collision sample](#a-collision-record-with-no-shapes). Two
+classic PC GTA III props had an empty extension immediately **after**
+the declared clump end. Both carried the legacy library ID `0x310`.
+The last declared child in each was an atomic. The next 12 bytes in
+the original IMG member were a complete header with tag 3, size zero
+and matching library ID. All remaining bytes in each member were zero.
+The other nine files already had an extension inside the declared size,
+including another file with the same legacy ID.
+
+For these two entries, the declared sizes gave valid mesh measurements
+but omitted an entire child when used to trim the archive members.
+Reusing the verified header and counting it in the outer payload put the
+extension inside the clump in both local exports. A second walk reached
+the expected end for all eleven models. This observation applies to
+these inputs only. It gives no general rule to append data, reinterpret
+an unfamiliar trailer or read beyond an IMG member.
+
+**Synthetic reproduction.** Run this Python block from the repository
+root. It uses only two illustrative headers and zero padding. The empty
+atomic serves as a label for testing the boundary.
+The tool is `workshop/deploy/world3d-bounds.py` at the revision and hash
+reported in the collision sample, with Python 3.11.8 and NumPy 1.26.4.
+
+```python
+from runpy import run_path
+from struct import pack
+
+walk = run_path("tooling/source/workshop/deploy/world3d-bounds.py")["chunks"]
+atomic = pack("<3I", 0x14, 0, 0x310)
+extension = pack("<3I", 3, 0, 0x310)
+member = atomic + extension + bytes(32)
+for end in (len(atomic), len(atomic + extension)):
+    tags = [kind for kind, _, _ in walk(member, 0, end)]
+    print(end, tags, any(member[end:]))
+```
+
+The first walk stops at byte 12 and sees only tag 20. The second includes
+the extension header. The last column indicates nonzero bytes after the
+selected end.
+
+```text
+12 [20] True
+24 [20, 3] False
+```
+
+In a separate local check on a Windows x64 re3 derivative under DXVK,
+the original shortened export failed during scene loading. A trial
+including the headers rendered the scene at 1280 × 720 and closed
+normally. This checks one map configuration on one renderer. It does
+not verify each asset's appearance, gameplay collision or other builds.
+The host build, source assets and diagnostic files remain private.
+
 ## Portland chronology
 
 **Classic model bounds, 19 December 2026.** A GTA III PC map check at
