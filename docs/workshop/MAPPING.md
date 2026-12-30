@@ -386,10 +386,12 @@ The holes between rails and steps came from the texture's alpha channel.
    dictionary before counting an apparently missing mask.
 3. Search every placed mesh for the same material change. Include meshes
    whose names describe a building detail instead of a staircase. In this
-   pass one such model appeared 71 times. Its nearer level looked correct
-   from 65 metres. At 90 metres its platforms became black rectangles.
-   Both levels had 80 triangles. Restoring the nearer material groups in
-   the second slot preserved the two distances and both triangle counts.
+   pass one such model appeared 71 times. Its second level deliberately
+   used a black silhouette. Both levels had 80 triangles. Keep both when
+   this is the intended style. At the tested draw setting the railings were
+   open at 80 metres and black at 85. On return they were still black at
+   90 metres and open again at 65. Measure from the camera to the model
+   origin. The switch can move with the draw distance setting.
 4. Check opaque surfaces separately. One set of pump house stairs had
    lost the metal finish on 126 triangles while both grille masks still
    worked. Reassigning only the treads preserved the railings.
@@ -399,8 +401,11 @@ The holes between rails and steps came from the texture's alpha channel.
 
 The December 2026 Windows x64 check used a modified re3 player with DXVK.
 Each of two presets had 8,342 placements and 2,634 distinct placed models.
-Six confirmed material regressions accounted for 78 placements in each
-preset. The rescan found no further instances of that specific change.
+Six courtyard placements needed their original masks. One pump house
+needed its tread finish. The 71 intentional distance switches were left
+intact. The scenery system already made a reduced version of the garage
+model with 90 triangles instead of 108. It skips meshes with two native
+levels. Adding a second level by hand would change that behaviour.
 Fixed-camera checks sampled the garage, alleys, pump house and two viewing
 distances. This does not certify every sight line or new artwork without a
 matching original. The comparisons used local files and a local inspection
@@ -435,7 +440,7 @@ that block alone.
   views in the same DXVK setup. Night lighting remains a separate check.
 
 To repeat the synthetic layout tests in the
-[reviewed public source](https://github.com/darkcenturies/race-n-chase/tree/78c6e0f55930c659990f8d5daa48d3af7ff893cb),
+[reviewed public source](https://github.com/darkcenturies/race-n-chase/tree/ed9dc04c8e3dd02508cd00a4267283eb5dc1f316),
 run `python -B -m unittest tests.test_added_roofs tests.test_hospital_roofs`
 from its root. The six tests check the edits and reject unexpected input.
 The visual comparison also requires a local map and renderer.
