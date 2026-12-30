@@ -262,6 +262,31 @@ eight connected patches within a 0.01-unit visual and collision tolerance.
 An old check still counted a retired grass slot after it became vertical
 trim. Resolve the current material names and face orientation first.
 
+**Look along the bank after removing a wall.** A plan view can miss an
+almost vertical opening. In a modified GTA III PC court, the old mural
+hid a gap between a flat verge and a bank roughly 22 units long and up
+to 2.44 units high. The collision already spanned the gap while the street
+camera saw sky through the side.
+
+1. Compare both visible edges in world space with the collision faces.
+   Check every lighting variant of the neighbouring mesh. Split UVs can
+   give a single crest point several vertex indices.
+2. Reuse the lower edge and connect each break in the crest. Carry the
+   lawn texture up the slope at the same scale. Check winding in both the
+   geometry and material index lists. Keep collision if it already fits.
+3. Repeat a fixed oblique street view and a low view from each end.
+   In this test, three new vertices and six faces closed the opening.
+   The same 1280 × 720 street view had 5,038 pixels with all three colour
+   channels above 195 in the affected rectangle before and zero after.
+   Two selections showed the filled bank through DXVK. The brightness
+   check only works for that light sky and framing. Inspect the views too.
+
+The [source and synthetic test](https://github.com/darkcenturies/race-n-chase/commit/1910a46e75fde624a38befcd91354f72d20a7fcf)
+show the index check. Run `python -B -m unittest discover -s tests -p test_standalone.py`
+there. The in-game comparison used local assets and an isolated QA camera.
+It did not test traversal or native Direct3D 9. Game data and captures
+stay with their owners.
+
 ## Hospital driveway
 
 **Measure all three surfaces.** At Portland View the junction supplied the
