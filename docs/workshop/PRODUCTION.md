@@ -185,6 +185,30 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Trace a radio line from the driver seat to the HUD
+
+In a GTA III PC x64 re3 source and asset review, an offline dialogue
+test drew the right words and portrait. The gameplay profile lacked the
+font raster used by that test. A general HUD handler could also accept
+the subtitle before the speaker renderer saw it. These are independent
+checks. A successful export alone leaves both open.
+
+Use the same short line in normal driving and a scripted widescreen shot.
+Trace the GXT key to the speaker, then check the active profile's head
+model, texture, animation, framing and font raster. Record which handler
+accepts the line in each view. Repeat with an unbound key and with one
+portrait unavailable. Expect one readable caption in each case. Check
+that a missing resource cannot stall the frame or hide the fallback.
+
+Leave the driver seat mid-line. Check that the radio clears, the return
+prompt replaces the route marker and re-entry restores the objective.
+Log which line resumes. For a two-honk signal, the horn test in the
+reviewed build read a held input while driving. Count a press, a release
+and a second press in the required vehicle. Test a long hold and a seat
+exit between presses. Losing the driving state can look like a release.
+These interruption cases require a live run. Private assets and build
+records stay with their owner.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
