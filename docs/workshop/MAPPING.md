@@ -523,6 +523,41 @@ from above and from the pavement. Inspect the vehicle path through bends.
 Replacing a flat shape with open work changes both the silhouette and
 the light reaching the street below.
 
+### Measure a city's footprint
+
+For classic PC GTA III and Vice City, state what the area includes before
+comparing two maps. A bounding rectangle gives east–west and north–south
+spans. To estimate the connected dry footprint, measure the union of the
+projected exterior surfaces. A bridge over water adds its deck once. A
+bridge over a road adds no area where the road already covers the ground.
+
+1. Resolve the active placements and collision records. Exclude interiors,
+   distant duplicates, seabed and offshore props. Check the rotation against
+   an asymmetric street corner. Apply it before choosing upward faces.
+2. Cut sloping triangles at the local water height before projecting onto
+   the horizontal plane. Check elevated water separately, especially at a
+   dam. Include solid box tops where they supply part of the footprint.
+3. Union the polygons and keep water openings. Report disconnected pieces
+   separately if the comparison uses the largest continuous part. Repeat
+   with a finer coordinate grid to catch narrow gaps closing. Record area
+   and spans before simplifying any illustration.
+
+The following synthetic check ran on 2026-12-30 with Python 3.11.8 and
+Shapely 2.1.2. The deck spans a pond and overlaps both banks.
+
+```python
+from shapely import box, union_all
+land = box(0, 0, 100, 100).difference(box(40, 40, 60, 60))
+deck = box(30, 48, 70, 52)
+print(land.area, land.area + deck.area, union_all([land, deck, deck]).area)
+```
+
+The land covered 9,600 square units. Adding the deck directly gave 9,760.
+The union covered 9,680, even with a duplicate deck. Only the 20 by 4 strip
+over water increased the area. This check uses no game data. Collision gaps
+and overhangs can bias a real footprint. Test road access and pedestrian
+connectivity separately in the game.
+
 ## Review sheet
 
 Copy one block per target into the change review. Use the same camera and
