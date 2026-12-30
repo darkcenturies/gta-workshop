@@ -529,6 +529,41 @@ recording. Inspect each take visually and verify the uninstrumented player
 separately. Native D3D9 adapter behaviour remains outside this run.
 Game imagery, local binaries and implementation are withheld.
 
+### Check a moving shot from the first visible frame
+
+On 30 December 2026 a tracking camera in a Windows x64 re3 capture
+through DXVK 3.1.1 crossed scenery between clear views. Play the entire
+shot, then step through the frames where the subject disappears. Record
+the first obstructed frame and the first clear one after it. Adjust the
+camera path and repeat the move with the subject in motion.
+
+For each take, mark the first frame where the scene becomes visible
+during the fade from black. Keep its original frame number. Count forward
+from that mark when matching cuts to action. Starting at the launch
+splash includes loading time and can shift every cut on a retake.
+
+A 1280 × 720 RGB frame takes 2,764,800 bytes before the P6 header.
+At 30 fps, one minute needs about 4.98 GB. To limit temporary storage,
+check consecutive source numbers and encode short, independently
+playable sections. Keep the start and end numbers of each section.
+Decode each section and check its dimensions, rate and expected count
+before releasing its temporary frames. Keep the raw originals if exact
+pixel comparisons are required.
+
+A silent test with FFmpeg 9.0.1 encoded 104 consecutive frames in two
+sections of 90 and 14 using libx264 at CRF 13. After joining without
+re-encoding, the same FFprobe check counted 104 frames at 30 fps.
+Run this check on each section and on the joined file, substituting
+your local filename.
+
+~~~text
+ffprobe -v error -threads 2 -count_frames -show_entries stream=codec_name,width,height,avg_frame_rate,nb_read_frames -of json take.mp4
+~~~
+
+Inspect both sides of the join. A repeated frame can conceal a missing
+one even when the total agrees. The compressed video supports motion
+review. Game footage and capture scripts remain private.
+
 ## Matched flight capture
 
 For an aircraft wake comparison, follow the scheduled aircraft with a test
