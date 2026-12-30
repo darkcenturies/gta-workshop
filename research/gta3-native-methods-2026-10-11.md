@@ -1328,6 +1328,30 @@ The image supports the spelling. It leaves the original mesh and street
 location unresolved. No native game test was run. Licensed inputs and
 previews are withheld.
 
+### Does a mission use the restored location?
+
+In the GTA III [location notes](https://thegta.wiki/wiki/portland-power-and-chemical-plant/),
+both Portland plants were intended for missions and scenery. The
+[Van Heist outline](https://thegta.wiki/wiki/beta-content-in-gta-iii/missions/)
+names the chemical plant as the payroll destination. The player intercepts
+the van and takes it to a warehouse. Those are two different routes.
+
+1. Compare the original IPL placements and COL records with the files
+   each profile actually mounts. A shared archive can retain models from
+   a retired map. Check which instances and collision records still load.
+2. Transform the individual collision bounds into world space. A district
+   rectangle can include a neighbouring scrapyard or a boat route. In an
+   offline classic PC check, a crusher objective inside the broad rectangle
+   fell outside every transformed plant collision box.
+3. Follow the [mission transitions](../docs/workshop/PRODUCTION.md#mission-handoff).
+   Separate the destination in dialogue, an actor's route and the trigger
+   that advances the player's objective. Check scripted and native logic
+   for computed positions before ruling out a visit. Ambient guards or
+   alarms alone establish no mission requirement.
+
+The comparison used permitted local inputs. Native play and the complete
+historical mission list remain unverified. Game data stays private.
+
 ## Bedford Point camera and ground checks
 
 22 December 2026. A GTA III classic PC study on Windows x64 compared
