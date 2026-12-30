@@ -185,6 +185,24 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Check an older recording against an installed mission
+
+When two routes share an opening, the opening lines alone can give a
+false match. Compare each recording and the installed voice data with
+their SHA-256 entries on the cue sheet. Decode each clip to mono at the
+voice sample rate. Time each line from its scene phase so a longer wait
+for player input does not move the expected cue. Search the opposite
+route for the same line as a negative control.
+
+In a GTA III PC review of two archived runs, FFmpeg 9.0.1 decoded the
+audio at 44.1 kHz. After a 150 Hz high-pass filter, all seven expected
+occurrences matched within 23 ms. Normalized correlation reached at
+least 0.91 at the cues and stayed below 0.12 for lines exclusive to the
+other route. Both event logs reached credits. The installed player had
+a different hash from the capture build. The comparison confirmed the
+recorded dialogue and left current gameplay untested. The clips, voice
+data and logs remain private.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
