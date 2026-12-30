@@ -268,6 +268,25 @@ an offscreen effects pass. To locate delays, time each handoff separately.
   the two files' last-write timestamps. Use a long interval and check that
   the counter did not reset. This estimate includes capture overhead and
   cannot establish how many frames reached the display.
+* For comparisons across renderers, record the eye position, forward
+  vector, time of day and visible street landmarks after the camera settles.
+  A stationary player can face a wall in one opening and a long road in
+  another. Compare a frame from each timed interval and record differences
+  in traffic, weather and visible geometry.
+* Test each renderer with the effect disabled and enabled at the same
+  sample count. Then change only the sample count on the renderer that
+  supports it. Verify the live effect switch and inspect the output. A
+  loaded graphics module can remain present when its effect is disabled.
+  Check both the frame limit and the final presentation mode after startup.
+  In a local test the first uncapped request still had a 300 FPS limit in
+  the display settings. Turning off vertical sync alone left that limit in
+  place.
+* Subtract mean milliseconds per rendered frame within each matched pair.
+  Log competing game processes throughout the interval, including their
+  start and end times. Discard overlapping samples. A busy interval before
+  the game opens can affect startup time without overlapping the sample.
+  A queue wait inside a scene capture includes work submitted earlier.
+  Assigning its full duration to the copy would overstate the transfer cost.
 
 Three 23-second runs skipped the same two scenes and held the same daytime
 road view at 2560 × 1440 with 8× MSAA, vertical sync on and FXAA off.
