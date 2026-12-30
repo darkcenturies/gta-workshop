@@ -11,6 +11,7 @@ car can pass underneath it. Start with the problem you can reproduce.
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
 | Two previews put different buildings on one corner | Camera direction, model instances and independent source dates | [Portland chronology](#portland-chronology) |
 | An arch fits the street but blocks the skyline in another view | Camera position, foreground coverage, road network and collision | [Bedford Point](#bedford-point) |
+| A rooftop actor passes a sight check but disappears from the street | Foot support, roof pitch and the first obstruction on each eye ray | [Rooftop visibility](#check-a-rooftop-actor-from-the-street) |
 | A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
 
 Use the [review sheet](#review-sheet) before the first edit. Each case below
@@ -482,6 +483,40 @@ would leave an invisible obstruction.
    visible surface can follow the existing collision plane. Its appearance
    is an interpretation when a photograph cannot resolve individual treads.
    Walk both ways and try the transition at speed before claiming traversal.
+
+### Check a rooftop actor from the street
+
+In an offline review of a modified GTA III map on Windows, the collision
+test reported a clear line to an actor. A street view showed only the
+façade. A cut through the building revealed that the sloping roof in the
+visible model rose above the actor's head at the scripted position.
+
+1. Transform the placed DFF mesh and COL surfaces to world space. Check
+   the height under each foot and around the stance. Identify the roof
+   that supports the actor after settling. Check for a second surface
+   above it. Raising the spawn alone can let the actor drop back inside.
+2. From the intended street camera, trace separate segments to the feet,
+   torso and head. For each, record the first hit before the endpoint
+   against collision and against visible geometry. Check opaque walls,
+   eaves and neighbouring models. Inspect material opacity and face
+   direction before counting a triangle as a visual obstruction.
+3. Choose a supported patch where the intended part of the actor clears
+   the silhouette. Repeat from both sides of the approach. Check a side
+   view for floating feet, then verify the actual camera, pose and distant
+   model transition in game. A clear camera ray cannot prove a clear shot.
+
+**Synthetic cross-section.** Put the eye at horizontal distance 0 and
+height 2. At distance 18 the collision roof starts at height 10, with a
+visible parapet up to 11. An actor stands at distance 20. Interpolate the
+three ray heights at the parapet with Python 3.11.8.
+
+```powershell
+python -c "print([round(2 + (z - 2) * 18 / 20, 2) for z in (10, 11, 11.7)])"
+```
+
+The result was `[9.2, 10.1, 10.73]`. The torso and head rays both cleared
+the collision edge and hit the parapet. This example isolates the effect
+of an intervening edge. The original map and mission assets remain private.
 
 ## Vice City bridge
 
