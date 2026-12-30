@@ -200,6 +200,41 @@ step alignment and the last exit separately. A different bus needs its own
 door, aisle and seat survey. Repeat with an occupied seat, interrupted
 boarding, vehicle replacement and mission retry before generalizing.
 
+### Follow the same passengers through a transfer
+
+For a GTA III mission, log an identifier for each rider, the vehicle,
+the occupied seat and the current objective at every stop. Count seats
+before accepting another group. A total of eight can hide a replaced
+passenger if each pickup starts filling the vehicle again from seat zero.
+
+Try collecting three riders, three more, then two. Drive past the second
+stop without braking. Check that the first group still occupies its seats
+and that nobody has boarded. Then stop, collect the remaining groups and
+try to add a ninth rider. Check every original identifier and the cleanup
+after a refused pickup. For a transfer, stop the test with one rider still
+walking. The replacement car should remain parked until its driver and
+every passenger are inside. Abort at this point and check both cars,
+the people on foot, the route marker, player control and the reward.
+
+Track optional contacts separately from the next story objective. Record
+the story position, the set of completed assignments and the cash balance
+at these checkpoints.
+
+| Action | Expected change |
+|---|---|
+| Accept an optional assignment and abort it | Same story position and assignments, no reward |
+| Retry and finish | One new assignment recorded and one reward |
+| Return to the story, start the next job and abort | Keep the optional completion and its reward |
+| Save while idle and reopen in a fresh process | Same next story job, next contact offer and balance |
+
+An offline C++17 controller check with synthetic world events passed the
+boarding, interrupted transfer and contact checks through the idle save
+hook. The test supplied the successful outcome and checked the resulting
+state. The fresh-process save check, street navigation and animation still
+require separate runs. The private integration and player data stay with
+their owner. The [synthetic save checks](../../tooling/source/workshop/tools/gta3/tests/test_tools.py)
+cover profile and block validation independently of mission progress.
+
 ## Animation contacts
 
 Start with the [animation curriculum](ANIMATION.md) for staging, acting,
