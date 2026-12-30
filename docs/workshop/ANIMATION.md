@@ -132,6 +132,20 @@ before adding gestures to the speaker. Pass when the change in relationship
 survives muted playback. A listener who stays still can pass if the hold
 makes the decision legible.
 
+**Check the sightline.** A seated figure can turn far enough and still
+face the panel below a window. With a rigid head, verify its forward axis
+against the face. Express that axis, the head position and the opening in
+the vehicle's frame. Trace a ray forward to the plane of the inner rim.
+Check where it crosses, including the last frame before the reverse shot.
+Check the outer rim and intervening passengers separately.
+
+An offline GTA III PC check on Windows x64 sampled four seated rigs at
+121 instants each over four seconds. The original turn ended below and
+beside the glass. After adjusting the head and shoulder turns, the ray
+crossed the same inner opening in all nine samples of the first glance
+and all twenty samples of the second. This tests head direction. Eye
+movement, occlusion and how the edit reads still need a filmed review.
+
 ### 6. Fit the face to the performance
 
 Record which controls actually exist on the gameplay and cutscene rigs.
@@ -271,6 +285,14 @@ Pass when speed, heading and steering agree through a turn, passengers
 remain seated while responding to braking, and the vehicle only moves
 after the intended boarding event. Interrupt the approach and repeat with
 a seat already occupied.
+
+**Impact drill.** Record the last scripted vehicle pose and velocity,
+the first physics update and the view after the flash clears. Follow
+the same vehicle through all three. Check for a path update that pulls
+the wreck back onto its route. Compare body motion, damage, fire and
+light against the same impact in gameplay. Skip just before and just
+after contact, then retry. Check for a repeated impact and for fire
+or a siren that survives cleanup.
 
 ## GTA playback
 
