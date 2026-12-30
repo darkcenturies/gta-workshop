@@ -9,6 +9,8 @@ car can pass underneath it. Start with the problem you can reproduce.
 | The lawn looks smooth, but people or pickups float | Ground, collision and scripted heights in world space | [Liberty Campus](#liberty-campus) |
 | A car bumps or a strip changes colour at the driveway | Heights on either side, material, UV scale and vertex colour | [Hospital driveway](#hospital-driveway) |
 | A sign floats or windows vanish at distance | Placements, supports, dictionary and foreground occlusion | [Chinatown street](#chinatown-street) |
+| Fire escapes turn black as you move away | Masked materials at each distance and the active dictionary | [Fire escapes](#check-a-solid-black-fire-escape-at-both-distances) |
+| The roof looks like the facade or goes black | Exposed surfaces, material groups and vertex colours at both distances | [Roof finishes](#match-a-replacement-roof-to-its-neighbours) |
 | Two previews put different buildings on one corner | Camera direction, model instances and independent source dates | [Portland chronology](#portland-chronology) |
 | An arch fits the street but blocks the skyline in another view | Camera position, foreground coverage, road network and collision | [Bedford Point](#bedford-point) |
 | A bridge connects in plan but drivers turn too early | Tangent, slope, lane exits, traffic graph and radar | [Vice City bridge](#vice-city-bridge) |
@@ -366,6 +368,77 @@ fixed lighting. A pale rectangle ending at the last interior vertex can
 be an unfinished lighting gradient. Carry it to the outer edge only on
 the selected wall. Preserve the recessed neighbour. A glowing night pane,
 a transparent day pane and the frame may each have a different owner.
+
+### Check a solid black fire escape at both distances
+
+In a modified GTA III PC map, the stairs above a garage looked like a
+distant model even from the pavement. That placement used one model.
+Four replacement meshes had kept the original triangles and texture
+coordinates but replaced the masked materials with a single dark colour.
+The holes between rails and steps came from the texture's alpha channel.
+
+1. Resolve the map list and the winning model and dictionary for each
+   preset. Start with the shared model ID. A single pivot can place a
+   second set of stairs around the corner from the first.
+2. Compare each detail level separately with the local original. Match
+   triangles by positions, winding and texture coordinates. Allow cyclic
+   changes of the first vertex. Check the actual alpha range in the winning
+   dictionary before counting an apparently missing mask.
+3. Search every placed mesh for the same material change. Include meshes
+   whose names describe a building detail instead of a staircase. In this
+   pass one such model appeared 71 times. Its nearer level looked correct
+   from 65 metres. At 90 metres its platforms became black rectangles.
+   Both levels had 80 triangles. Restoring the nearer material groups in
+   the second slot preserved the two distances and both triangle counts.
+4. Check opaque surfaces separately. One set of pump house stairs had
+   lost the metal finish on 126 triangles while both grille masks still
+   worked. Reassigning only the treads preserved the railings.
+5. Check the same view in a previously populated cache and a second preset.
+   Confirm the active file hashes again. An old linked override can outlive
+   the removal of its source from an updated package.
+
+The December 2026 Windows x64 check used a modified re3 player with DXVK.
+Each of two presets had 8,342 placements and 2,634 distinct placed models.
+Six confirmed material regressions accounted for 78 placements in each
+preset. The rescan found no further instances of that specific change.
+Fixed-camera checks sampled the garage, alleys, pump house and two viewing
+distances. This does not certify every sight line or new artwork without a
+matching original. The comparisons used local files and a local inspection
+script. Game files and captures remain with their owner.
+
+### Match a replacement roof to its neighbours
+
+Compare the local PC model with the replacement before changing a whole
+building. Match triangles in world space. A new model ID can reuse an
+existing placement. An existing name can also hide a complete replacement.
+In the same GTA III check, a tower had five replacement wings around a
+central block whose 138 triangles matched the original. The repair left
+that block alone.
+
+- Pick a nearby roof of the same type. Check the texture in the active
+  dictionary, its repeat distance, the material tint and the vertex colours.
+  One row of flats used wall material on its top faces. One of its distant
+  roofs had zero red, green and blue at every vertex. Changing the texture
+  alone would have left it black.
+- Select only exposed top faces. Check for shared facade vertices, thin
+  ledges, lower canopies and coplanar faces. A stepped roof had five decks.
+  At distance the underside coincided with the top, so both faces needed
+  matching texture coordinates and light levels.
+- Update the face material index and the RenderWare BinMesh groups together.
+  Check winding, positions, normals, alpha and all unaffected faces. Keep
+  texture scale consistent across distance changes. In this example the
+  row used six-metre concrete repeats and the hospital used twelve-metre
+  tar repeats. These measurements belong to these buildings.
+- Inspect the active models after loading a second preset. Match close and
+  distant cameras before and after the edit. The seven roof models here
+  changed 94 triangles across both detail levels. The checks covered daytime
+  views in the same DXVK setup. Night lighting remains a separate check.
+
+To repeat the synthetic layout tests in the
+[reviewed public source](https://github.com/darkcenturies/race-n-chase/tree/78c6e0f55930c659990f8d5daa48d3af7ff893cb),
+run `python -B -m unittest tests.test_added_roofs tests.test_hospital_roofs`
+from its root. The six tests check the edits and reject unexpected input.
+The visual comparison also requires a local map and renderer.
 
 ## Portland chronology
 
