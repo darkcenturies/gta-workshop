@@ -236,6 +236,33 @@ targeting a car, 17 used a fixed camera with an immediate cut. These
 counts establish script usage. Door clearance, animation timing and
 visibility still need a native run.
 
+### Check a van's rear doors
+
+Why can a passenger walk through the closed half of a split door when
+the other half opens correctly? In the GTA III PC Pony, the two hinges,
+seat positions and approach points are different landmarks. Identify
+each hinge by name in the vehicle model. A frame's file index, its
+runtime component and the door's damage slot use different numbering.
+Follow the door actually chosen on exit. An obstruction can make the
+passenger use the opposite side.
+
+An offline check of the PC Pony and pedestrian animations found the
+rear seats about 0.41 m either side of the centre seam. The final left
+entry key moves the waist about 0.64 m left. Subtracting that motion
+from the left seat puts the starting point about 0.23 m **right** of
+the seam. The right entry mirrors it. Approaching from the left can
+therefore select the right door.
+
+To reproduce with your own files, plot the waist keys for entry and
+exit relative to the rear bumper. Mark which half is open as the feet,
+hips and shoulders cross the sill. If the hinge works, try a sideways
+step before climbing in and keep the actor in that half until the last
+foot clears on exit. Preserve the reach and seated endpoints. Check
+other vans that share the clip. Review both sides in a continuous rear
+view, first at speed and then frame by frame. The offline measurements
+predict the waist path only. They cannot establish foot clearance or
+the door angle visible in the game.
+
 ## Animation contacts
 
 Start with the [animation curriculum](ANIMATION.md) for staging, acting,
