@@ -452,19 +452,27 @@ and verify that a failed choice never replaces the saved location.
 ### Check compatibility with a different source file
 
 [FulGer's Beta III 0.3.0 installer](https://github.com/FulGerNet/III-beta/blob/v0.3.0/docs/installer.md)
-checks the rebuilt resource even when the input file differs. For
-[recipes that copy fixed byte ranges](https://github.com/darkcenturies/race-n-chase/commit/eb6f3a73091324c6cd6562229079c93f17ef5f80),
-one way to detect a bad input before writing anything is to hash the
-copied bytes in recipe order. Include overlapping reads and repeated
-uses across outputs. Bind the cached result to the recipe and source
-identity. Keep this result separate from proof of full-file identity.
-Still verify the size and digest of each finished resource.
+checks the rebuilt resource even when the input file differs. An exact
+source digest can save a trial rebuild. For other inputs, verify the
+expected size and SHA-256 of every dependent output before promotion.
+Bind cached results to the recipe, active source and archive mapping.
+An output match proves nothing about unrelated source bytes.
 
-In a Windows x64 setup test, one changed byte outside the copied ranges
-was accepted for each of 15 inputs. A changed byte inside a required
-range failed for each. All 20 affected outputs rebuilt from the baseline.
-Two menu dictionaries of 7,884,200 and 10,244,648 bytes supplied the
-same 12 reads and produced the same output. The test covered one
-retail edition and one alternate asset. The mission script, main archive and
-its index retained full verification because the engine uses them beyond
-the reconstruction step.
+An absolute IMG offset can point into an unrelated model after repacking.
+At package creation, resolve the source span against the original DIR.
+Record the **source member** and the offset within it. A texture can come
+from a dictionary with a different name from the target. At installation,
+check the selected index against its archive, resolve each name and
+require the entire read to fit the member. Cover loose model restorations
+as well as the main patch list. Test a mismatched archive and index even
+after a successful run with the same output cache.
+
+In a [Windows x64 setup check](https://github.com/darkcenturies/race-n-chase/commit/cf9b074449e97189b2fa6030c41c6bbcd2bb0e4e),
+2,107 recipe reads mapped to 171 named members. Another 45 loose reads
+mapped to 44 members. A controlled fixture shifted all sectors, reversed
+the index records, substituted a larger compatible menu dictionary and
+appended padding to the other inputs. All 18 original files differed.
+The 144 tested outputs matched on initial preparation, warm reuse and
+switching back to the baseline. Separate negative tests rejected altered
+required bytes and a stale index. This offline check excluded radio
+decoding and gameplay and covered one retail edition.
