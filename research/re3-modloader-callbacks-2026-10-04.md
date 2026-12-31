@@ -225,6 +225,24 @@ is to run the same plugin bytes in two different games and count one event
 per simulation step at two display rates. Check pause, world reload and
 shutdown. Treat a loaded library without those callbacks as a load test only.
 
+### Keep a known working revision for each port
+
+Compare the last accepted game revision and its renderer separately.
+On 31 December 2026 the [III comparison](https://github.com/Polarrrris/re3-Vulkan/compare/v1.0-test1...972b5909e3a6c5dac2f2b63cd4c175780a641b0b)
+had one changed file, `src/extras/debugmenu.cpp`. The [LCS comparison](https://github.com/Polarrrris/reLCS/compare/v1.0-test4...a45bc0ac2bd18101534beb99cca37200c48ed445)
+had 55 changed files, including 23 under `vendor/librw/`. These are file
+counts from `gh api repos/Polarrrris/REPO/compare/TAG...REV`. They do not
+measure merge conflicts. Check large comparisons locally for omitted files.
+
+Keep shared extensions outside the downloaded source. Test a new revision
+in a clean build directory with the same extension revision and a small
+game-specific adapter. Record the resolved renderer commit or subtree
+even if the build accepts a directory supplied by the caller. A changed
+submodule pointer requires comparing the referenced library too.
+Validate the initialisation, gameplay event rate, save round trip and
+shutdown before promoting the new combination. Retest all consumers of
+a changed shared component. This comparison checked source metadata only.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
