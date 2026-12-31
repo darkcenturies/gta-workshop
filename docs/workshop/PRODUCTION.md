@@ -115,6 +115,22 @@ gameplay and cutscene slots in each target. In one GTA III pedestrian
 survey, 30 releases yielded 69 model and texture pairs. Archive counts
 give no measure of unique appearances or historical provenance.
 
+**Identifying an early character.** The [GTA III character
+excerpts](https://thegta.wiki/wiki/beta-content-in-gta-iii/characters/)
+reproduce the sketch of Muscles and his description in *The Characters*,
+design document v1.39 (29 December 2000). The text places him at Luigi's
+club as the bouncer. The sketch shows a broad jaw, a frown and a tie.
+It gives no jacket colour. The entry associates Muscles with Mickey
+Hamfists but supplies no labelled 3D render of Muscles.
+
+To check a proposed match, cover the reconstruction and list only details
+visible in the source crop. A tie added by an artist cannot corroborate
+the identity of a face in the crop. Look for an uncropped frame showing
+the role or a production caption naming the model. In this comparison
+the face was consistent with the sketch, but the actor remained unverified.
+This was a visual reference check. No game assets or private images are
+reproduced here.
+
 For a wardrobe hole, reopen the exact model and dictionary used by the
 menu. Supply its idle animation and compare against gameplay. In one Vice
 City review a mismatched model caused a missing sleeve while missing idle
