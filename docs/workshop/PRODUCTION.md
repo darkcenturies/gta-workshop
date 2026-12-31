@@ -115,6 +115,22 @@ gameplay and cutscene slots in each target. In one GTA III pedestrian
 survey, 30 releases yielded 69 model and texture pairs. Archive counts
 give no measure of unique appearances or historical provenance.
 
+For a loaded vehicle, check the exported mesh with the ramps in their
+driving pose. At each tyre, project the low tread vertices vertically onto
+the triangles of the corresponding track. Test the inner and outer edges
+separately. A raised lip can support one edge while the centre of the tyre
+appears to float. Compare the smallest signed separation per wheel. A
+negative gap means penetration. Check underbody clearance independently
+at each change of slope.
+
+In a PC San Andreas to GTA III vehicle conversion, this check found both
+floating tyres and sunken tyres on different decks. After adjusting load
+height and pitch, all 24 wheels had a tread sample within one centimetre
+of the track in the exported model. This measures static contact only.
+Inspect both sides and the rear in motion, then drive a second vehicle
+against the overhang to check the collision response. The licensed meshes,
+private conversion scripts and recordings remain with their owner.
+
 For a wardrobe hole, reopen the exact model and dictionary used by the
 menu. Supply its idle animation and compare against gameplay. In one Vice
 City review a mismatched model caused a missing sleeve while missing idle
