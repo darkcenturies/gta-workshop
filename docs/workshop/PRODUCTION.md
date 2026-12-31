@@ -481,6 +481,18 @@ independently. For [CLEO Redux 1.6.0](https://github.com/cleolibrary/CLEO-Redux/
 the host manifest can retain the original game identity across a rename.
 Check the script log after launch as a separate test.
 
+For a Windows GTA III mod update, check the selected files as well as
+the ZIP. In a map comparison, the same ten building models shipped in
+both versions. The game used four models from the intended building
+pack, four from a district pack and two from a lighting pack. Compare
+the active hard links or file hashes against every provider. Check
+individual collision records and textures in merged files separately.
+In an isolated profile, raising the building pack above both competing
+packs selected all ten models, four collision records and four textures.
+Use matching near and distant cameras to confirm the result. A fresh
+profile can differ from an upgrade that retained its old priorities.
+Test a missing priority and explicit user choices, including zero.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
