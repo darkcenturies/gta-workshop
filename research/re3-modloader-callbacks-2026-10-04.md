@@ -168,6 +168,43 @@ with equivalent work enabled. Record CPU and GPU frame times, frames
 presented and simulation steps separately. This 31 December 2026 source
 review measured no speedup.
 
+### Which work can five Vulkan ports share?
+
+The 31 December 2026 source check below uses Polarrrris's Vulkan ports of
+III and Vice City. The Hezkore builds above are separate targets. The
+reference is [Polarrrris's Vulkan backend for aap's librw](https://github.com/Polarrrris/librw-vulkan/blob/0cc4af5669523418999f9d46f13a497468c9f3fd/VULKAN.md).
+Its `src/vulkan` Git tree is `760f8a3998af12fbabe2d480fb0ec9eb91b1c032`.
+
+| Game and inspected timing code | Where the renderer comes from |
+| --- | --- |
+| [III](https://github.com/Polarrrris/re3-Vulkan/blob/972b5909e3a6c5dac2f2b63cd4c175780a641b0b/src/core/Fixed30.h) and [Vice City](https://github.com/Polarrrris/reVC-Vulkan/blob/c9d7ec6ea7a573582f4c0647b8641d73ad845445/src/core/Fixed30.h) | Both pin that librw commit under `vendor/librw`, including v1.0-test1. Both have an optional fixed-step mode. |
+| [Liberty City Stories](https://github.com/Polarrrris/reLCS/blob/a45bc0ac2bd18101534beb99cca37200c48ed445/src/fakersl/Replay.cpp) and [Vice City Stories](https://github.com/Polarrrris/reVCS/blob/775af7ec85976b43a1d8853f7ac0fbfc5cc3a4c5/src/fakersl/Replay.cpp) | Both carry the same Vulkan tree in source. VCS v1.0-test3 matches. LCS v1.0-test4 has a different tree (`4c724157`). Both replay a recorded list between ticks. |
+| [San Andreas](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/docs/frame-steps.md) | [Packaging](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/package/build.conf) accepts an external checkout or fetches one. Record it per build. The game interpolates its scene between steps. |
+
+Reproduce the dependency check with `gh api "repos/Polarrrris/REPO/git/trees/REV?recursive=1"`.
+Compare the submodule commit or the Vulkan subtree as appropriate. All five
+sources support drawing between 30 Hz steps. None of those timing paths
+alone establishes the input latency or GPU pose work of ModernCore.
+
+Trace the normal object path from `vkdraw.cpp` to
+[`rwvkRecordDraw`](https://github.com/Polarrrris/librw-vulkan/blob/0cc4af5669523418999f9d46f13a497468c9f3fd/src/vulkan/vkhost.cpp#L59-L84).
+The SA path goes from `hosted/draw.cpp` through `rwvkWorldDraw` in
+`vkworld.cpp` to the same function. The final calls draw one instance.
+A common recorder can count submissions. It lacks enough information to
+combine them safely on its own.
+
+| Feature | Observation and port boundary |
+| --- | --- |
+| Geometry reuse and pipeline preparation | Both paths can retain mesh buffers. The shared core prepares pipelines in the background and caches them. Reusing a buffer can still leave one draw per object. |
+| Grouping repeated geometry | A candidate for shared code. Each path must supply mesh, material, transform and pass information before recording. Start with identical opaque props. Keep transparent, animated and order-sensitive draws separate. |
+| GPU visibility and indirect draws | Searching `src/vulkan` outside external headers for `vkCmdDispatch` and `vkCmdDraw.*Indirect` found neither in the checked implementation. A depth pyramid needs usable depth and conservative bounds. Check disocclusion after a camera cut. |
+| HUD and input | The Stories replay keeps the HUD consistent within a tick. This does not demonstrate a cached HUD texture. Games must identify changing icons, text, aim and input. |
+| Collision, streaming and shadow lifetimes | Check these in the game. A renderer cannot infer when a game model unloads or a collision result changes from the draw list alone. |
+
+These are source observations and candidate tests. No five-game binary
+compatibility, performance gain or visual equivalence was tested. Only
+public upstream evidence is included.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
