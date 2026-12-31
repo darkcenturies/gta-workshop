@@ -265,6 +265,33 @@ for the worker and cannot establish GPU saturation on their own.
 This was a counter check with a local test build. No multiplayer or
 cross-game benchmark was performed. Game files and captures stay private.
 
+### Measuring GPU batching and visibility separately
+
+A 31 December follow-up used the same Windows x64 revisions above, SDL2,
+an RTX 5070 and native Vulkan 1.4.357. The reference for the experiment was
+[Softik Inquisitor's ModernCore retained renderer](https://github.com/xKumorio/ModernCore/tree/dde5b16c65afe32cf5d38db506eb3717e546a344/src/gfx).
+Its D3D11 code and measurements apply to a different player. Check the
+depth convention in a new backend before translating the visibility test.
+For conventional depth cleared to 1 with a less-or-equal test, use the
+farthest depth in each covered tile. A gap must keep a candidate visible.
+Treat near-plane crossings conservatively. Depth from a different camera,
+an old frame or before a clear can hide visible objects.
+
+In a local test build at 2560 by 1440, with `DrawDistanceToFog=1`,
+the first outdoor scene showed fewer graphics calls after grouping
+compatible meshes. The visibility pass rejected additional meshes but
+sometimes lowered throughput. Building and sampling the depth hierarchy
+also costs time. Fewer submissions alone did not predict the faster mode.
+
+For comparison run a baseline, a grouped path and the same grouped path
+with visibility testing. Check the logged mode, resolution and actual
+projection. Keep simulation timing and object ranges fixed. Compare
+stationary views and a moving camera near building edges. Log candidates,
+indirect calls, rejected meshes and presented pictures separately. Inspect
+the captures before using a run. Traffic and streaming still vary between
+starts. The local adapter, game inputs, timing logs and pictures are
+withheld. No general speed claim follows from this short scene.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
