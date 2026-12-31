@@ -193,9 +193,12 @@ mesh supplied the ripples independently of the river.
 
 Check the material groups in the exported mesh as well as the order in
 the authoring tool. Here the translucent surface preceded the opaque
-lining in the exported groups. That makes background blending a possible
-cause. Confirm it with a controlled render that draws the lining first.
-The geometry check alone cannot establish the renderer's draw order.
+lining in the exported groups. In two captures from different angles
+the first dark row moved from 526 to 622. Both were within one pixel
+of the projected lower edge of the horizon fog. That points to background
+blending. Confirm the cause with a controlled render that draws the
+lining first. The geometry check alone cannot establish the renderer's
+draw order.
 
 ## Liberty Campus
 

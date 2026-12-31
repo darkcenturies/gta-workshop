@@ -493,6 +493,20 @@ Use matching near and distant cameras to confirm the result. A fresh
 profile can differ from an upgrade that retained its old priorities.
 Test a missing priority and explicit user choices, including zero.
 
+Count the controls the player actually sees. In a GTA III Windows x64
+test under DXVK 3.1.1, the archive had 56 top-level mod folders. Three
+fresh launches produced 54 switches in each of two linked profiles and
+110 in a clean profile. Compare the generated catalogues by switch ID,
+label and enabled state. One existing installation added three loose
+folders and retained every bundled setting. Count one row per switch
+and exclude the separate records for priorities and dependencies.
+
+Keep category navigation independent of priority editing. If three
+components use priorities 100, 99 and 85, writing the displayed group
+default to every component changes which of them wins. Test a mixed
+selection through an off/on cycle, a restart and an upgrade. Check the
+selected file hashes after each step.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
