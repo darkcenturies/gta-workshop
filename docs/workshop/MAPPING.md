@@ -393,6 +393,40 @@ tolerance and a 0.001 square metre area threshold. Those tolerances
 depend on export precision. Separate instances require a world-space
 check. The local assets and captures are private.
 
+### Across separate map objects
+
+Check the loader before transforming vertices. In the GTA III engine
+path reviewed here, `CFileLoader::SetRelatedModelInfoCB` removes the
+atomic from its clump and assigns a new frame. Applying the old parent
+rotation as well as the placement hid a pavement overlap in the first
+offline pass. Confirm the world position against an in-game landmark.
+Check animated clumps separately.
+
+A repeatable static survey can use these steps.
+
+1. Read each geometry once and expand the active placements. Include
+   timed models, recording their hours. Keep the instance, mesh,
+   material and triangle index with each candidate. Check repeated
+   placements separately from repeated faces inside one mesh.
+2. Use a spatial index of triangle bounds. Compare near-parallel faces
+   in both orientations. Clip one triangle to the other in the plane
+   of the first, retaining signed heights at the clipped corners. A
+   range spanning zero can reveal a shallow crossing. A shared edge
+   alone has zero projected area.
+3. Group by gap, orientation and materials. Inspect same-facing opaque
+   layers first. Check cutouts, paired leaves, interior walls, deliberate
+   light layers and submerged surfaces separately. Pair counts do not
+   measure visible flicker or unique wall area.
+4. Test approaches across tile seams in motion. At forks, trim the
+   later marking to the uncovered polygon and interpolate UVs per
+   original triangle. At a straight barrier seam, let the visible
+   panels meet edge to edge. Check the collision union independently.
+
+In a local DXVK 3.1.1 test, visually flush barriers failed a continuity
+check after placement rotation. Slightly extending only the solid
+boxes restored the continuous perimeter. Recheck clearance to road
+and foot paths after this change. Local maps and captures stay private.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
