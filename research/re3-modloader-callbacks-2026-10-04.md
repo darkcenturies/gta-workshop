@@ -61,6 +61,40 @@ its [publication boundary](../PUBLICATION.md). This note neither distributes a
 loader package nor claims a general supported release. Readers need their own
 permitted source/assets and an independently reviewed engine integration.
 
+## Check who calls the plugin
+
+On 31 December 2026 a Windows source review compared two ways to load
+an ASI. The useful question is which code makes a visible change after
+the library loads.
+
+* [ModernCore by xKumorio](https://github.com/xKumorio/ModernCore/tree/dde5b16c65afe32cf5d38db506eb3717e546a344)
+  targets classic San Andreas 1.0 US and SA-MP on x86. Its
+  [startup code](https://github.com/xKumorio/ModernCore/blob/dde5b16c65afe32cf5d38db506eb3717e546a344/src/main.cpp)
+  installs game-specific hooks. A loader that maps the library into a
+  process cannot make those hooks fit a different executable.
+* In this [Windows x64 re3 example](https://github.com/darkcenturies/race-n-chase/blob/a41103edfac0550fef355c7460f45a3b854482b1/mods/open_beta/native/BlinkingBlips.cpp),
+  the ASI answers a timing question. The
+  [radar caller](https://github.com/darkcenturies/race-n-chase/blob/a41103edfac0550fef355c7460f45a3b854482b1/src/engine/upstream.patch#L5240-L5245)
+  supplies a clock and skips drawing when the answer is false. A second
+  engine can reuse that decision if it supplies an equivalent clock and
+  applies the answer at the right point in its own draw routine.
+
+To reproduce the second trace, use the linked public revision and run
+
+```powershell
+git grep -n DrawObjective a41103edfac0550fef355c7460f45a3b854482b1 -- mods/open_beta/native/BlinkingBlips.cpp src/engine/upstream.patch
+```
+
+For a port, check the executable and plugin machine types first. Record
+library load, interface version, live calls and visible output separately.
+Compare the same objective with the plugin disabled, enabled and disabled
+again, including a pause. A successful function test can still leave the
+marker permanently visible if the caller ignores the result.
+
+This review traced public source only. It did not run either plugin, test
+them together or establish support for other executables. Local builds,
+game files and private integration results are excluded.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
