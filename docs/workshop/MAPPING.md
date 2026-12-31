@@ -490,6 +490,19 @@ the same position in daylight. A continuous seam and unchanged daytime
 geometry are separate tests. This was an offline mesh and source study
 of the reference, with a separate in-engine check of the adaptation.
 
+A long tube can still leave just one circular pool if its pavement
+lighting comes from a single static shadow. In an adaptation tested in
+a PC re3 build, intersecting the strip with its brightest texture
+coordinate gave a centerline for each face. Project a soft profile
+along those segments, adding the contribution of each piece at a join.
+Use the final sidewalk triangles for the receiving surface and test
+a corner, a curb and a raised shop apron. In the first test, a step
+covered the light drawn at ground level. The top of the step needed
+its own receiving triangles. Keep dynamic illumination of passing
+actors and turn off the duplicate round pool only for covered sources.
+Check the entire frontage from both ends and compare a daytime pass.
+This is one way of adapting the surveyed geometry to a new street.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
