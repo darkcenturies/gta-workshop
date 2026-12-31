@@ -95,6 +95,23 @@ This review traced public source only. It did not run either plugin, test
 them together or establish support for other executables. Local builds,
 game files and private integration results are excluded.
 
+### Verify the release architecture
+
+A separate offline check of [ModernCore v1.5 beta by Softik Inquisitor](https://github.com/xKumorio/ModernCore/releases/tag/v1.5)
+on 31 December 2026 found one ASI and no replacement executable in
+`ModernCore.zip`. Its SHA-256 matched the GitHub release asset digest
+`b90e28b4e729a84403b6760a8d50a0df4fd2f172046dcbaae5e1214b1ea4ec30`.
+The [build script](https://github.com/xKumorio/ModernCore/blob/dd7ae1114048d3e8c249e029253a64ebb9c0b64f/build.bat)
+selects `vcvars32.bat`.
+
+To repeat the check without running the plugin, read the ZIP with Python
+`zipfile`, pass the ASI bytes to `pefile.PE(data=payload, fast_load=True)`
+and inspect `FILE_HEADER.Machine` and `OPTIONAL_HEADER.Magic`. The observed
+values were `0x014c` (x86) and `0x010b` (PE32). Rendering with Direct3D 11
+does not convert the host to a 64-bit process. [Windows requires matching
+process and DLL architectures](https://learn.microsoft.com/en-us/windows/win32/winprog64/running-32-bit-applications).
+This check establishes architecture only. It does not test any mod combination.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
