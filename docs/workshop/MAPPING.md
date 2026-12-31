@@ -467,6 +467,29 @@ ahead of the reflection pass exposed the separate, camera-dependent
 highlight. Verify an occluded lamp, a dry street, rain and noon separately.
 Keep weather physics unchanged during the draw-order comparison.
 
+### Follow the fitting around the corner
+
+Inspect a timed object entry, the placed mesh, its vertex colors and
+the alpha channel together. In the surveyed PC Vice City Washington
+Beach mall, hotel and gas station examples, the light was separate
+geometry. These meshes matched between a retail PC archive and the
+inspected reVC installation. The same white texture could give a blue
+canopy and two contrasting lines around a mall. It had a narrow center
+and a wide falloff across U. Vertex color supplied the hue. The timed
+entries used additive blending and ignored ordinary lighting. Verify the
+individual flag meanings in the target loader before adapting the method.
+
+For a new frontage, trace the lip, upright or molding on its own surface.
+Choose the cross section once for the whole run. Carry the illuminated
+center through both triangles and the return around the corner. With a
+repeating shop texture, identify the hem in the source UVs and convert
+the desired width in metres using the texture gradient on each face.
+Exclude adjacent atlas cells, flat roofs and the doorway below the sign.
+Check a moving view along the wall as well as a head-on view, then revisit
+the same position in daylight. A continuous seam and unchanged daytime
+geometry are separate tests. This was an offline mesh and source study
+of the reference, with a separate in-engine check of the adaptation.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
