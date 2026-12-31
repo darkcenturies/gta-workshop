@@ -320,6 +320,30 @@ The check covered a short outdoor walk and traffic on a single GPU.
 No evidence of parity across renderers, long sessions or multiplayer is
 implied. Private code, game data and captures stay outside this library.
 
+### Check which clock reads the mouse
+
+A smooth camera pan alone cannot tell you when the game sampled input.
+For GTA III, inspect the normal gameplay path in
+[Hezkore's main loop](https://github.com/Hezkore/hez-gta-re3/blob/53a62b5be77ad0490d035bbf0cda9723ec0a4636/src/core/main.cpp#L1743-L1811).
+The mouse update runs before the loop over logical steps. The active
+gameplay camera can run after that loop even when no step ran.
+For San Andreas, compare
+[Polarrrris's step gate](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/src/Game/Core/Main.cpp#L998-L1012),
+[gameplay input and camera](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/src/Game/Core/Game.cpp#L553-L667)
+and [picture interpolation](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/src/Game/Core/FrameSteps.cpp#L941-L966).
+The gameplay path reads the pad on a game step. Extra pictures blend
+stored views and restore the game state. Menu input has its own path.
+These observations concern game code, independent of OS event polling.
+
+To repeat the source check, search each pinned tree for the calls with
+\`git grep -n -E 'UpdateMouse\(|CPad::UpdatePads\(|TheCamera.Process\(|CFrameSteps::BeginFrame\(' -- src\`.
+Trace the active build switches and separate paused menus from play.
+For a runtime comparison, log event arrival, game step, camera change
+and display submission on one clock. Replay the same timed turn at
+several display rates. Check the first changed view, final heading,
+shots per press and the first frame after unpausing. This is a source
+comparison only. Input latency and gameplay parity remain unmeasured.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
