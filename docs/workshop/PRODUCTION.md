@@ -450,6 +450,30 @@ checks the selected source before showing the game window and its progress
 bar. Record folder confirmation, first visible progress and arrival at the
 menu or mission separately. This source review establishes the order only.
 
+For earlier feedback, resolve the profile and check the renderer first.
+Show the game window before validating the selected folder. Keep the
+folder dialog and repaint loop on the window thread while a worker reads
+the archives. Count completed files, then advance to the next step only
+after verifying the rebuilt content. Test a rejected choice, a retry, a
+returning player and cancellation before releasing the installation lock.
+Keep preparation without a window separate from hidden verification.
+
+Check the exported progress image with a viewer that respects transparency.
+In an offscreen Windows capture, GDI drew the icon, progress bar and label
+correctly, but left the high byte of many pixels at zero. An RGBA export
+hid the entire bar and label. Export the captured frame as RGB or mark
+every pixel opaque after drawing on the solid background. Keep the source
+icon's transparency intact.
+
+When renaming a Windows player, test the old updater's handoff first.
+Verify one recognized player per inventory. Check for an unrelated file
+at the new destination and test an interruption after moving the old
+player. Verify both portable shortcuts and copies that Windows resolved
+to absolute paths. Check the target, launch arguments and icon index
+independently. For [CLEO Redux 1.6.0](https://github.com/cleolibrary/CLEO-Redux/blob/1.6.0/docs/en/embedding.md#manifest),
+the host manifest can retain the original game identity across a rename.
+Check the script log after launch as a separate test.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
