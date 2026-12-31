@@ -243,6 +243,28 @@ Validate the initialisation, gameplay event rate, save round trip and
 shutdown before promoting the new combination. Retest all consumers of
 a changed shared component. This comparison checked source metadata only.
 
+### Distinguish world updates from rendered frames
+
+On 31 December 2026 a Windows x64 check of [reSA's frame loop](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/docs/frame-steps.md)
+with [librw-vulkan](https://github.com/Polarrrris/librw-vulkan/tree/0cc4af5669523418999f9d46f13a497468c9f3fd)
+confirmed two different rates in the same gameplay interval. With
+`GTASA_PORT_RATE=1`, the trace labelled `rate:` follows the game step
+counter at about 30 per second. The renderer can submit many pictures
+between steps. An extension running once per picture would apply a
+gameplay change too often.
+
+To reproduce with your PC data on an isolated desktop, use a separate
+profile with `FrameRate=0` and `VerticalSync=0`. Set `GTASA_PORT_TRACE=1`
+and check the logged play limit and actual swap mode. Use the SDL test
+pad's `screenshot` command twice in one stationary view after loading.
+Divide the difference in renderer frame numbers by elapsed wall time.
+Keep the same resolution and `DrawDistanceToFog` value when comparing
+builds. Screenshot readbacks add overhead and submitted frames do not
+measure display scanout. Render queue waits include time spent waiting
+for the worker and cannot establish GPU saturation on their own.
+This was a counter check with a local test build. No multiplayer or
+cross-game benchmark was performed. Game files and captures stay private.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
