@@ -205,6 +205,26 @@ These are source observations and candidate tests. No five-game binary
 compatibility, performance gain or visual equivalence was tested. Only
 public upstream evidence is included.
 
+### Can one Windows plugin serve those five ports?
+
+A follow-up at the same five revisions searched the game sources for
+`.asi`, `InitializeASI`, `Re3GetModApi`, `Re3QueryModule`, `RncModuleV1`
+and dynamic library loading. No common ASI startup and gameplay interface
+was identified. The scan excluded vendor and third-party trees, journal
+entries and files over 2.5 MB. It did not inspect packaged binaries.
+
+Check dependencies separately. The [SA build](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/port/linux/CMakeLists.txt)
+embeds [Almamu's gtasamf](https://github.com/Almamu/gtasa-multiplatform-modding/tree/af93ee4125d72ca2d5af43bb07910b85184fb645).
+That revision describes startup and shutdown without a working mod runtime.
+The name of a framework in a build file is insufficient evidence of plugin
+support.
+
+For a shared Windows x64 module, first verify who loads it. Then establish
+a versioned set of game callbacks, separate from rendering. A useful test
+is to run the same plugin bytes in two different games and count one event
+per simulation step at two display rates. Check pause, world reload and
+shutdown. Treat a loaded library without those callbacks as a load test only.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
