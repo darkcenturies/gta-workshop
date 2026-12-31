@@ -149,6 +149,25 @@ then compare one feature at a time. Two librw builds cannot establish how
 switching from original RenderWare changes a scene. This source trace
 did not execute upstream builds or use private captures as public evidence.
 
+### Separate a graphics API change from other performance work
+
+The [ModernCore comparison](https://github.com/xKumorio/ModernCore/blob/dde5b16c65afe32cf5d38db506eb3717e546a344/README.md)
+compares stock SA with the whole plugin. To see why that cannot isolate
+Direct3D 11's contribution, search for `Dispatch` in the
+[depth pyramid](https://github.com/xKumorio/ModernCore/blob/dde5b16c65afe32cf5d38db506eb3717e546a344/src/gfx/retained_hiz.cpp)
+and [drawing batches](https://github.com/xKumorio/ModernCore/blob/dde5b16c65afe32cf5d38db506eb3717e546a344/src/gfx/retained_mega_draw.cpp),
+then compare the CPU operations in [collision math](https://github.com/xKumorio/ModernCore/blob/dde5b16c65afe32cf5d38db506eb3717e546a344/src/sim/math_sse2_col.cpp).
+The graphics work uses the D3D11 context. The vector arithmetic runs on
+the CPU. [Khronos demonstrates GPU draw generation and frustum culling in Vulkan](https://docs.vulkan.org/samples/latest/samples/performance/multi_draw_indirect/README.html).
+Frustum culling rejects objects outside the view. Depth-based occlusion
+also addresses objects hidden within it.
+
+For attribution, hold the scene, visible detail and simulation rate fixed.
+Compare the same backend with each optimization off and on. Compare APIs
+with equivalent work enabled. Record CPU and GPU frame times, frames
+presented and simulation steps separately. This 31 December 2026 source
+review measured no speedup.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
