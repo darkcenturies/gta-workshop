@@ -367,6 +367,32 @@ be an unfinished lighting gradient. Carry it to the outer edge only on
 the selected wall. Preserve the recessed neighbour. A glowing night pane,
 a transparent day pane and the frame may each have a different owner.
 
+### Flicker at a recessed door
+
+A dark stripe that crawls along a door frame when the camera moves can
+come from the side wall sharing a plane with the jamb. Check the first
+and last openings in a row and the join between two adjacent openings.
+
+1. Read the exported float32 triangles. For each vertical jamb, find
+   parallel walls near its plane. Include opposite winding in this
+   diagnostic. A jamb and the end wall can face opposite ways.
+2. Project both triangles onto distance along the wall and height.
+   Measure intersection area. A shared edge is fine. An area test
+   catches partial overlap even when the triangulations differ.
+3. For an opaque recess, keep the front corners fixed and narrow the
+   opening slightly at the back. Move the matching corners of the
+   sill, soffit and door together. Check the seam at the next bay,
+   the texture boundaries, collision and any separate night glass.
+4. Repeat the test after export. Check the same moving view at a
+   shallow angle in daylight and rain with post-processing held fixed.
+
+In a local GTA III engine test on Windows with DXVK 3.1.1, the diagonal
+stripes disappeared on the repeated approach. The within-model check
+found no remaining overlaps for the tested jambs using a 0.2 mm plane
+tolerance and a 0.001 square metre area threshold. Those tolerances
+depend on export precision. Separate instances require a world-space
+check. The local assets and captures are private.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
