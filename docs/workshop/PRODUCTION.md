@@ -424,3 +424,27 @@ the default even when the menu showed it enabled. Verify module loading,
 the shortcut and the gameplay action independently. When switching to a
 single launcher, check the normal shortcut with the feature both ways
 before retiring a secondary entry point.
+
+### Diagnose a rejected original game folder
+
+Record which program asked for a folder. An updater needs a verified mod
+installation or an empty destination for a fresh install. A first-launch
+importer needs the directory above the original game's data and models.
+An empty directory inside the original game can pass an emptiness test
+and still fail the importer's separation rule. Check the destination
+before downloading and again before moving files into place.
+
+For the [Windows x64 1.1 release](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.1),
+the ZIP's `engine/recipes.gz` listed 19 original inputs. On a
+case-insensitive Windows volume, two spellings of `data/particle.cfg`
+identified the same file with the same required digest. All 19 checks
+matched one classic PC installation. Count distinct files separately
+from checks and keep every required digest comparison. One matching
+installation cannot establish compatibility with every edition.
+
+Test a missing file, a changed file, a read lock and a linked folder
+separately. Report the relative filename and the cause. Then lock the
+verification record while leaving the originals intact. A failure to
+read that record should point to the cache, without repeatedly asking
+the player to select a different copy of the game. Exercise cancellation
+and verify that a failed choice never replaces the saved location.
