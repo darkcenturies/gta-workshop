@@ -439,6 +439,13 @@ can be classified as a building and paint over the entire reflection.
 Verify the receiver draws once in the road pass. Keep the actual entity
 type intact when the street has no path nodes.
 
+Check a sign at pedestrian height from both ends of the street. A light
+position offset into the air for pavement coverage becomes a floating dot
+if it also has a visible corona. For a broad lightbox, let the sign itself
+be visible. In the reviewed PC 2dfx path, zero corona size and distance
+with road reflection off still allow point range and additive shadow
+size to illuminate nearby surfaces. Reserve visible sprites for bulbs.
+
 For an illuminated facade, clip a narrow light strip to the authored wall
 triangles and interpolate its coordinates on the original plane. Give the
 light layer a small outward offset, test at grazing angles and preserve
