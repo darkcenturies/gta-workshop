@@ -132,6 +132,23 @@ same game data as a classic PC release says nothing about plugin support.
 The inventory checked metadata and instructions only. No compatibility
 test was performed on these packages.
 
+### Check the graphics library separately from the renderer
+
+On 31 December 2026 a source comparison followed `RwFrameCreate` into
+`rw::Frame::create` in [Hezkore re3](https://github.com/Hezkore/hez-gta-re3/blob/1b638719461118f635023efdf2b403c20d545d84/src/fakerw/fake.cpp),
+[reVC](https://github.com/Hezkore/hez-gta-re3/blob/804101c9c1dcb3a0b2e9e0f096475d7732c2771d/src/fakerw/fake.cpp)
+and [Polarrrris reSA](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/port/linux/native/frame.cpp).
+Check [the build condition for legacy objects](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/port/linux/CMakeLists.txt)
+before assuming the presence of RenderWare sources means they run.
+The [native Vulkan configuration](https://github.com/Polarrrris/reSA/blob/8fcf1fc51feed9c9c0913f52df0581d160cf8e42/docs/linux-librw-coverage.md)
+uses librw objects. The registry-off configuration retains the legacy objects.
+
+A common frame constructor establishes neither plugin compatibility nor
+visual parity. For a visual check fix camera, time, weather and effects,
+then compare one feature at a time. Two librw builds cannot establish how
+switching from original RenderWare changes a scene. This source trace
+did not execute upstream builds or use private captures as public evidence.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
