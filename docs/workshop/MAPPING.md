@@ -105,10 +105,10 @@ when the source contains passing lights.
    second camera can disprove a plausible guess. Check distant views for
    changes in unrelated openings, even when the average error falls.
 
-One 640 × 448 shop view improved from 46.63 to 30.99 mean absolute channel
+One 640 Г— 448 shop view improved from 46.63 to 30.99 mean absolute channel
 levels on an 8-bit scale. Edge proximity improved from 54.8% to 67.3%, yet
 the mean error in fine luminance detail rose from 12.91 to 13.47 levels
-after subtracting an 11 × 11 Gaussian blur (sigma 2). These measurements
+after subtracting an 11 Г— 11 Gaussian blur (sigma 2). These measurements
 describe an estimated camera and a local OpenGL preview. Gameplay lighting,
 collision response and historical accuracy need independent checks.
 
@@ -171,8 +171,8 @@ under the deck and through the ramp lip. Compare the lower floor, underside
 clearance and upper landing separately. A highest-surface query selects the
 deck even when the test concerns the passage.
 
-The comparison camera used a 602 × 473 orthographic view, 42.8° horizontal
-rotation, 33° elevation and 3.54 pixels per unit. That fit constrained the
+The comparison camera used a 602 Г— 473 orthographic view, 42.8В° horizontal
+rotation, 33В° elevation and 3.54 pixels per unit. That fit constrained the
 silhouette. It could not establish the depth of the channel. The reconstruction
 changed four of 145 collision records. Compare the other 141 by name and
 content. Check the ramp again after any relighting edit. A long lit edge may
@@ -197,7 +197,7 @@ The distant model must preserve the main openings from the approach camera.
 Keep neighbouring subway meshes out of the campus export.
 
 **Follow the consequences.** For each mission object use
-`new Z = new ground Z + (old Z − old ground Z)`. Select the correct floor
+`new Z = new ground Z + (old Z в€’ old ground Z)`. Select the correct floor
 first. Two hall pickups kept their original clearance to within 0.01 units
 after script quantization. Share the geometry across profiles, then test the
 mission adjustment only where that mission and geometry are both active.
@@ -360,7 +360,7 @@ for one build. Keep draw distances fixed during comparison.
   landing separately. For a shared canopy count supports at both ends.
   Removing a crane or shop must also account for separate signs and lights.
 
-When a façade looks tint-shifted, compare flat textures, material tint,
+When a faГ§ade looks tint-shifted, compare flat textures, material tint,
 vertex colour and timecycle independently. Sample the full width under
 fixed lighting. A pale rectangle ending at the last interior vertex can
 be an unfinished lighting gradient. Carry it to the outer edge only on
@@ -427,6 +427,39 @@ check after placement rotation. Slightly extending only the solid
 boxes restored the continuous perimeter. Recheck clearance to road
 and foot paths after this change. Local maps and captures stay private.
 
+### Light on the wall and on the road
+
+A sign, its pool of light and its reflection are separate checks. In the
+GTA III PC renderer examined here, a visible point source and a lit
+sidewalk still left the road reflection invisible. Trace the order in
+`RenderScene` for the target branch. In the tested
+re3 path, roads draw before `CCoronas::RenderReflections`, with ordinary
+buildings drawn afterward. A custom street with a separate traffic graph
+can be classified as a building and paint over the entire reflection.
+Verify the receiver draws once in the road pass. Keep the actual entity
+type intact when the street has no path nodes.
+
+For an illuminated facade, clip a narrow light strip to the authored wall
+triangles and interpolate its coordinates on the original plane. Give the
+light layer a small outward offset, test at grazing angles and preserve
+the daytime collision. Check the renderer's alpha cutoff before relying
+on low alpha alone for a gradient. An additive material can taper its RGB
+to black while keeping the lit texels above the cutoff.
+
+Compare the same light at full detail and during distance fade. In the
+reviewed re3 path, only the fading atomic selected the additive destination
+blend. Normal alpha blending made the dark edges cover the windows.
+Keep the depth test, avoid writing light geometry into the depth buffer
+and restore the previous blend state. If the underlying facade is also
+sorted as transparent, make sure it draws before its own light layer.
+Two objects at the same origin can have identical sort keys.
+
+On a private Windows re3 build with D3D9 through DXVK, matched dry-night
+views showed the pavement pool in both draw orders. Moving the street
+ahead of the reflection pass exposed the separate, camera-dependent
+highlight. Verify an occluded lamp, a dry street, rain and noon separately.
+Keep weather physics unchanged during the draw-order comparison.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
@@ -439,16 +472,16 @@ the left. A hospital package name cannot identify a building in a shot.
 | --- | --- |
 | 733, `policeballhall`, and 784 | The school wall and its distance mesh sit beside the car park. |
 | 906 and 907, `ind_maindrag2` and `ind_maindrag1` | Check the facing shops with 966 and 771 respectively. A timed light mesh may survive a daytime replacement. |
-| 950, `ind_mainten5`, and 968 | The long block beyond the railway is centred near (1088.94, −747.69). Follow the long side and the short end separately. |
-| 961 and 970 | The next block is near (1085.85, −663.76). Similar shop textures alone cannot distinguish the blocks. |
+| 950, `ind_mainten5`, and 968 | The long block beyond the railway is centred near (1088.94, в€’747.69). Follow the long side and the short end separately. |
+| 961 and 970 | The next block is near (1085.85, в€’663.76). Similar shop textures alone cannot distinguish the blocks. |
 
 1. Reproject the intersection from two directions. One useful approximate
-   camera is (1055, −847, 16.3) looking toward (1073.5, −792, 3.8) at
+   camera is (1055, в€’847, 16.3) looking toward (1073.5, в€’792, 3.8) at
    80 degrees horizontal field of view. Check the crosshatching and the
    visible end of the hedge before judging the windows. The camera is
    a fit to the scene and has no provenance as a developer camera.
 2. Count occurrences. In one alternate map, `chinabuilds05` appears at
-   both (958.29, −655.50) and (1089.59, −750.69). A global substitution
+   both (958.29, в€’655.50) and (1089.59, в€’750.69). A global substitution
    would change a second street. Inspect the active placement and
    distance model at each site.
 3. Keep the [red school and PETROL shot](https://www.grandtheftwiki.com/File:Chinatown-GTAIII-prerelease.jpg)
@@ -490,7 +523,7 @@ classic PC map.
    constrains its horizontal position. Give its unknown height zero weight.
 2. Move to street level. Look west under the arch and check the same shop
    corner against the diagonal street beyond. Trace vehicle and pedestrian
-   paths under the span. In this map the crossing runs near Y = −1121,
+   paths under the span. In this map the crossing runs near Y = в€’1121,
    about 51 map units north of the proposed link. The western copy of the
    arch was a location error. A second tunnel was unnecessary.
 3. Keep the open-avenue film view separate. Test both display orientations,
@@ -552,8 +585,8 @@ the join. Sample the full approach for sudden slope changes and check the
 turn back onto the original road.
 
 In a Vice City airport approach test the centre sample was near
-(−1239.21, −1384.13). The route check sampled the centre and offsets of
-±6.65 units at two seams. The allowed separation across samples 0.02 units
+(в€’1239.21, в€’1384.13). The route check sampled the centre and offsets of
+В±6.65 units at two seams. The allowed separation across samples 0.02 units
 apart was under 0.15 units. Separate tests covered return paths, shorelines,
 street lighting, building clearance and the saved route projection.
 
