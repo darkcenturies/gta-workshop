@@ -465,6 +465,13 @@ hid the entire bar and label. Export the captured frame as RGB or mark
 every pixel opaque after drawing on the solid background. Keep the source
 icon's transparency intact.
 
+On an unswitched Windows desktop, a window DC copied with BitBlt returned
+pixels from the active desktop even after the game window's process and
+desktop were verified. Avoid screen copies. For the GDI startup screen,
+use PrintWindow with the verified game window and a private memory DC.
+For rendered gameplay, use the player's own frame capture. Check the first
+frame before collecting a sequence.
+
 When renaming a Windows player, test the old updater's handoff first.
 Verify one recognized player per inventory. Check for an unrelated file
 at the new destination and test an interruption after moving the old
