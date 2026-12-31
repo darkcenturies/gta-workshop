@@ -112,6 +112,26 @@ does not convert the host to a 64-bit process. [Windows requires matching
 process and DLL architectures](https://learn.microsoft.com/en-us/windows/win32/winprog64/running-32-bit-applications).
 This check establishes architecture only. It does not test any mod combination.
 
+### Identify the game port before choosing a plugin
+
+A release inventory on 31 December 2026 compared the Windows x64 downloads
+with each project's installation instructions. Read the assets and notes
+with `gh release view TAG --repo OWNER/REPO --json assets,body`. Record the
+executable source separately from the player's game data.
+
+| Windows download | Required data |
+| --- | --- |
+| [Hezkore re3 and reVC nightly](https://github.com/Hezkore/hez-gta-re3/releases/tag/nightly-2026-12-31) | Classic PC III or Vice City respectively |
+| [Polarrrris reSA test 1](https://github.com/Polarrrris/reSA/releases/tag/v1.0-test1) | PC 1.0 or US PS2 SLUS-20946 version 3.00 |
+| [Polarrrris reLCS test 4](https://github.com/Polarrrris/reLCS/releases/tag/v1.0-test4) | US PS2 SLUS-21423 disc image |
+| [Polarrrris reVCS test 3](https://github.com/Polarrrris/reVCS/releases/tag/v1.0-test3) | US PS2 SLUS-21590 disc image |
+
+The [Hezkore modding notes](https://github.com/Hezkore/hez-gta-re3/blob/1b638719461118f635023efdf2b403c20d545d84/README.md#modding)
+explicitly exclude code-changing DLL and ASI mods. A port accepting the
+same game data as a classic PC release says nothing about plugin support.
+The inventory checked metadata and instructions only. No compatibility
+test was performed on these packages.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
