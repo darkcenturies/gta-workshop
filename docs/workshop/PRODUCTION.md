@@ -279,6 +279,32 @@ text and let an arriving regular message take priority. Suppressing a
 radio label must leave station selection and audio intact. Verify vehicle,
 district and radio overlays separately during capture.
 
+### Verify a weapon through a complete reload
+
+On GTA III PC with a Vice City partial animation, record the last round,
+the whole reload and the next shot while holding fire. Keep the camera and
+rig fixed. Align the views by the ammunition change and clip time. Check
+the active clip weights as well as head height and the firing wrist's
+position along the player's forward axis. A correct clip name can still
+produce an inverted torso.
+
+In a Windows x64 test on a [re3-derived engine](https://github.com/darkcenturies/race-n-chase/commit/7f58ebd190f3a8254431c32dbc5d747ef3c61e3f),
+the reload started at the upper spine. The lower spine had no keys. Using
+the target bind parent during conversion left a half turn in the first
+animated bone. Expressing it relative to the converted source parent
+kept the lower spine available for movement. Check the rotation convention
+at the file boundary before applying a correction to existing clips.
+The corrected standing reload stayed upright through the next shot on
+DXVK. This check covers one rig and camera. Native D3D9 failed at startup.
+
+Switch to a second weapon without restarting. Compare the reticle against
+the aim point, inspect each icon at native size, and confirm the icon
+changes even when both weapons inherit a HUD slot. For a sustained burst
+compare the muzzle against the transformed barrel tip and the first
+casing against the receiver. Count live particles separately from shots
+because several particles can persist across frames. Gameplay captures,
+animation files and model data stay with their owners.
+
 ## Visual comparisons
 
 | Question | View | Common misleading result |
