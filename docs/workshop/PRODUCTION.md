@@ -442,6 +442,14 @@ matched one classic PC installation. Count distinct files separately
 from checks and keep every required digest comparison. One matching
 installation cannot establish compatibility with every edition.
 
+When a player reports a blank interval, ask which window they last saw.
+In [the 1.1 updater](https://github.com/darkcenturies/race-n-chase/blob/51cc9297df2315000ca3689764db2cd41a9ecb6e/updater/Program.cs),
+**Open game folder** opens Explorer. The player starts the game separately.
+The [first launch](https://github.com/darkcenturies/race-n-chase/blob/51cc9297df2315000ca3689764db2cd41a9ecb6e/mods/open_beta/FirstLaunch.cs#L545-L578)
+checks the selected source before showing the game window and its progress
+bar. Record folder confirmation, first visible progress and arrival at the
+menu or mission separately. This source review establishes the order only.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
