@@ -448,3 +448,23 @@ verification record while leaving the originals intact. A failure to
 read that record should point to the cache, without repeatedly asking
 the player to select a different copy of the game. Exercise cancellation
 and verify that a failed choice never replaces the saved location.
+
+### Check compatibility with a different source file
+
+[FulGer's Beta III 0.3.0 installer](https://github.com/FulGerNet/III-beta/blob/v0.3.0/docs/installer.md)
+checks the rebuilt resource even when the input file differs. For
+[recipes that copy fixed byte ranges](https://github.com/darkcenturies/race-n-chase/commit/eb6f3a73091324c6cd6562229079c93f17ef5f80),
+one way to detect a bad input before writing anything is to hash the
+copied bytes in recipe order. Include overlapping reads and repeated
+uses across outputs. Bind the cached result to the recipe and source
+identity. Keep this result separate from proof of full-file identity.
+Still verify the size and digest of each finished resource.
+
+In a Windows x64 setup test, one changed byte outside the copied ranges
+was accepted for each of 15 inputs. A changed byte inside a required
+range failed for each. All 20 affected outputs rebuilt from the baseline.
+Two menu dictionaries of 7,884,200 and 10,244,648 bytes supplied the
+same 12 reads and produced the same output. The test covered one
+retail edition and one alternate asset. The mission script, main archive and
+its index retained full verification because the engine uses them beyond
+the reconstruction step.
