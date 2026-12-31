@@ -292,6 +292,34 @@ the captures before using a run. Traffic and streaming still vary between
 starts. The local adapter, game inputs, timing logs and pictures are
 withheld. No general speed claim follows from this short scene.
 
+### Distinguish scene reuse from command buffer reuse
+
+The same revisions and test system also exercised two different forms of
+replay on 31 December. See the [ModernCore command list implementation](https://github.com/xKumorio/ModernCore/blob/dde5b16c65afe32cf5d38db506eb3717e546a344/src/gfx/d3d11_replay_cl.cpp)
+and the Vulkan rules for [rendering flags](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderingInfo.html)
+and [secondary commands](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdExecuteCommands.html).
+
+1. Count rigid draws that skip game-side material setup separately from
+   draws in previously recorded GPU command buffers. A high count for
+   either can coexist with little or no gain in submitted frames.
+2. Keep the current view, fog plane, lighting, transforms and bone palettes
+   live. A camera move can change which submeshes a visibility check rejects.
+   Validate material and geometry lifetimes through the last queued use.
+3. For indirect draws, compare the effective pipeline, dynamic state,
+   attachment formats, argument ranges and resource bindings. Refill the
+   current frame's arguments and poses even on a hit. Fence the slot before
+   reusing its buffers. Check feature support before mixing inline and
+   secondary commands in one rendering pass.
+4. Time the scene on the GPU and report the scope of both timestamps.
+   Compare against the total frame budget. CPU time spent presenting or
+   waiting on a slot can overlap GPU work. Adding those intervals to the
+   GPU time double counts work. Check motion, transparency and the HUD in
+   the captures, and compare the same executable with reuse disabled.
+
+The check covered a short outdoor walk and traffic on a single GPU.
+No evidence of parity across renderers, long sessions or multiplayer is
+implied. Private code, game data and captures stay outside this library.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
