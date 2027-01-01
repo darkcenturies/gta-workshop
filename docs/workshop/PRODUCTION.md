@@ -704,6 +704,20 @@ silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
 
+### Keep a gameplay edit locked during a music change
+
+Copy the video stream when replacing a score. Compare encoded video
+hashes and check presentation times separately. An offline 30 fps test
+kept all 1,200 frames and the same H.264 stream hash. Check the first
+downbeat, the last title hit and the end of the decoded audio together.
+
+For a reusable loop, count whole bars from the downbeat. Crossfade the
+end into the pickup immediately preceding the start. This keeps the
+downbeat intact and the period exact. In a 96 BPM test, twelve bars of
+4/4 took 1,440,000 samples per channel at 48 kHz. Decode several repeats
+and listen across the boundary. A small sample jump alone cannot rule
+out a doubled drum hit. In-game transitions require a separate check.
+
 ### Replace one sound without changing its neighbours
 
 Compare a bank index and decoded payloads before and after the edit.
