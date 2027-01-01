@@ -166,6 +166,37 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Compare what the player can decide
+
+For a GTA III PC adaptation, write down the employer's problem, the first
+decision after control returns, the condition that proves success and the
+consequence the player can see. Check the original controller as well as
+the mission section. A title, three locations and a passing route test
+can all match while the original choice of target has disappeared.
+
+With a permitted PC script and a matching opcode schema, follow the
+[SCM inspection instructions](../VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-scripts).
+Group commands by vehicle or object handle. Check when each target becomes
+active, what changes its behaviour and which others are still available.
+In a GTA III PC sample, the laundry mission created three vans with separate
+drivers and blips before checking their destruction. A single van created
+at each successive destination would force an order. Test the last target
+first and try ignoring the suggested equipment.
+
+For an interaction, trace the condition behind the instruction. In the
+payphone run, the script checked the player lifting the receiver and
+paused the countdown during calls. Arriving within a radius would let a
+driver pass the same test without answering. Try driving through, stopping
+in the car, answering and walking away. Check the timer in each case.
+
+This offline check used Python 3.11.8 and the Workshop reader at
+`c9ce9e0` via `valkyrie_scripts.inspect` with a supplied GTA III schema.
+The main section and 80 mission sections decoded with branch checks.
+A second reader using the same schema agreed on 79,047 offsets, command
+names and argument lists. This tests reader agreement, not the schema
+independently. No player ran. Script bytes, extracted text, private
+implementation details and decoded listings remain with their owners.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
