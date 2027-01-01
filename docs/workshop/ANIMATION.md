@@ -147,6 +147,30 @@ continuing through silence. Test the final audio against the picture and
 inspect the last speaking pose as control returns. Mark sound unverified
 if the take is silent. Follow [sound production](PRODUCTION.md#sound-production).
 
+**Rigid faces in GTA III PC.** Before animating a painted gaze, compare
+both eyes at rest. In a Windows x64 study, the second material included
+the eyebrow and cheek. Moving the pupils alone left the brows uneven.
+Read the native draw groups and trace each corner, lid and brow to its
+texture coordinates. Check that a lateral glance moves both pupils in the
+same screen direction. Mirrored coordinates need opposite sampling offsets.
+Keep a straight-ahead hold and inspect the transition through a blink.
+
+For a reproducible check, use a permitted head with a separate eye material.
+Compare the original and a mirrored eye patch at the same camera pitch.
+Inspect the seam at the temple and nose in a three-quarter view. Repeat
+with a silent listener and after changing speakers. For the jaw, measure
+the opening on the *posed* triangles. In one offline test a wide vowel
+measured about 22 mm vertically because the jaw stretched an already open
+contour. Reducing the contour and hinge travel brought the same sample to
+13 mm. Those measurements belong to this mesh and framing.
+
+The study used the [mesh reader](../../tooling/source/workshop/production/character_mesh.py)
+at Workshop revision `ef7a998` with Python 3.11 and compiled the two
+rendering units with MSVC 14.51. Offline checks covered four mesh variants
+and a silent 345-frame portrait comparison. The game renderer, audio sync
+and switching live assets still need a player test. Game inputs, renders
+and private runtime code stay with their owners.
+
 ### 7. Make the edit support the action
 
 Establish the line between the actors and their left/right relationship.
