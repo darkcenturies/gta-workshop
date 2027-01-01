@@ -341,7 +341,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W Р В Р вЂ Р Р†РІР‚С™Р’В¬Р Р†Р вЂљРІвЂћСћ 1 Р В Р вЂ Р Р†РІР‚С™Р’В¬Р Р†Р вЂљРІвЂћСћ x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W Р В Р’В Р В РІР‚В Р В Р вЂ Р Р†Р вЂљРЎв„ўР вЂ™Р’В¬Р В Р вЂ Р В РІР‚С™Р Р†РІР‚С›РЎС› 1 Р В Р’В Р В РІР‚В Р В Р вЂ Р Р†Р вЂљРЎв„ўР вЂ™Р’В¬Р В Р вЂ Р В РІР‚С™Р Р†РІР‚С›РЎС› x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
@@ -597,6 +597,11 @@ Trace each profile through its build scripts, patch overlays and generators.
 Use one reviewed framework revision across those paths. Retire superseded
 exporters and generated copies when the last caller moves. Keep format and
 save compatibility checks independent of content defaults.
+
+Keep native permissions in the host's trusted catalog. Match a package's
+declared operation, provider, scope and supported engine before mounting it.
+Generate shortcut targets from the same registration data. A loose add-on
+must never be able to grant itself a native permission.
 
 For content that changes independently of a player, run the same binary
 with two different mod files. Include an absent file and a disabled provider.
