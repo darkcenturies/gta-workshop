@@ -182,6 +182,24 @@ need a vertex at the neighbouring lamp to preserve the light gradient.
 long vehicle. Inspect the landing at night. A preview water surface does not
 establish swimming, buoyancy or changes to the water map.
 
+**Trace a sharp line across shallow water.** In a modified GTA III PC
+scene at Torrington, a 1280 × 720 DXVK 3.1.1 camera capture showed an
+abrupt colour change across a decorative channel. Compare adjacent rows
+in the original frame and project the pixel centres onto the surface.
+Two sample pairs on opposite sides of the line landed inside one
+triangle at Z 15.04, with one continuous floor triangle at Z 14.86.
+All six 32 m water grid cells along this channel were dry. The station
+mesh supplied the ripples independently of the river.
+
+Check the material groups in the exported mesh as well as the order in
+the authoring tool. Here the translucent surface preceded the opaque
+lining in the exported groups. In two captures from different angles
+the first dark row moved from 526 to 622. Both were within one pixel
+of the projected lower edge of the horizon fog. That points to background
+blending. Confirm the cause with a controlled render that draws the
+lining first. The geometry check alone cannot establish the renderer's
+draw order.
+
 ## Liberty Campus
 
 **Separate a real opening from a hole.** Keep the subway visible as context

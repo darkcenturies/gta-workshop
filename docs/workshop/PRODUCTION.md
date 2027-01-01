@@ -341,7 +341,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W − 1 − x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W Р В Р’В Р В РІР‚В Р В Р вЂ Р Р†Р вЂљРЎв„ўР вЂ™Р’В¬Р В Р вЂ Р В РІР‚С™Р Р†РІР‚С›РЎС› 1 Р В Р’В Р В РІР‚В Р В Р вЂ Р Р†Р вЂљРЎв„ўР вЂ™Р’В¬Р В Р вЂ Р В РІР‚С™Р Р†РІР‚С›РЎС› x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
@@ -424,3 +424,241 @@ the default even when the menu showed it enabled. Verify module loading,
 the shortcut and the gameplay action independently. When switching to a
 single launcher, check the normal shortcut with the feature both ways
 before retiring a secondary entry point.
+
+### Diagnose a rejected original game folder
+
+Record which program asked for a folder. An updater needs a verified mod
+installation or an empty destination for a fresh install. A first-launch
+importer needs the directory above the original game's data and models.
+An empty directory inside the original game can pass an emptiness test
+and still fail the importer's separation rule. Check the destination
+before downloading and again before moving files into place.
+
+For the [Windows x64 1.1 release](https://github.com/darkcenturies/race-n-chase/releases/tag/open-beta-win64-1.1),
+the ZIP's `engine/recipes.gz` listed 19 original inputs. On a
+case-insensitive Windows volume, two spellings of `data/particle.cfg`
+identified the same file with the same required digest. All 19 checks
+matched one classic PC installation. Count distinct files separately
+from checks and keep every required digest comparison. One matching
+installation cannot establish compatibility with every edition.
+
+When a player reports a blank interval, ask which window they last saw.
+In [the 1.1 updater](https://github.com/darkcenturies/race-n-chase/blob/51cc9297df2315000ca3689764db2cd41a9ecb6e/updater/Program.cs),
+**Open game folder** opens Explorer. The player starts the game separately.
+The [first launch](https://github.com/darkcenturies/race-n-chase/blob/51cc9297df2315000ca3689764db2cd41a9ecb6e/mods/open_beta/FirstLaunch.cs#L545-L578)
+checks the selected source before showing the game window and its progress
+bar. Record folder confirmation, first visible progress and arrival at the
+menu or mission separately. This source review establishes the order only.
+
+For earlier feedback, resolve the profile and check the renderer first.
+Show the game window before validating the selected folder. Keep the
+folder dialog and repaint loop on the window thread while a worker reads
+the archives. Count completed files, then advance to the next step only
+after verifying the rebuilt content. Test a rejected choice, a retry, a
+returning player and cancellation before releasing the installation lock.
+Keep preparation without a window separate from hidden verification.
+
+Check the exported progress image with a viewer that respects transparency.
+In an offscreen Windows capture, GDI drew the icon, progress bar and label
+correctly, but left the high byte of many pixels at zero. An RGBA export
+hid the entire bar and label. Export the captured frame as RGB or mark
+every pixel opaque after drawing on the solid background. Keep the source
+icon's transparency intact.
+
+On an unswitched Windows desktop, a window DC copied with BitBlt returned
+pixels from the active desktop even after the game window's process and
+desktop were verified. Avoid screen copies. For the GDI startup screen,
+use PrintWindow with the verified game window and a private memory DC.
+For rendered gameplay, use the player's own frame capture. Check the first
+frame before collecting a sequence.
+
+When renaming a Windows player, test the old updater's handoff first.
+Verify one recognized player per inventory. Check for an unrelated file
+at the new destination and test an interruption after moving the old
+player. Verify both portable shortcuts and copies that Windows resolved
+to absolute paths. Check the target, launch arguments and icon index
+independently. For [CLEO Redux 1.6.0](https://github.com/cleolibrary/CLEO-Redux/blob/1.6.0/docs/en/embedding.md#manifest),
+the host manifest can retain the original game identity across a rename.
+Check the script log after launch as a separate test.
+
+For a Windows GTA III mod update, check the selected files as well as
+the ZIP. In a map comparison, the same ten building models shipped in
+both versions. The game used four models from the intended building
+pack, four from a district pack and two from a lighting pack. Compare
+the active hard links or file hashes against every provider. Check
+individual collision records and textures in merged files separately.
+In an isolated profile, raising the building pack above both competing
+packs selected all ten models, four collision records and four textures.
+Use matching near and distant cameras to confirm the result. A fresh
+profile can differ from an upgrade that retained its old priorities.
+Test a missing priority and explicit user choices, including zero.
+
+Count the controls the player actually sees. In a GTA III Windows x64
+test under DXVK 3.1.1, the archive had 56 top-level mod folders. Three
+fresh launches produced 54 switches in each of two linked profiles and
+110 in a clean profile. Compare the generated catalogues by switch ID,
+label and enabled state. One existing installation added three loose
+folders and retained every bundled setting. Count one row per switch
+and exclude the separate records for priorities and dependencies.
+
+Keep category navigation independent of priority editing. If three
+components use priorities 100, 99 and 85, writing the displayed group
+default to every component changes which of them wins. Test a mixed
+selection through an off/on cycle, a restart and an upgrade. Check the
+selected file hashes after each step.
+
+Compare menu labels separately from IDs and folder names. In the
+Windows x64 test above, the 54-entry and 110-entry catalogues shared
+40 IDs. One ID had different labels across profiles, and one label
+belonged to two IDs. Joining by label would lose a setting. Check
+the files each entry supplies before grouping it. One generated
+vehicle ID supplied models and textures for two gang members.
+Keep existing IDs when changing display names and verify that each
+profile retains its selections.
+
+When retiring a loose add-on, close the player and compare file hashes
+before removing anything. Two different GTA III mission scripts in a
+Windows x64 installation were both 1,332 bytes. Only one belonged to
+the add-on. Check the original folder, the loader's mirror and the
+selected script in each profile. Remove verified add-on files before
+clearing their receipt entries. Compare each remaining setting and
+script with its previous value. This offline check cannot establish
+mission playback.
+
+A separate mod folder can also contain a fix already shipped inside a
+district. In one comparison both the model and its individual collision
+record matched the release. Another model differed, but applying the
+committed authoring operation to the released mesh reproduced the loose
+file byte for byte. Verify the generated output against the archive
+before deciding whether the fix still needs to ship.
+
+Exercise grouped menus with the original catalogue order intact. Keep
+the full index for settings consumers and pass only the filtered count
+to the search function. Move Back after the last visible row each time
+the group changes. In a Windows x64 navigation harness, two 54-switch
+catalogues each exposed eight groups and two independent entries. A
+fixture with 30 added folders put those choices in one scrollable list.
+Test a long list followed by a short one, then an independent entry
+and a return to the same selection. Check a clean profile separately.
+The harness used recorded catalogues and simulated frontend callbacks.
+It did not test controller input or in-game drawing.
+
+When checking a changed map, compare pickup positions and stunt triggers
+with the original script. Then check the placed collision and visible
+meshes separately. A shop floor can disappear while the pickup remains
+at its old height. Sample standing room throughout the pickup radius
+and check moving bridges at both limits. For jumps, sample the approach,
+takeoff and landing across the width of the route. Compare the ramp lip
+with the bottom of the trigger. In one offline comparison all 100 pickup
+positions and 20 jump definitions matched, yet two pickups lacked nearby
+support and one ramp had become flat road. Confirm access in play by
+checking the counters after each pickup or landing.
+
+Check a relocation against a previous save. On classic PC III, existing
+pickups carry their own coordinates. Moving the creation point alone
+misses those records. In a read-only test of 100 saved packages, vary
+the collected state of three affected entries across all eight combinations.
+Run the update twice and compare every record. Only active targets should
+move, once each. Keep the jump ID and award logic intact when moving a
+stunt. Check the zone gate, takeoff, airborne checkpoint and camera sight
+line together. Follow up with a drive and a save reload in play.
+
+Reload the same earlier save for each independent trial. Capture the
+approach and the HUD confirmation, then compare the counter before and
+after. On Windows x64 with DXVK, three pickup trials and two stunt trials
+each advanced the relevant counter once. Automated positioning and a
+controlled approach speed test registration. Check street access and
+landing quality separately. Record failed approaches too, since an
+airborne car can miss the checkpoint.
+
+Trace each suspected engine constant through the staging manifest, compiler
+inputs and actual plugin target. A duplicate include can be unused while a
+second copy is the live mod. Check every consumer of shared arrays before
+changing them to runtime lists. Resize any parallel renderer caches from the
+validated list, then exercise zero entries, one entry and the full set.
+Verify a higher-priority custom mesh separately from a stock model with the
+same name.
+
+Follow each default through first launch, settings recovery and live reload.
+Check the launcher's staged files against the paths the runtime actually opens.
+For radio, trace the duration probe separately from playback and dial artwork.
+The pack selects the recording and artwork. The player validates stream slots
+and preserves station numbers in saves. For live changes, let data select a
+known operation and keep its writable destinations bounded in code.
+
+For a grouped menu, separate display order from membership. Use the same
+variant pairs when the menu unchecks an alternative and when the launcher
+writes the selection. Preserve the selected subset when a group is paused.
+Include a mixed selection and a custom override in the review. For outfits
+and weapons, distinguish saved keys and slot numbers from display names,
+model paths and animation choices. Keep the former stable across renames.
+
+Trace each profile through its build scripts, patch overlays and generators.
+Use one reviewed framework revision across those paths. Retire superseded
+exporters and generated copies when the last caller moves. Keep format and
+save compatibility checks independent of content defaults.
+
+Keep native permissions in the host's trusted catalog. Match a package's
+declared operation, provider, scope and supported engine before mounting it.
+Generate shortcut targets from the same registration data. A loose add-on
+must never be able to grant itself a native permission.
+
+For setup screens shown before profile selection, read the installed
+presentation table directly from the trusted application directory.
+Keep the progress step numbers in the callback contract and store the
+labels and font choice in the table. A missing label should leave setup
+usable. Direct launches need an explicit data location too. Keep their
+defaults separate so a managed launch with no selected components cannot
+accidentally enable the standalone pack.
+
+A profile can choose a supported layout without defining what counts as a
+trusted original. Keep sizes used for discovery separate from independent
+validation of file contents. When a script switch is queued, apply gameplay
+rules to the running script until the new virtual machine is active.
+
+For content that changes independently of a player, run the same binary
+with two different mod files. Include an absent file and a disabled provider.
+Launch a second profile with the first profile's environment inherited and
+check that no stale file is selected. Compare the updater's requested byte
+ranges against the data changes and verify the installed executable stayed
+identical. A native reader test alone cannot verify the launcher or updater.
+
+For saved pickups, let one rule list every previously shipped destination.
+Reject ambiguous positions before applying any rows. Use a fresh verified
+script for each change of stunt routes. Keep byte offsets in the game format
+adapter and accept only typed positions and dimensions from the map.
+
+Test a missing file, a changed file, a read lock and a linked folder
+separately. Report the relative filename and the cause. Then lock the
+verification record while leaving the originals intact. A failure to
+read that record should point to the cache, without repeatedly asking
+the player to select a different copy of the game. Exercise cancellation
+and verify that a failed choice never replaces the saved location.
+
+### Check compatibility with a different source file
+
+[FulGer's Beta III 0.3.0 installer](https://github.com/FulGerNet/III-beta/blob/v0.3.0/docs/installer.md)
+checks the rebuilt resource even when the input file differs. An exact
+source digest can save a trial rebuild. For other inputs, verify the
+expected size and SHA-256 of every dependent output before promotion.
+Bind cached results to the recipe, active source and archive mapping.
+An output match proves nothing about unrelated source bytes.
+
+An absolute IMG offset can point into an unrelated model after repacking.
+At package creation, resolve the source span against the original DIR.
+Record the **source member** and the offset within it. A texture can come
+from a dictionary with a different name from the target. At installation,
+check the selected index against its archive, resolve each name and
+require the entire read to fit the member. Cover loose model restorations
+as well as the main patch list. Test a mismatched archive and index even
+after a successful run with the same output cache.
+
+In a [Windows x64 setup check](https://github.com/darkcenturies/race-n-chase/commit/cf9b074449e97189b2fa6030c41c6bbcd2bb0e4e),
+2,107 recipe reads mapped to 171 named members. Another 45 loose reads
+mapped to 44 members. A controlled fixture shifted all sectors, reversed
+the index records, substituted a larger compatible menu dictionary and
+appended padding to the other inputs. All 18 original files differed.
+The 144 tested outputs matched on initial preparation, warm reuse and
+switching back to the baseline. Separate negative tests rejected altered
+required bytes and a stale index. This offline check excluded radio
+decoding and gameplay and covered one retail edition.
