@@ -407,6 +407,23 @@ distribution separately. Return the reusable result and limits to the
 
 ### Verify selection and rollback
 
+When comparing two GTA III PC mod lists, resolve each shortcut to the
+profile it reads. Two shortcuts can share the same selection and still
+start different missions. Expand grouped menu rows into component IDs,
+then apply saved choices and priorities. Count components and menu rows
+separately. A group can be on with one member paused.
+
+Check the selected variant inside each enabled component. In a read-only
+Windows comparison, an optional weather table matched another preset
+byte for byte while the saved palette still chose the default table.
+To repeat the check with local inputs, compare both candidate files with
+`Get-FileHash -Algorithm SHA256`, then compare the mounted table with
+each candidate and inspect the saved variant. If a module reads its own
+table, trace that selector too. This establishes file identity and the
+configured choice. Confirm the rendered result at the same hour and
+weather after a restart. No gameplay comparison was made in this audit.
+The private profiles and game files stay with their owners.
+
 Reconcile selected, optional and excluded entries before building a
 profile. Read a shared dependency once for a paired comparison, then
 evaluate each target's selection independently. Reject a changed identity,
