@@ -243,6 +243,31 @@ available during the scan. Use a disposable user directory for each run.
 Check an opt-in observer with the same binary across inputs and verify that
 omitting the selection leaves the original files alone.
 
+### Separate scene reuse from draw-call reduction
+
+On Windows x64 with local III, Vice City, San Andreas and converted Liberty
+City Stories data, keeping a visible-slot plan allowed a later view to reuse
+road and world ranges without keeping pointers to old game objects. Compare
+the classification and length of each block, include a partial final block,
+and test an unchanged pattern with replaced entities. Keep the original
+ordering for both passes. Exclude geometry that moves during pre-render from
+static visibility rejection. Projected bounds alone can disagree with the
+active level of detail.
+
+Count retained ranges, combined descriptor writes, actual geometry draws
+and replayed GPU command buffers independently. Joining adjacent descriptor
+sets in Vulkan reduces binding work. Leave gaps intact and keep the dynamic
+offsets with their uniform set. A retained CPU range does not establish GPU
+replay.
+
+In a local 1920 × 1080 test, timed input sometimes reached controller setup
+instead of the opening objective. The menu produced valid presentation
+timestamps. Inspect the first capture after the timing window, verify the
+objective, match the final swapchain mode and reject a switch during the
+sample. Exclude the readback and its wait. Never bridge two successful
+presentations across a failed one. Repeat in reverse order when background
+load or changing traffic could explain a difference.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
