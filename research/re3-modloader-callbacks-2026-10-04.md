@@ -414,6 +414,15 @@ before reporting gameplay. Keep the module path independent of the selected
 data directory and test reading the original data without running its
 bundled executable.
 
+For [reVCS v1.0](https://github.com/Polarrrris/reVCS/tree/v1.0), the tested
+US PS2 layout has SYSTEM.CNF pointing to SLUS_215.90 and MAIN.SCM at the
+disc root. A Windows x64 check reached the first bike objective twice on
+native Vulkan. When a launcher starts a separate player, follow the child
+process, verify its executable path and check that its window stays on the
+isolated desktop. Capture a gameplay frame from that player and check both
+processes at exit. A picture from the child cannot establish that it receives
+the launcher's in-process plugin callbacks.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
