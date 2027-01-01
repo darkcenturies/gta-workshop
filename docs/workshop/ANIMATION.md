@@ -147,6 +147,50 @@ continuing through silence. Test the final audio against the picture and
 inspect the last speaking pose as control returns. Mark sound unverified
 if the take is silent. Follow [sound production](PRODUCTION.md#sound-production).
 
+**Rigid faces in GTA III PC.** Before animating a painted gaze, compare
+both eyes at rest. In a Windows x64 study, the second material included
+the eyebrow and cheek. Moving the pupils alone left the brows uneven.
+Read the native draw groups and trace each corner, lid and brow to its
+texture coordinates. Check that a lateral glance moves both pupils in the
+same screen direction. Mirrored coordinates need opposite sampling offsets.
+Keep a straight-ahead hold and inspect the transition through a blink.
+
+For a reproducible check, use a permitted head with a separate eye material.
+Compare the original and a mirrored eye patch at the same camera pitch.
+Inspect the seam at the temple and nose in a three-quarter view. Repeat
+with a silent listener and after changing speakers. For the jaw, measure
+the opening on the *posed* triangles. In one offline test a wide vowel
+measured about 22 mm vertically because the jaw stretched an already open
+contour. Reducing the contour and hinge travel brought the same sample to
+13 mm. Those measurements belong to this mesh and framing.
+
+The study used the [mesh reader](../../tooling/source/workshop/production/character_mesh.py)
+at Workshop revision `ef7a998` with Python 3.11 and compiled the two
+rendering units with MSVC 14.51. Offline checks covered four mesh variants
+and a silent 345-frame portrait comparison. The game renderer, audio sync
+and switching live assets still need a player test. Game inputs, renders
+and private runtime code stay with their owners.
+
+**Testing blinks and turns across a cast.** In a second offline GTA III
+PC check, 23 additional exposed heads had two kinds of artwork. Some
+had eyes painted on the face. Others sampled a separate tile near the
+edge of a larger image. Inspect the original texture dictionary as well
+as the reader's output. Two native names retained capitals that the
+reader had folded to lowercase. Match the dimensions too. For texture
+coordinates outside the unit square, preserve the original wrapping
+mode when sampling the closed lids. Check both materials on a split
+face and restore them before drawing another instance.
+
+Compare rest, blink and vowel at one fixed angle. Then draw two actors
+with staggered blinks and swap the speaker. Only the active jaw should
+move. Aim from the evaluated head direction toward the other head
+pivot. Adding a full turn to an already rotated neck overshoots the
+listener. Test a height difference, a change of listener and a pose
+that already faces the target. An eight-second, 30 fps offline pair
+test used the native pose calculations and a separate mesh renderer.
+These checks cover the sampled geometry and timing. Live camera,
+streaming and renderer behaviour still need in-game verification.
+
 ### 7. Make the edit support the action
 
 Establish the line between the actors and their left/right relationship.
