@@ -130,10 +130,26 @@ enters the world. Reserve enough vehicle slots first. Keep each vehicle
 handle, colour, wheels and damage through the whole transfer. Secure its
 transform relative to the carrier and keep its location in the world
 index current. Give one system at a time control over wheel movement and
-collision. On a guided ramp, sample height at both axles and rotate the
-wheels according to distance travelled. Return control to road physics
-only after both axles clear the rails. When reloading, check alignment,
-headroom and a clear path before engaging the guides.
+collision. For ordinary driving, let the game's suspension trace
+against ramp and deck triangles. Match the hinge in both render and
+collision poses. Include the extended rail ends in the broad phase.
+Keep the parked collision model per vehicle, with a stable lifetime
+for cached triangle planes. Remove the occupied bay's proxy when the
+actual vehicle starts handling contact.
+
+Test leaving the cab and walking to a door. A vehicle excluded from
+collision queries can also disappear from the normal door search.
+If the deck above blocks a headroom check, isolate that one supporting
+vehicle for the duration of the check. Retain tests for nearby traffic
+and scenery. Use normal entry animations and release the load only
+after the driver sits down.
+
+Mark the active door outside the deck silhouette. For parking, put
+targets on both rails at the front axle stop. Check lateral error,
+heading, height, distance and speed before showing a ready colour.
+Test an overshoot, steering on the ramp, reversing and a failed lock.
+Check the colour in motion. A cached marker may retain its first colour
+when submitted again with the same identifier.
 
 Test the actual controls under the normal camera. Also film one complete
 release, return and lock cycle from the side. Check for sudden changes
