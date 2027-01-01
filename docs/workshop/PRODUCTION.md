@@ -90,6 +90,28 @@ pivot, outlet and spray direction at rest, both yaw limits and combined
 yaw and elevation. Inspect cab and rear clearance from above. Verify
 the spray in motion even when the hierarchy looks correct on reimport.
 
+### Verify a rear door and an articulated turn
+
+In a GTA III PC vehicle review, the two front door names hid a rear
+entry. The intact mesh on one side had a single tiny triangle. The
+other had 24 triangles across a bent panel at the back. A diagonal lower
+edge in a still looked like a step. Both halves belonged to one moving
+part. This was an offline geometry check, with no native playback.
+
+To repeat with a permitted DFF, follow each intact atomic to its parent,
+compose the frame transforms and compare the mesh bounds and hinge with
+the rear axle. Check which edge stays still across the opening. The
+pivot locates the hinge, but playback establishes its axis and angle.
+Time the reach, opening, foot clearance, closure and exit separately.
+Check the other detail levels and the damaged mesh before changing them.
+
+For a tractor and trailer, track the cab and tank headings against the
+same road markings through turn-in, peak bend and recovery. Check that
+the hitch points stay together and that the rear wheels take the inner
+path. A chase camera can hide or exaggerate the angle. A similar turn
+alone cannot identify a physics implementation or prove a direct port.
+Keep animation, geometry and towing provenance separate.
+
 ## Character continuity
 
 List playable, pedestrian, cutscene, head, wardrobe and portrait slots.
