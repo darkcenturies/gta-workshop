@@ -166,6 +166,28 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Audit a campaign with branching jobs
+
+Use stable mission IDs to join the job table, unlock rules, saved flags
+and game traces. Label each run with its build, starting save, renderer
+and any assistance. Preserve retries. Compare the required IDs with the
+distinct IDs that actually earned a pass. Then check one uninterrupted
+run for prerequisites, rewards and the final handoff. A jump to the last
+mission can show an ending while leaving a required earlier job untested.
+
+In a GTA III PC review, the simulated controller reached the ending.
+Grouping the retained assisted traces by mission ID exposed two gaps
+in pass coverage. Both jobs had recorded dialogue and a retry. Test the
+last objective before each retry with ordinary controls, then repeat after
+a save and reload. A failed automated attempt alone cannot establish
+a player blocker. The build, scripts and recordings remain private.
+
+Keep a second list for fidelity. For each dated source passage, record
+what the player must do, what changes in the world and what the camera
+shows. Check all three against the same revision. An objective can award
+the right payment while substituting a generic effect for a bespoke action.
+Keep mutually exclusive draft outcomes separate when counting omissions.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
