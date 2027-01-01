@@ -571,6 +571,18 @@ controlled approach speed test registration. Check street access and
 landing quality separately. Record failed approaches too, since an
 airborne car can miss the checkpoint.
 
+For content that changes independently of a player, run the same binary
+with two different mod files. Include an absent file and a disabled provider.
+Launch a second profile with the first profile's environment inherited and
+check that no stale file is selected. Compare the updater's requested byte
+ranges against the data changes and verify the installed executable stayed
+identical. A native reader test alone cannot verify the launcher or updater.
+
+For saved pickups, let one rule list every previously shipped destination.
+Reject ambiguous positions before applying any rows. Use a fresh verified
+script for each change of stunt routes. Keep byte offsets in the game format
+adapter and accept only typed positions and dimensions from the map.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
