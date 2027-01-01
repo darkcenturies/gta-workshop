@@ -272,6 +272,26 @@ money values, punctuation and adjacent atlas cells. A coloured line along
 a black shadow can come from filtering a neighbouring icon. Test padded
 edges and the sampler footprint before changing the shadow colour.
 
+For specks under text, compare the setup renderer with the in-game font
+pass. They can sample different parts of the same cell. A Windows x64
+GTA III setup test used the Latin rows of a 1024 by 1024 indexed font
+with 64 by 80 cells. Rows 78 and 79 of several cells in the sixth row
+contained unrelated marks. The previous row still needed row 78 for a
+descender. Masking the overlap only on the affected row left the pen
+advance, baseline and line dimensions unchanged. In a paired GDI test
+at 720p scale, 39 pixels changed across eight labels, all at the lower
+edge. This result applies to that dictionary and renderer only.
+
+To repeat with a synthetic atlas, put an isolated mark at the bottom of
+one cell and a connected descender at the same height in another row.
+Render the same labels into two memory bitmaps using the same advances
+and scaling. Check the difference by line and column. For a selection
+screen, test a missing data root separately from a missing player. Keep
+both entries reachable by mouse and keyboard so the correct recovery
+message can be checked. An isolated Windows desktop test exercised
+these states before launching a renderer. It did not establish gameplay
+compatibility. Game art and player-specific fixtures stay local.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
@@ -341,7 +361,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W − 1 − x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W в€’ 1 в€’ x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
