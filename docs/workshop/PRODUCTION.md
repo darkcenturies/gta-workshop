@@ -166,6 +166,30 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Compare script startup across formats
+
+For PC III, Vice City, San Andreas and converted Liberty City Stories
+data, separate the file offset from the address inside the main script.
+Follow the forward jumps over headers, check each target against the main
+segment and record the first ordinary instruction. Inspect both the command
+and how its arguments are encoded. A shared command name can have a new
+number, or a label can acquire a type byte. Checking names alone misses both.
+
+An offline comparison of locally supplied files found the script name
+at command 0x03A4 in the three PC formats and 0x03A9 in the converted
+Stories sample. A fixed eight-byte label worked on the III and Vice City
+samples. San Andreas required the type byte before the label. These
+observations are specific to those inputs. Other editions need their own
+checks. Retail patch levels were not established.
+
+Test with a truncated label, an invalid jump, a loop and a nested call.
+Keep a bound on steps and stack depth. Record the first command that
+cannot be interpreted. For a mission launch, verify the requested index,
+mission byte range and return to the caller. A working directory lookup
+or a camera at the decoded start position establishes neither objective
+progress nor control handoff. Verify both during gameplay. The input
+files, private traces and implementation are withheld.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
