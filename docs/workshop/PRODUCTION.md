@@ -90,6 +90,97 @@ pivot, outlet and spray direction at rest, both yaw limits and combined
 yaw and elevation. Inspect cab and rear clearance from above. Verify
 the spray in motion even when the hierarchy looks correct on reimport.
 
+### Lengthen a loaded vehicle using its original geometry
+
+1. Draw a side elevation in body coordinates with wheel centres, track
+   ends, hinges, lamps and the fixed frame marked. Measure the actual
+   load envelopes and tyre positions. Separate usable carrying length
+   from the deployed loading ramp. Adding an axle cannot fill a gap
+   under a tyre. For comparison, a [production double-decker](https://clwtruckglobal.com/product/car-carriers/sitrak-4x2-5-6-car-double-deck-car-carrier-truck.html)
+   gives different lengths for the two decks. Capacity varies with the load.
+2. Lock the cab, seat, doors, front suspension and wheel radius. Choose
+   a straight repeat on each deck with matching end profiles. Split
+   triangles at the two planes, interpolate UVs on each cut edge, and
+   repeat the middle strip with its original winding and materials.
+   Translate the tail once by the added length. For example, three added
+   bays of 1.6 units on each deck extend the vehicle by 4.8 units.
+   Check the joins from below for open edges and doubled end faces.
+3. Move the axle group, arches, lamps and their attachment points by
+   the same amount. Preserve tandem spacing. Reuse complete upright
+   pairs for the extra span. Inspect their bases and heads at both
+   draw distances. Remove detached loading equipment from the travel
+   pose and its collision. Refit collision for rails, posts and cargo,
+   recompute bounds and check the target engine's primitive budget.
+4. Repeat the tread test in [the donor checks](#sort-a-donor-archive-before-fitting) on the exported asset. Measure bumper
+   gaps, roof clearance, overhang from the last axle and the swept path
+   on a tight turn. Record a side view, rear impact and normal driving
+   with the production camera. Label any scripted inspection separately.
+   A visually supported load says nothing about real axle weight limits.
+
+### Make a carrier operable
+
+Keep the lift and loading rails on independent frames at both draw
+distances. Check which children the target model loader collapses.
+Keep the rails visible while stowed. For each pose, rotate around the
+actual hinge and translate the inboard edge to the current track end.
+Check the joint in profile at rest, mid-travel and full travel.
+
+For playable cargo, create the full-size vehicles when the carrier
+enters the world. Reserve enough vehicle slots first. Keep each vehicle
+handle, colour, wheels and damage through the whole transfer. Secure its
+transform relative to the carrier and keep its location in the world
+index current. Give one system at a time control over wheel movement and
+collision. For ordinary driving, let the game's suspension trace
+against ramp and deck triangles. Match the hinge in both render and
+collision poses. Include the extended rail ends in the broad phase.
+Keep the parked collision model per vehicle, with a stable lifetime
+for cached triangle planes. Remove the occupied bay's proxy when the
+actual vehicle starts handling contact.
+
+When immobilising the carrier, clear residual move and turn friction
+as well as velocity. Check the wheel contact calculation. If it subtracts
+the supporting vehicle's speed at the contact point, even a small stale
+angular term can make a load slide sideways far from the cab. Film a
+hands-off pause before reversing. Compare the parked result with the
+same vehicle on a level road.
+
+Check the reference engine's moving-part logic, driver task and the
+mission script separately. A script can test relative position and
+speed and attach a load without implementing a general vehicle lock.
+An open-top entry animation can be selected by the handling animation
+group rather than the presence of a carrier.
+
+In a San Andreas PC-data test using reSA for Windows on Vulkan
+(1280 x 720, 30 fps), the Packer's short rear tracks stayed down while
+the upper bed pivoted. A Banshee driven onto the lower bed with the
+upper bed raised used its left door for exit and re-entry. The driver
+stood over the rear wheels between actions. This was an isolated runway
+test with scripted vehicle placement, approach speed, camera and lift.
+No load attachment command ran. In a separate pass, raising the bed
+with the car only partly on the rails tipped it back off. Check contact
+before lifting and distinguish a successful park from a secured load.
+
+Test leaving the cab and walking to a door. A vehicle excluded from
+collision queries can also disappear from the normal door search.
+If the deck above blocks a headroom check, isolate that one supporting
+vehicle for the duration of the check. Retain tests for nearby traffic
+and scenery. Use normal entry animations and release the load only
+after the driver sits down.
+
+Mark the active door outside the deck silhouette. For parking, put
+targets on both rails at the front axle stop. Check lateral error,
+heading, height, distance and speed before showing a ready colour.
+Test an overshoot, steering on the ramp, reversing and a failed lock.
+Check the colour in motion. A cached marker may retain its first colour
+when submitted again with the same identifier.
+
+Test the actual controls under the normal camera. Also film one complete
+release, return and lock cycle from the side. Check for sudden changes
+in size, paint or driver, hidden collision in an empty bay, and a ramp
+that disappears while folding. For an upper tier, unload the lower tier
+first and check clearance over the cab during the pivot. Disclose any
+scripted driver resets or cleared vehicles in a test recording.
+
 ## Character continuity
 
 List playable, pedestrian, cutscene, head, wardrobe and portrait slots.
@@ -114,6 +205,22 @@ different versions separate. Compare the candidate with the winning
 gameplay and cutscene slots in each target. In one GTA III pedestrian
 survey, 30 releases yielded 69 model and texture pairs. Archive counts
 give no measure of unique appearances or historical provenance.
+
+For a loaded vehicle, check the exported mesh with the ramps in their
+driving pose. At each tyre, project the low tread vertices vertically onto
+the triangles of the corresponding track. Test the inner and outer edges
+separately. A raised lip can support one edge while the centre of the tyre
+appears to float. Compare the smallest signed separation per wheel. A
+negative gap means penetration. Check underbody clearance independently
+at each change of slope.
+
+In a PC San Andreas to GTA III vehicle conversion, this check found both
+floating tyres and sunken tyres on different decks. After adjusting load
+height and pitch, all 24 wheels had a tread sample within one centimetre
+of the track in the exported model. This measures static contact only.
+Inspect both sides and the rear in motion, then drive a second vehicle
+against the overhang to check the collision response. The licensed meshes,
+private conversion scripts and recordings remain with their owner.
 
 For a wardrobe hole, reopen the exact model and dictionary used by the
 menu. Supply its idle animation and compare against gameplay. In one Vice
