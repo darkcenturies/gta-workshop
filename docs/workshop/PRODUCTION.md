@@ -603,6 +603,14 @@ declared operation, provider, scope and supported engine before mounting it.
 Generate shortcut targets from the same registration data. A loose add-on
 must never be able to grant itself a native permission.
 
+For setup screens shown before profile selection, read the installed
+presentation table directly from the trusted application directory.
+Keep the progress step numbers in the callback contract and store the
+labels and font choice in the table. A missing label should leave setup
+usable. Direct launches need an explicit data location too. Keep their
+defaults separate so a managed launch with no selected components cannot
+accidentally enable the standalone pack.
+
 For content that changes independently of a player, run the same binary
 with two different mod files. Include an absent file and a disabled provider.
 Launch a second profile with the first profile's environment inherited and
