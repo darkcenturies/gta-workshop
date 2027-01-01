@@ -150,6 +150,16 @@ speed and attach a load without implementing a general vehicle lock.
 An open-top entry animation can be selected by the handling animation
 group rather than the presence of a carrier.
 
+In a San Andreas PC-data test using reSA for Windows on Vulkan
+(1280 x 720, 30 fps), the Packer's short rear tracks stayed down while
+the upper bed pivoted. A Banshee driven onto the lower bed with the
+upper bed raised used its left door for exit and re-entry. The driver
+stood over the rear wheels between actions. This was an isolated runway
+test with scripted vehicle placement, approach speed, camera and lift.
+No load attachment command ran. In a separate pass, raising the bed
+with the car only partly on the rails tipped it back off. Check contact
+before lifting and distinguish a successful park from a secured load.
+
 Test leaving the cab and walking to a door. A vehicle excluded from
 collision queries can also disappear from the normal door search.
 If the deck above blocks a headroom check, isolate that one supporting
