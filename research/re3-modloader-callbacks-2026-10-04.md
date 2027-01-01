@@ -381,6 +381,19 @@ used an RTX 5070 and a 1920 by 1080 swapchain. The observations concern
 short fixed views only. Game assets, local builds, test scripts and
 private measurements remain with their owners.
 
+For a closer comparison of builds based on the same source, use the
+exact upstream revision and its matching librw dependency. A follow-up
+with [Hezkore 5f84f8d3](https://github.com/Hezkore/hez-gta-re3/commit/5f84f8d3f1ee1c7a81f82dd0b325726a69c96aaf)
+used the same MSVC x64 Release toolchain and DXVK 3.1.1. Run A then B,
+then B then A. Discard a pair if another game overlaps either launch.
+Skip the first complete cycle of both views on each launch. Start each
+view clock when the camera reaches the target position and direction.
+Capture a frame before timing, then count successful D3D9 Present calls
+from 2.0 seconds inclusive to 5.0 seconds exclusive. Keep all timed
+passes and report both directions separately. This measures application
+submission rate through DXVK. A monitor refresh counter measures something
+different.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
