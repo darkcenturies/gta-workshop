@@ -719,6 +719,13 @@ tail was shortened. The final AAC decoded to 1,920,000 samples per
 channel and the video packet hashes and timestamps matched the original.
 Listen across the splice and through the end of the decoded export.
 
+For a score with a vocal pickup, mark the first consonant as well as
+the first downbeat. In a separate 30 fps test, anchoring the beat to
+the day-to-night cut left a fragment of the preceding syllable at the
+start. Moving the incoming fade later removed it without moving the beat.
+Listen from the very beginning after the final encode. Matching duration
+and picture hashes cannot detect a cut through a word.
+
 For a reusable loop, count whole bars from the downbeat. Crossfade the
 end into the pickup immediately preceding the start. This keeps the
 downbeat intact and the period exact. In a 96 BPM test, twelve bars of
