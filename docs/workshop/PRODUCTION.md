@@ -303,6 +303,29 @@ sample pair, validate the two channel lengths and rates and interleave
 the mono PCM. Test one navigation event per change of selection, including
 the case where the pointer moves within a single item.
 
+For a Windows front end, compare three separate input paths on the same
+menu and resolution. Move within one item, cross several covers and alternate
+between two labels. Time each mouse message through completion of any
+resulting paint and a message queue round trip. Report the first visit
+separately where possible. These times measure response, not displayed FPS.
+
+In a Windows x64 GDI+ menu test at 2560 by 1440 on an unswitched desktop,
+a full repaint followed by a separate pointer draw took a median of 62 ms
+for movement within one cover. Using a native cursor made from the local
+PC GTA III arrow and shadow removed that repaint. The median for the same
+90 simulated moves fell below 1 ms. Caching complete text runs and scaled
+images also reduced the median across 31 changes of cover from 145 ms
+to under 6 ms. These are local results with a preloaded menu. The test
+did not measure the original game's rendering loop.
+
+Check the cursor separately with [GetIconInfo](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-geticoninfo)
+and [DrawIconEx](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-drawiconex).
+The isolated test confirmed a single cursor handle with the expected
+hotspot and visible arrow at four scales. A window capture omitted it.
+Confirm physical motion and display pacing on a visible system before
+claiming the absence of flicker. Licensed textures and local captures
+are excluded.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
@@ -372,7 +395,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W − 1 − x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W в€’ 1 в€’ x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
