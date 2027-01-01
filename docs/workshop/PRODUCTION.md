@@ -341,7 +341,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W в€’ 1 в€’ x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W РІв‚¬вЂ™ 1 РІв‚¬вЂ™ x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
@@ -578,6 +578,13 @@ changing them to runtime lists. Resize any parallel renderer caches from the
 validated list, then exercise zero entries, one entry and the full set.
 Verify a higher-priority custom mesh separately from a stock model with the
 same name.
+
+Follow each default through first launch, settings recovery and live reload.
+Check the launcher's staged files against the paths the runtime actually opens.
+For radio, trace the duration probe separately from playback and dial artwork.
+The pack selects the recording and artwork. The player validates stream slots
+and preserves station numbers in saves. For live changes, let data select a
+known operation and keep its writable destinations bounded in code.
 
 For content that changes independently of a player, run the same binary
 with two different mod files. Include an absent file and a disabled provider.
