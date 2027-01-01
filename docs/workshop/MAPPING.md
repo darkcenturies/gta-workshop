@@ -521,6 +521,22 @@ check where the falloff ends. Keep the time and weather fixed. A frame
 alone cannot tell how much of the result comes from vertex colors, lamps
 or the timecycle.
 
+In a PC re3 adaptation tested through DXVK, the day and night names
+used matching _dy and _nt suffixes, identical placements and a shared
+texture dictionary. Keep one physical collider. Check both the indexed
+triangle table and the Bin Mesh draw list when adding vertices. For a
+strip that crosses a mesh boundary, sample the same world-space falloff
+on both sides. A per-channel maximum avoids double brightness at joins.
+
+The first bake flattened six very thin road triangles. Before bisecting
+an edge, round the midpoint to the stored float precision and compare
+both child normals to the parent. Retain the original face when either
+child loses orientation or area. The second bake had zero collapsed
+triangles and retained identical day meshes and solid collision data.
+Moving views confirmed the night color on walls and pavement and a
+daytime return to neutral surfaces. The exact clock transitions remain
+a separate check.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
