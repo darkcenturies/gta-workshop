@@ -711,6 +711,14 @@ hashes and check presentation times separately. An offline 30 fps test
 kept all 1,200 frames and the same H.264 stream hash. Check the first
 downbeat, the last title hit and the end of the decoded audio together.
 
+If the last chord arrives before a title reveal, look for a quiet
+break before the chord. In a second offline test, extending that break
+by 11,520 samples per channel at 48 kHz shifted the chord by 240 ms.
+Short fades kept the splice quiet. Only the already silent end of the
+tail was shortened. The final AAC decoded to 1,920,000 samples per
+channel and the video packet hashes and timestamps matched the original.
+Listen across the splice and through the end of the decoded export.
+
 For a reusable loop, count whole bars from the downbeat. Crossfade the
 end into the pickup immediately preceding the start. This keeps the
 downbeat intact and the period exact. In a 96 BPM test, twelve bars of
