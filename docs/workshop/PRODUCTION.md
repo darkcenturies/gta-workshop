@@ -275,6 +275,21 @@ the test. Check the last frame of contact and the first unobstructed view
 afterward. A detached access ramp can remain visible after the structure
 has gone. Repeat after cancellation, retry and streaming out and back in.
 
+When a doorway passes collision checks but still looks closed, watch the
+low-detail shell at walking distance. In the classic III PC path,
+`CSimpleModelInfo::FindRelatedModel` compares names after the first three
+characters. Two detail models can match one shell. Inspect which one the
+renderer waits for, especially when only one of the two models is placed.
+An isolated Windows DXVK check showed glass across an open doorway until
+the shell referenced the placed model. Confirm the sightline from both
+sides and keep a continuous position trace through the threshold.
+
+For a populated location, log the same actor handles before and after the
+camera change. Check the source clock and the actual recorded mix separately.
+A looping source can advance normally with zero gain in a test profile.
+Keep any listening test local to authorized material and preserve the
+player's volume settings.
+
 For elevated targets, compare the authored floor height with a vertical
 probe at the actual spawn point in the running build. Record the model hit,
 surface normal, clearance and line of sight from the intended approach.
