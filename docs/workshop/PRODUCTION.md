@@ -726,6 +726,13 @@ start. Moving the incoming fade later removed it without moving the beat.
 Listen from the very beginning after the final encode. Matching duration
 and picture hashes cannot detect a cut through a word.
 
+When replacing a gameplay shot as well, keep source intervals half-open.
+Check for overlap against every later use of that capture. In one PC
+test a new 58-frame insert reused the first 14 frames of a later shot.
+Moving the later source in-point preserved the timeline and eliminated
+the repeat. Decode the boundaries and compare the replacement with the
+cropped source. A fresh lossy encode changes even untouched packet hashes.
+
 For a reusable loop, count whole bars from the downbeat. Crossfade the
 end into the pickup immediately preceding the start. This keeps the
 downbeat intact and the period exact. In a 96 BPM test, twelve bars of
