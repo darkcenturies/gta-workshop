@@ -166,6 +166,63 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Compare what the player can decide
+
+For a GTA III PC adaptation, write down the employer's problem, the first
+decision after control returns, the condition that proves success and the
+consequence the player can see. Check the original controller as well as
+the mission section. A title, three locations and a passing route test
+can all match while the original choice of target has disappeared.
+
+With a permitted PC script and a matching opcode schema, follow the
+[SCM inspection instructions](../VALKYRIE-DEVELOPMENT-TOOLS.md#valkyrie-scripts).
+Group commands by vehicle or object handle. Check when each target becomes
+active, what changes its behaviour and which others are still available.
+In a GTA III PC sample, the laundry mission created three vans with separate
+drivers and blips before checking their destruction. A single van created
+at each successive destination would force an order. Test the last target
+first and try ignoring the suggested equipment.
+
+For an interaction, trace the condition behind the instruction. In the
+payphone run, the script checked the player lifting the receiver and
+paused the countdown during calls. Arriving within a radius would let a
+driver pass the same test without answering. Try driving through, stopping
+in the car, answering and walking away. Check the timer in each case.
+
+This offline check used Python 3.11.8 and the Workshop reader at
+`c9ce9e0` via `valkyrie_scripts.inspect` with a supplied GTA III schema.
+The main section and 80 mission sections decoded with branch checks.
+A second reader using the same schema agreed on 79,047 offsets, command
+names and argument lists. This tests reader agreement, not the schema
+independently. No player ran. Script bytes, extracted text, private
+implementation details and decoded listings remain with their owners.
+
+### Verify the street marker separately from the map
+
+Trace coordinate, contact and moving-entity markers through both draw paths.
+In a GTA III style radar implementation a coordinate can draw on the map
+without producing a cylinder in the world. The contact path can also skip
+its cylinder while a mission is active. Check one start before acceptance
+and one destination afterwards. Move between two destinations of the same
+kind. A renderer that caches placement by identifier may leave the second
+cylinder at the first corner.
+
+In a controller test, exhaust the radar slots, release one and check that
+the active destination recovers. Switch jobs, abort, die and retry. Check
+that unrelated pins survive. A recorded marker request proves the controller
+asked for it. Inspect the rendered street separately for floor height,
+occlusion and colour.
+
+### Distinguish the last scripted scene from the last planned job
+
+Keep a script, a mission chart and a map on separate timelines. The
+[GTA Series Videos presentation](https://www.youtube.com/watch?v=qUI0moGiNuw&t=168s)
+describes replacing individual pages. Its [district transition](https://www.youtube.com/watch?v=qUI0moGiNuw&t=4748s)
+is a useful example. The script ends at the introduction to a new district
+while the chart continues. Record which source specifies a meeting point,
+which leaves it open and which crossing the player can choose. A date on
+the binder alone cannot date every scene.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
