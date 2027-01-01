@@ -197,6 +197,32 @@ names and argument lists. This tests reader agreement, not the schema
 independently. No player ran. Script bytes, extracted text, private
 implementation details and decoded listings remain with their owners.
 
+### Verify the street marker separately from the map
+
+Trace coordinate, contact and moving-entity markers through both draw paths.
+In a GTA III style radar implementation a coordinate can draw on the map
+without producing a cylinder in the world. The contact path can also skip
+its cylinder while a mission is active. Check one start before acceptance
+and one destination afterwards. Move between two destinations of the same
+kind. A renderer that caches placement by identifier may leave the second
+cylinder at the first corner.
+
+In a controller test, exhaust the radar slots, release one and check that
+the active destination recovers. Switch jobs, abort, die and retry. Check
+that unrelated pins survive. A recorded marker request proves the controller
+asked for it. Inspect the rendered street separately for floor height,
+occlusion and colour.
+
+### Distinguish the last scripted scene from the last planned job
+
+Keep a script, a mission chart and a map on separate timelines. The
+[GTA Series Videos presentation](https://www.youtube.com/watch?v=qUI0moGiNuw&t=168s)
+describes replacing individual pages. Its [district transition](https://www.youtube.com/watch?v=qUI0moGiNuw&t=4748s)
+is a useful example. The script ends at the introduction to a new district
+while the chart continues. Record which source specifies a meeting point,
+which leaves it open and which crossing the player can choose. A date on
+the binder alone cannot date every scene.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
