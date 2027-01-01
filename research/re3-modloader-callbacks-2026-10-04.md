@@ -344,6 +344,43 @@ several display rates. Check the first changed view, final heading,
 shots per press and the first frame after unpausing. This is a source
 comparison only. Input latency and gameplay parity remain unmeasured.
 
+### Match the view before comparing high frame rates
+
+A Windows x64 check on 1 January 2027 used the PC map of GTA III in
+[Hezkore's re3 nightly](https://github.com/Hezkore/hez-gta-re3/releases/tag/nightly-2027-01-01)
+with DXVK 3.1.1 and [Polarrrris's native Vulkan test](https://github.com/Polarrrris/re3-Vulkan/releases/tag/v1.0-test1).
+The same fixed street views were also tested in a separate
+[reSA](https://github.com/Polarrrris/reSA/tree/8fcf1fc51feed9c9c0913f52df0581d160cf8e42)
+experiment with converted assets. Camera coordinates alone failed to
+match the rendered scenes. In the conversion the underside of an elevated
+railway was missing in one of the comparisons. A second check caught a
+window requesting 1440 pixels of height but receiving 1421. Both issues
+would be invisible in an FPS table.
+
+For a reproducible check with locally owned game data:
+
+1. Fix the simulation time, weather and traffic. Use one stationary
+   view, then reverse direction. Hold each long enough for streaming.
+   Check the HUD clock and a landmark before accepting a timed interval.
+2. Record the swapchain extent and active presentation mode after the
+   last resize. Check each game's far plane, distant buildings, water,
+   post-processing and HUD separately from its draw-distance slider.
+3. On an unswitched test desktop count successful Vulkan presents over
+   elapsed time. Exclude loading, menus, camera changes, screenshot
+   readbacks and their settling time. Report submission rate separately
+   from physical display refresh. Compare renderers through the same
+   counter and label any translation layer. A translated test cannot
+   establish native D3D9 performance.
+4. Repeat with command counts separately from the light timing pass.
+   Distinguish newly recorded draws from replayed command buffers.
+   Hold the game and camera constant when toggling individual optimizations.
+   A difference between two engines alone cannot isolate one optimization.
+
+Native D3D9 initialization failed on this isolated desktop. The test
+used an RTX 5070 and a 1920 by 1080 swapchain. The observations concern
+short fixed views only. Game assets, local builds, test scripts and
+private measurements remain with their owners.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
