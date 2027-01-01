@@ -96,14 +96,14 @@ the spray in motion even when the hierarchy looks correct on reimport.
    ends, hinges, lamps and the fixed frame marked. Measure the actual
    load envelopes and tyre positions. Separate usable carrying length
    from the deployed loading ramp. Adding an axle cannot fill a gap
-   under a tyre. For comparison, a [production double-decker](https://clwtruckglobal.com/product/car-carriers/sitrak-4x2-5-6-car-double-deck-carrier-truck.html)
+   under a tyre. For comparison, a [production double-decker](https://clwtruckglobal.com/product/car-carriers/sitrak-4x2-5-6-car-double-deck-car-carrier-truck.html)
    gives different lengths for the two decks. Capacity varies with the load.
 2. Lock the cab, seat, doors, front suspension and wheel radius. Choose
    a straight repeat on each deck with matching end profiles. Split
    triangles at the two planes, interpolate UVs on each cut edge, and
    repeat the middle strip with its original winding and materials.
-   Translate the tail once by the added length. For example, two added
-   lower bays of 2.4 units and three upper bays of 1.6 add the same 4.8.
+   Translate the tail once by the added length. For example, three added
+   bays of 1.6 units on each deck extend the vehicle by 4.8 units.
    Check the joins from below for open edges and doubled end faces.
 3. Move the axle group, arches, lamps and their attachment points by
    the same amount. Preserve tandem spacing. Reuse complete upright
