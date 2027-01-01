@@ -543,6 +543,17 @@ and a return to the same selection. Check a clean profile separately.
 The harness used recorded catalogues and simulated frontend callbacks.
 It did not test controller input or in-game drawing.
 
+When checking a changed map, compare pickup positions and stunt triggers
+with the original script. Then check the placed collision and visible
+meshes separately. A shop floor can disappear while the pickup remains
+at its old height. Sample standing room throughout the pickup radius
+and check moving bridges at both limits. For jumps, sample the approach,
+takeoff and landing across the width of the route. Compare the ramp lip
+with the bottom of the trigger. In one offline comparison all 100 pickup
+positions and 20 jump definitions matched, yet two pickups lacked nearby
+support and one ramp had become flat road. Confirm access in play by
+checking the counters after each pickup or landing.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
