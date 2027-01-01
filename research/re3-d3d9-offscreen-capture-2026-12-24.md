@@ -668,6 +668,44 @@ removed the edge in the same scene. Retain the opaque depth test for the
 ray and check a foreground obstruction too. A crop that excludes the
 skyline can hide this failure.
 
+### Measure the flow separately from the visible flame
+
+Compare a closed panel, a gradual lift and a fully raised panel with a
+fixed vehicle and camera. Sample the engine clock every 50 ms. Log the
+opening angle, damage stage, local position and outgoing mass fraction
+before drawing. Review the same instant from above and from the side.
+
+In a 1280 by 720 D3D9 test through DXVK, the closed panel had 68 boundary
+samples. Their rounded fractions summed to 0.999997. Each long outer
+side carried about 15 percent of the simulated flow, even though the
+oblique view showed two dominant bright regions at the ends. Pixel
+brightness alone cannot establish that an outlet is missing. Compare
+sample locations with the depth buffer and the footprint of the flame
+texture before changing the source strength. These measurements describe
+the test mesh and solver only.
+
+Test the solver separately with a clear deck, a tilted cover, an internal
+opening and a disconnected piece of metal. Check total mass, zero flow
+through covered neighbours and no output from disconnected unfed cells.
+For overlapping smoke volumes, compare material coordinates at the same
+world point. Independent texture phases can make a connected stream look
+like separate puffs.
+
+### Exercise the damage path that players use
+
+Assigning health and mechanical damage together tests the renderer
+while bypassing the event that registers a plume. Run a second capture
+through the weapon impact handler on a stationary vehicle. Supply an
+actual body hit, leave the health and engine byte untouched, then log
+both values with the game clock. A hand-supplied impact exercises the
+damage path but does not check aiming, collision selection or input.
+
+In a 1280 by 720 isolated D3D9 capture through DXVK, health reached
+308.4 with the mechanical byte still at zero. The next observed stage
+was ignition at 234.3 with the byte at 225. Distinguish the brief impact
+puffs from a sustained engine plume. When testing a visual correction,
+confirm that the health sequence and ignition point remain unchanged.
+
 ### Separate the ignition flash from sustained combustion
 
 Use the engine clock to schedule a single burst on the transition into
@@ -942,3 +980,39 @@ synthetic basin harness out of the player.
   A muted test mixer can report a playing source at zero gain. Check
   source gain and sampled audio separately. See [NOAA on branching](https://www.noaa.gov/jetstream/lightning/how-lightning-is-created/jetstream-max-lightning-process-keeping-in-step)
   and [NWS on thunder](https://www.weather.gov/safety/lightning-science-thunder).
+
+
+## Detached cameras and moving light
+
+For a fixed runoff shot, log the eye, player, impact and simulated grid
+bounds together. A scripted intro can move the player back between ticks.
+Spray can be visible even when the impact lies outside the field. Check a
+dry opening, filling, and a hold after shutoff. Repeat after returning to
+the player. Keep one shared water level at each grid corner.
+
+For a close-up test prop, verify the opaque draw and material replay use
+the same geometry, transform and near plane. Check contact shadows for
+rectangular edges and repeat at night. Compare a fixed receiver under
+moving clouds with a moving camera under a frozen cloud field. In the
+latter test the same ground point must keep the same cloud shadow. Time
+alternating builds on a matched path without frame dumps. A frame limiter
+can hide differences in GPU cost, so report the cap and frame times.
+
+### Verifying reuse and moving air
+
+Check the raster at draw time. A loaded dictionary alone cannot prove
+that a shader sampled its contents. Record the native texture name,
+dimensions, platform tag and active sampler during the shot. On a D3D9
+device a compatible raster can still carry its original D3D8 tag. Check
+the backend extension before borrowing a handle. A particle stored as
+light on a black field may have opaque alpha throughout. Inspect RGB
+and alpha separately, then test the missing-texture path and a reload.
+
+For a wind comparison, lock the simulation interval, camera and weather
+phase. Run the same pass with only the moving body's contribution muted.
+Compare velocity at a stationary world point and rendered displacement
+along the same ray. A camera inside the disturbed air can make a change
+look uniform across the frame. Include a second view outside that area.
+The zero-strength run must retain ambient wind. Sample overlapping
+contributions at the same position before combining them, and check
+that one object is not registered twice under different motion classes.

@@ -31,6 +31,11 @@ Measurements describe individual builds. Choose tolerances for your own scene.
    surface type or light where the reference supports it. A model edit
    affects every instance using that definition. Count those instances
    before changing one corner. A placement edit has a different scope.
+   When a replacement building includes furniture, compare its material
+   groups with nearby standalone props on each floor. In a GTA III test,
+   two furnished terraces still loaded six lower and three upper tables
+   from a separate IPL. Restrict removal to the replacement map, compare
+   all retained rows byte for byte and replay the same camera pass.
 4. **Freeze a control.** Record the input hashes, coordinates and orientation,
    camera position and target, field of view or orthographic scale, image
    size, weather, clock, effects and a route to replay. Preserve the editable
