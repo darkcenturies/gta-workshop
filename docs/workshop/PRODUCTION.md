@@ -286,6 +286,19 @@ the fence completes. A count of frames with rejections cannot establish
 the number of objects saved or a speedup. Compare the same camera with
 rejection enabled and disabled.
 
+When depth rejection makes a view slower, check the CPU code building
+indirect arguments. A mapped buffer can be host coherent and still be
+expensive to read. In a local Windows x64 test on an RTX 5070, keeping
+the pending count in ordinary CPU memory and preferring a host-cached
+argument buffer improved the median in two views. The two changes were
+tested together. Preserve a coherent memory fallback. Reset both counts
+when reclaiming the slot, then check the count after rejected appends,
+fence completion and slot reuse. Retest a cleared scene for stale culling.
+
+Report interval median and whole-window throughput together. In one
+six-second sample a single pause lasted about 198 ms. Its effect on the
+median was small. Keep the affected sample and repeat it independently.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
