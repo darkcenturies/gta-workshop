@@ -190,6 +190,18 @@ or a camera at the decoded start position establishes neither objective
 progress nor control handoff. Verify both during gameplay. The input
 files, private traces and implementation are withheld.
 
+For an opening that asks the character to use a vehicle, capture the
+objective before input and after taking the driver seat. Check that control
+was enabled, the active character became the driver, movement changed the
+world position and the script advanced. A vehicle seen during a cutscene
+is insufficient. Record mission completion and save reload separately.
+
+Check the audio runtime even during silent graphics tests. A library can
+load successfully and still lack a required extension. In one local test
+the startup failure was resolved by providing OpenAL Soft with callback
+buffer support. A null device can exercise initialization, but it does not
+verify sound quality or timing.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
@@ -365,7 +377,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W − 1 − x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W в€’ 1 в€’ x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
