@@ -115,6 +115,42 @@ gameplay and cutscene slots in each target. In one GTA III pedestrian
 survey, 30 releases yielded 69 model and texture pairs. Archive counts
 give no measure of unique appearances or historical provenance.
 
+**Identifying an early character.** The [GTA III character
+excerpts](https://thegta.wiki/wiki/beta-content-in-gta-iii/characters/)
+reproduce the sketch of Muscles and his description in *The Characters*,
+design document v1.39 (29 December 2000). The text places him at Luigi's
+club as the bouncer. The sketch shows a broad jaw, a frown and a tie.
+It gives no jacket colour. The entry associates Muscles with Mickey
+Hamfists but supplies no labelled 3D render of Muscles.
+
+To check a proposed match, cover the reconstruction and list only details
+visible in the source crop. A tie added by an artist cannot corroborate
+the identity of a face in the crop. Look for an uncropped frame showing
+the role or a production caption naming the model. In this comparison
+the face was consistent with the sketch, but the actor remained unverified.
+This was a visual reference check. No game assets or private images are
+reproduced here.
+
+**Fitting a mirrored head.** In a separate GTA III PC costume study
+the 128 × 128 head map placed the centre of the face at its right edge.
+The lower left contained a separate eye. A frontal portrait scaled to
+that size would send the wrong features to the nose and ear.
+
+Pair opposite vertices in head-local space and check their UVs on the
+facial surface. Check scalp and nape seams separately. Keep the centre
+samples inside the last texel so bilinear filtering cannot reach the
+other edge. A low-detail head with painted lids can leave the separate
+eye unused. A mesh with independent eyes needs their own coordinates.
+
+The study used `character_mesh` at Workshop revision `ef7a998` to check
+the rigid geometry. Decoding the actor and dialogue dictionaries gave
+the same RGB bytes as the half-face input. A 1920 × 1080 Windows x64
+test with D3D9 through DXVK 3.1.1 showed a projecting chin in profile
+that the front view concealed. Moving the lowest chin vertex back and
+checking both sides during speech verified the revised silhouette.
+The camera was directed for inspection. This checks an authored fit
+and says nothing about the identity of the historical model.
+
 For a wardrobe hole, reopen the exact model and dictionary used by the
 menu. Supply its idle animation and compare against gameplay. In one Vice
 City review a mismatched model caused a missing sleeve while missing idle
