@@ -394,6 +394,26 @@ passes and report both directions separately. This measures application
 submission rate through DXVK. A monitor refresh counter measures something
 different.
 
+### Identify the data format before choosing a Stories player
+
+[reLCS Legacy](https://github.com/Polarrrris/reLCS-Legacy/tree/92a0ee371364bb42cecd0648c71a489a38de2092)
+reads converted files. [reLCS](https://github.com/Polarrrris/reLCS/tree/v1.0-test4)
+uses PS2 game data. A Windows check on 1 January 2027 found a converted
+installation containing three map manifests, including GTA3.DAT and
+GTA_VC.DAT. A filename check alone can therefore select the wrong game.
+Check the directives in gta_lcs.dat, the referenced map files and the
+matching model directory together. For extracted discs, check SYSTEM.CNF,
+the boot file and the script location together. Keep saves for the two
+layouts separate. A missing disc boot file does not establish that the
+converted game is missing.
+
+In a local host, verify a game-specific ID and interface version before
+dispatch. A plugin that reports frames at controller setup demonstrates
+menu callbacks only. Check a capture from the first controllable scene
+before reporting gameplay. Keep the module path independent of the selected
+data directory and test reading the original data without running its
+bundled executable.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
