@@ -507,6 +507,15 @@ default to every component changes which of them wins. Test a mixed
 selection through an off/on cycle, a restart and an upgrade. Check the
 selected file hashes after each step.
 
+Compare menu labels separately from IDs and folder names. In the
+Windows x64 test above, the 54-entry and 110-entry catalogues shared
+40 IDs. One ID had different labels across profiles, and one label
+belonged to two IDs. Joining by label would lose a setting. Check
+the files each entry supplies before grouping it. One generated
+vehicle ID supplied models and textures for two gang members.
+Keep existing IDs when changing display names and verify that each
+profile retains its selections.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
