@@ -185,6 +185,26 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Test the approach before the trigger
+
+An assisted GTA III PC route reached a destination by moving the player
+straight to its trigger. A separate check of the loaded placements and
+collision found a solid box across both carriageways on the approach.
+The visible mesh was tiny. The assisted pass established that the trigger
+worked. The collision check located a possible obstruction, but only a
+drive with the intended world state can establish whether it stops traffic.
+
+1. [Resolve the active map](MAPPING.md) and record which instance owns
+   each surface. Sample the deck height along each lane through both
+   landings. Sweep the vehicle's width and height above that changing
+   surface. A vertical probe can find road under a solid barrier.
+2. Walk the approach as well. Check the first and last steps, the landing
+   on each side and headroom through the opening. Repeat the trip in reverse.
+3. Record the same crossing before and after the unlock, after leaving
+   streaming range and after reloading. Abandon the job on the far side.
+   Confirm the player can get back and a reset cannot close the barrier
+   on a pedestrian or vehicle. Check a fresh game separately.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
@@ -223,6 +243,68 @@ python -m unittest discover -s $tests -p test_animation_conversion.py
 python -m unittest discover -s $tests -p test_runtime_pose_stream.py
 python -m unittest discover -s $tests -p test_sa_hanim_topology.py
 ```
+
+### Keep a paired take on one clock
+
+For an actor lifting a case, sample the actor and case at the same scene
+time. Keep each track's start offset and interpolate between its own keys.
+Matching key numbers or stretching both tracks to finish together can move
+the handle away from the fingers. Measure the palm and handle in world
+space before the grasp, during the lift and just after release.
+
+Test a stationary scene origin first, then move and turn the whole scene.
+If the actor track already contains the walk, anchor the take once. If a
+script supplies the walk, remove only that baked travel from the evaluated
+pose. Preserve the bend and weight shift. When a prop switches from its
+own track to the hand, preserve its local grip offset and stop applying
+the independent trajectory. Compare the rendered contact at two playback
+rates and after a skip. The synthetic timing checks above exercise sample
+handling. They cannot establish that the hand closes on the handle.
+
+### Check a changing location in the running world
+
+A mission can complete while a wall still appears solid. For a route that
+opens a passage, record the approach, contact, opening and exit with one
+continuous view. Repeat from the normal gameplay camera and at a distance
+where the detail model changes. Check the nearby mesh, the distant shell
+and collision separately. Keep the player under movement input while
+crossing. An automated jump between markers cannot demonstrate clearance.
+
+For a structure that moves or disappears, list its attached pieces before
+the test. Check the last frame of contact and the first unobstructed view
+afterward. A detached access ramp can remain visible after the structure
+has gone. Repeat after cancellation, retry and streaming out and back in.
+
+When a doorway passes collision checks but still looks closed, watch the
+low-detail shell at walking distance. In the classic III PC path,
+`CSimpleModelInfo::FindRelatedModel` compares names after the first three
+characters. Two detail models can match one shell. Inspect which one the
+renderer waits for, especially when only one of the two models is placed.
+An isolated Windows DXVK check showed glass across an open doorway until
+the shell referenced the placed model. Confirm the sightline from both
+sides and keep a continuous position trace through the threshold.
+
+For a populated location, log the same actor handles before and after the
+camera change. Check the source clock and the actual recorded mix separately.
+A looping source can advance normally with zero gain in a test profile.
+Keep any listening test local to authorized material and preserve the
+player's volume settings.
+
+For elevated targets, compare the authored floor height with a vertical
+probe at the actual spawn point in the running build. Record the model hit,
+surface normal, clearance and line of sight from the intended approach.
+A triangle in an archive proves the surface exists in that file. Check
+which collision the running profile selected before adjusting the target.
+
+In the classic III PC collision path, both branches of
+`CColTrianglePlane::Set` use the cross product of C minus A with B minus A.
+Check that order in the target source. A surface copied from a visual mesh
+can report the expected height and still yield a negative vertical normal.
+For an intended walking surface, reverse only the downward faces of that
+surface. Preserve the vertices, face materials, walls and ceilings.
+Repeat the runtime probe, clearance and sightline checks. In an isolated
+Windows test on a sloped roof, the vertical normal changed from -0.912 to
++0.912 at the same height and the target placement then succeeded.
 
 ### Check continuity across a cut
 
