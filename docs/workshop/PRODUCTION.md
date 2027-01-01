@@ -68,6 +68,22 @@ entry and exit, opening panels, lights and distance changes. For an identical
 pair, confirm the winning file, material and toggle. Measure only the car
 and include an unchanged car as a control.
 
+### Reuse a livery on a different body
+
+For GTA III PC vehicles, compare the native texture chunk in the mounted
+dictionary with the donor by digest. Check each geometry's UV count before
+locating its triangle table. In one inspection, damaged and distant panels
+had a second UV set. Preserve it when fitting the diffuse map. Transform
+panel vertices into vehicle space for projection so the pattern follows
+the door seams. Check for shared vertices at the trim boundary before
+writing UVs. Compare triangle, position and normal bytes with the original
+body, then inspect the nose, doors and rear in motion.
+
+For an isolated night drive on Windows x64 with DXVK, turning off random
+traffic left parked vehicles on the route. Inspect the entire take for
+obstructions. Record weather and lamp state per frame because headlight
+flares vary with camera angle. Keep staging changes out of the player.
+
 ### Separate paint response from moving parts
 
 For each used material slot log its atomic, paint channel, alpha, ambient,
