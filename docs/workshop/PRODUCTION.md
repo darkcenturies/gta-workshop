@@ -272,6 +272,60 @@ money values, punctuation and adjacent atlas cells. A coloured line along
 a black shadow can come from filtering a neighbouring icon. Test padded
 edges and the sampler footprint before changing the shadow colour.
 
+For specks under text, compare the setup renderer with the in-game font
+pass. They can sample different parts of the same cell. A Windows x64
+GTA III setup test used the Latin rows of a 1024 by 1024 indexed font
+with 64 by 80 cells. Rows 78 and 79 of several cells in the sixth row
+contained unrelated marks. The previous row still needed row 78 for a
+descender. Masking the overlap only on the affected row left the pen
+advance, baseline and line dimensions unchanged. In a paired GDI test
+at 720p scale, 39 pixels changed across eight labels, all at the lower
+edge. This result applies to that dictionary and renderer only.
+
+To repeat with a synthetic atlas, put an isolated mark at the bottom of
+one cell and a connected descender at the same height in another row.
+Render the same labels into two memory bitmaps using the same advances
+and scaling. Check the difference by line and column. For a selection
+screen, test a missing data root separately from a missing player. Keep
+both entries reachable by mouse and keyboard so the correct recovery
+message can be checked. An isolated Windows desktop test exercised
+these states before launching a renderer. It did not establish gameplay
+compatibility. Game art and player-specific fixtures stay local.
+
+Measure the opaque part of a pointer as well as the whole texture. In a
+PC GTA III front-end dictionary the visible arrow occupied just 14 by 18
+pixels of a 64 by 64 texture at an alpha threshold of 64. The game places
+the full texture on a 75 by 75 menu rectangle and draws a second, faint
+copy offset by 10 and 3 menu units. Check the pointer tip against the
+hit region at several screen sizes. A capture of the window may omit a
+system cursor. For menu sound checks, match each front-end event to its
+sample pair, validate the two channel lengths and rates and interleave
+the mono PCM. Test one navigation event per change of selection, including
+the case where the pointer moves within a single item.
+
+For a Windows front end, compare three separate input paths on the same
+menu and resolution. Move within one item, cross several covers and alternate
+between two labels. Time each mouse message through completion of any
+resulting paint and a message queue round trip. Report the first visit
+separately where possible. These times measure response, not displayed FPS.
+
+In a Windows x64 GDI+ menu test at 2560 by 1440 on an unswitched desktop,
+a full repaint followed by a separate pointer draw took a median of 62 ms
+for movement within one cover. Using a native cursor made from the local
+PC GTA III arrow and shadow removed that repaint. The median for the same
+90 simulated moves fell below 1 ms. Caching complete text runs and scaled
+images also reduced the median across 31 changes of cover from 145 ms
+to under 6 ms. These are local results with a preloaded menu. The test
+did not measure the original game's rendering loop.
+
+Check the cursor separately with [GetIconInfo](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-geticoninfo)
+and [DrawIconEx](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-drawiconex).
+The isolated test confirmed a single cursor handle with the expected
+hotspot and visible arrow at four scales. A window capture omitted it.
+Confirm physical motion and display pacing on a visible system before
+claiming the absence of flicker. Licensed textures and local captures
+are excluded.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
