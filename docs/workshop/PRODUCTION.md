@@ -221,6 +221,28 @@ builds compare actual motion results across the calling boundary. These tests
 do not establish equivalent AI, save behavior or performance. Local source,
 inputs and gameplay captures remain with their owners.
 
+### Verify a common Vulkan command path
+
+Two renderers can use Vulkan and still build every scene independently.
+Check each graphics library's external references as well as the game
+objects. Trace drawing, queue submission and presentation separately.
+A host can submit frames repeatedly between simulation updates. Compare
+simulation time with wall time and report submitted frames separately.
+
+When reusing graphics state, test a new recording on the same command buffer,
+a switch to a different buffer, execution of secondary commands, a static
+pipeline change and an offset beyond 32 bits. Preserve transparent depth
+ties and confirm that a second traversal gives the same order. Check actual
+gameplay images as well as counters. Skipped state changes alone cannot
+establish a performance gain or identical visuals.
+
+For grouped archive reads, test a replacement asset whose physical sectors
+are no longer adjacent to its neighbours. Stop the group before a gap or
+image boundary. Include a blocked priority request whose dependency becomes
+available during the scan. Use a disposable user directory for each run.
+Check an opt-in observer with the same binary across inputs and verify that
+omitting the selection leaves the original files alone.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
