@@ -185,6 +185,26 @@ change without the camera ever showing it. For a relocated destination,
 verify the door, signage, radar icon, marker, spawn and next objective.
 Inspect the retired address for stale signs.
 
+### Test the approach before the trigger
+
+An assisted GTA III PC route reached a destination by moving the player
+straight to its trigger. A separate check of the loaded placements and
+collision found a solid box across both carriageways on the approach.
+The visible mesh was tiny. The assisted pass established that the trigger
+worked. The collision check located a possible obstruction, but only a
+drive with the intended world state can establish whether it stops traffic.
+
+1. [Resolve the active map](MAPPING.md) and record which instance owns
+   each surface. Sample the deck height along each lane through both
+   landings. Sweep the vehicle's width and height above that changing
+   surface. A vertical probe can find road under a solid barrier.
+2. Walk the approach as well. Check the first and last steps, the landing
+   on each side and headroom through the opening. Repeat the trip in reverse.
+3. Record the same crossing before and after the unlock, after leaving
+   streaming range and after reloading. Abandon the job on the far side.
+   Confirm the player can get back and a reset cannot close the barrier
+   on a pedestrian or vehicle. Check a fresh game separately.
+
 ### Stage a full vehicle
 
 Use a per-passenger sequence of approach, stair contact, threshold, aisle,
@@ -223,6 +243,23 @@ python -m unittest discover -s $tests -p test_animation_conversion.py
 python -m unittest discover -s $tests -p test_runtime_pose_stream.py
 python -m unittest discover -s $tests -p test_sa_hanim_topology.py
 ```
+
+### Keep a paired take on one clock
+
+For an actor lifting a case, sample the actor and case at the same scene
+time. Keep each track's start offset and interpolate between its own keys.
+Matching key numbers or stretching both tracks to finish together can move
+the handle away from the fingers. Measure the palm and handle in world
+space before the grasp, during the lift and just after release.
+
+Test a stationary scene origin first, then move and turn the whole scene.
+If the actor track already contains the walk, anchor the take once. If a
+script supplies the walk, remove only that baked travel from the evaluated
+pose. Preserve the bend and weight shift. When a prop switches from its
+own track to the hand, preserve its local grip offset and stop applying
+the independent trajectory. Compare the rendered contact at two playback
+rates and after a skip. The synthetic timing checks above exercise sample
+handling. They cannot establish that the hand closes on the handle.
 
 ### Check continuity across a cut
 
