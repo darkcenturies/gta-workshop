@@ -137,6 +137,19 @@ Keep the parked collision model per vehicle, with a stable lifetime
 for cached triangle planes. Remove the occupied bay's proxy when the
 actual vehicle starts handling contact.
 
+When immobilising the carrier, clear residual move and turn friction
+as well as velocity. Check the wheel contact calculation. If it subtracts
+the supporting vehicle's speed at the contact point, even a small stale
+angular term can make a load slide sideways far from the cab. Film a
+hands-off pause before reversing. Compare the parked result with the
+same vehicle on a level road.
+
+Check the reference engine's moving-part logic, driver task and the
+mission script separately. A script can test relative position and
+speed and attach a load without implementing a general vehicle lock.
+An open-top entry animation can be selected by the handling animation
+group rather than the presence of a carrier.
+
 Test leaving the cab and walking to a door. A vehicle excluded from
 collision queries can also disappear from the normal door search.
 If the deck above blocks a headroom check, isolate that one supporting
