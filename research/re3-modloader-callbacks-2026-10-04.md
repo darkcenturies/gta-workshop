@@ -442,6 +442,26 @@ from the line count or script identifier. Check the clock advances and a
 player appears in actual gameplay. Test fragmented lines and shutdown
 separately with a synthetic child.
 
+### Distinguish shared data access from shared simulation
+
+Test a single executable with its optional modules absent. Track child
+processes and loaded modules from chapter selection through the first
+objective. Matching screenshot dimensions or shared Vulkan commands do
+not identify which code executed the objective.
+
+For SCM files, bound each forward jump by the input length, validate the
+mission directory and read the first and last missions independently. On
+Stories layouts with two leading size words, offsets are relative to the
+script after that prefix. An extended mission directory can have an extra
+word before the offsets. Successful reads establish directory compatibility
+only. Verify instruction decoding and save round trips separately.
+
+For IMG files keep original slot order and empty slots if the engine uses
+directory indices. Expose a separate name lookup for readable entries.
+Check both sidecar DIR files and embedded VER2 directories. For packed
+disc layouts, identify the asset class before reporting coverage. Reading
+the motion capture archive alone proves nothing about world streaming.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
