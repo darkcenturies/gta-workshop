@@ -611,6 +611,11 @@ usable. Direct launches need an explicit data location too. Keep their
 defaults separate so a managed launch with no selected components cannot
 accidentally enable the standalone pack.
 
+A profile can choose a supported layout without defining what counts as a
+trusted original. Keep sizes used for discovery separate from independent
+validation of file contents. When a script switch is queued, apply gameplay
+rules to the running script until the new virtual machine is active.
+
 For content that changes independently of a player, run the same binary
 with two different mod files. Include an absent file and a disabled provider.
 Launch a second profile with the first profile's environment inherited and
