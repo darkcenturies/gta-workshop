@@ -432,6 +432,16 @@ first objective separately, since menu frames also contribute. Arrival times
 can include queue delays. Measure display refresh and GPU time separately.
 Access to game objects requires its own test.
 
+The upstream [reVCS program](https://github.com/Polarrrris/reVCS/blob/v1.0/src/skel/Program.cpp)
+and [reLCS program](https://github.com/Polarrrris/reLCS/blob/v1.0-test4/src/skel/Program.cpp)
+include a diagnostic `StateLine`. A parent can read the game clock and
+player coordinates from this stream. Treat the latest complete line as a
+sample. Output buffering can delay it, and multiple presents can share one
+sample. Do not infer a physics tick, vehicle velocity or an active mission
+from the line count or script identifier. Check the clock advances and a
+player appears in actual gameplay. Test fragmented lines and shutdown
+separately with a synthetic child.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
