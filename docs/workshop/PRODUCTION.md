@@ -281,6 +281,16 @@ surface normal, clearance and line of sight from the intended approach.
 A triangle in an archive proves the surface exists in that file. Check
 which collision the running profile selected before adjusting the target.
 
+In the classic III PC collision path, both branches of
+`CColTrianglePlane::Set` use the cross product of C minus A with B minus A.
+Check that order in the target source. A surface copied from a visual mesh
+can report the expected height and still yield a negative vertical normal.
+For an intended walking surface, reverse only the downward faces of that
+surface. Preserve the vertices, face materials, walls and ceilings.
+Repeat the runtime probe, clearance and sightline checks. In an isolated
+Windows test on a sloped roof, the vertical normal changed from -0.912 to
++0.912 at the same height and the target placement then succeeded.
+
 ### Check continuity across a cut
 
 Evaluate a common clock on both sides of a splice. Track the head relative
