@@ -367,6 +367,176 @@ be an unfinished lighting gradient. Carry it to the outer edge only on
 the selected wall. Preserve the recessed neighbour. A glowing night pane,
 a transparent day pane and the frame may each have a different owner.
 
+### Flicker at a recessed door
+
+A dark stripe that crawls along a door frame when the camera moves can
+come from the side wall sharing a plane with the jamb. Check the first
+and last openings in a row and the join between two adjacent openings.
+
+1. Read the exported float32 triangles. For each vertical jamb, find
+   parallel walls near its plane. Include opposite winding in this
+   diagnostic. A jamb and the end wall can face opposite ways.
+2. Project both triangles onto distance along the wall and height.
+   Measure intersection area. A shared edge is fine. An area test
+   catches partial overlap even when the triangulations differ.
+3. For an opaque recess, keep the front corners fixed and narrow the
+   opening slightly at the back. Move the matching corners of the
+   sill, soffit and door together. Check the seam at the next bay,
+   the texture boundaries, collision and any separate night glass.
+4. Repeat the test after export. Check the same moving view at a
+   shallow angle in daylight and rain with post-processing held fixed.
+
+In a local GTA III engine test on Windows with DXVK 3.1.1, the diagonal
+stripes disappeared on the repeated approach. The within-model check
+found no remaining overlaps for the tested jambs using a 0.2 mm plane
+tolerance and a 0.001 square metre area threshold. Those tolerances
+depend on export precision. Separate instances require a world-space
+check. The local assets and captures are private.
+
+### Across separate map objects
+
+Check the loader before transforming vertices. In the GTA III engine
+path reviewed here, `CFileLoader::SetRelatedModelInfoCB` removes the
+atomic from its clump and assigns a new frame. Applying the old parent
+rotation as well as the placement hid a pavement overlap in the first
+offline pass. Confirm the world position against an in-game landmark.
+Check animated clumps separately.
+
+A repeatable static survey can use these steps.
+
+1. Read each geometry once and expand the active placements. Include
+   timed models, recording their hours. Keep the instance, mesh,
+   material and triangle index with each candidate. Check repeated
+   placements separately from repeated faces inside one mesh.
+2. Use a spatial index of triangle bounds. Compare near-parallel faces
+   in both orientations. Clip one triangle to the other in the plane
+   of the first, retaining signed heights at the clipped corners. A
+   range spanning zero can reveal a shallow crossing. A shared edge
+   alone has zero projected area.
+3. Group by gap, orientation and materials. Inspect same-facing opaque
+   layers first. Check cutouts, paired leaves, interior walls, deliberate
+   light layers and submerged surfaces separately. Pair counts do not
+   measure visible flicker or unique wall area.
+4. Test approaches across tile seams in motion. At forks, trim the
+   later marking to the uncovered polygon and interpolate UVs per
+   original triangle. At a straight barrier seam, let the visible
+   panels meet edge to edge. Check the collision union independently.
+
+In a local DXVK 3.1.1 test, visually flush barriers failed a continuity
+check after placement rotation. Slightly extending only the solid
+boxes restored the continuous perimeter. Recheck clearance to road
+and foot paths after this change. Local maps and captures stay private.
+
+### Light on the wall and on the road
+
+A sign, its pool of light and its reflection are separate checks. In the
+GTA III PC renderer examined here, a visible point source and a lit
+sidewalk still left the road reflection invisible. Trace the order in
+`RenderScene` for the target branch. In the tested
+re3 path, roads draw before `CCoronas::RenderReflections`, with ordinary
+buildings drawn afterward. A custom street with a separate traffic graph
+can be classified as a building and paint over the entire reflection.
+Verify the receiver draws once in the road pass. Keep the actual entity
+type intact when the street has no path nodes.
+
+Check a sign at pedestrian height from both ends of the street. A light
+position offset into the air for pavement coverage becomes a floating dot
+if it also has a visible corona. For a broad lightbox, let the sign itself
+be visible. In the reviewed PC 2dfx path, zero corona size and distance
+with road reflection off still allow point range and additive shadow
+size to illuminate nearby surfaces. Reserve visible sprites for bulbs.
+
+For an illuminated facade, clip a narrow light strip to the authored wall
+triangles and interpolate its coordinates on the original plane. Give the
+light layer a small outward offset, test at grazing angles and preserve
+the daytime collision. Check the renderer's alpha cutoff before relying
+on low alpha alone for a gradient. An additive material can taper its RGB
+to black while keeping the lit texels above the cutoff.
+
+Compare the same light at full detail and during distance fade. In the
+reviewed re3 path, only the fading atomic selected the additive destination
+blend. Normal alpha blending made the dark edges cover the windows.
+Keep the depth test, avoid writing light geometry into the depth buffer
+and restore the previous blend state. If the underlying facade is also
+sorted as transparent, make sure it draws before its own light layer.
+Two objects at the same origin can have identical sort keys.
+
+On a private Windows re3 build with D3D9 through DXVK, matched dry-night
+views showed the pavement pool in both draw orders. Moving the street
+ahead of the reflection pass exposed the separate, camera-dependent
+highlight. Verify an occluded lamp, a dry street, rain and noon separately.
+Keep weather physics unchanged during the draw-order comparison.
+
+### Follow the fitting around the corner
+
+Inspect a timed object entry, the placed mesh, its vertex colors and
+the alpha channel together. In the surveyed PC Vice City Washington
+Beach mall, hotel and gas station examples, the light was separate
+geometry. These meshes matched between a retail PC archive and the
+inspected reVC installation. The same white texture could give a blue
+canopy and two contrasting lines around a mall. It had a narrow center
+and a wide falloff across U. Vertex color supplied the hue. The timed
+entries used additive blending and ignored ordinary lighting. Verify the
+individual flag meanings in the target loader before adapting the method.
+
+For a new frontage, trace the lip, upright or molding on its own surface.
+Choose the cross section once for the whole run. Carry the illuminated
+center through both triangles and the return around the corner. With a
+repeating shop texture, identify the hem in the source UVs and convert
+the desired width in metres using the texture gradient on each face.
+Exclude adjacent atlas cells, flat roofs and the doorway below the sign.
+Check a moving view along the wall as well as a head-on view, then revisit
+the same position in daylight. A continuous seam and unchanged daytime
+geometry are separate tests. This was an offline mesh and source study
+of the reference, with a separate in-engine check of the adaptation.
+
+A long tube can still leave just one circular pool if its pavement
+lighting comes from a single static shadow. In an adaptation tested in
+a PC re3 build, intersecting the strip with its brightest texture
+coordinate gave a centerline for each face. Project a soft profile
+along those segments, adding the contribution of each piece at a join.
+Use the final sidewalk triangles for the receiving surface and test
+a corner, a curb and a raised shop apron. In the first test, a step
+covered the light drawn at ground level. The top of the step needed
+its own receiving triangles. Keep dynamic illumination of passing
+actors and turn off the duplicate round pool only for covered sources.
+Check the entire frontage from both ends and compare a daytime pass.
+This is one way of adapting the surveyed geometry to a new street.
+
+### Check the surface receiving the light
+
+In the original PC Ocean Drive data, look up the daytime and nighttime
+pairs for the hotel and the adjoining road as well as the separate neon
+object. The night meshes for both the hotel and road carry saturated
+pink vertex colors absent from their daytime counterparts. Their vertex
+counts also change. Compare spatially matching surfaces before transferring
+a color gradient. Copying colors by vertex index can put light on the wrong
+face.
+
+A clear night view in standalone reVC on D3D11 showed the color extending
+from the entrance across the steps and into the road. To check a new
+street, frame the same frontage twice. Look along the facade for color
+on the columns and under the canopy, then step back across the road to
+check where the falloff ends. Keep the time and weather fixed. A frame
+alone cannot tell how much of the result comes from vertex colors, lamps
+or the timecycle.
+
+In a PC re3 adaptation tested through DXVK, the day and night names
+used matching _dy and _nt suffixes, identical placements and a shared
+texture dictionary. Keep one physical collider. Check both the indexed
+triangle table and the Bin Mesh draw list when adding vertices. For a
+strip that crosses a mesh boundary, sample the same world-space falloff
+on both sides. A per-channel maximum avoids double brightness at joins.
+
+The first bake flattened six very thin road triangles. Before bisecting
+an edge, round the midpoint to the stored float precision and compare
+both child normals to the parent. Retain the original face when either
+child loses orientation or area. The second bake had zero collapsed
+triangles and retained identical day meshes and solid collision data.
+Moving views confirmed the night color on walls and pavement and a
+daytime return to neutral surfaces. The exact clock transitions remain
+a separate check.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
