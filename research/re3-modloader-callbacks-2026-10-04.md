@@ -423,6 +423,15 @@ isolated desktop. Capture a gameplay frame from that player and check both
 processes at exit. A picture from the child cannot establish that it receives
 the launcher's in-process plugin callbacks.
 
+To check a frame observer across a process boundary, count successful and
+suboptimal Vulkan present calls in the player. A counting semaphore preserves
+bursts that a single boolean or event can collapse. Drain pending counts at
+shutdown and compare them with callbacks received by the host. A Windows
+test matched the totals both with a capture layer and without one. Check the
+first objective separately, since menu frames also contribute. Arrival times
+can include queue delays. Measure display refresh and GPU time separately.
+Access to game objects requires its own test.
+
 ## Diagnose enhanced textures with an interface mod disabled
 
 A 26 December 2026 read-only check on Windows x64 with classic GTA III PC
