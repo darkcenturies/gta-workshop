@@ -532,6 +532,17 @@ committed authoring operation to the released mesh reproduced the loose
 file byte for byte. Verify the generated output against the archive
 before deciding whether the fix still needs to ship.
 
+Exercise grouped menus with the original catalogue order intact. Keep
+the full index for settings consumers and pass only the filtered count
+to the search function. Move Back after the last visible row each time
+the group changes. In a Windows x64 navigation harness, two 54-switch
+catalogues each exposed eight groups and two independent entries. A
+fixture with 30 added folders put those choices in one scrollable list.
+Test a long list followed by a short one, then an independent entry
+and a return to the same selection. Check a clean profile separately.
+The harness used recorded catalogues and simulated frontend callbacks.
+It did not test controller input or in-game drawing.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
