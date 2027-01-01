@@ -90,6 +90,33 @@ pivot, outlet and spray direction at rest, both yaw limits and combined
 yaw and elevation. Inspect cab and rear clearance from above. Verify
 the spray in motion even when the hierarchy looks correct on reimport.
 
+### Lengthen a loaded vehicle using its original geometry
+
+1. Draw a side elevation in body coordinates with wheel centres, track
+   ends, hinges, lamps and the fixed frame marked. Measure the actual
+   load envelopes and tyre positions. Separate usable carrying length
+   from the deployed loading ramp. Adding an axle cannot fill a gap
+   under a tyre. For comparison, a [production double-decker](https://clwtruckglobal.com/product/car-carriers/sitrak-4x2-5-6-car-double-deck-carrier-truck.html)
+   gives different lengths for the two decks. Capacity varies with the load.
+2. Lock the cab, seat, doors, front suspension and wheel radius. Choose
+   a straight repeat on each deck with matching end profiles. Split
+   triangles at the two planes, interpolate UVs on each cut edge, and
+   repeat the middle strip with its original winding and materials.
+   Translate the tail once by the added length. For example, two added
+   lower bays of 2.4 units and three upper bays of 1.6 add the same 4.8.
+   Check the joins from below for open edges and doubled end faces.
+3. Move the axle group, arches, lamps and their attachment points by
+   the same amount. Preserve tandem spacing. Reuse complete upright
+   pairs for the extra span. Inspect their bases and heads at both
+   draw distances. Remove detached loading equipment from the travel
+   pose and its collision. Refit collision for rails, posts and cargo,
+   recompute bounds and check the target engine's primitive budget.
+4. Repeat the tread test in [the donor checks](#sort-a-donor-archive-before-fitting) on the exported asset. Measure bumper
+   gaps, roof clearance, overhang from the last axle and the swept path
+   on a tight turn. Record a side view, rear impact and normal driving
+   with the production camera. Label any scripted inspection separately.
+   A visually supported load says nothing about real axle weight limits.
+
 ## Character continuity
 
 List playable, pedestrian, cutscene, head, wardrobe and portrait slots.
