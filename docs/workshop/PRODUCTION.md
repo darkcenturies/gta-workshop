@@ -202,6 +202,25 @@ the startup failure was resolved by providing OpenAL Soft with callback
 buffer support. A null device can exercise initialization, but it does not
 verify sound quality or timing.
 
+### Verify a common simulation step
+
+In a Windows x64 check with III, Vice City, San Andreas and converted
+Liberty City Stories inputs, a single output file alone could not establish
+shared execution. Count external references from each set of compiled
+objects and require exactly one linked definition of each shared operation.
+Then trace repeated calls from inside those operations during a controllable
+objective. Record the executable hash and selected data for every run.
+Link evidence alone cannot tell whether an opening reached a particular path.
+
+Exercise a thread that removes itself and one that deactivates the following
+thread. Read the next pointer before dispatch. Include an immediate wake,
+a future deadline and deadlines straddling a 32-bit millisecond rollover.
+The half-range comparison assumes waits below half the counter range.
+For camera planes include a sphere tangent to each plane. For mixed compiler
+builds compare actual motion results across the calling boundary. These tests
+do not establish equivalent AI, save behavior or performance. Local source,
+inputs and gameplay captures remain with their owners.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
