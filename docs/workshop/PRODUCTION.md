@@ -261,6 +261,26 @@ the independent trajectory. Compare the rendered contact at two playback
 rates and after a skip. The synthetic timing checks above exercise sample
 handling. They cannot establish that the hand closes on the handle.
 
+### Check a changing location in the running world
+
+A mission can complete while a wall still appears solid. For a route that
+opens a passage, record the approach, contact, opening and exit with one
+continuous view. Repeat from the normal gameplay camera and at a distance
+where the detail model changes. Check the nearby mesh, the distant shell
+and collision separately. Keep the player under movement input while
+crossing. An automated jump between markers cannot demonstrate clearance.
+
+For a structure that moves or disappears, list its attached pieces before
+the test. Check the last frame of contact and the first unobstructed view
+afterward. A detached access ramp can remain visible after the structure
+has gone. Repeat after cancellation, retry and streaming out and back in.
+
+For elevated targets, compare the authored floor height with a vertical
+probe at the actual spawn point in the running build. Record the model hit,
+surface normal, clearance and line of sight from the intended approach.
+A triangle in an archive proves the surface exists in that file. Check
+which collision the running profile selected before adjusting the target.
+
 ### Check continuity across a cut
 
 Evaluate a common clock on both sides of a splice. Track the head relative
