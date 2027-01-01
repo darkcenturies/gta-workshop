@@ -516,6 +516,22 @@ vehicle ID supplied models and textures for two gang members.
 Keep existing IDs when changing display names and verify that each
 profile retains its selections.
 
+When retiring a loose add-on, close the player and compare file hashes
+before removing anything. Two different GTA III mission scripts in a
+Windows x64 installation were both 1,332 bytes. Only one belonged to
+the add-on. Check the original folder, the loader's mirror and the
+selected script in each profile. Remove verified add-on files before
+clearing their receipt entries. Compare each remaining setting and
+script with its previous value. This offline check cannot establish
+mission playback.
+
+A separate mod folder can also contain a fix already shipped inside a
+district. In one comparison both the model and its individual collision
+record matched the release. Another model differed, but applying the
+committed authoring operation to the released mesh reproduced the loose
+file byte for byte. Verify the generated output against the archive
+before deciding whether the fix still needs to ship.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
