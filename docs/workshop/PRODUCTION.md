@@ -117,6 +117,31 @@ the spray in motion even when the hierarchy looks correct on reimport.
    with the production camera. Label any scripted inspection separately.
    A visually supported load says nothing about real axle weight limits.
 
+### Make a carrier operable
+
+Keep the lift and loading rails on independent frames at both draw
+distances. Check which children the target model loader collapses.
+Keep the rails visible while stowed. For each pose, rotate around the
+actual hinge and translate the inboard edge to the current track end.
+Check the joint in profile at rest, mid-travel and full travel.
+
+For playable cargo, create the full-size vehicles when the carrier
+enters the world. Reserve enough vehicle slots first. Keep each vehicle
+handle, colour, wheels and damage through the whole transfer. Secure its
+transform relative to the carrier and keep its location in the world
+index current. Give one system at a time control over wheel movement and
+collision. On a guided ramp, sample height at both axles and rotate the
+wheels according to distance travelled. Return control to road physics
+only after both axles clear the rails. When reloading, check alignment,
+headroom and a clear path before engaging the guides.
+
+Test the actual controls under the normal camera. Also film one complete
+release, return and lock cycle from the side. Check for sudden changes
+in size, paint or driver, hidden collision in an empty bay, and a ramp
+that disappears while folding. For an upper tier, unload the lower tier
+first and check clearance over the cab during the pivot. Disclose any
+scripted driver resets or cleared vehicles in a test recording.
+
 ## Character continuity
 
 List playable, pedestrian, cutscene, head, wardrobe and portrait slots.
