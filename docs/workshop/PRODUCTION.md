@@ -292,6 +292,17 @@ message can be checked. An isolated Windows desktop test exercised
 these states before launching a renderer. It did not establish gameplay
 compatibility. Game art and player-specific fixtures stay local.
 
+Measure the opaque part of a pointer as well as the whole texture. In a
+PC GTA III front-end dictionary the visible arrow occupied just 14 by 18
+pixels of a 64 by 64 texture at an alpha threshold of 64. The game places
+the full texture on a 75 by 75 menu rectangle and draws a second, faint
+copy offset by 10 and 3 menu units. Check the pointer tip against the
+hit region at several screen sizes. A capture of the window may omit a
+system cursor. For menu sound checks, match each front-end event to its
+sample pair, validate the two channel lengths and rates and interleave
+the mono PCM. Test one navigation event per change of selection, including
+the case where the pointer moves within a single item.
+
 Toggle cash digits, general lettering, icon colour, help, subtitles and
 result headings independently. Check the feature off as well as on. For
 a redirected help message substitute remapped keys, preserve the complete
