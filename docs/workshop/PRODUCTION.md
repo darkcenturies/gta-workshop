@@ -561,7 +561,15 @@ the collected state of three affected entries across all eight combinations.
 Run the update twice and compare every record. Only active targets should
 move, once each. Keep the jump ID and award logic intact when moving a
 stunt. Check the zone gate, takeoff, airborne checkpoint and camera sight
-line together. These tests still need a drive and a save reload in play.
+line together. Follow up with a drive and a save reload in play.
+
+Reload the same earlier save for each independent trial. Capture the
+approach and the HUD confirmation, then compare the counter before and
+after. On Windows x64 with DXVK, three pickup trials and two stunt trials
+each advanced the relevant counter once. Automated positioning and a
+controlled approach speed test registration. Check street access and
+landing quality separately. Record failed approaches too, since an
+airborne car can miss the checkpoint.
 
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
