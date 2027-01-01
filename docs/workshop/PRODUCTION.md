@@ -424,6 +424,26 @@ configured choice. Confirm the rendered result at the same hour and
 weather after a restart. No gameplay comparison was made in this audit.
 The private profiles and game files stay with their owners.
 
+For GTA III PC vehicle swaps, trace each IDE slot through preloaded
+clumps and mounted IMG directories before comparing files. In a separate
+Windows x64 re3 test, some renamed files had different hashes but the
+same geometry as the reference cars. To reproduce this check locally,
+read each non-native RenderWare geometry's position array, round XYZ
+to four decimal places, sort the unique triples and compare the multiset
+of geometry signatures. This tolerates splits at UV seams. Matching
+positions alone establish neither authorship nor identical materials,
+faces or frame transforms. Check texture dependencies, wheel dummies,
+collision and handling IDs separately. Request each changed slot in the
+running game and check the loaded state before inspecting it on screen.
+
+For water, inspect both the map data and the texture dictionary. In two
+isolated DXVK gameplay checks, the mounted water raster was 64 pixels
+wide while the base dictionary contained a 128-pixel alternative.
+Measure the live raster after water initialization. Equal dimensions
+would require a stronger check such as comparing decoded pixels. The
+tests used local inputs and a diagnostic build. No game files, logs
+or private source are included.
+
 Reconcile selected, optional and excluded entries before building a
 profile. Read a shared dependency once for a paired comparison, then
 evaluate each target's selection independently. Reject a changed identity,
