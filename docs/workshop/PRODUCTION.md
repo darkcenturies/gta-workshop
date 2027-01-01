@@ -778,6 +778,14 @@ each cue once with `round(fps × (pickup_seconds + beat × 60 / bpm))`.
 Trim both ends of a continuous take around the action so it lands on that
 frame at the original playback speed.
 
+For a portrait replacement, compare the face against the cast sheet
+and inspect the portrait crop throughout the shot. Animated text can
+hide a missing or static face in a full-frame motion check. In a GTA III
+PC edit, a keyframe at the end of the opening card let us replace just
+the card. We compared decoded video hashes from that cut onward and
+used the packet check below with `-map 0:a:0` for the entire soundtrack.
+Both matched the original edit.
+
 When replacing sound alone, map the intended stereo mix explicitly and
 copy the video stream. Run `ffmpeg -v error -i edit.mp4 -map 0:v:0 -c copy
 -f framehash -hash sha256 -` on both files. Matching packet timestamps
