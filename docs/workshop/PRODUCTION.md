@@ -554,6 +554,15 @@ positions and 20 jump definitions matched, yet two pickups lacked nearby
 support and one ramp had become flat road. Confirm access in play by
 checking the counters after each pickup or landing.
 
+Check a relocation against a previous save. On classic PC III, existing
+pickups carry their own coordinates. Moving the creation point alone
+misses those records. In a read-only test of 100 saved packages, vary
+the collected state of three affected entries across all eight combinations.
+Run the update twice and compare every record. Only active targets should
+move, once each. Keep the jump ID and award logic intact when moving a
+stunt. Check the zone gate, takeoff, airborne checkpoint and camera sight
+line together. These tests still need a drive and a save reload in play.
+
 Test a missing file, a changed file, a read lock and a linked folder
 separately. Report the relative filename and the cause. Then lock the
 verification record while leaving the originals intact. A failure to
