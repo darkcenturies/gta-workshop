@@ -503,6 +503,24 @@ actors and turn off the duplicate round pool only for covered sources.
 Check the entire frontage from both ends and compare a daytime pass.
 This is one way of adapting the surveyed geometry to a new street.
 
+### Check the surface receiving the light
+
+In the original PC Ocean Drive data, look up the daytime and nighttime
+pairs for the hotel and the adjoining road as well as the separate neon
+object. The night meshes for both the hotel and road carry saturated
+pink vertex colors absent from their daytime counterparts. Their vertex
+counts also change. Compare spatially matching surfaces before transferring
+a color gradient. Copying colors by vertex index can put light on the wrong
+face.
+
+A clear night view in standalone reVC on D3D11 showed the color extending
+from the entrance across the steps and into the road. To check a new
+street, frame the same frontage twice. Look along the facade for color
+on the columns and under the canopy, then step back across the road to
+check where the falloff ends. Keep the time and weather fixed. A frame
+alone cannot tell how much of the result comes from vertex colors, lamps
+or the timecycle.
+
 ## Portland chronology
 
 **Start with the intersection.** In the [school bus picture](https://www.grandtheftwiki.com/File:SchoolBus-GTAIII-beta.jpg)
