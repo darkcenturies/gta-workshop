@@ -268,6 +268,24 @@ sample. Exclude the readback and its wait. Never bridge two successful
 presentations across a failed one. Repeat in reverse order when background
 load or changing traffic could explain a difference.
 
+### Separate simulation cost from presentation cost
+
+In a local Windows x64 Liberty City Stories test, script diagnostics wrote
+a command trace to disk during normal play. Time simulation and rendering
+separately before changing shaders. Check whether a diagnostic file is
+truncated and rewritten on every simulation step. Its final size alone can
+hide repeated writes. Make tracing opt-in, then check elapsed game time,
+mission state and the camera after disabling it. In this test, removing
+logging alone left the opening sequence running at the sample point.
+Verify the simulation clock independently at uncapped presentation rates.
+
+For Vulkan depth rejection, reuse both in-flight slots with a cleared depth
+buffer after an occluded frame. Include near-plane intersections, coplanar
+geometry, partial edge tiles and a one-pixel opening. Read results after
+the fence completes. A count of frames with rejections cannot establish
+the number of objects saved or a speedup. Compare the same camera with
+rejection enabled and disabled.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
