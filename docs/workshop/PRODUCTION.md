@@ -68,6 +68,22 @@ entry and exit, opening panels, lights and distance changes. For an identical
 pair, confirm the winning file, material and toggle. Measure only the car
 and include an unchanged car as a control.
 
+### Reuse a livery on a different body
+
+For GTA III PC vehicles, compare the native texture chunk in the mounted
+dictionary with the donor by digest. Check each geometry's UV count before
+locating its triangle table. In one inspection, damaged and distant panels
+had a second UV set. Preserve it when fitting the diffuse map. Transform
+panel vertices into vehicle space for projection so the pattern follows
+the door seams. Check for shared vertices at the trim boundary before
+writing UVs. Compare triangle, position and normal bytes with the original
+body, then inspect the nose, doors and rear in motion.
+
+For an isolated night drive on Windows x64 with DXVK, turning off random
+traffic left parked vehicles on the route. Inspect the entire take for
+obstructions. Record weather and lamp state per frame because headlight
+flares vary with camera angle. Keep staging changes out of the player.
+
 ### Separate paint response from moving parts
 
 For each used material slot log its atomic, paint channel, alpha, ambient,
@@ -406,6 +422,43 @@ distribution separately. Return the reusable result and limits to the
 [catalogue](CATALOG.md) without the restricted inputs.
 
 ### Verify selection and rollback
+
+When comparing two GTA III PC mod lists, resolve each shortcut to the
+profile it reads. Two shortcuts can share the same selection and still
+start different missions. Expand grouped menu rows into component IDs,
+then apply saved choices and priorities. Count components and menu rows
+separately. A group can be on with one member paused.
+
+Check the selected variant inside each enabled component. In a read-only
+Windows comparison, an optional weather table matched another preset
+byte for byte while the saved palette still chose the default table.
+To repeat the check with local inputs, compare both candidate files with
+`Get-FileHash -Algorithm SHA256`, then compare the mounted table with
+each candidate and inspect the saved variant. If a module reads its own
+table, trace that selector too. This establishes file identity and the
+configured choice. Confirm the rendered result at the same hour and
+weather after a restart. No gameplay comparison was made in this audit.
+The private profiles and game files stay with their owners.
+
+For GTA III PC vehicle swaps, trace each IDE slot through preloaded
+clumps and mounted IMG directories before comparing files. In a separate
+Windows x64 re3 test, some renamed files had different hashes but the
+same geometry as the reference cars. To reproduce this check locally,
+read each non-native RenderWare geometry's position array, round XYZ
+to four decimal places, sort the unique triples and compare the multiset
+of geometry signatures. This tolerates splits at UV seams. Matching
+positions alone establish neither authorship nor identical materials,
+faces or frame transforms. Check texture dependencies, wheel dummies,
+collision and handling IDs separately. Request each changed slot in the
+running game and check the loaded state before inspecting it on screen.
+
+For water, inspect both the map data and the texture dictionary. In two
+isolated DXVK gameplay checks, the mounted water raster was 64 pixels
+wide while the base dictionary contained a 128-pixel alternative.
+Measure the live raster after water initialization. Equal dimensions
+would require a stronger check such as comparing decoded pixels. The
+tests used local inputs and a diagnostic build. No game files, logs
+or private source are included.
 
 Reconcile selected, optional and excluded entries before building a
 profile. Read a shared dependency once for a paired comparison, then
