@@ -313,6 +313,20 @@ On a separate desktop without switching, native adapter initialization
 failed while DXVK produced gameplay frames through Vulkan. Confirm the
 actual renderer, fresh output and exit status separately.
 
+Record the rendering API chosen by the executable and the library loaded
+by that process. A Vulkan overlay can appear both with a native Vulkan
+backend and with Direct3D translated by DXVK. Match the executable hash
+to its build settings and check the fresh backend log and module path
+before assigning the result to either backend.
+
+For an automated scene sample, log the process ID, game clock, mission
+and current step alongside each frame. Reject stale frames from previous
+runs. Align effects recorded on the game clock with those timestamps,
+especially when the test speeds up travel or holds for dialogue. Check
+the last shot against the mission log. A clean recording stop can occur
+before control returns or the game saves progress. Test those outcomes
+separately with the release executable.
+
 ### Review a changing set of shots
 
 Keep a stable view ID, source identity, target version, camera, crop,
