@@ -318,6 +318,23 @@ pass before attributing the difference. CPU and GPU work can overlap.
 The original plugin was not benchmarked in this check. Private traces
 and game data are omitted.
 
+For borderless Windows tests, create a private desktop and verify its name
+differs from the input desktop before creating windows. Check the owning
+thread of each window. Compare client pixels with the entire monitor
+rectangle, including on scaled displays. In a Windows x64 fixture, both a
+native window and an SDL 2.32.10 window reached 2560 by 1440 and kept
+their taskbar styles through ten activation cycles each. Resizing only
+the native handle left SDL's internal size stale. Set the SDL size too.
+The private desktop has no normal Explorer taskbar. These checks cover
+window eligibility and local activation only. Verify the taskbar icon
+and actual return to a rendered frame separately.
+
+For a shared frame limit, check for a second limiter in each original
+loop. A wait-only fixture paced 165 intervals in about one second.
+Include shared settings in benchmark comparisons and reject mismatched
+limits. Measure presentation separately from timer accuracy. No game
+inputs or private sources are included.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
