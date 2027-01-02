@@ -45,6 +45,31 @@ Measurements describe individual builds. Choose tolerances for your own scene.
 The examples cover classic PC GTA III and Vice City derivatives. SA is a
 transfer checklist. No SA map was tested in this review.
 
+### Check which site a mission uses
+
+Two versions of a landmark can coexist. In a GTA III PC map review, the
+selected DAT included both sites. The newer site had matching placement,
+model and collision records. The mission still sent the player to the older
+one. Searching the mission script alone made the newer site look absent.
+
+1. Resolve the profile's actual DAT and archive overrides. List every
+   matching IPL, including retained placements. Group nearby instances by
+   coordinates. Count distant copies separately. Check the IDE names, DIR
+   entries, IMG headers and COL records for each group.
+2. Plot each objective against those groups. Follow named destinations,
+   literal positions, gates, vehicle starts and paths through the whole
+   job. A named destination can move while a guard or a timer still
+   assumes the old approach. Check the water or air approach as well.
+3. Before excluding a site, inspect unrelated rows in the same placement
+   file. A bridge support can share a file with a terminal. Preserve its
+   paired distant geometry and check the crossing in both directions.
+
+This was an offline comparison of local inputs using the
+[bounds reader](../../tooling/source/workshop/deploy/world3d-bounds.py).
+A model box measures the mesh. Verify the usable surface, door operation,
+traffic, objective timing and retry with normal controls in the player.
+Game data and private routing details stay with the owner.
+
 ### Check the local box before projecting it
 
 Use the [bounds reader](../../tooling/source/workshop/deploy/world3d-bounds.py)
