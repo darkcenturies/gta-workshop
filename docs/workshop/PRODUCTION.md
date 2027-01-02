@@ -395,6 +395,34 @@ Compare the complete visibility output separately from sector membership.
 A trace sampled only at powers of two can prove use but cannot give an
 exact hit rate.
 
+### Verify motion and draw ownership across threads
+
+When testing a Vulkan renderer with an optional worker, queue alternating
+moving and stationary draws with identical material rows. Clear the
+producer's pose history, then drain the stream on a second thread. Check
+that each moving draw carries a copy of the translation it needs. Keep
+the original matrix valid for passes that fall back to their native path.
+In a Windows x64 test, 32 of 64 queued draws carried motion. Disabling
+motion gave zero. The test exercised the stream with a mesh-only consumer.
+
+Check submit, presentation and overlap separately. Keep the queue
+externally synchronized as described by the
+[Vulkan presentation reference](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueuePresentKHR.html).
+In an RTX 5070 test a hidden window on an unswitched desktop presented
+24 frames across two swapchains. Sampling the worker once at each simulated
+tick observed no overlap. Deliberately holding mock driver calls open
+established that overlap was possible. Neither test measures game FPS.
+
+For visibility, check the shader's depth conversion before rejecting
+objects against clip planes. Retain uncertain near-plane intersections.
+Refine a coarse depth tile at object boundaries and test a one-pixel
+opening. After clearing depth, only completely off-screen cases should
+still be rejected. For HUD and particle reuse, alternate two frame slots,
+recolor, remove and reverse overlapping draws, and compare every pixel.
+In the same GPU fixture, all 30,720 pixel comparisons across 30 pictures
+passed. For input, reverse immediately after a pitch clamp, then change
+focus between sampling and presentation. Carry only the accepted turn.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
