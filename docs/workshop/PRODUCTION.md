@@ -335,6 +335,26 @@ Include shared settings in benchmark comparisons and reject mismatched
 limits. Measure presentation separately from timer accuracy. No game
 inputs or private sources are included.
 
+### Verify replay across simulation steps
+
+Distinguish a cached image from cached geometry. A headless Vulkan test
+on an RTX 5070 compared 6,144 pixels across six frames. It exercised
+adjacent draws, an ordering barrier and changed colors on reused slots.
+Repeat with invalid indices and an ordinary draw after rejection. A
+failed cache lookup can still pass invalid data into a fallback. Keep
+pending uniform changes alive until a valid draw consumes them.
+
+For effects with a known pool slot, verify interpolation at both endpoints
+and between them. Reallocate the same slot and make sure the new effect
+does not inherit its predecessor's trail. Test repeated draws in the same
+simulation step separately from updates to the simulation itself.
+
+For Windows mouse input, leave an existing Raw Input registration intact.
+Test focus loss with buttons held and nonzero motion on both axes. Some
+input state reset methods clear buttons alone. Test an empty accumulator
+while the game advances its input cutoff and a delayed packet arrives.
+A synthetic concurrency test cannot establish physical mouse latency.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
