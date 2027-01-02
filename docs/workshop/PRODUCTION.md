@@ -299,6 +299,25 @@ Report interval median and whole-window throughput together. In one
 six-second sample a single pause lasted about 198 ms. Its effect on the
 median was small. Keep the affected sample and repeat it independently.
 
+### Check which parts of a renderer can be reused
+
+For San Andreas PC 1.0, [reSA](https://github.com/Polarrrris/reSA) credits
+[sa_modern](https://github.com/Almamu/sa_modern) for game logic. That
+lineage alone cannot establish plugin compatibility.
+[ModernCore v1.5](https://github.com/xKumorio/ModernCore/tree/16f810b83e203f3a2bbe924ad970578c505693e6)
+targets the x86 US executable and Direct3D 11.1. Check the executable
+architecture and the graphics backend selected in the build. For an x64
+Vulkan port, verify reuse separately for static scenery, animated objects,
+effects and camera input between simulation updates.
+
+In a Windows x64 trace review, the median of 26 GPU scene time averages
+covering 240 frames each was 0.603 ms during outdoor gameplay. A target
+of 2,000 FPS allows 0.500 ms per frame. Recording was active. Repeat
+without capture at the same viewpoint and draw distance, then time each
+pass before attributing the difference. CPU and GPU work can overlap.
+The original plugin was not benchmarked in this check. Private traces
+and game data are omitted.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
