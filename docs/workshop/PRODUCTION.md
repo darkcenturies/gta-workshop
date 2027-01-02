@@ -355,6 +355,23 @@ input state reset methods clear buttons alone. Test an empty accumulator
 while the game advances its input cutoff and a delayed packet arrives.
 A synthetic concurrency test cannot establish physical mouse latency.
 
+To test observation without moving the physical mouse, use an unswitched
+desktop, a hidden native window and a hidden SDL window. Supply synthetic
+motion and focus state, keeping the real message queues and device
+registrations. Peek at the same message twice, remove it once and verify
+one delta and an unchanged original message. Repeat after transferring
+the mouse registration to a second thread in the same process. Check
+that stopping observation leaves the new owner's registration intact.
+This passed with SDL 2.32.10 on Windows x64. Buffered input that bypasses
+individual window messages requires a separate check.
+
+For particle quads, check screen and world vertex formats independently.
+Only collapse identical corners, including texture coordinates and color.
+Preserve triangle order. A headless Vulkan test on an RTX 5070 checked
+6,144 pixels per format over six frames. Reusing the index and command
+buffers does not establish that the GPU interpolates particle positions
+or that an entire scene can replay without another CPU submission.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
