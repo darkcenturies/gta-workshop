@@ -177,6 +177,21 @@ a fade and just before release. Hold the button through the boundary and
 check the next scene. Test disabled and enabled states in the same profile.
 A shorter interval alone can conceal a missing handoff.
 
+Check the recorder's own controller events first. A startup test may
+send a periodic confirm button to reach gameplay. When a branch switches
+from a scripted camera to a native cutscene, that same input can skip
+the new opening before the first subtitle. Keep an explicit skip run
+and a separate uninterrupted recording. In the latter, verify that the
+camera traverses the expected locations and the last cue appears before
+control returns. Compare the next playable objective in both traces.
+
+For a vehicle destroyed during the handoff, check the transition to
+wrecked status, release to physics and the condition of protected actors.
+Separate the instant of destruction from later physics updates. For
+example, an inverted wreck can continue losing health while it rolls.
+A frame-by-frame check for exactly zero health can reject a valid
+aftermath. Record the initial value and flag recovery independently.
+
 List prerequisites in order, then separate time windows, unmarked triggers
 and alternate branches from mandatory steps. Observe each side of an hour
 boundary, a repeat visit and a failed attempt. Distinguish an instruction
