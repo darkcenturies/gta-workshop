@@ -166,6 +166,30 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Test a shortened campaign and a shared deadline
+
+For a GTA III PC campaign with two endings, follow the selected chapter
+from the launch argument through the first cache lookup, mounted script,
+save directory and verification report. Try the full route again after
+the short one. Reject a missing chapter table before opening a save.
+List required calls separately from main jobs. Check the last reward,
+return of control, absence of the next contact and a save already past
+the boundary. Keep shared job numbers stable.
+
+For three different deliveries on one clock, try ABC, ACB, BAC, BCA,
+CAB and CBA. Track the accepted model separately from the step number.
+After each handoff inspect all remaining radar points and world markers.
+Try a duplicate, a car with a passenger, a car owned by another script
+and an eligible car from traffic. Spend over half the budget on the
+first leg and let the next leg expire. Compare time left after watching
+and skipping any conversation that locks control.
+
+Offline C++ controller and managed launcher fixtures exercised both
+selections and all six orders. A separate position reader failed when
+an objective gained a second valid location. Exercise each reader with
+the same input and check both destinations. These checks leave driving
+time, visibility and collision for a native run.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
