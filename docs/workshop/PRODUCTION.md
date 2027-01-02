@@ -166,6 +166,263 @@ skip on both sides of a cut, retry, save/load and replay. Check for orphan
 markers, lost input, repeated rewards and stale cameras. A command trace
 can test branches offline. A timed native run establishes the experience.
 
+### Compare script startup across formats
+
+For PC III, Vice City, San Andreas and converted Liberty City Stories
+data, separate the file offset from the address inside the main script.
+Follow the forward jumps over headers, check each target against the main
+segment and record the first ordinary instruction. Inspect both the command
+and how its arguments are encoded. A shared command name can have a new
+number, or a label can acquire a type byte. Checking names alone misses both.
+
+An offline comparison of locally supplied files found the script name
+at command 0x03A4 in the three PC formats and 0x03A9 in the converted
+Stories sample. A fixed eight-byte label worked on the III and Vice City
+samples. San Andreas required the type byte before the label. These
+observations are specific to those inputs. Other editions need their own
+checks. Retail patch levels were not established.
+
+Test with a truncated label, an invalid jump, a loop and a nested call.
+Keep a bound on steps and stack depth. Record the first command that
+cannot be interpreted. For a mission launch, verify the requested index,
+mission byte range and return to the caller. A working directory lookup
+or a camera at the decoded start position establishes neither objective
+progress nor control handoff. Verify both during gameplay. The input
+files, private traces and implementation are withheld.
+
+For an opening that asks the character to use a vehicle, capture the
+objective before input and after taking the driver seat. Check that control
+was enabled, the active character became the driver, movement changed the
+world position and the script advanced. A vehicle seen during a cutscene
+is insufficient. Record mission completion and save reload separately.
+
+Check the audio runtime even during silent graphics tests. A library can
+load successfully and still lack a required extension. In one local test
+the startup failure was resolved by providing OpenAL Soft with callback
+buffer support. A null device can exercise initialization, but it does not
+verify sound quality or timing.
+
+### Verify a common simulation step
+
+In a Windows x64 check with III, Vice City, San Andreas and converted
+Liberty City Stories inputs, a single output file alone could not establish
+shared execution. Count external references from each set of compiled
+objects and require exactly one linked definition of each shared operation.
+Then trace repeated calls from inside those operations during a controllable
+objective. Record the executable hash and selected data for every run.
+Link evidence alone cannot tell whether an opening reached a particular path.
+
+Exercise a thread that removes itself and one that deactivates the following
+thread. Read the next pointer before dispatch. Include an immediate wake,
+a future deadline and deadlines straddling a 32-bit millisecond rollover.
+The half-range comparison assumes waits below half the counter range.
+For camera planes include a sphere tangent to each plane. For mixed compiler
+builds compare actual motion results across the calling boundary. These tests
+do not establish equivalent AI, save behavior or performance. Local source,
+inputs and gameplay captures remain with their owners.
+
+### Verify a common Vulkan command path
+
+Two renderers can use Vulkan and still build every scene independently.
+Check each graphics library's external references as well as the game
+objects. Trace drawing, queue submission and presentation separately.
+A host can submit frames repeatedly between simulation updates. Compare
+simulation time with wall time and report submitted frames separately.
+
+When reusing graphics state, test a new recording on the same command buffer,
+a switch to a different buffer, execution of secondary commands, a static
+pipeline change and an offset beyond 32 bits. Preserve transparent depth
+ties and confirm that a second traversal gives the same order. Check actual
+gameplay images as well as counters. Skipped state changes alone cannot
+establish a performance gain or identical visuals.
+
+For grouped archive reads, test a replacement asset whose physical sectors
+are no longer adjacent to its neighbours. Stop the group before a gap or
+image boundary. Include a blocked priority request whose dependency becomes
+available during the scan. Use a disposable user directory for each run.
+Check an opt-in observer with the same binary across inputs and verify that
+omitting the selection leaves the original files alone.
+
+### Separate scene reuse from draw-call reduction
+
+On Windows x64 with local III, Vice City, San Andreas and converted Liberty
+City Stories data, keeping a visible-slot plan allowed a later view to reuse
+road and world ranges without keeping pointers to old game objects. Compare
+the classification and length of each block, include a partial final block,
+and test an unchanged pattern with replaced entities. Keep the original
+ordering for both passes. Exclude geometry that moves during pre-render from
+static visibility rejection. Projected bounds alone can disagree with the
+active level of detail.
+
+Count retained ranges, combined descriptor writes, actual geometry draws
+and replayed GPU command buffers independently. Joining adjacent descriptor
+sets in Vulkan reduces binding work. Leave gaps intact and keep the dynamic
+offsets with their uniform set. A retained CPU range does not establish GPU
+replay.
+
+In a local 1920 × 1080 test, timed input sometimes reached controller setup
+instead of the opening objective. The menu produced valid presentation
+timestamps. Inspect the first capture after the timing window, verify the
+objective, match the final swapchain mode and reject a switch during the
+sample. Exclude the readback and its wait. Never bridge two successful
+presentations across a failed one. Repeat in reverse order when background
+load or changing traffic could explain a difference.
+
+### Separate simulation cost from presentation cost
+
+In a local Windows x64 Liberty City Stories test, script diagnostics wrote
+a command trace to disk during normal play. Time simulation and rendering
+separately before changing shaders. Check whether a diagnostic file is
+truncated and rewritten on every simulation step. Its final size alone can
+hide repeated writes. Make tracing opt-in, then check elapsed game time,
+mission state and the camera after disabling it. In this test, removing
+logging alone left the opening sequence running at the sample point.
+Verify the simulation clock independently at uncapped presentation rates.
+
+For Vulkan depth rejection, reuse both in-flight slots with a cleared depth
+buffer after an occluded frame. Include near-plane intersections, coplanar
+geometry, partial edge tiles and a one-pixel opening. Read results after
+the fence completes. A count of frames with rejections cannot establish
+the number of objects saved or a speedup. Compare the same camera with
+rejection enabled and disabled.
+
+When depth rejection makes a view slower, check the CPU code building
+indirect arguments. A mapped buffer can be host coherent and still be
+expensive to read. In a local Windows x64 test on an RTX 5070, keeping
+the pending count in ordinary CPU memory and preferring a host-cached
+argument buffer improved the median in two views. The two changes were
+tested together. Preserve a coherent memory fallback. Reset both counts
+when reclaiming the slot, then check the count after rejected appends,
+fence completion and slot reuse. Retest a cleared scene for stale culling.
+
+Report interval median and whole-window throughput together. In one
+six-second sample a single pause lasted about 198 ms. Its effect on the
+median was small. Keep the affected sample and repeat it independently.
+
+### Check which parts of a renderer can be reused
+
+For San Andreas PC 1.0, [reSA](https://github.com/Polarrrris/reSA) credits
+[sa_modern](https://github.com/Almamu/sa_modern) for game logic. That
+lineage alone cannot establish plugin compatibility.
+[ModernCore v1.5](https://github.com/xKumorio/ModernCore/tree/16f810b83e203f3a2bbe924ad970578c505693e6)
+targets the x86 US executable and Direct3D 11.1. Check the executable
+architecture and the graphics backend selected in the build. For an x64
+Vulkan port, verify reuse separately for static scenery, animated objects,
+effects and camera input between simulation updates.
+
+In a Windows x64 trace review, the median of 26 GPU scene time averages
+covering 240 frames each was 0.603 ms during outdoor gameplay. A target
+of 2,000 FPS allows 0.500 ms per frame. Recording was active. Repeat
+without capture at the same viewpoint and draw distance, then time each
+pass before attributing the difference. CPU and GPU work can overlap.
+The original plugin was not benchmarked in this check. Private traces
+and game data are omitted.
+
+For borderless Windows tests, create a private desktop and verify its name
+differs from the input desktop before creating windows. Check the owning
+thread of each window. Compare client pixels with the entire monitor
+rectangle, including on scaled displays. In a Windows x64 fixture, both a
+native window and an SDL 2.32.10 window reached 2560 by 1440 and kept
+their taskbar styles through ten activation cycles each. Resizing only
+the native handle left SDL's internal size stale. Set the SDL size too.
+The private desktop has no normal Explorer taskbar. These checks cover
+window eligibility and local activation only. Verify the taskbar icon
+and actual return to a rendered frame separately.
+
+For a shared frame limit, check for a second limiter in each original
+loop. A wait-only fixture paced 165 intervals in about one second.
+Include shared settings in benchmark comparisons and reject mismatched
+limits. Measure presentation separately from timer accuracy. No game
+inputs or private sources are included.
+
+### Verify replay across simulation steps
+
+Distinguish a cached image from cached geometry. A headless Vulkan test
+on an RTX 5070 compared 6,144 pixels across six frames. It exercised
+adjacent draws, an ordering barrier and changed colors on reused slots.
+Repeat with invalid indices and an ordinary draw after rejection. A
+failed cache lookup can still pass invalid data into a fallback. Keep
+pending uniform changes alive until a valid draw consumes them.
+
+For effects with a known pool slot, verify interpolation at both endpoints
+and between them. Reallocate the same slot and make sure the new effect
+does not inherit its predecessor's trail. Test repeated draws in the same
+simulation step separately from updates to the simulation itself.
+
+For Windows mouse input, leave an existing Raw Input registration intact.
+Test focus loss with buttons held and nonzero motion on both axes. Some
+input state reset methods clear buttons alone. Test an empty accumulator
+while the game advances its input cutoff and a delayed packet arrives.
+A synthetic concurrency test cannot establish physical mouse latency.
+
+To test observation without moving the physical mouse, use an unswitched
+desktop, a hidden native window and a hidden SDL window. Supply synthetic
+motion and focus state, keeping the real message queues and device
+registrations. Peek at the same message twice, remove it once and verify
+one delta and an unchanged original message. Repeat after transferring
+the mouse registration to a second thread in the same process. Check
+that stopping observation leaves the new owner's registration intact.
+This passed with SDL 2.32.10 on Windows x64. Buffered input that bypasses
+individual window messages requires a separate check.
+
+For particle quads, check screen and world vertex formats independently.
+Only collapse identical corners, including texture coordinates and color.
+Preserve triangle order. A headless Vulkan test on an RTX 5070 checked
+6,144 pixels per format over six frames. Reusing the index and command
+buffers does not establish that the GPU interpolates particle positions
+or that an entire scene can replay without another CPU submission.
+
+### Separate scene reuse from command reuse
+
+Use independent controls for reusing the visible set and for replaying GPU
+commands. Between world updates, move a rigid object and counter the camera
+movement on a skinned one. Verify both positions in the rendered pixels.
+Replace a mesh partway through and change the leading draw without moving
+the remaining draw ranges. Check frame slots separately after their fences.
+
+In a windowless Windows x64 Vulkan fixture on an RTX 5070, four world
+updates and one mesh replacement produced five visible-list builds for
+16 pictures. Disabling list reuse produced 16 builds. Separately, disabling
+secondary command replay increased recorded multi-draws from 16 to 32.
+All three cases submitted the same 74 meshes and passed pixel checks.
+The results describe a fixture. They cannot establish game frame rates
+or an independent rendering thread.
+
+Invalidate lists when pool slots, area, projection, model ownership or
+occluder membership change. A camera that stays still can still see a new
+object enter the view when positions are interpolated before culling.
+Compare the complete visibility output separately from sector membership.
+A trace sampled only at powers of two can prove use but cannot give an
+exact hit rate.
+
+### Verify motion and draw ownership across threads
+
+When testing a Vulkan renderer with an optional worker, queue alternating
+moving and stationary draws with identical material rows. Clear the
+producer's pose history, then drain the stream on a second thread. Check
+that each moving draw carries a copy of the translation it needs. Keep
+the original matrix valid for passes that fall back to their native path.
+In a Windows x64 test, 32 of 64 queued draws carried motion. Disabling
+motion gave zero. The test exercised the stream with a mesh-only consumer.
+
+Check submit, presentation and overlap separately. Keep the queue
+externally synchronized as described by the
+[Vulkan presentation reference](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueuePresentKHR.html).
+In an RTX 5070 test a hidden window on an unswitched desktop presented
+24 frames across two swapchains. Sampling the worker once at each simulated
+tick observed no overlap. Deliberately holding mock driver calls open
+established that overlap was possible. Neither test measures game FPS.
+
+For visibility, check the shader's depth conversion before rejecting
+objects against clip planes. Retain uncertain near-plane intersections.
+Refine a coarse depth tile at object boundaries and test a one-pixel
+opening. After clearing depth, only completely off-screen cases should
+still be rejected. For HUD and particle reuse, alternate two frame slots,
+recolor, remove and reverse overlapping draws, and compare every pixel.
+In the same GPU fixture, all 30,720 pixel comparisons across 30 pictures
+passed. For input, reverse immediately after a pitch clamp, then change
+focus between sampling and presentation. Carry only the accepted turn.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
@@ -341,7 +598,7 @@ on their own images when a camera is replaced.
 If a cropped detail comes back, locate it in the original capture before
 placing a world marker. Verify the inner pixels without borders, then add
 the crop offset. For a horizontally flipped preview of width `W`, a
-zero-based pixel centre at `x` maps to `W − 1 − x`. Undo display scaling
+zero-based pixel centre at `x` maps to `W в€’ 1 в€’ x`. Undo display scaling
 and reflection in reverse order. A click at column 20 on a mirrored
 640-pixel image therefore selects column 619 in the source. Keep the
 world coordinates unchanged. See [Bedford Point](MAPPING.md#bedford-point).
