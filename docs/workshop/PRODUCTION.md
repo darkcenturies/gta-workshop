@@ -373,6 +373,23 @@ silent channels, loop joins and full-scale samples. Listen to the result.
 Bind cue times to the exact final take. Realign after any timing change.
 Check subtitles, pause, skip, retry and the next scene for leaked sound.
 
+### Trace a silent interior from the launch menu
+
+When both the crowd and music disappear, check what the room loads before
+changing the mix. A file can pass its checksum and still be absent from the
+selected game. Start each affected menu route, record which content preset
+it resolves to and inspect the room table selected by that preset. Check
+that exactly one active provider supplies the expected room. Repeat with
+the optional content disabled and verify that the base route still works.
+
+Test the doorway separately from the mixer. Enter, pause, leave and return.
+Compare the source playback position with two dancers' poses over several
+beats. Test a muted channel and a temporarily unavailable audio device.
+Check that a retry creates one audible source, that the crowd keeps its
+timing, and that leaving stops playback. A launch trace proves selection,
+a moving joint proves motion and a listening pass establishes audibility.
+Record each result separately.
+
 ### Replace one sound without changing its neighbours
 
 Compare a bank index and decoded payloads before and after the edit.
