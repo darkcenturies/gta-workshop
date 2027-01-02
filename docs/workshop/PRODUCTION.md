@@ -372,6 +372,29 @@ Preserve triangle order. A headless Vulkan test on an RTX 5070 checked
 buffers does not establish that the GPU interpolates particle positions
 or that an entire scene can replay without another CPU submission.
 
+### Separate scene reuse from command reuse
+
+Use independent controls for reusing the visible set and for replaying GPU
+commands. Between world updates, move a rigid object and counter the camera
+movement on a skinned one. Verify both positions in the rendered pixels.
+Replace a mesh partway through and change the leading draw without moving
+the remaining draw ranges. Check frame slots separately after their fences.
+
+In a windowless Windows x64 Vulkan fixture on an RTX 5070, four world
+updates and one mesh replacement produced five visible-list builds for
+16 pictures. Disabling list reuse produced 16 builds. Separately, disabling
+secondary command replay increased recorded multi-draws from 16 to 32.
+All three cases submitted the same 74 meshes and passed pixel checks.
+The results describe a fixture. They cannot establish game frame rates
+or an independent rendering thread.
+
+Invalidate lists when pool slots, area, projection, model ownership or
+occluder membership change. A camera that stays still can still see a new
+object enter the view when positions are interpolated before culling.
+Compare the complete visibility output separately from sector membership.
+A trace sampled only at powers of two can prove use but cannot give an
+exact hit rate.
+
 ### Compare a skip with natural completion
 
 Distinguish a movie, an engine cutscene and a scripted sequence that owns
